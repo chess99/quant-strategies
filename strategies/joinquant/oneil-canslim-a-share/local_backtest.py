@@ -1,7 +1,7 @@
-"""欧奈尔 CAN SLIM 基线的本地 Qlib + 东方财富日线回测器。
+"""欧奈尔 CAN SLIM 策略族的本地 Qlib + 东方财富日线回测器。
 
-平台策略仍以 ``baseline.py`` 为事实源。本文件只负责把本地 Qlib 行情、历史指数成分和
-带公告日的财务缓存转换为基线纯函数需要的输入，并用次日开盘价近似聚宽 10:00 执行。
+平台策略源码仍是各变体的事实源。本文件只负责把本地 Qlib 行情、历史指数成分和
+带公告日的财务缓存转换为策略纯函数需要的输入，并用次日开盘价近似聚宽 10:00 执行。
 """
 
 import hashlib
@@ -20,6 +20,11 @@ import pandas as pd
 
 STRATEGY_DIR = Path(__file__).resolve().parent
 BASELINE_PATH = STRATEGY_DIR / "baseline.py"
+FORMAL_CANDIDATE_PATH = STRATEGY_DIR / "variants" / "formal_candidate.py"
+STRATEGY_PATHS = {
+    "baseline": BASELINE_PATH,
+    "formal-candidate": FORMAL_CANDIDATE_PATH,
+}
 COMMON_ENGINE_PATH = (
     STRATEGY_DIR.parent / "ktv-macd-resonance" / "local_backtest.py"
 )
@@ -39,6 +44,13 @@ def _load_module(name, path):
 
 def load_baseline_logic(path=BASELINE_PATH):
     return _load_module("oneil_canslim_joinquant_baseline", path)
+
+
+def load_strategy_logic(variant="baseline"):
+    if variant not in STRATEGY_PATHS:
+        raise ValueError("不支持的策略变体：%s" % variant)
+    module_name = "oneil_canslim_joinquant_%s" % variant.replace("-", "_")
+    return _load_module(module_name, STRATEGY_PATHS[variant])
 
 
 def load_common_engine():
@@ -73,6 +85,14 @@ def qlib_symbol(code):
     if market not in {"SH", "SZ", "BJ"} or len(digits) != 6:
         raise ValueError(f"不支持的东方财富证券代码：{code}")
     return f"{market}{digits}"
+
+
+def market_risk_budget(total_value, available_cash, exposure):
+    total_value = float(total_value)
+    available_cash = float(available_cash)
+    exposure = min(max(float(exposure), 0.0), 1.0)
+    current_gross = max(total_value - available_cash, 0.0)
+    return max(total_value * exposure - current_gross, 0.0)
 
 
 def _numeric(frame, column):
@@ -266,6 +286,8 @@ class BacktestConfig:
     markets: tuple[str, ...] = DEFAULT_MARKETS
     benchmark_symbol: str = "SZ399300"
     market_symbol: str = "SZ399300"
+    market_symbols: tuple[str, ...] = ("SH000300", "SH000905")
+    variant: str = "baseline"
     board_lot: int = 100
     commission_rate: float = 0.0003
     minimum_commission: float = 5.0
@@ -278,10 +300,13 @@ class BacktestConfig:
         self.start_date = pd.Timestamp(self.start_date).normalize()
         self.end_date = pd.Timestamp(self.end_date).normalize()
         self.markets = tuple(self.markets)
+        self.market_symbols = tuple(self.market_symbols)
         if self.start_date > self.end_date:
             raise ValueError("start_date must not be later than end_date")
         if self.initial_cash <= 0 or self.max_positions <= 0:
             raise ValueError("initial_cash and max_positions must be positive")
+        if self.variant not in STRATEGY_PATHS:
+            raise ValueError("不支持的策略变体：%s" % self.variant)
 
 
 @dataclass
@@ -317,7 +342,11 @@ class LocalBacktester:
         self.data = data
         self.financials = financials
         self.config = config if config is not None else BacktestConfig()
-        self.logic = logic if logic is not None else load_baseline_logic()
+        self.logic = (
+            logic
+            if logic is not None
+            else load_strategy_logic(self.config.variant)
+        )
         self.common = common if common is not None else load_common_engine()
         self.cash = float(self.config.initial_cash)
         self.positions = {}
@@ -346,6 +375,8 @@ class LocalBacktester:
             )
         )
         symbols.update({self.config.market_symbol, self.config.benchmark_symbol})
+        if self.config.variant == "formal-candidate":
+            symbols.update(self.config.market_symbols)
         self._log(
             f"准备 {len(symbols)} 只证券：{warmup_start.date()} 至 "
             f"{self.config.end_date.date()}"
@@ -527,10 +558,50 @@ class LocalBacktester:
                 "fundamental_features": len(fundamentals),
                 "missing_financials": missing_financials,
                 "eligible": len(eligible),
+                "established_growth": int(
+                    eligible.get("fundamental_track", pd.Series(dtype=str))
+                    .eq("established_growth")
+                    .sum()
+                ),
+                "emerging_leader": int(
+                    eligible.get("fundamental_track", pd.Series(dtype=str))
+                    .eq("emerging_leader")
+                    .sum()
+                ),
             }
         )
 
     def _market(self, observation_date):
+        if self.config.variant == "formal-candidate":
+            states = {}
+            details = {}
+            for symbol in self.config.market_symbols:
+                frame = self._logic_frame(
+                    symbol,
+                    observation_date,
+                    self.logic.MARKET_LOOKBACK,
+                )
+                detail = self.logic.classify_market_regime(frame)
+                details[symbol] = detail
+                if detail["state"] != self.logic.MARKET_UNKNOWN:
+                    states[symbol] = detail["state"]
+            market = self.logic.aggregate_market_states(states)
+            market["index_states"] = states
+            market["index_details"] = details
+            market["distribution_days"] = sum(
+                int(detail.get("distribution_days", 0) or 0)
+                for detail in details.values()
+            )
+            market["correction_reason"] = (
+                "no_confirmed_index"
+                if market["state"] == self.logic.MARKET_CORRECTION and states
+                else None
+            )
+            market["transition_distribution_days"] = sum(
+                int(detail.get("transition_distribution_days", 0) or 0)
+                for detail in details.values()
+            )
+            return market
         frame = self._logic_frame(
             self.config.market_symbol,
             observation_date,
@@ -711,12 +782,13 @@ class LocalBacktester:
         closes = pd.to_numeric(history["close"], errors="coerce")
         volumes = pd.to_numeric(history["volume"], errors="coerce")
         ma50 = closes.tail(50).mean() if len(closes) >= 50 else np.nan
+        ma20 = closes.tail(20).mean() if len(closes) >= 20 else np.nan
         volume_ratio = (
             self.logic.safe_divide(volumes.iloc[-1], volumes.iloc[-51:-1].mean())
             if len(volumes) >= 51
             else np.nan
         )
-        return self.logic.position_exit_reason(
+        arguments = dict(
             current_price=current_price,
             technical_close=closes.iloc[-1],
             average_cost=position.avg_adjusted_cost,
@@ -727,6 +799,9 @@ class LocalBacktester:
             market_state=market_state,
             power_hold=power_hold,
         )
+        if self.config.variant == "formal-candidate":
+            arguments["close_20d_ma"] = ma20
+        return self.logic.position_exit_reason(**arguments)
 
     def _benchmark_values(self, trade_dates):
         prior = self.data.previous_trade_date(trade_dates[0])
@@ -772,8 +847,21 @@ class LocalBacktester:
                     symbol, trade_date, observation_date, reason
                 )
 
-            if not exit_signals and market["state"] == self.logic.MARKET_CONFIRMED:
+            market_exposure = float(
+                market.get(
+                    "exposure",
+                    1.0
+                    if market["state"] == self.logic.MARKET_CONFIRMED
+                    else 0.0,
+                )
+            )
+            if not exit_signals and market_exposure > 0.0:
                 total_value = self._portfolio_value(trade_date, "open")
+                risk_budget = market_risk_budget(
+                    total_value,
+                    self.cash,
+                    market_exposure,
+                )
                 for symbol in list(self.positions):
                     position = self.positions[symbol]
                     row = self._execution_row(symbol, trade_date)
@@ -786,14 +874,21 @@ class LocalBacktester:
                         pivot=position.pivot,
                     )
                     if next_stage > position.stage:
-                        gross_traded += self._buy(
+                        current_value = position.units * float(row["open"])
+                        target_value = total_value * target_weight
+                        additional = max(target_value - current_value, 0.0)
+                        if additional > risk_budget:
+                            continue
+                        gross = self._buy(
                             symbol,
                             trade_date,
                             observation_date,
-                            total_value * target_weight,
+                            target_value,
                             f"pyramid_{next_stage}",
                             position.pivot,
                         )
+                        gross_traded += gross
+                        risk_budget = max(risk_budget - gross, 0.0)
 
                 slots = self.config.max_positions - len(self.positions)
                 for symbol in self.watchlist:
@@ -821,6 +916,8 @@ class LocalBacktester:
                     ):
                         continue
                     target = total_value * self.logic.INITIAL_POSITION_WEIGHT
+                    if target > risk_budget:
+                        continue
                     gross = self._buy(
                         symbol,
                         trade_date,
@@ -831,6 +928,7 @@ class LocalBacktester:
                     )
                     if gross > 0:
                         gross_traded += gross
+                        risk_budget = max(risk_budget - gross, 0.0)
                         slots -= 1
 
             market_value = 0.0
@@ -850,6 +948,7 @@ class LocalBacktester:
                     "gross_traded": gross_traded,
                     "benchmark_value": float(benchmark_values.loc[trade_date]),
                     "market_state": market["state"],
+                    "market_exposure": market_exposure,
                     "watchlist_size": len(self.watchlist),
                 }
             )
@@ -920,11 +1019,23 @@ def _format_metric(value, percent=False):
 
 def render_report(result, run_id):
     metrics = result.metrics
+    is_formal = result.config.variant == "formal-candidate"
+    market_description = (
+        "沪深300与中证500两指数投票代理；因本地缺少创业板指和科创50，最高新增风险预算为70%"
+        if is_formal
+        else "沪深300代理聚宽基线的上证综指"
+    )
+    candidate_description = (
+        "成熟增长/景气反转双通道；本地缓存没有业绩预告，反转通道只能使用已公告财报的利润改善"
+        if is_formal
+        else "严格成长基线"
+    )
     return f"""# 欧奈尔 CAN SLIM 本地研究级回测
 
 ## 回测事实
 
 - 运行标识：`{run_id}`
+- 策略变体：`{result.config.variant}`
 - 区间：{result.config.start_date.date()} 至 {result.config.end_date.date()}
 - 股票池：历史沪深300 + 中证500成分
 - 初始资金：{result.config.initial_cash:,.0f} 元
@@ -943,7 +1054,8 @@ def render_report(result, run_id):
 ## 数据与执行口径
 
 - 行情、复权因子和历史指数成分来自本地 Qlib 社区中国日线数据。
-- 本地数据不含上证综指，`M` 状态改用沪深300代理；聚宽基线仍使用上证综指。
+- 候选口径：{candidate_description}。
+- 市场状态：{market_description}。
 - 财务来自东方财富历史主要指标，按公告日控制可见性；累计利润表拆为单季度。
 - 信号只使用前一交易日及此前数据，次日开盘价近似聚宽 10:00 成交。
 - 费用包含双边万三佣金（最低 5 元）、卖出千一印花税、每股 0.002 元固定滑点。
@@ -955,7 +1067,7 @@ def render_report(result, run_id):
 - 行业使用当前东方财富行业作为申万历史行业的代理，存在行业分类回看偏差。
 - Qlib 社区数据缺少点时 ST、停牌和精确涨跌停状态；日线开盘也不能精确复刻 10:00 价格。
 - 股票池仅覆盖沪深300和中证500历史成分，不是完整 A 股流动性股票池。
-- `M` 使用沪深300而非聚宽基线的上证综指，可能改变确认上升和调整期的日期。
+- 本地市场指数覆盖不完整，可能改变确认上升、风险预算和调整期的日期。
 - 本结果是研究级本地粗回测，不等同于聚宽官方撮合结果，不能直接视为实盘证据。
 
 ## 诊断结论
@@ -973,13 +1085,14 @@ def archive_result(result, run_id, archived_at=None):
     target = (
         STRATEGY_DIR
         / "backtests"
-        / f"{archived_at:%Y-%m-%d}__baseline__{run_id}"
+        / f"{archived_at:%Y-%m-%d}__{result.config.variant}__{run_id}"
     )
     if target.exists():
         raise FileExistsError(f"回测归档已存在，禁止覆盖：{target}")
     raw_dir = target / "raw"
     raw_dir.mkdir(parents=True)
-    shutil.copy2(BASELINE_PATH, target / "source.py")
+    source_path = STRATEGY_PATHS[result.config.variant]
+    shutil.copy2(source_path, target / "source.py")
     shutil.copy2(Path(__file__), target / "engine.py")
     shutil.copy2(COMMON_ENGINE_PATH, target / "common_engine.py")
     result.equity.to_csv(raw_dir / "equity.csv", encoding="utf-8-sig")
@@ -999,8 +1112,8 @@ def archive_result(result, run_id, archived_at=None):
         "strategy_id": "oneil-canslim-a-share",
         "platform": "joinquant",
         "strategy_family": "oneil-canslim-a-share",
-        "variant": "baseline",
-        "engine": "local-qlib-eastmoney-daily-v1",
+        "variant": result.config.variant,
+        "engine": "local-qlib-eastmoney-daily-v2",
         "run_id": run_id,
         "archived_at": f"{archived_at:%Y-%m-%d}",
         "period": {
@@ -1029,7 +1142,8 @@ def archive_result(result, run_id, archived_at=None):
             "research-grade local backtest, not JoinQuant official matching",
             "current industry proxy instead of point-in-time SW industry",
             "historical financial revisions may be backfilled",
-            "CSI300 proxies the Shanghai Composite market regime",
+            "local index coverage proxies the JoinQuant market regime",
+            "local financial cache does not include point-in-time earnings forecasts",
             "daily bars approximate 10:00 execution and limit/paused states",
             "universe limited to historical CSI300 and CSI500 constituents",
         ],

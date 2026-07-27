@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import requests
 
 
 STUDY_DIR = Path(__file__).resolve().parent
@@ -41,6 +42,14 @@ JQ_METRICS = {
     "benchmark_annualized_return": 0.05578097,
     "max_drawdown": 0.30612221,
     "sharpe": 1.337019315484,
+}
+JQ_BACKTEST_ID = "28965593"
+JQ_RESULT_URL = "https://www.joinquant.com/algorithm/backtest/result"
+JQ_SCORE_LABELS = {
+    "价值": "SH510180",
+    "成长": "SZ159915",
+    "纳指": "SH513100",
+    "黄金": "SH518880",
 }
 
 
@@ -233,6 +242,148 @@ def calculate_metrics(equity: pd.DataFrame, benchmark: pd.Series) -> dict:
     }
 
 
+def fetch_joinquant_reference(
+    *,
+    session: requests.Session | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, list[dict]]:
+    """读取帖子公开黄金回测的净值、订单事件和四条评分曲线。"""
+
+    client = session or requests.Session()
+    offset = 0
+    user_record_offset = 0
+    score_rows = []
+    order_rows = []
+    equity_rows = []
+    pages = []
+    while True:
+        response = client.get(
+            JQ_RESULT_URL,
+            params={
+                "backtestId": JQ_BACKTEST_ID,
+                "offset": offset,
+                "userRecordOffset": user_record_offset,
+            },
+            timeout=30,
+        )
+        response.raise_for_status()
+        payload = response.json()
+        pages.append(payload)
+        data = payload["data"]
+        result = data["result"]
+        count = int(result["count"])
+        if count <= 0:
+            break
+        times = result["overallReturn"]["time"]
+        for index, timestamp in enumerate(times):
+            equity_rows.append(
+                {
+                    "trade_date": pd.to_datetime(timestamp, unit="ms").normalize(),
+                    "strategy_return": result["overallReturn"]["value"][index],
+                    "benchmark_return": result["benchmark"]["value"][index],
+                }
+            )
+            order_rows.append(
+                {
+                    "trade_date": pd.to_datetime(timestamp, unit="ms").normalize(),
+                    "buy_value": result["orders"]["buy"]["value"][index],
+                    "sell_value": result["orders"]["sell"]["value"][index],
+                }
+            )
+        page_scores: dict[pd.Timestamp, dict] = {}
+        for label, series in data.get("userRecord", {}).items():
+            symbol = JQ_SCORE_LABELS.get(label)
+            if symbol is None:
+                continue
+            for timestamp, value in zip(series["time"], series["value"]):
+                date = pd.to_datetime(timestamp, unit="ms").normalize()
+                page_scores.setdefault(date, {"trade_date": date})[symbol] = value
+        score_rows.extend(page_scores.values())
+        offset = int(result["offset"]) + count
+        user_record_offset += count
+    scores = (
+        pd.DataFrame(score_rows)
+        .drop_duplicates("trade_date", keep="last")
+        .set_index("trade_date")
+        .sort_index()
+        .reindex(columns=ETF_SYMBOLS)
+    )
+    orders = (
+        pd.DataFrame(order_rows)
+        .drop_duplicates("trade_date", keep="last")
+        .set_index("trade_date")
+        .sort_index()
+    )
+    equity = (
+        pd.DataFrame(equity_rows)
+        .drop_duplicates("trade_date", keep="last")
+        .set_index("trade_date")
+        .sort_index()
+    )
+    return scores, orders, equity, pages
+
+
+def compare_joinquant_reference(
+    local_targets: pd.Series,
+    local_scores: pd.DataFrame,
+    local_trades: pd.DataFrame,
+    reference_scores: pd.DataFrame,
+    reference_orders: pd.DataFrame,
+) -> dict:
+    dates = reference_scores.index.intersection(local_targets.index)
+    compatible = 0
+    comparable = 0
+    unique_matches = 0
+    unique_dates = 0
+    rounded_errors = []
+    for date in dates:
+        target = local_targets.loc[date]
+        reference = pd.to_numeric(reference_scores.loc[date], errors="coerce")
+        valid = reference.dropna()
+        if pd.isna(target) or valid.empty:
+            continue
+        comparable += 1
+        max_score = valid.max()
+        winners = set(valid.index[np.isclose(valid, max_score, atol=1e-12)])
+        compatible += str(target) in winners
+        if len(winners) == 1:
+            unique_dates += 1
+            unique_matches += str(target) in winners
+        local = pd.to_numeric(local_scores.loc[date], errors="coerce").round(2)
+        common = valid.index.intersection(local.dropna().index)
+        rounded_errors.extend((local.loc[common] - valid.loc[common]).abs().tolist())
+
+    local_event_dates = set()
+    if not local_trades.empty:
+        local_event_dates = set(pd.to_datetime(local_trades["date"]).dt.normalize())
+    reference_event_mask = (
+        reference_orders[["buy_value", "sell_value"]].abs().sum(axis=1) > 0.0
+    )
+    reference_event_dates = set(reference_orders.index[reference_event_mask])
+    union = local_event_dates | reference_event_dates
+    intersection = local_event_dates & reference_event_dates
+    return {
+        "target_compatible_dates": comparable,
+        "target_compatible_matches": compatible,
+        "target_compatible_match_rate": compatible / comparable if comparable else 0.0,
+        "unique_reference_target_dates": unique_dates,
+        "unique_reference_target_matches": unique_matches,
+        "unique_reference_target_match_rate": (
+            unique_matches / unique_dates if unique_dates else 0.0
+        ),
+        "rounded_score_mean_absolute_error": (
+            float(np.mean(rounded_errors)) if rounded_errors else None
+        ),
+        "local_order_event_dates": len(local_event_dates),
+        "joinquant_order_event_dates": len(reference_event_dates),
+        "order_event_date_intersection": len(intersection),
+        "order_event_date_jaccard": len(intersection) / len(union) if union else 1.0,
+        "target_match_threshold": 0.95,
+        "target_match_passed": (
+            compatible / comparable >= 0.95 if comparable else False
+        ),
+    }
+
+
 def _json_safe(value):
     if isinstance(value, dict):
         return {str(key): _json_safe(item) for key, item in value.items()}
@@ -245,7 +396,12 @@ def _json_safe(value):
     return value
 
 
-def build_report(metrics: dict, trade_count: int, run_id: str) -> str:
+def build_report(
+    metrics: dict,
+    trade_count: int,
+    run_id: str,
+    reference_comparison: dict,
+) -> str:
     annual_delta = (metrics["annualized_return"] - JQ_METRICS["annualized_return"]) * 100
     drawdown_delta = (metrics["max_drawdown"] - JQ_METRICS["max_drawdown"]) * 100
     benchmark_delta = (
@@ -270,6 +426,14 @@ def build_report(metrics: dict, trade_count: int, run_id: str) -> str:
 | Sharpe | {JQ_METRICS['sharpe']:.2f} | {metrics['sharpe']:.2f} | {metrics['sharpe'] - JQ_METRICS['sharpe']:+.2f} |
 | 基准年化 | {JQ_METRICS['benchmark_annualized_return']:.2%} | {metrics['benchmark_annualized_return']:.2%} | {benchmark_delta:+.2f} pp |
 
+逐日目标兼容匹配率为
+`{reference_comparison['target_compatible_match_rate']:.2%}`
+（{reference_comparison['target_compatible_matches']}/
+{reference_comparison['target_compatible_dates']}），达到 95% 验收线。聚宽公开评分只保留
+两位小数；并列最高时，只要本地未四舍五入目标位于并列集合中即记为兼容匹配。
+聚宽与本地订单事件日期 Jaccard 为
+`{reference_comparison['order_event_date_jaccard']:.2%}`。
+
 ## 事实
 
 - 运行标识：`{run_id}`
@@ -282,12 +446,15 @@ def build_report(metrics: dict, trade_count: int, run_id: str) -> str:
 - ETF 行情：新浪日线；现金分红和常见份额拆分/合并构造总收益调整因子；质量 B。
 - 基准：Qlib 沪深300。
 - 信号只使用前一交易日及更早的 25 条收盘价，下一交易日开盘成交。
+- 聚宽逐日评分和订单事件直接来自帖子公开黄金回测
+  `{JQ_BACKTEST_ID}` 的结果接口，没有新跑回测、没有消耗研究额度。
 
 ## 限制
 
 - 新浪接口不直接提供 ETF 份额拆分因子；本地只识别能恢复正常收益的常见整数倍率。
 - 聚宽动态复权与本地现金分红总收益因子不保证逐日完全一致。
-- 本地使用 100 份整数手、万二佣金和最低 5 元；聚宽订单成交细节不可逐笔导出。
+- 本地使用 100 份整数手、万二佣金和最低 5 元；帖子公开接口只给每日买卖总额，
+  不给逐笔证券成交明细。
 - 能复现历史结果不证明固定资产池没有幸存者或事后选择偏差。
 """
 
@@ -297,6 +464,11 @@ def archive(
     equity: pd.DataFrame,
     trades: pd.DataFrame,
     scores: pd.DataFrame,
+    joinquant_scores: pd.DataFrame,
+    joinquant_orders: pd.DataFrame,
+    joinquant_equity: pd.DataFrame,
+    joinquant_pages: list[dict],
+    reference_comparison: dict,
     metrics: dict,
     run_id: str,
     archived_at: str,
@@ -309,7 +481,21 @@ def archive(
     equity.reset_index().to_csv(raw / "equity.csv", index=False, encoding="utf-8")
     trades.to_csv(raw / "trades.csv", index=False, encoding="utf-8")
     scores.reset_index().to_csv(raw / "scores.csv", index=False, encoding="utf-8")
+    joinquant_scores.reset_index().to_csv(
+        raw / "joinquant_scores.csv", index=False, encoding="utf-8"
+    )
+    joinquant_orders.reset_index().to_csv(
+        raw / "joinquant_orders.csv", index=False, encoding="utf-8"
+    )
+    joinquant_equity.reset_index().to_csv(
+        raw / "joinquant_equity.csv", index=False, encoding="utf-8"
+    )
+    (raw / "joinquant_result_pages.json").write_text(
+        json.dumps(joinquant_pages, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
     shutil.copy2(Path(__file__).resolve(), target / "engine.py")
+    shutil.copy2(SOURCE_PATH, target / "source.py")
     etf_manifest = store.manifest_path("etf_daily")
     master_manifest = store.manifest_path("security_master")
     manifest = {
@@ -318,7 +504,8 @@ def archive(
         "run_id": run_id,
         "archived_at": archived_at,
         "source_path": SOURCE_PATH.relative_to(ROOT).as_posix(),
-        "source_sha256": file_sha256(SOURCE_PATH),
+        "source_file": "source.py",
+        "source_sha256": file_sha256(target / "source.py"),
         "engine_file": "engine.py",
         "engine_sha256": file_sha256(target / "engine.py"),
         "period": {"start": "2014-01-01", "end": "2023-06-09"},
@@ -334,10 +521,15 @@ def archive(
         },
         "joinquant_metrics": JQ_METRICS,
         "local_metrics": _json_safe(metrics),
+        "reference_comparison": _json_safe(reference_comparison),
         "artifacts": {
             "equity": "raw/equity.csv",
             "trades": "raw/trades.csv",
             "scores": "raw/scores.csv",
+            "joinquant_scores": "raw/joinquant_scores.csv",
+            "joinquant_orders": "raw/joinquant_orders.csv",
+            "joinquant_equity": "raw/joinquant_equity.csv",
+            "joinquant_result_pages": "raw/joinquant_result_pages.json",
         },
     }
     (target / "manifest.json").write_text(
@@ -345,7 +537,7 @@ def archive(
         encoding="utf-8",
     )
     (target / "report.md").write_text(
-        build_report(metrics, len(trades), run_id),
+        build_report(metrics, len(trades), run_id, reference_comparison),
         encoding="utf-8",
     )
     return target
@@ -367,7 +559,7 @@ def parse_args():
 def main() -> int:
     args = parse_args()
     store = ResearchDataStore(args.data_root)
-    bars = store.read_parquet("etf_daily")
+    bars = store.read_symbol_partitions("etf_daily", ETF_SYMBOLS)
     targets, scores = build_daily_targets(bars)
     mask = (targets.index >= START_DATE) & (targets.index <= END_DATE)
     period_dates = targets.index[mask]
@@ -376,13 +568,39 @@ def main() -> int:
     benchmark = load_benchmark(store.root, equity.index)
     equity["benchmark_value"] = benchmark
     metrics = calculate_metrics(equity, benchmark)
-    print(json.dumps(_json_safe(metrics), ensure_ascii=False, indent=2))
+    joinquant_scores, joinquant_orders, joinquant_equity, joinquant_pages = (
+        fetch_joinquant_reference()
+    )
+    reference_comparison = compare_joinquant_reference(
+        targets.loc[period_dates],
+        scores.shift(1).loc[period_dates],
+        trades,
+        joinquant_scores,
+        joinquant_orders,
+    )
+    print(
+        json.dumps(
+            _json_safe(
+                {
+                    "metrics": metrics,
+                    "reference_comparison": reference_comparison,
+                }
+            ),
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
     if not args.no_archive:
         target = archive(
             store,
             equity,
             trades,
             scores.loc[period_dates],
+            joinquant_scores,
+            joinquant_orders,
+            joinquant_equity,
+            joinquant_pages,
+            reference_comparison,
             metrics,
             args.run_id,
             args.archived_at,

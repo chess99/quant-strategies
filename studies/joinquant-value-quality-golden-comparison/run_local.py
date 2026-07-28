@@ -17,10 +17,16 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from quant_research.backtest import BacktestConfig, DailyBacktester, performance_metrics  # noqa: E402
+from quant_research.backtest import (  # noqa: E402
+    BacktestConfig,
+    DailyBacktester,
+    build_delisting_actions,
+    performance_metrics,
+)
 from quant_research.data.store import ResearchDataStore, sha256_file  # noqa: E402
 from quant_research.full_market import (  # noqa: E402
     build_asof_cross_sections,
+    build_event_cross_sections,
     build_exact_cross_sections,
     build_fundamental_cross_sections,
     build_interval_cross_sections,
@@ -31,7 +37,7 @@ from quant_research.portal import LocalDataPortal, QlibDailyBarSource  # noqa: E
 STUDY = "joinquant-value-quality-golden-comparison"
 START_DATE = "2019-01-02"
 END_DATE = "2023-06-30"
-INITIAL_CASH = 1_000_000.0
+INITIAL_CASH = 10_000_000.0
 HOLDINGS = 20
 MAX_PER_INDUSTRY = 3
 MINIMUM_LISTING_DAYS = 375
@@ -40,6 +46,38 @@ TOP_CANDIDATES_TO_ARCHIVE = 100
 
 def stable_symbol_hash(symbols) -> str:
     return hashlib.sha256("\n".join(sorted(symbols)).encode("utf-8")).hexdigest()
+
+
+def load_external_targets(path: Path, schedule: pd.DataFrame) -> dict:
+    frame = pd.read_csv(path)
+    required = {"execution_date", "symbol"}
+    missing = required.difference(frame.columns)
+    if missing:
+        raise ValueError(f"external targets are missing columns: {sorted(missing)}")
+    frame["execution_date"] = pd.to_datetime(frame["execution_date"]).dt.normalize()
+    frame["symbol"] = frame["symbol"].astype(str).str.upper()
+    if "selected" in frame:
+        selected = frame["selected"].astype(str).str.lower().isin(["true", "1"])
+        frame = frame[selected]
+    sort_columns = ["execution_date"] + (["rank"] if "rank" in frame else [])
+    frame = frame.sort_values(sort_columns, kind="stable")
+    expected_dates = list(pd.to_datetime(schedule["execution_date"]).dt.normalize())
+    observed_dates = list(frame["execution_date"].drop_duplicates())
+    if set(observed_dates) != set(expected_dates):
+        raise ValueError(
+            "external target rebalance dates do not match schedule: "
+            f"expected={len(expected_dates)}, observed={len(observed_dates)}"
+        )
+    targets = {}
+    for date in expected_dates:
+        symbols = frame.loc[frame["execution_date"].eq(date), "symbol"].tolist()
+        if len(symbols) != HOLDINGS or len(set(symbols)) != HOLDINGS:
+            raise ValueError(
+                f"external targets for {date:%Y-%m-%d} must contain "
+                f"{HOLDINGS} unique symbols"
+            )
+        targets[date] = symbols
+    return targets
 
 
 def dataset_provenance(store: ResearchDataStore, dataset: str) -> dict:
@@ -87,13 +125,13 @@ def score_value_quality(frame: pd.DataFrame) -> pd.DataFrame:
         "pe_ttm",
         "pb",
         "ps",
-        "roe",
-        "roa",
-        "gross_margin",
-        "net_margin",
+        "quarter_roe",
+        "quarter_roa",
+        "quarter_gross_margin",
+        "quarter_net_margin",
         "total_assets",
         "total_liabilities",
-        "operating_cash_flow",
+        "quarter_operating_cash_flow",
     ):
         data[column] = pd.to_numeric(data[column], errors="coerce")
     data["debt_to_assets"] = data["total_liabilities"] / data["total_assets"]
@@ -101,19 +139,24 @@ def score_value_quality(frame: pd.DataFrame) -> pd.DataFrame:
         data["pe_ttm"].between(0.01, 100.0)
         & data["pb"].between(0.01, 20.0)
         & data["ps"].between(0.01, 30.0)
-        & data["roe"].between(0.0, 100.0)
-        & data["roa"].between(0.0, 100.0)
-        & data["gross_margin"].between(-100.0, 100.0)
-        & data["net_margin"].between(0.0, 100.0)
+        & data["quarter_roe"].between(0.0, 100.0)
+        & data["quarter_roa"].between(0.0, 100.0)
+        & data["quarter_gross_margin"].between(-100.0, 100.0)
+        & data["quarter_net_margin"].between(0.0, 100.0)
         & data["total_assets"].gt(0.0)
         & data["debt_to_assets"].between(0.0, 1.5)
-        & data["operating_cash_flow"].gt(0.0)
+        & data["quarter_operating_cash_flow"].gt(0.0)
         & data["industry_code"].notna()
     ].copy()
     if data.empty:
         return data
     value_columns = ["pe_ttm", "pb", "ps"]
-    quality_high = ["roe", "roa", "gross_margin", "net_margin"]
+    quality_high = [
+        "quarter_roe",
+        "quarter_roa",
+        "quarter_gross_margin",
+        "quarter_net_margin",
+    ]
     for column in value_columns:
         data[f"{column}_score"] = _rank_within_industry(data, column, False)
     for column in quality_high:
@@ -158,6 +201,8 @@ def load_or_build_snapshots(store, observation_dates, execution_dates):
                 "daily_market_state",
                 "fundamentals_pit",
                 "industry_membership",
+                "st_name_events",
+                "delisting_events",
             )
         },
     }
@@ -170,6 +215,8 @@ def load_or_build_snapshots(store, observation_dates, execution_dates):
         "state": cache_dir / "state.parquet",
         "fundamentals": cache_dir / "fundamentals.parquet",
         "industry": cache_dir / "industry.parquet",
+        "names": cache_dir / "historical-names.parquet",
+        "delisting": cache_dir / "delisting-events.parquet",
         "audit": cache_dir / "audit.json",
     }
     if all(path.is_file() for path in paths.values()):
@@ -180,6 +227,8 @@ def load_or_build_snapshots(store, observation_dates, execution_dates):
                 pd.read_parquet(paths["state"]),
                 pd.read_parquet(paths["fundamentals"]),
                 pd.read_parquet(paths["industry"]),
+                pd.read_parquet(paths["names"]),
+                pd.read_parquet(paths["delisting"]),
                 audit["partition_scans"],
             )
     valuation = build_asof_cross_sections(
@@ -200,13 +249,13 @@ def load_or_build_snapshots(store, observation_dates, execution_dates):
         "fundamentals_pit",
         observation_dates,
         [
-            "roe",
-            "roa",
-            "gross_margin",
-            "net_margin",
+            "quarter_roe",
+            "quarter_roa",
+            "quarter_gross_margin",
+            "quarter_net_margin",
             "total_assets",
             "total_liabilities",
-            "operating_cash_flow",
+            "quarter_operating_cash_flow",
             "quality_grade",
         ],
     )
@@ -219,12 +268,35 @@ def load_or_build_snapshots(store, observation_dates, execution_dates):
     industry_frame = industry.frame[
         industry.frame["classification"].eq("sw_l1")
     ].copy()
+    names = build_event_cross_sections(
+        store,
+        "st_name_events",
+        execution_dates,
+        ["display_name", "st_quality"],
+    )
+    names_frame = names.frame.rename(
+        columns={
+            "display_name": "historical_display_name",
+            "st_quality": "name_quality",
+        }
+    )
+    delisting = build_event_cross_sections(
+        store,
+        "delisting_events",
+        execution_dates,
+        ["is_delisting", "quality_grade"],
+    )
+    delisting_frame = delisting.frame.rename(
+        columns={"quality_grade": "delisting_quality"}
+    )
     cache_dir.mkdir(parents=True, exist_ok=True)
     for name, result in (
         ("valuation", valuation),
         ("state", state),
         ("fundamentals", fundamentals),
         ("industry", type(industry)(industry_frame, industry.audit)),
+        ("names", type(names)(names_frame, names.audit)),
+        ("delisting", type(delisting)(delisting_frame, delisting.audit)),
     ):
         result.frame.to_parquet(paths[name], index=False)
     scans = {
@@ -232,6 +304,8 @@ def load_or_build_snapshots(store, observation_dates, execution_dates):
         "state": state.audit,
         "fundamentals": fundamentals.audit,
         "industry": industry.audit,
+        "names": names.audit,
+        "delisting": delisting.audit,
     }
     paths["audit"].write_text(
         json.dumps(
@@ -242,14 +316,28 @@ def load_or_build_snapshots(store, observation_dates, execution_dates):
         + "\n",
         encoding="utf-8",
     )
-    return valuation.frame, state.frame, fundamentals.frame, industry_frame, scans
+    return (
+        valuation.frame,
+        state.frame,
+        fundamentals.frame,
+        industry_frame,
+        names_frame,
+        delisting_frame,
+        scans,
+    )
 
 
 def build_targets(store: ResearchDataStore, schedule: pd.DataFrame):
-    valuation, state, fundamentals, industry, scans = load_or_build_snapshots(
-        store,
-        schedule["observation_date"],
-        schedule["execution_date"],
+    (
+        valuation,
+        state,
+        fundamentals,
+        industry,
+        historical_names,
+        delisting,
+        scans,
+    ) = load_or_build_snapshots(
+        store, schedule["observation_date"], schedule["execution_date"]
     )
     state = state.rename(columns={"observation_date": "execution_date"})
     schedule_map = schedule.set_index("observation_date")["execution_date"]
@@ -259,6 +347,20 @@ def build_targets(store: ResearchDataStore, schedule: pd.DataFrame):
         on=["execution_date", "symbol"],
         how="left",
         suffixes=("_valuation", "_state"),
+    )
+    merged = merged.merge(
+        historical_names[
+            ["observation_date", "symbol", "historical_display_name", "name_quality"]
+        ].rename(columns={"observation_date": "execution_date"}),
+        on=["execution_date", "symbol"],
+        how="left",
+    )
+    merged = merged.merge(
+        delisting[
+            ["observation_date", "symbol", "is_delisting", "delisting_quality"]
+        ].rename(columns={"observation_date": "execution_date"}),
+        on=["execution_date", "symbol"],
+        how="left",
     )
     merged = merged.merge(
         fundamentals,
@@ -287,7 +389,7 @@ def build_targets(store: ResearchDataStore, schedule: pd.DataFrame):
     master["start_date"] = pd.to_datetime(master["start_date"]).dt.normalize()
     master["end_date"] = pd.to_datetime(master["end_date"]).dt.normalize()
     merged = merged.merge(
-        master[["symbol", "exchange", "start_date", "end_date", "display_name"]],
+        master[["symbol", "exchange", "start_date", "end_date"]],
         on="symbol",
         how="left",
         suffixes=("_industry_interval", "_security"),
@@ -311,7 +413,10 @@ def build_targets(store: ResearchDataStore, schedule: pd.DataFrame):
             & cross["st_quality"].isin(["A", "B"])
             & cross["status_quality"].isin(["A", "B"])
             & cross["limit_quality"].isin(["A", "B"])
-            & ~cross["display_name"].fillna("").str.contains("退")
+            & ~cross["historical_display_name"]
+            .fillna("")
+            .str.contains(r"ST|\*|退", case=False, regex=True)
+            & ~cross["is_delisting"].eq(True)
         ]
         ranked = score_value_quality(cross)
         selected = select_with_industry_cap(ranked)
@@ -375,6 +480,15 @@ def run(args) -> Path:
         portal, args.start_date, args.end_date
     )
     targets, candidates, coverage, scans = build_targets(store, schedule)
+    target_provenance = {"mode": "local-point-in-time-ranking"}
+    if args.targets_csv is not None:
+        target_path = Path(args.targets_csv).resolve()
+        targets = load_external_targets(target_path, schedule)
+        target_provenance = {
+            "mode": "external-target-replay",
+            "source_path": str(target_path),
+            "source_sha256": sha256_file(target_path),
+        }
     selected_symbols = sorted({symbol for values in targets.values() for symbol in values})
     bars = portal.bars(
         selected_symbols,
@@ -399,6 +513,11 @@ def run(args) -> Path:
         symbols=selected_symbols,
     )
     state = state_result.frame.rename(columns={"observation_date": "trade_date"})
+    delisting_actions = build_delisting_actions(
+        store.read_parquet("delisting_events"),
+        store.read_parquet("security_master"),
+        bars,
+    )
     engine = DailyBacktester(
         bars,
         state,
@@ -410,6 +529,7 @@ def run(args) -> Path:
             allow_unknown_st=False,
             minimum_state_quality="B",
         ),
+        corporate_actions=delisting_actions,
     )
     monthly_holdings = []
     for date in calendar:
@@ -467,9 +587,13 @@ def run(args) -> Path:
         "fundamental_partition_failures_zero": not scans["fundamentals"]["failed_symbols"],
         "industry_partition_failures_zero": not scans["industry"]["failed_symbols"],
         "future_industry_intervals_zero": scans["industry"]["future_interval_rows"] == 0,
+        "future_name_events_zero": scans["names"]["future_event_rows"] == 0,
+        "future_delisting_events_zero": scans["delisting"]["future_event_rows"] == 0,
         "selected_execution_state_quality_at_least_b": selected_execution_quality_ok,
         "filled_trade_state_quality_at_least_b": filled_trade_quality_ok,
         "trades_present": not engine.trades.empty,
+        "delisting_actions_audited": len(engine.corporate_actions)
+        == len(delisting_actions),
     }
     status = "local_preflight_passed" if all(checks.values()) else "failed"
     result_dir = Path(__file__).resolve().parent / "results" / args.run_id
@@ -488,7 +612,21 @@ def run(args) -> Path:
         "cash-ledger.csv": engine.cash_ledger,
         "fees-ledger.csv": engine.fees_ledger,
         "rejections.csv": engine.rejections,
+        "corporate-actions.csv": engine.corporate_actions,
     }
+    if args.targets_csv is not None:
+        outputs["target-override.csv"] = pd.DataFrame(
+            [
+                {
+                    "execution_date": date,
+                    "symbol": symbol,
+                    "rank": rank,
+                    "selected": True,
+                }
+                for date, symbols in targets.items()
+                for rank, symbol in enumerate(symbols, start=1)
+            ]
+        )
     raw_hashes = {}
     for filename, frame in outputs.items():
         path = raw_dir / filename
@@ -538,6 +676,7 @@ def run(args) -> Path:
             "maximum_per_sw_l1": MAX_PER_INDUSTRY,
             "minimum_listing_days": MINIMUM_LISTING_DAYS,
         },
+        "target_provenance": target_provenance,
         "data_provenance": [
             dataset_provenance(store, dataset)
             for dataset in (
@@ -546,6 +685,8 @@ def run(args) -> Path:
                 "daily_market_state",
                 "fundamentals_pit",
                 "industry_membership",
+                "st_name_events",
+                "delisting_events",
             )
         ],
         "quality": {
@@ -553,6 +694,8 @@ def run(args) -> Path:
             "valuation": "B",
             "fundamentals": "B",
             "industry": "B",
+            "historical_names": "A where available; unavailable names are not backfilled",
+            "delisting_events": "B",
             "market_state_row_gate": "B",
         },
         "metrics": metrics,
@@ -587,6 +730,7 @@ def parse_args():
     parser.add_argument("--start-date", default=START_DATE)
     parser.add_argument("--end-date", default=END_DATE)
     parser.add_argument("--initial-cash", type=float, default=INITIAL_CASH)
+    parser.add_argument("--targets-csv", type=Path, default=None)
     parser.add_argument(
         "--run-id",
         default="2026-07-27__monthly-value-quality__local-preflight-v1",

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import shutil
@@ -27,11 +28,7 @@ from quant_research.portal import (  # noqa: E402
 
 
 OBSERVATION_DATE = pd.Timestamp("2026-07-23")
-RESULT = (
-    Path(__file__).parent
-    / "results"
-    / "2026-07-27__three-strategy-migration__v3"
-)
+DEFAULT_RUN_ID = "three-strategy-migration__v4"
 
 
 def index_timing_logic(api: JoinQuantCompat) -> dict:
@@ -100,10 +97,26 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _versioned(provenance: dict) -> bool:
+    return bool(
+        provenance.get("data_version")
+        or provenance.get("manifest_sha256")
+        or (provenance.get("platform_audit") or {}).get("sha256")
+    )
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run-id", default=DEFAULT_RUN_ID)
+    return parser.parse_args()
+
+
 def main() -> int:
-    if RESULT.exists():
-        raise FileExistsError(f"immutable validation archive already exists: {RESULT}")
-    raw = RESULT / "raw"
+    args = parse_args()
+    result = Path(__file__).parent / "results" / f"2026-07-27__{args.run_id}"
+    if result.exists():
+        raise FileExistsError(f"immutable validation archive already exists: {result}")
+    raw = result / "raw"
     raw.mkdir(parents=True)
     store = ResearchDataStore()
     daily_bars = CompositeDailyBarSource(
@@ -125,7 +138,7 @@ def main() -> int:
     (raw / "index-timing.json").write_text(
         json.dumps(timing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    shutil.copy2(__file__, RESULT / "source.py")
+    shutil.copy2(__file__, result / "source.py")
     checks = {
         "index_60_sessions": timing["observations"] == 60,
         "etf_four_ranked": bool(len(etf) == 4 and etf["momentum_20d"].notna().all()),
@@ -139,8 +152,14 @@ def main() -> int:
             and fundamental_provenance["fundamentals"].get("quality_grade")
             and fundamental_provenance["market_state"].get("quality_grade")
         ),
+        "all_three_have_versioned_provenance": bool(
+            _versioned(timing_provenance)
+            and _versioned(etf_provenance)
+            and _versioned(fundamental_provenance["fundamentals"])
+            and _versioned(fundamental_provenance["market_state"])
+        ),
     }
-    source_path = RESULT / "source.py"
+    source_path = result / "source.py"
     manifest = {
         "schema_version": 1,
         "study": "joinquant-api-compat-validation",
@@ -168,11 +187,11 @@ def main() -> int:
             "聚宽query DSL不模拟，基本面策略显式传入symbols和fields。",
         ],
     }
-    (RESULT / "manifest.json").write_text(
+    (result / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2, default=str) + "\n",
         encoding="utf-8",
     )
-    (RESULT / "report.md").write_text(
+    (result / "report.md").write_text(
         "# 聚宽日频兼容层三策略验收\n\n"
         f"观察日：{OBSERVATION_DATE:%Y-%m-%d}。\n\n"
         "同一 `JoinQuantCompat` 实例依次执行指数60日均线择时、四ETF动量轮动、"

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "iteration": 5,
-  "iteration_status": "in_progress",
+  "iteration_status": "completed",
   "local_preflight_status": "passed",
   "checks": {
     "local_preflight_status_passed": true,
@@ -20,8 +20,10 @@
     "open_and_close_execution_supported": true,
     "daily_weekly_monthly_scheduler_present": true,
     "performance_metrics_callable": true,
+    "stock_and_etf_costs_are_independently_configurable": true,
     "candidate_archive_has_54_dates": true,
-    "real_trades_present": true
+    "real_trades_present": true,
+    "joinquant_autonomous_thresholds_passed": true
   },
   "details": {
     "order_apis": {
@@ -70,38 +72,114 @@
       "end": "2023-06-30"
     },
     "rebalance_dates": 54,
-    "selected_unique_symbols": 73,
+    "selected_unique_symbols": 79,
     "local_metrics": {
-      "total_return": 2.082131890594817,
-      "annualized_return": 0.29723546697055725,
-      "maximum_drawdown": 0.337502132952863,
-      "sharpe": 1.0750445759117697,
-      "annualized_volatility": 0.27837500332713727,
-      "turnover": 29.71269901329081,
-      "average_cash_ratio": 0.0038759407433819,
-      "maximum_cash_ratio": 0.10744828036660185,
-      "longest_underwater_trading_days": 232,
+      "total_return": 0.6650746024250604,
+      "annualized_return": 0.12510704849636456,
+      "maximum_drawdown": 0.47557862580539134,
+      "sharpe": 0.5533187918700301,
+      "annualized_volatility": 0.2885480481481623,
+      "turnover": 28.47134129012561,
+      "average_cash_ratio": 8.10176972761977e-05,
+      "maximum_cash_ratio": 0.0006124588654716987,
+      "longest_underwater_trading_days": 625,
       "yearly_returns": {
-        "2019": 0.5109865246727412,
-        "2020": 0.08411679110641823,
-        "2021": 0.3355349745695442,
-        "2022": 0.3066122846985546,
-        "2023": 0.07823283770995326
+        "2019": 0.48394394731588464,
+        "2020": -0.2819348786199125,
+        "2021": 0.22167032276987375,
+        "2022": 0.14554553155289196,
+        "2023": 0.11657008463685847
       }
     },
     "data_quality": {
       "bars": "B",
       "valuation": "B",
       "market_state_dataset": "C",
-      "market_state_row_gate": "B"
+      "market_state_row_gate": "B",
+      "historical_names": "A where available; unavailable names are not backfilled",
+      "delisting_events": "B"
     },
-    "result_manifest_sha256": "8c408017170c3a2854b11d2e83c9aa7d7f55a0adbbf5a544477cbe025d92443e"
+    "result_manifest_sha256": "5a4ae56d7d0b5c299d2c28c1e4418959990bbf7bbab72228b171446203fdc1f8",
+    "result_run_id": "2026-07-29__monthly-small-cap__local-preflight-v12"
   },
-  "remaining": [
-    "run the prepared JoinQuant strategy exactly once",
-    "import all 54 candidate/holding logs and aggregate stats",
-    "pass >=80% candidate and holding overlap",
-    "pass <=3 percentage-point annualized and drawdown differences"
-  ],
-  "root": "D:\\code\\quant-strategies"
+  "remaining": [],
+  "root": "D:\\code\\quant-strategies",
+  "joinquant_golden_v1": {
+    "status": "failed",
+    "run_id": "2026-07-28__monthly-small-cap__joinquant-golden-v1",
+    "backtest_id": "54f57cfe180b75d7a8a0b8259d9a99e6",
+    "initial_cash": 10000000.0,
+    "candidate_dates": 54,
+    "holding_dates": 54,
+    "candidate_overlap": 0.8203703703703703,
+    "holding_overlap": 0.6978675645342313,
+    "order_symbol_overlap": 0.7802133596251244,
+    "annualized_return": 0.13319517257521,
+    "maximum_drawdown": 0.48022828321327,
+    "annualized_difference": 0.17249809862176466,
+    "drawdown_difference": -0.1425191302548418,
+    "diagnosis": "JoinQuant rejected STAR Market market orders without a protection price",
+    "archive_manifest_sha256": "2c37333a9a84b536169dba96a2688c0d026498d8a93400dc701cef0deb2bf151",
+    "comparison_sha256": "0f4b344141af953b48a0b745ddec5e4dd7698459f0e979041c3b3b490835ac41"
+  },
+  "joinquant_golden_v2": {
+    "status": "failed",
+    "run_id": "2026-07-28__monthly-small-cap__joinquant-golden-v2",
+    "backtest_id": "fd4f04ed4711b333961fec6244c16e84",
+    "initial_cash": 10000000.0,
+    "candidate_dates": 54,
+    "holding_dates": 54,
+    "candidate_overlap": 0.8203703703703703,
+    "holding_overlap": 0.7786756453423119,
+    "order_symbol_overlap": 0.7902739009356656,
+    "annualized_return": 0.12062078172225,
+    "maximum_drawdown": 0.48022828321327,
+    "annualized_difference": 0.18507248947472466,
+    "drawdown_difference": -0.1425191302548418,
+    "diagnosis": "protection prices removed the STAR Market rejection and lifted holding overlap from 69.79% to 77.87%, but valuation selection and platform execution differences remain material",
+    "archive_manifest_sha256": "b3744fcfc37c7384e3ba5303038efb7eed86967687434610b47f58bb3d84e2f9",
+    "comparison_sha256": "e7249496db606c9c2f28c5d61247e86baa3d39873acd1809f86377c2b4b5d30b"
+  },
+  "joinquant_target_replay_v3": {
+    "status": "passed",
+    "run_id": "2026-07-29__monthly-small-cap__joinquant-golden-replay-v3",
+    "backtest_id": "fd4f04ed4711b333961fec6244c16e84",
+    "new_platform_run_required": false,
+    "candidate_overlap": 0.9592592592592594,
+    "holding_overlap": 0.9849607182940516,
+    "order_symbol_overlap": 0.9860323318656652,
+    "local_annualized_return": 0.13031079448504546,
+    "joinquant_annualized_return": 0.12062078172225,
+    "annualized_difference": 0.00969001276279545,
+    "local_maximum_drawdown": 0.4734121949970649,
+    "joinquant_maximum_drawdown": 0.48022828321327,
+    "drawdown_difference": -0.006816088216205107,
+    "local_manifest_sha256": "b99a8c32e49871543e270c216741e775d73227fa0d0eda45d8d54e3b553f4406",
+    "archive_manifest_sha256": "d00bfea300ee19071c9a06570a387ba96fa7b7e67ca1b3f1e630f9f78f8e3695",
+    "comparison_sha256": "566e3e17c654fd6eefc106febc3006a857998bef043f24050b0bbd86711e133d",
+    "source_local_run_id": "2026-07-29__monthly-small-cap__local-jq-target-replay-v2"
+  },
+  "joinquant_autonomous_v4": {
+    "status": "passed",
+    "run_id": "2026-07-29__monthly-small-cap__joinquant-autonomous-v4",
+    "backtest_id": "fd4f04ed4711b333961fec6244c16e84",
+    "new_platform_run_required": false,
+    "candidate_overlap": 1.0,
+    "holding_overlap": 0.986952861952862,
+    "order_symbol_overlap": 0.9858559650226317,
+    "local_annualized_return": 0.12510704849636456,
+    "joinquant_annualized_return": 0.12062078172225,
+    "annualized_difference": 0.004486266774114553,
+    "local_maximum_drawdown": 0.47557862580539134,
+    "joinquant_maximum_drawdown": 0.48022828321327,
+    "drawdown_difference": -0.004649657407878649,
+    "local_manifest_sha256": "5a4ae56d7d0b5c299d2c28c1e4418959990bbf7bbab72228b171446203fdc1f8",
+    "archive_manifest_sha256": "73159f8c0f8ffa2c57a71a9d67a09a95c05e24218a6ab5206a40b21141ff15a7",
+    "comparison_sha256": "c77a9a84c092682e53887ceedca86fd6c395653780e076fe4de9c3c90e193a90",
+    "diagnosis": "估值日历和状态有效期语义修复后，自主选股、持仓、撮合与收益回撤全部严格过线"
+  },
+  "limitations": [
+    "最终严格结论使用本地点时自主选股，不以聚宽目标回放冒充自主复现。",
+    "历史目标回放仅作为隔离撮合差异的中间证据保留。"
+  ]
 }

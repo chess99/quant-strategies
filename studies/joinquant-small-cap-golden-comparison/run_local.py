@@ -17,10 +17,16 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from quant_research.backtest import BacktestConfig, DailyBacktester, performance_metrics  # noqa: E402
+from quant_research.backtest import (  # noqa: E402
+    BacktestConfig,
+    DailyBacktester,
+    build_delisting_actions,
+    performance_metrics,
+)
 from quant_research.data.store import ResearchDataStore, sha256_file  # noqa: E402
 from quant_research.full_market import (  # noqa: E402
     build_asof_cross_sections,
+    build_event_cross_sections,
     build_exact_cross_sections,
 )
 from quant_research.portal import LocalDataPortal, QlibDailyBarSource  # noqa: E402
@@ -29,7 +35,7 @@ from quant_research.portal import LocalDataPortal, QlibDailyBarSource  # noqa: E
 STUDY = "joinquant-small-cap-golden-comparison"
 START_DATE = "2019-01-02"
 END_DATE = "2023-06-30"
-INITIAL_CASH = 1_000_000.0
+INITIAL_CASH = 10_000_000.0
 STOCK_COUNT = 10
 MINIMUM_LISTING_DAYS = 375
 TOP_CANDIDATES_TO_ARCHIVE = 50
@@ -38,6 +44,38 @@ TOP_CANDIDATES_TO_ARCHIVE = 50
 def stable_symbol_hash(symbols) -> str:
     payload = "\n".join(sorted(symbols)).encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
+
+
+def load_external_targets(path: Path, schedule: pd.DataFrame) -> dict:
+    frame = pd.read_csv(path)
+    required = {"execution_date", "symbol"}
+    missing = required.difference(frame.columns)
+    if missing:
+        raise ValueError(f"external targets are missing columns: {sorted(missing)}")
+    frame["execution_date"] = pd.to_datetime(frame["execution_date"]).dt.normalize()
+    frame["symbol"] = frame["symbol"].astype(str).str.upper()
+    if "selected" in frame:
+        selected = frame["selected"].astype(str).str.lower().isin(["true", "1"])
+        frame = frame[selected]
+    sort_columns = ["execution_date"] + (["rank"] if "rank" in frame else [])
+    frame = frame.sort_values(sort_columns, kind="stable")
+    expected_dates = list(pd.to_datetime(schedule["execution_date"]).dt.normalize())
+    observed_dates = list(frame["execution_date"].drop_duplicates())
+    if set(observed_dates) != set(expected_dates):
+        raise ValueError(
+            "external target rebalance dates do not match schedule: "
+            f"expected={len(expected_dates)}, observed={len(observed_dates)}"
+        )
+    targets = {}
+    for date in expected_dates:
+        symbols = frame.loc[frame["execution_date"].eq(date), "symbol"].tolist()
+        if len(symbols) != STOCK_COUNT or len(set(symbols)) != STOCK_COUNT:
+            raise ValueError(
+                f"external targets for {date:%Y-%m-%d} must contain "
+                f"{STOCK_COUNT} unique symbols"
+            )
+        targets[date] = symbols
+    return targets
 
 
 def dataset_provenance(store: ResearchDataStore, dataset: str) -> dict:
@@ -58,6 +96,10 @@ def load_or_build_monthly_snapshots(store, observation_dates, execution_dates):
         "execution_dates": [str(pd.Timestamp(date).date()) for date in execution_dates],
         "valuation_manifest": sha256_file(store.manifest_path("daily_valuation")),
         "state_manifest": sha256_file(store.manifest_path("daily_market_state")),
+        "name_events_manifest": sha256_file(store.manifest_path("st_name_events")),
+        "delisting_events_manifest": sha256_file(
+            store.manifest_path("delisting_events")
+        ),
         "maximum_age_days": 10,
     }
     cache_key = hashlib.sha256(
@@ -66,13 +108,23 @@ def load_or_build_monthly_snapshots(store, observation_dates, execution_dates):
     cache_dir = store.snapshot_dir / STUDY / cache_key
     valuation_path = cache_dir / "valuation-asof.parquet"
     state_path = cache_dir / "execution-state.parquet"
+    names_path = cache_dir / "historical-names.parquet"
+    delisting_path = cache_dir / "delisting-events.parquet"
     audit_path = cache_dir / "audit.json"
-    if valuation_path.is_file() and state_path.is_file() and audit_path.is_file():
+    if (
+        valuation_path.is_file()
+        and state_path.is_file()
+        and names_path.is_file()
+        and delisting_path.is_file()
+        and audit_path.is_file()
+    ):
         audit = json.loads(audit_path.read_text(encoding="utf-8"))
         if audit.get("key_payload") == key_payload:
             return (
                 pd.read_parquet(valuation_path),
                 pd.read_parquet(state_path),
+                pd.read_parquet(names_path),
+                pd.read_parquet(delisting_path),
                 audit["partition_scans"],
             )
     valuation_result = build_asof_cross_sections(
@@ -88,12 +140,35 @@ def load_or_build_monthly_snapshots(store, observation_dates, execution_dates):
         execution_dates,
         ["paused", "is_st", "st_quality", "status_quality", "limit_quality"],
     )
+    name_result = build_event_cross_sections(
+        store,
+        "st_name_events",
+        execution_dates,
+        ["display_name", "st_quality"],
+    )
+    delisting_result = build_event_cross_sections(
+        store,
+        "delisting_events",
+        execution_dates,
+        ["is_delisting", "quality_grade"],
+    )
     cache_dir.mkdir(parents=True, exist_ok=True)
+    name_result.frame.rename(
+        columns={
+            "display_name": "historical_display_name",
+            "st_quality": "name_quality",
+        }
+    ).to_parquet(names_path, index=False)
+    delisting_result.frame.rename(
+        columns={"quality_grade": "delisting_quality"}
+    ).to_parquet(delisting_path, index=False)
     valuation_result.frame.to_parquet(valuation_path, index=False)
     state_result.frame.to_parquet(state_path, index=False)
     scans = {
         "valuation_partition_scan": valuation_result.audit,
         "execution_state_partition_scan": state_result.audit,
+        "historical_name_event_scan": name_result.audit,
+        "delisting_event_scan": delisting_result.audit,
     }
     audit_path.write_text(
         json.dumps(
@@ -104,7 +179,16 @@ def load_or_build_monthly_snapshots(store, observation_dates, execution_dates):
         + "\n",
         encoding="utf-8",
     )
-    return valuation_result.frame, state_result.frame, scans
+    names = name_result.frame.rename(
+        columns={
+            "display_name": "historical_display_name",
+            "st_quality": "name_quality",
+        }
+    )
+    delisting = delisting_result.frame.rename(
+        columns={"quality_grade": "delisting_quality"}
+    )
+    return valuation_result.frame, state_result.frame, names, delisting, scans
 
 
 def month_execution_observation_dates(portal: LocalDataPortal, start_date, end_date):
@@ -131,8 +215,8 @@ def month_execution_observation_dates(portal: LocalDataPortal, start_date, end_d
 def build_targets(store: ResearchDataStore, schedule: pd.DataFrame):
     observation_dates = schedule["observation_date"].tolist()
     execution_dates = schedule["execution_date"].tolist()
-    valuation, state, scan_audits = load_or_build_monthly_snapshots(
-        store, observation_dates, execution_dates
+    valuation, state, historical_names, delisting, scan_audits = (
+        load_or_build_monthly_snapshots(store, observation_dates, execution_dates)
     )
     valuation = valuation.copy()
     state = state.rename(columns={"observation_date": "execution_date"})
@@ -144,7 +228,21 @@ def build_targets(store: ResearchDataStore, schedule: pd.DataFrame):
     valuation["execution_date"] = valuation["observation_date"].map(schedule_by_observation)
     merged = valuation.merge(state, on=["execution_date", "symbol"], how="left")
     merged = merged.merge(
-        master[["symbol", "exchange", "start_date", "end_date", "display_name"]],
+        historical_names[
+            ["observation_date", "symbol", "historical_display_name", "name_quality"]
+        ].rename(columns={"observation_date": "execution_date"}),
+        on=["execution_date", "symbol"],
+        how="left",
+    )
+    merged = merged.merge(
+        delisting[
+            ["observation_date", "symbol", "is_delisting", "delisting_quality"]
+        ].rename(columns={"observation_date": "execution_date"}),
+        on=["execution_date", "symbol"],
+        how="left",
+    )
+    merged = merged.merge(
+        master[["symbol", "exchange", "start_date", "end_date"]],
         on="symbol",
         how="left",
         validate="many_to_one",
@@ -169,7 +267,10 @@ def build_targets(store: ResearchDataStore, schedule: pd.DataFrame):
             & cross["st_quality"].isin(["A", "B"])
             & cross["status_quality"].isin(["A", "B"])
             & cross["limit_quality"].isin(["A", "B"])
-            & ~cross["display_name"].fillna("").str.contains("退")
+            & ~cross["historical_display_name"]
+            .fillna("")
+            .str.contains(r"ST|\*|退", case=False, regex=True)
+            & ~cross["is_delisting"].eq(True)
         )
         eligible = cross[cross["eligible"]].sort_values(["market_cap", "symbol"]).copy()
         eligible["rank"] = range(1, len(eligible) + 1)
@@ -190,6 +291,10 @@ def build_targets(store: ResearchDataStore, schedule: pd.DataFrame):
                     "market_cap",
                     "trade_date",
                     "age_days",
+                    "historical_display_name",
+                    "name_quality",
+                    "is_delisting",
+                    "delisting_quality",
                     "candidate_universe_count",
                     "candidate_universe_sha256",
                 ]
@@ -203,6 +308,9 @@ def build_targets(store: ResearchDataStore, schedule: pd.DataFrame):
                 "valuation_rows": len(cross),
                 "execution_state_rows": int(cross["paused"].notna().sum()),
                 "known_st_rows": int(cross["is_st"].notna().sum()),
+                "known_historical_name_rows": int(
+                    cross["historical_display_name"].notna().sum()
+                ),
                 "eligible_candidates": len(eligible),
                 "selected_count": len(target_symbols),
                 "selected_sha256": stable_symbol_hash(target_symbols),
@@ -263,6 +371,15 @@ def run(args) -> Path:
     portal = LocalDataPortal(store, QlibDailyBarSource(args.qlib_dir))
     run_calendar, schedule = month_execution_observation_dates(portal, args.start_date, args.end_date)
     targets, candidates, coverage, scan_audits = build_targets(store, schedule)
+    target_provenance = {"mode": "local-point-in-time-ranking"}
+    if args.targets_csv is not None:
+        target_path = Path(args.targets_csv).resolve()
+        targets = load_external_targets(target_path, schedule)
+        target_provenance = {
+            "mode": "external-target-replay",
+            "source_path": str(target_path),
+            "source_sha256": sha256_file(target_path),
+        }
     selected_symbols = sorted({symbol for values in targets.values() for symbol in values})
     bars = portal.bars(
         selected_symbols,
@@ -272,6 +389,11 @@ def run(args) -> Path:
         adjustment="pre",
     )
     state, selected_state_audit = load_selected_state(store, selected_symbols, run_calendar)
+    delisting_actions = build_delisting_actions(
+        store.read_parquet("delisting_events"),
+        store.read_parquet("security_master"),
+        bars,
+    )
     engine = DailyBacktester(
         bars,
         state,
@@ -282,6 +404,7 @@ def run(args) -> Path:
             allow_unknown_st=False,
             minimum_state_quality="B",
         ),
+        corporate_actions=delisting_actions,
     )
     monthly_holdings = []
     for date in run_calendar:
@@ -333,11 +456,20 @@ def run(args) -> Path:
     checks = {
         "full_master_is_6115": int(store.read_manifest("security_master")["coverage"]["asset_type_counts"]["stock"])
         == 6115,
-        "all_rebalances_have_ten_targets": coverage["selected_count"].eq(STOCK_COUNT).all(),
+        "all_rebalances_have_ten_targets": len(targets) == len(schedule)
+        and all(len(symbols) == STOCK_COUNT for symbols in targets.values()),
         "no_valuation_future_data": pit_violations == 0,
         "no_partition_read_failures": not scan_audits["valuation_partition_scan"]["failed_symbols"]
         and not scan_audits["execution_state_partition_scan"]["failed_symbols"]
         and not selected_state_audit["failed_symbols"],
+        "no_future_name_events": scan_audits["historical_name_event_scan"][
+            "future_event_rows"
+        ]
+        == 0,
+        "no_future_delisting_events": scan_audits["delisting_event_scan"][
+            "future_event_rows"
+        ]
+        == 0,
         "known_st_for_archived_candidates": candidates["symbol"].notna().all(),
         "all_filled_orders_use_a_or_b_state": filled_state_is_ab,
         "nonnegative_cash": engine.equity["cash"].ge(-1e-6).all(),
@@ -345,6 +477,8 @@ def run(args) -> Path:
         and not engine.trades.empty
         and not engine.cash_ledger.empty
         and not engine.fees_ledger.empty,
+        "delisting_actions_audited": len(engine.corporate_actions)
+        == len(delisting_actions),
     }
     checks = {key: bool(value) for key, value in checks.items()}
     status = "local_preflight_passed" if all(checks.values()) else "failed"
@@ -366,6 +500,19 @@ def run(args) -> Path:
         "rejections.csv": engine.rejections,
         "corporate-actions.csv": engine.corporate_actions,
     }
+    if args.targets_csv is not None:
+        outputs["target-override.csv"] = pd.DataFrame(
+            [
+                {
+                    "execution_date": date,
+                    "symbol": symbol,
+                    "rank": rank,
+                    "selected": True,
+                }
+                for date, symbols in targets.items()
+                for rank, symbol in enumerate(symbols, start=1)
+            ]
+        )
     raw_hashes = {}
     for filename, frame in outputs.items():
         path = raw_dir / filename
@@ -379,6 +526,7 @@ def run(args) -> Path:
         "selected_unique_symbols": len(selected_symbols),
         "pit_violations": pit_violations,
         "checks": checks,
+        "target_provenance": target_provenance,
         "cross_section_summary": {
             "minimum_active_full_market_stocks": int(coverage["active_full_market_stocks"].min()),
             "maximum_active_full_market_stocks": int(coverage["active_full_market_stocks"].max()),
@@ -404,7 +552,13 @@ def run(args) -> Path:
     shutil.copy2(Path(__file__).with_name("joinquant_strategy.py"), jq_source_path)
     provenance = [
         dataset_provenance(store, dataset)
-        for dataset in ("security_master", "daily_valuation", "daily_market_state")
+        for dataset in (
+            "security_master",
+            "daily_valuation",
+            "daily_market_state",
+            "st_name_events",
+            "delisting_events",
+        )
     ]
     manifest = {
         "schema_version": 1,
@@ -419,15 +573,22 @@ def run(args) -> Path:
             "observation_lag_sessions": 1,
             "stock_count": STOCK_COUNT,
             "minimum_listing_days": MINIMUM_LISTING_DAYS,
-            "ranking": "daily_valuation.market_cap ascending",
+            "ranking": (
+                "daily_valuation.market_cap ascending"
+                if args.targets_csv is None
+                else "external target replay"
+            ),
             "exchange_filter": ["XSHG", "XSHE"],
         },
+        "target_provenance": target_provenance,
         "data_provenance": provenance,
         "quality": {
             "bars": "B",
             "valuation": "B",
             "market_state_dataset": "C",
             "market_state_row_gate": "B",
+            "historical_names": "A where available; unavailable names are not backfilled",
+            "delisting_events": "B",
         },
         "metrics": metrics,
         "checks": checks,
@@ -461,6 +622,7 @@ def parse_args():
     parser.add_argument("--start-date", default=START_DATE)
     parser.add_argument("--end-date", default=END_DATE)
     parser.add_argument("--initial-cash", type=float, default=INITIAL_CASH)
+    parser.add_argument("--targets-csv", type=Path, default=None)
     parser.add_argument(
         "--run-id",
         default="2026-07-27__monthly-small-cap__local-preflight-v1",

@@ -16,9 +16,14 @@ ExecutionField = Literal["open", "close"]
 class CostModel:
     """股票与 ETF 的交易成本以及 A 股印花税历史。"""
 
+    # 股票默认费率；保留原字段名以兼容已有研究脚本。
     buy_commission: float = 0.0003
     sell_commission: float = 0.0003
     minimum_commission: float = 5.0
+    # ETF 可使用独立费率；None 表示沿用对应股票参数。
+    etf_buy_commission: float | None = None
+    etf_sell_commission: float | None = None
+    etf_minimum_commission: float | None = None
     # 2000 年以后 A 股印花税的生效日与税率。2008-09-19 起改单边征收。
     stock_stamp_tax_schedule: tuple[tuple[str, float], ...] = (
         ("2000-01-01", 0.004),
@@ -45,8 +50,22 @@ class CostModel:
         return rate
 
     def fees(self, asset_type: str, side: str, gross: float, trade_date) -> tuple[float, float]:
-        commission_rate = self.buy_commission if side == "buy" else self.sell_commission
-        commission = max(self.minimum_commission, gross * commission_rate) if gross > 0 else 0.0
+        if asset_type == "etf":
+            configured_rate = self.etf_buy_commission if side == "buy" else self.etf_sell_commission
+            commission_rate = (
+                configured_rate
+                if configured_rate is not None
+                else (self.buy_commission if side == "buy" else self.sell_commission)
+            )
+            minimum_commission = (
+                self.etf_minimum_commission
+                if self.etf_minimum_commission is not None
+                else self.minimum_commission
+            )
+        else:
+            commission_rate = self.buy_commission if side == "buy" else self.sell_commission
+            minimum_commission = self.minimum_commission
+        commission = max(minimum_commission, gross * commission_rate) if gross > 0 else 0.0
         tax = gross * self.stamp_tax_rate(asset_type, side, trade_date)
         return commission, tax
 
@@ -99,6 +118,54 @@ def scheduled_dates(
     grouped = pd.Series(dates, index=periods).groupby(level=0)
     selected = grouped.first() if when == "first" else grouped.last()
     return set(pd.DatetimeIndex(selected.to_numpy()).normalize())
+
+
+def build_delisting_actions(
+    delisting_events: pd.DataFrame,
+    security_master: pd.DataFrame,
+    bars: pd.DataFrame,
+) -> pd.DataFrame:
+    """按证券最后交易日和一致口径收盘价生成强制结算公司行动。"""
+
+    required_events = {"symbol", "effective_from"}
+    required_master = {"symbol", "end_date"}
+    required_bars = {"symbol", "trade_date", "close"}
+    for name, frame, required in (
+        ("delisting_events", delisting_events, required_events),
+        ("security_master", security_master, required_master),
+        ("bars", bars, required_bars),
+    ):
+        missing = required.difference(frame.columns)
+        if missing:
+            raise ValueError(f"{name} is missing columns: {sorted(missing)}")
+    events = delisting_events[["symbol", "effective_from"]].copy()
+    events["symbol"] = events["symbol"].str.upper()
+    events["effective_from"] = pd.to_datetime(events["effective_from"]).dt.normalize()
+    master = security_master[["symbol", "end_date"]].copy()
+    master["symbol"] = master["symbol"].str.upper()
+    master["end_date"] = pd.to_datetime(master["end_date"]).dt.normalize()
+    terminal = events.merge(master, on="symbol", how="inner", validate="one_to_one")
+    terminal = terminal[terminal["effective_from"].le(terminal["end_date"])]
+    prices = bars[["symbol", "trade_date", "close"]].copy()
+    prices["symbol"] = prices["symbol"].str.upper()
+    prices["trade_date"] = pd.to_datetime(prices["trade_date"]).dt.normalize()
+    actions = terminal.merge(
+        prices,
+        left_on=["symbol", "end_date"],
+        right_on=["symbol", "trade_date"],
+        how="inner",
+        validate="one_to_one",
+    )
+    actions = actions[pd.to_numeric(actions["close"], errors="coerce").gt(0)]
+    result = pd.DataFrame(
+        {
+            "action_date": actions["end_date"],
+            "symbol": actions["symbol"],
+            "action_type": "delisting",
+            "cash_per_share": actions["close"].astype(float),
+        }
+    )
+    return result.sort_values(["action_date", "symbol"]).reset_index(drop=True)
 
 
 class DailyBacktester:
@@ -178,10 +245,40 @@ class DailyBacktester:
         result = frame.copy().reset_index(drop=True)
         result["action_date"] = pd.to_datetime(result["action_date"]).dt.normalize()
         result["symbol"] = result["symbol"].str.upper()
-        allowed = {"cash_dividend", "bonus", "split", "consolidation", "rights_issue"}
+        allowed = {
+            "cash_dividend",
+            "bonus",
+            "split",
+            "consolidation",
+            "rights_issue",
+            "delisting",
+        }
         unknown = sorted(set(result["action_type"]) - allowed)
         if unknown:
             raise ValueError(f"unsupported corporate action types: {unknown}")
+        requirements = {
+            "cash_dividend": (("cash_per_share", lambda value: value >= 0),),
+            "delisting": (("cash_per_share", lambda value: value >= 0),),
+            "bonus": (("share_multiplier", lambda value: value > 0),),
+            "split": (("share_multiplier", lambda value: value > 0),),
+            "consolidation": (("share_multiplier", lambda value: value > 0),),
+            "rights_issue": (
+                ("rights_ratio", lambda value: value > 0),
+                ("subscription_price", lambda value: value > 0),
+            ),
+        }
+        for row_index, action in result.iterrows():
+            for field, predicate in requirements[action["action_type"]]:
+                try:
+                    value = float(action.get(field, np.nan))
+                except (TypeError, ValueError):
+                    value = np.nan
+                if not np.isfinite(value) or not predicate(value):
+                    raise ValueError(
+                        "invalid corporate action "
+                        f"{action['action_type']} field {field} at row {row_index}"
+                    )
+                result.at[row_index, field] = value
         return result
 
     @property
@@ -290,7 +387,20 @@ class DailyBacktester:
                 self.corporate_action_records.append(record)
                 continue
             action_type = action["action_type"]
-            if action_type == "cash_dividend":
+            if action_type == "delisting":
+                per_share = float(action.get("cash_per_share", 0.0))
+                cash_change = position.shares * per_share
+                if cash_change:
+                    self._record_cash(trade_date, "delisting", symbol, cash_change)
+                record.update(
+                    {
+                        "shares_after": 0,
+                        "cash_change": cash_change,
+                        "settlement_price": per_share,
+                    }
+                )
+                del self.positions[symbol]
+            elif action_type == "cash_dividend":
                 per_share = float(action.get("cash_per_share", 0.0))
                 cash_change = position.shares * per_share
                 if cash_change:
@@ -299,7 +409,9 @@ class DailyBacktester:
             elif action_type in {"bonus", "split", "consolidation"}:
                 multiplier = float(action.get("share_multiplier", np.nan))
                 if not np.isfinite(multiplier) or multiplier <= 0:
-                    raise ValueError(f"invalid share_multiplier for {symbol} on {trade_date.date()}")
+                    raise ValueError(
+                        f"invalid share_multiplier for {symbol} on {trade_date.date()}"
+                    )
                 before = position.shares
                 available_before = int(position.available_shares or 0)
                 position.shares = int(np.floor(before * multiplier + 1e-9))
@@ -322,7 +434,9 @@ class DailyBacktester:
                         total_cost = position.average_cost * position.shares + cost
                         position.shares += subscribed
                         if not self._is_t_plus_one(symbol):
-                            position.available_shares = int(position.available_shares or 0) + subscribed
+                            position.available_shares = (
+                                int(position.available_shares or 0) + subscribed
+                            )
                         position.average_cost = total_cost / position.shares
                         self._record_cash(trade_date, "rights_issue", symbol, -cost)
                     record.update(
@@ -398,7 +512,10 @@ class DailyBacktester:
             actual = state.get(field)
             if pd.isna(actual) or quality_rank.get(str(actual), 99) > minimum_rank:
                 return f"insufficient_{field}"
-        if bool(state.get("paused", False)):
+        paused = state.get("paused", pd.NA)
+        if pd.isna(paused):
+            return "unknown_paused"
+        if bool(paused):
             return "paused"
         if side == "buy":
             is_st = state.get("is_st", pd.NA)
@@ -406,10 +523,17 @@ class DailyBacktester:
                 return "unknown_st"
             if self.config.block_st_buys and not pd.isna(is_st) and bool(is_st):
                 return "st_buy_blocked"
-            if bool(state.get("buy_blocked", False)):
+            buy_blocked = state.get("buy_blocked", pd.NA)
+            if pd.isna(buy_blocked):
+                return "unknown_buy_blocked"
+            if bool(buy_blocked):
                 return "up_limit"
-        elif bool(state.get("sell_blocked", False)):
-            return "down_limit"
+        else:
+            sell_blocked = state.get("sell_blocked", pd.NA)
+            if pd.isna(sell_blocked):
+                return "unknown_sell_blocked"
+            if bool(sell_blocked):
+                return "down_limit"
         return None
 
     def _maximum_fill(self, trade_date, symbol: str, bar: pd.Series, requested_shares: int) -> int:
@@ -469,9 +593,15 @@ class DailyBacktester:
         position = self.positions.get(symbol)
         if side == "sell":
             if position is None:
-                self._reject(order_id, date, symbol, side, original_requested, "no_position", execution)
+                self._reject(
+                    order_id, date, symbol, side, original_requested, "no_position", execution
+                )
                 return 0
-            available = int(position.available_shares or 0) if self._is_t_plus_one(symbol) else position.shares
+            available = (
+                int(position.available_shares or 0)
+                if self._is_t_plus_one(symbol)
+                else position.shares
+            )
             fill_shares = min(fill_shares, available)
             if fill_shares < position.shares:
                 fill_shares = fill_shares // self.config.lot_size * self.config.lot_size
@@ -482,7 +612,9 @@ class DailyBacktester:
         elif fill_shares < rounded:
             fill_shares = fill_shares // self.config.lot_size * self.config.lot_size
         if fill_shares <= 0:
-            self._reject(order_id, date, symbol, side, original_requested, "volume_limit", execution)
+            self._reject(
+                order_id, date, symbol, side, original_requested, "volume_limit", execution
+            )
             return 0
         raw_price = float(bar[execution])
         direction = 1.0 if side == "buy" else -1.0
@@ -686,9 +818,11 @@ class DailyBacktester:
         for symbol in set(self.positions).union(targets):
             bar = self._bar(date, symbol)
             if bar is None or execution not in bar or not self._valid_price(bar[execution]):
-                desired_shares[symbol] = 0 if targets.get(symbol, 0.0) == 0.0 else self.positions.get(
-                    symbol, Position(symbol, 0, 0.0, 0.0)
-                ).shares
+                desired_shares[symbol] = (
+                    0
+                    if targets.get(symbol, 0.0) == 0.0
+                    else self.positions.get(symbol, Position(symbol, 0, 0.0, 0.0)).shares
+                )
                 continue
             target_value = equity * targets.get(symbol, 0.0)
             desired_shares[symbol] = (
@@ -700,11 +834,22 @@ class DailyBacktester:
             if current > target:
                 self.order_target(date, symbol, target, execution)
         buy_requests = []
+        target_priority = {symbol: index for index, symbol in enumerate(targets)}
         for symbol, target in desired_shares.items():
             current = self.positions.get(symbol, Position(symbol, 0, 0.0, 0.0)).shares
             if target > current:
-                buy_requests.append((targets.get(symbol, 0.0), symbol, target))
-        for _, symbol, target in sorted(buy_requests, key=lambda item: (-item[0], item[1])):
+                buy_requests.append(
+                    (
+                        targets.get(symbol, 0.0),
+                        target_priority.get(symbol, len(target_priority)),
+                        symbol,
+                        target,
+                    )
+                )
+        for _, _, symbol, target in sorted(
+            buy_requests,
+            key=lambda item: (-item[0], item[1], item[2]),
+        ):
             self.order_target(date, symbol, target, execution)
 
     def mark_close(self, trade_date) -> dict:
@@ -787,8 +932,10 @@ def performance_metrics(
     groups = underwater.ne(underwater.shift()).cumsum()
     longest_underwater = int(underwater.groupby(groups).sum().max())
     dates = pd.DatetimeIndex(pd.to_datetime(equity["trade_date"]))
-    yearly = pd.Series(returns.to_numpy(), index=dates).groupby(dates.year).agg(
-        lambda series: (1.0 + series).prod() - 1.0
+    yearly = (
+        pd.Series(returns.to_numpy(), index=dates)
+        .groupby(dates.year)
+        .agg(lambda series: (1.0 + series).prod() - 1.0)
     )
     gross_traded = 0.0
     if trades is not None and not trades.empty and "gross_value" in trades:

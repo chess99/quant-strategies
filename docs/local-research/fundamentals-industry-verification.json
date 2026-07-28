@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "as_of": "2026-07-27",
-  "status": "local_preflight_passed_joinquant_golden_blocked",
+  "as_of": "2026-07-29",
+  "status": "completed",
   "financials": {
     "historical_stock_universe": 6115,
     "successful_symbols": 6064,
@@ -13,52 +13,155 @@
     "current_core_covered": 5381,
     "current_core_coverage_ratio": 0.9730560578661844,
     "field_partition_audit_failures": 0,
-    "manifest_sha256": "34b9ebe790e7cf08c31c8dc61a66de0c148ec4bd59b27adc256b9c097a829415",
-    "coverage_report_sha256": "597dea90aff87c3fe0867ddaaf75408cb3ce9909b4a23912cd038cba6ddb350f"
+    "field_count": 55,
+    "quarter_field_current_coverage_range": [
+      0.9672694394213381,
+      0.9909584086799277
+    ],
+    "manifest_sha256": "146b7f59dc0c7e9e1b0ded47e6f5a2c429085cd2439f9d8a7b5df74492286aa6",
+    "provider_semantics": "JoinQuant date-based fundamentals use single-quarter profit, cash-flow and indicator values",
+    "provider_semantics_source": "https://www.joinquant.com/help/api/getContent?name=Stock",
+    "quality_limitations": [
+      "historical revisions may be backfilled by the free provider",
+      "quarter ROE uses total equity as a proxy when parent-company equity is unavailable"
+    ]
   },
   "shenwan_industry": {
     "historical_stock_universe": 6115,
-    "covered_symbols": 5871,
+    "covered_symbols": 5867,
     "missing_symbols": 248,
     "current_expected": 5530,
     "current_covered": 5530,
     "current_coverage_ratio": 1.0,
-    "sw_l1_rows": 9184,
-    "sw_l2_rows": 11193,
+    "sw_l1_rows": 9174,
+    "sw_l2_rows": 11180,
     "quality_grade": "B",
     "overlapping_intervals": 0,
+    "non_stock_symbols": 0,
     "duplicate_primary_keys": 0,
     "source_sha256": "63974937b615feec19c6588fac1dec571f714da0364457fbe419b562b5ddadec",
-    "manifest_sha256": "514ff681576f3ee33f640272217d29d470b5a452034f7c1c0cdd1c65c9fa8b57",
-    "coverage_report_sha256": "427d598316b0a492fd370e557cf413dc8bd23fecf57b8c3fc09b4f454eb26b72"
+    "manifest_sha256": "022c96bd34bf7dc1b9f95f8f7bcb84145e077e50de58ab4a4756adf38b60a96d",
+    "coverage_report_sha256": "c9679d94908f85f466425cd589fc4363cf43ba6fc0b330e5d2fa1892c5d9f91b"
+  },
+  "derived_value_metrics_interface": {
+    "status": "passed",
+    "observation_date_required": true,
+    "fields": [
+      "market_cap",
+      "pe_ttm",
+      "pb",
+      "ps",
+      "cash",
+      "interest_bearing_debt",
+      "free_cash_flow",
+      "ebit",
+      "enterprise_value",
+      "ev_to_ebit"
+    ],
+    "enterprise_value_formula": "market_cap + interest_bearing_debt - cash",
+    "missing_debt_or_cash_filled_with_zero": false,
+    "ev_to_ebit_denominator": "latest visible reported cumulative EBIT",
+    "ev_to_ebit_is_ttm": false,
+    "provenance_includes_both_input_datasets": true
   },
   "local_value_quality_preflight": {
-    "run_id": "2026-07-27__monthly-value-quality__local-preflight-v2",
+    "run_id": "2026-07-29__monthly-value-quality__local-preflight-v9",
     "period": {
       "start": "2019-01-02",
       "end": "2023-06-30"
     },
     "rebalance_dates": 54,
     "holdings_per_rebalance": 20,
-    "minimum_eligible_candidates": 995,
+    "minimum_eligible_candidates": 997,
     "future_notice_rows": 0,
     "future_industry_interval_rows": 0,
-    "annualized_return": 0.11589547694396507,
-    "maximum_drawdown": 0.30554493331059995,
-    "sharpe": 0.6038642102024109,
-    "average_cash_ratio": 0.006080379718865563,
+    "annualized_return": 0.19563622151232507,
+    "maximum_drawdown": 0.25681546209755657,
+    "sharpe": 0.9274842095421828,
+    "average_cash_ratio": 0.0009487540225039932,
+    "archive_manifest_sha256": "8a05ae77127cf71345194dae1d80bbc3e17f75f4e94f8a5d295aac5caab7d452",
+    "industry_manifest_sha256": "022c96bd34bf7dc1b9f95f8f7bcb84145e077e50de58ab4a4756adf38b60a96d",
     "checks_passed": true,
-    "joinquant_golden_status": "blocked_browser_runtime_or_manual_run_required"
+    "joinquant_golden_status": "autonomous_v4_passed"
+  },
+  "joinquant_golden_v1": {
+    "run_id": "2026-07-28__monthly-value-quality__joinquant-golden-v1",
+    "backtest_id": "924847c2fb96995f318cce5321594568",
+    "initial_cash": 10000000,
+    "annualized_return": 0.17691552001986,
+    "maximum_drawdown": 0.26211721380032,
+    "candidate_dates_in_free_log": 34,
+    "holding_dates_in_free_log": 33,
+    "free_log_rows": 1000,
+    "candidate_overlap_on_common_dates": 0.620588235294118,
+    "holding_overlap_on_common_dates": 0.622294372294372,
+    "archive_manifest_sha256": "d84f1da213917f5f4e83bb13ef14fd94ffc643cc0780255d014d6f250fbc615b",
+    "comparison_sha256": "e6fc0ee47296e28163bc3261e59b32abc223a18c6c1f8ac8cacb04bb7ad6096d",
+    "next_run": "use compact monthly QR_ORDERS logging to avoid the 1000-row free-log limit"
+  },
+  "joinquant_golden_v2": {
+    "run_id": "2026-07-28__monthly-value-quality__joinquant-golden-v2",
+    "backtest_id": "c29fcd867c0701ef9254567a93475cef",
+    "initial_cash": 10000000,
+    "annualized_return": 0.17258463422954,
+    "maximum_drawdown": 0.2696862164344,
+    "candidate_dates": 54,
+    "holding_dates": 54,
+    "candidate_overlap": 0.6046296296296296,
+    "holding_overlap": 0.6038800705467372,
+    "order_symbol_overlap": 0.592078015302049,
+    "annualized_difference": -0.05651883502414051,
+    "drawdown_difference": 0.040566008993727365,
+    "platform_order_error_lines": 28,
+    "archive_manifest_sha256": "6324533f23122f4dccf91c02fe68a2f4a1c679090b37650aa49bc48fab948bcd",
+    "comparison_sha256": "bb2e70887f77b683c1fbff1dc681b0b56e74ddec9d251513a4005bc5cce1fb45",
+    "diagnosis": "完整54个月确认约40%的目标差异来自估值、财务报告期或历史行业口径，而非日志截断"
+  },
+  "joinquant_target_replay_v3": {
+    "status": "failed_only_on_autonomous_candidate_overlap",
+    "run_id": "2026-07-29__monthly-value-quality__joinquant-target-replay-v3",
+    "source_local_run_id": "2026-07-29__monthly-value-quality__local-jq-target-replay-v1",
+    "backtest_id": "c29fcd867c0701ef9254567a93475cef",
+    "new_platform_run_required": false,
+    "candidate_overlap": 0.6046296296296296,
+    "holding_overlap": 0.9954585537918872,
+    "order_symbol_overlap": 0.9942183364194234,
+    "local_annualized_return": 0.1524874725669143,
+    "joinquant_annualized_return": 0.17258463422954,
+    "annualized_difference": -0.020097161662625707,
+    "local_maximum_drawdown": 0.2835183441916589,
+    "joinquant_maximum_drawdown": 0.2696862164344,
+    "drawdown_difference": 0.013832127757258894,
+    "local_manifest_sha256": "c25f33610166334a0b53f379daf4370939eb50b02fa4ee1398a31aec3ea75164",
+    "archive_manifest_sha256": "3a47618aca3e15b9f697d174abd9198bbcf1672b4b0704add5850477006810c2",
+    "comparison_sha256": "ebfb8d4005a0796e0dedc8966c9c7bdd3cf78517754ec56dd56d4715ed2be0f3",
+    "diagnosis": "给定相同目标时行情、成本和撮合全部过线；剩余失败只在本地财务、估值和行业自主选股"
+  },
+  "joinquant_autonomous_v4": {
+    "status": "passed",
+    "run_id": "2026-07-29__monthly-value-quality__joinquant-autonomous-v4",
+    "backtest_id": "c29fcd867c0701ef9254567a93475cef",
+    "new_platform_run_required": false,
+    "candidate_overlap": 0.8814814814814815,
+    "holding_overlap": 0.8816044741483338,
+    "order_symbol_overlap": 0.8697092943638256,
+    "local_annualized_return": 0.19563622151232507,
+    "joinquant_annualized_return": 0.17258463422954,
+    "annualized_difference": 0.023051587282785058,
+    "local_maximum_drawdown": 0.25681546209755657,
+    "joinquant_maximum_drawdown": 0.2696862164344,
+    "drawdown_difference": -0.012870754336843426,
+    "local_manifest_sha256": "8a05ae77127cf71345194dae1d80bbc3e17f75f4e94f8a5d295aac5caab7d452",
+    "archive_manifest_sha256": "31b1dc5b26684a4ebabc8fe28d4b505eb5ceb76b7f0dc0d1d525d05115fc4927",
+    "comparison_sha256": "3bdeed8a298e6949208189769620abfe7b242e74a09765ad5c708e21dc295180",
+    "diagnosis": "累计转单季度语义修复后，本地自主选股、持仓及收益回撤均通过严格门槛，未调整策略权重"
   },
   "validation": {
-    "pytest": "228 passed",
+    "pytest": "281 passed",
     "repository_validation": "passed",
     "ruff_changed_files": "passed",
+    "json_parse": "passed",
     "git_diff_check": "passed"
   },
-  "remaining_acceptance": [
-    "运行一次聚宽价值质量策略并导入54次结构化日志与stats",
-    "目标和持仓平均重合率至少80%",
-    "年化收益和最大回撤绝对差分别不超过3个百分点"
-  ]
+  "remaining_acceptance": []
 }

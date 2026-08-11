@@ -820,7 +820,7 @@ def fetch_remote(
 
 
 def item_output_path(output_root: Path, item: SourceItem) -> Path:
-    return output_root / "items" / item.relative_path.with_suffix(".json")
+    return output_root / item.relative_path.with_suffix(".json")
 
 
 def make_record(source_root: Path, item: SourceItem, remote: dict[str, Any] | None) -> dict[str, Any]:
@@ -1123,7 +1123,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--source-archive",
         type=Path,
         default=DEFAULT_SOURCE_ARCHIVE_ROOT,
-        help="UTF-8 .py 来源快照目录，默认 joinquant_post_crawler/sources",
+        help="UTF-8 .py 来源快照目录，默认 joinquant_archive/sources",
     )
     parser.add_argument(
         "--skip-source-archive",

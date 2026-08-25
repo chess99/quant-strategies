@@ -74,6 +74,167 @@ def source_hash(candidate: str) -> str | None:
     return None
 
 
+GENERIC_CANDIDATE_NOTES = {
+    "csi300-drawdown-bond-switch": {
+        "risk": "CSI300 equity beta with drawdown-triggered bond switch",
+        "gap": "weak B-grade post-publication return; no candidate platform export",
+        "action": "stop historical tuning; retain as a low-turnover control",
+    },
+    "csi300-ma10-60-cash": {
+        "risk": "CSI300 trend beta with large cash allocation",
+        "gap": "B-grade post-publication Sharpe is near zero; no platform export",
+        "action": "stop this disclosed parameter version",
+    },
+    "csi300-pe-smart-dca": {
+        "risk": "CSI300 valuation timing and contribution timing",
+        "gap": "public-window valuation proxy failed calibration",
+        "action": "do not open the reserved window or replace the valuation series",
+    },
+    "csi300-volume-rsrs": {
+        "risk": "CSI300 market beta with volume-conditioned RSRS timing",
+        "gap": "B-grade post-publication Sharpe 0.24 and 38.48% drawdown",
+        "action": "stop; do not tune the disclosed optimum on failed OOS",
+    },
+    "dynamic-volume-etf-rotation": {
+        "risk": "daily ETF trend and volume-switch timing",
+        "gap": "causal daily reconstruction failed public-window calibration",
+        "action": "stop before opening the post-publication window",
+    },
+    "ebit-ev-value": {
+        "risk": "A-share value and financial statement availability",
+        "gap": "historical source universe and public CAGR were not reproduced",
+        "action": "stop before opening the post-publication window",
+    },
+    "gac-zscore-mean-reversion": {
+        "risk": "single-stock concentration and mean-reversion timing",
+        "gap": "post-publication return and Sharpe are negative; drawdown 58.37%",
+        "action": "stop; do not change stock or thresholds on observed OOS",
+    },
+    "stock-bond-volatility-balance": {
+        "risk": "CSI300 and bond inverse-volatility allocation",
+        "gap": "low post-publication return and no candidate platform export",
+        "action": "retain as a defensive control; do not optimize on OOS",
+    },
+}
+
+
+def preferred_oos_row(candidate: str) -> pd.Series | None:
+    path = RESULTS / candidate / "oos.csv"
+    if not path.is_file():
+        return None
+    frame = pd.read_csv(path)
+    if "annualized_return" not in frame:
+        return None
+    numeric = pd.to_numeric(frame["annualized_return"], errors="coerce")
+    frame = frame[numeric.notna()].copy()
+    if frame.empty:
+        return None
+    if "scenario" in frame:
+        priorities = (
+            "causal-baseline-cost",
+            "rsrs-baseline-cost",
+            "zscore-baseline-cost",
+            "parent-causal-baseline-cost",
+        )
+        for scenario in priorities:
+            selected = frame[frame["scenario"].eq(scenario)]
+            if not selected.empty:
+                return selected.iloc[0]
+    return frame.iloc[0]
+
+
+def preferred_double_cost_row(candidate: str) -> pd.Series | None:
+    path = RESULTS / candidate / "oos.csv"
+    if path.is_file():
+        frame = pd.read_csv(path)
+        if "scenario" in frame:
+            selected = frame[frame["scenario"].astype(str).str.contains("double", case=False)]
+            if not selected.empty:
+                return selected.iloc[0]
+    robustness_path = RESULTS / candidate / "robustness.csv"
+    if robustness_path.is_file():
+        frame = pd.read_csv(robustness_path)
+        if {"experiment", "variant"}.issubset(frame.columns):
+            selected = frame[
+                frame["experiment"].eq("cost-stress")
+                & frame["variant"].astype(str).str.contains("double", case=False)
+            ]
+            if not selected.empty:
+                return selected.iloc[0]
+    return None
+
+
+def scalar_diagnostic(value: Any, key: str) -> float | None:
+    if isinstance(value, dict):
+        value = value.get(key)
+    if value is None:
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def longest_underwater_from_equity(path: Path) -> int:
+    frame = pd.read_csv(path)
+    values = pd.to_numeric(frame["total_value"], errors="raise")
+    underwater = values.div(values.cummax()).sub(1.0).lt(0.0)
+    groups = underwater.ne(underwater.shift()).cumsum()
+    return int(underwater.groupby(groups).sum().max())
+
+
+def generic_candidate_row(candidate: str) -> dict[str, Any]:
+    score = read_json(RESULTS / candidate / "live-readiness-scorecard.json")
+    notes = GENERIC_CANDIDATE_NOTES[candidate]
+    oos = preferred_oos_row(candidate)
+    double = preferred_double_cost_row(candidate)
+    post = score.get("post_publication_oos", {})
+    return {
+        "candidate_id": candidate,
+        "status": score["status"],
+        "source_vintage_grade": score.get("source_vintage_grade"),
+        "source_sha256": score.get("source_sha256"),
+        "original_source_sha256": score.get("source_sha256"),
+        "causal_source_sha256": score.get("source_sha256"),
+        "strict_natural_oos": bool(score.get("strict_natural_oos", False)),
+        "oos_evidence_grade": (
+            f"{score.get('source_vintage_grade', 'unknown')}-downgraded"
+            if oos is not None
+            else "not-opened-calibration-failed"
+        ),
+        "oos_start": post.get("period_start")
+        or (oos.get("period_start") if oos is not None else None),
+        "oos_end": post.get("period_end") or (oos.get("period_end") if oos is not None else None),
+        "oos_cagr": post.get("annualized_return")
+        if "annualized_return" in post
+        else number(oos, "annualized_return"),
+        "oos_max_drawdown": post.get("maximum_drawdown")
+        if "maximum_drawdown" in post
+        else number(oos, "maximum_drawdown"),
+        "oos_sharpe": post.get("sharpe") if "sharpe" in post else number(oos, "sharpe"),
+        "oos_longest_underwater_days": number(oos, "longest_underwater_trading_days"),
+        "double_cost_cagr": number(double, "annualized_return"),
+        "double_cost_max_drawdown": number(double, "maximum_drawdown"),
+        "double_cost_sharpe": number(double, "sharpe"),
+        "primary_capacity_min_exposure": minimum_capacity_exposure(
+            candidate, (200_000, 1_000_000, 2_000_000)
+        ),
+        "capacity_10m_0_5pct_exposure": capacity_exposure(candidate, 10_000_000),
+        "pbo": scalar_diagnostic(score.get("pbo"), "pbo"),
+        "deflated_sharpe_probability": scalar_diagnostic(
+            score.get("deflated_sharpe"), "deflated_sharpe_probability"
+        ),
+        "trial_count": score.get("experiment_count"),
+        "core_risk_exposure": notes["risk"],
+        "correlation_status": "not-eligible-for-portfolio",
+        "key_data_gap": notes["gap"],
+        "next_action": notes["action"],
+        "stop_reason": score.get("stop_reason") or score.get("decision"),
+        "platform_status": "not-run-stopped-before-R2",
+        "production_data_status": "not-required-below-R2",
+    }
+
+
 def build_unified_results() -> pd.DataFrame:
     rows: list[dict[str, Any]] = []
     low = read_json(RESULTS / "low-risk-medium-return/protocol.json")
@@ -125,18 +286,14 @@ def build_unified_results() -> pd.DataFrame:
             "oos_cagr": number(epo_post, "annualized_return"),
             "oos_max_drawdown": number(epo_post, "maximum_drawdown"),
             "oos_sharpe": number(epo_post, "sharpe"),
-            "oos_longest_underwater_days": number(
-                epo_post, "longest_underwater_trading_days"
-            ),
+            "oos_longest_underwater_days": number(epo_post, "longest_underwater_trading_days"),
             "double_cost_cagr": number(epo_double, "annualized_return"),
             "double_cost_max_drawdown": number(epo_double, "maximum_drawdown"),
             "double_cost_sharpe": number(epo_double, "sharpe"),
             "primary_capacity_min_exposure": minimum_capacity_exposure(
                 epo_id, (200_000, 1_000_000, 2_000_000)
             ),
-            "capacity_10m_0_5pct_exposure": minimum_capacity_exposure(
-                epo_id, (10_000_000,)
-            ),
+            "capacity_10m_0_5pct_exposure": minimum_capacity_exposure(epo_id, (10_000_000,)),
             "capacity_200k_exposure": capacity_exposure(epo_id, 200_000),
             "capacity_1m_exposure": capacity_exposure(epo_id, 1_000_000),
             "capacity_2m_exposure": capacity_exposure(epo_id, 2_000_000),
@@ -168,9 +325,7 @@ def build_unified_results() -> pd.DataFrame:
     white_attr = read_csv(white_id, "attribution.csv")
     white_full = match(white_rob, experiment="frozen-full-causal", variant="baseline")
     white_double = match(white_rob, experiment="cost-stress", variant="double")
-    white_contrib = white_attr[
-        white_attr["analysis_type"].eq("stock-contribution")
-    ]
+    white_contrib = white_attr[white_attr["analysis_type"].eq("stock-contribution")]
     white_top = white_contrib.iloc[0]
     white_beta = white_attr[white_attr["analysis_type"].eq("factor-beta")]
     rows.append(
@@ -180,9 +335,9 @@ def build_unified_results() -> pd.DataFrame:
             "source_vintage_grade": white_score["source_vintage_grade"],
             "source_sha256": source_hash(white_id),
             "original_source_sha256": source_hash(white_id),
-            "causal_source_sha256": read_json(
-                RESULTS / white_id / "deep-run-manifest.json"
-            )["engine_sha256"],
+            "causal_source_sha256": read_json(RESULTS / white_id / "deep-run-manifest.json")[
+                "engine_sha256"
+            ],
             "strict_natural_oos": False,
             "oos_evidence_grade": "C-downgraded",
             "oos_start": white_oos["period_start"],
@@ -196,15 +351,11 @@ def build_unified_results() -> pd.DataFrame:
             "double_cost_cagr": number(white_double, "annualized_return"),
             "double_cost_max_drawdown": number(white_double, "maximum_drawdown"),
             "double_cost_sharpe": number(white_double, "sharpe"),
-            "primary_capacity_min_exposure": white_score[
-                "primary_capital_minimum_exposure"
-            ],
+            "primary_capacity_min_exposure": white_score["primary_capital_minimum_exposure"],
             "primary_capacity_exposure_retention": white_score[
                 "primary_capital_minimum_exposure_retention"
             ],
-            "capacity_10m_0_5pct_exposure": minimum_capacity_exposure(
-                white_id, (10_000_000,)
-            ),
+            "capacity_10m_0_5pct_exposure": minimum_capacity_exposure(white_id, (10_000_000,)),
             "capacity_200k_exposure": capacity_exposure(white_id, 200_000),
             "capacity_1m_exposure": capacity_exposure(white_id, 1_000_000),
             "capacity_2m_exposure": capacity_exposure(white_id, 2_000_000),
@@ -215,9 +366,7 @@ def build_unified_results() -> pd.DataFrame:
             ],
             "trial_count": white_score["experiment_count"],
             "top1_contribution_share": white_top["absolute_share"],
-            "top3_contribution_share": float(
-                white_contrib.head(3)["absolute_share"].sum()
-            ),
+            "top3_contribution_share": float(white_contrib.head(3)["absolute_share"].sum()),
             "core_risk_exposure": "; ".join(
                 f"{row['name']}={float(row['value']):.3f}"
                 for _, row in white_beta.iterrows()
@@ -264,9 +413,7 @@ def build_unified_results() -> pd.DataFrame:
     profit_rob = read_csv(profit_id, "robustness.csv")
     profit_oos = read_csv(profit_id, "oos.csv").iloc[0]
     profit_full = match(profit_rob, experiment="full-history", variant="baseline")
-    profit_double = match(
-        profit_rob, experiment="cost-stress", variant="double-friction"
-    )
+    profit_double = match(profit_rob, experiment="cost-stress", variant="double-friction")
     rows.append(
         {
             "candidate_id": profit_id,
@@ -333,9 +480,7 @@ def build_unified_results() -> pd.DataFrame:
             "capacity_2m_exposure": capacity_exposure(wufu_id, 2_000_000),
             "capacity_10m_exposure": capacity_exposure(wufu_id, 10_000_000),
             "pbo": wufu_score["pbo"],
-            "deflated_sharpe_probability": wufu_score[
-                "deflated_sharpe_probability"
-            ],
+            "deflated_sharpe_probability": wufu_score["deflated_sharpe_probability"],
             "trial_count": wufu_score["experiment_count"],
             "top1_contribution_share": float(wufu_attr.iloc[0]["positive_share"]),
             "top3_contribution_share": float(wufu_attr.head(3)["positive_share"].sum()),
@@ -344,6 +489,95 @@ def build_unified_results() -> pd.DataFrame:
             "key_data_gap": "historical PIT tracking target; full platform portfolio; independent OOS",
             "next_action": "wait for independent data; do not select a grid or phase winner",
             "stop_reason": "7/16 protocol gates failed, including DSR, capacity, and concentration",
+        }
+    )
+
+    for candidate in GENERIC_CANDIDATE_NOTES:
+        rows.append(generic_candidate_row(candidate))
+
+    safe_id = "multi-asset-etf-momentum-epo-safe"
+    safe_score = read_json(RESULTS / safe_id / "live-readiness-scorecard.json")
+    safe_supplement = read_json(RESULTS / safe_id / "supplemental-robustness-scorecard.json")
+    safe_failed_gates = [gate for gate, passed in safe_supplement["gates"].items() if not passed]
+    safe_rob = read_csv(safe_id, "robustness.csv")
+    safe_attr = read_csv(safe_id, "attribution.csv")
+    safe_audit = read_json(RESULTS / safe_id / "platform-production-audit.json")
+    safe_full = match(safe_rob, experiment="safe-full-causal", variant="baseline")
+    safe_double = match(safe_rob, experiment="cost-stress", variant="double")
+    safe_post = match(
+        read_csv("multi-asset-etf-momentum-epo", "oos.csv"),
+        scenario="causal-baseline-cost",
+    )
+    safe_contrib = safe_attr[safe_attr["analysis_type"].eq("asset-contribution")]
+    safe_beta = safe_attr[safe_attr["analysis_type"].eq("factor-beta")]
+    safe_top = safe_contrib.iloc[0]
+    rows.append(
+        {
+            "candidate_id": safe_id,
+            "status": safe_supplement["status_after_supplement"],
+            "status_before_supplement": safe_supplement["status_before_supplement"],
+            "supplemental_robustness_passed": all(safe_supplement["gates"].values()),
+            "supplemental_failed_gates": "|".join(safe_failed_gates),
+            "walk_forward_fold_count": safe_supplement["walk_forward"]["fold_count"],
+            "placebo_trial_count": safe_supplement["placebo"]["trial_count"],
+            "liquidity_contraction_observations": safe_supplement["regime_attribution"][
+                "liquidity_contraction_observations"
+            ],
+            "source_vintage_grade": safe_score["source_vintage_grade"],
+            "source_sha256": read_json(RESULTS / safe_id / "safe-run-manifest.json")[
+                "source_sha256"
+            ],
+            "original_source_sha256": read_json(RESULTS / safe_id / "safe-run-manifest.json")[
+                "source_sha256"
+            ],
+            "causal_source_sha256": read_json(RESULTS / safe_id / "safe-run-manifest.json")[
+                "engine_sha256"
+            ],
+            "formal_source_sha256": safe_audit["formal_source_sha256"],
+            "strict_natural_oos": False,
+            "oos_evidence_grade": "B-downgraded-path-preserved",
+            "oos_start": safe_post["period_start"],
+            "oos_end": safe_post["period_end"],
+            "full_cagr": number(safe_full, "annualized_return"),
+            "full_max_drawdown": number(safe_full, "maximum_drawdown"),
+            "full_sharpe": number(safe_full, "sharpe"),
+            "full_longest_underwater_days": longest_underwater_from_equity(
+                RESULTS / safe_id / "raw/safe__baseline-equity.csv"
+            ),
+            "oos_cagr": number(safe_post, "annualized_return"),
+            "oos_max_drawdown": number(safe_post, "maximum_drawdown"),
+            "oos_sharpe": number(safe_post, "sharpe"),
+            "oos_longest_underwater_days": number(safe_post, "longest_underwater_trading_days"),
+            "double_cost_cagr": number(safe_double, "annualized_return"),
+            "double_cost_max_drawdown": number(safe_double, "maximum_drawdown"),
+            "double_cost_sharpe": number(safe_double, "sharpe"),
+            "primary_capacity_min_exposure": minimum_capacity_exposure(
+                safe_id, (200_000, 1_000_000, 2_000_000)
+            ),
+            "capacity_10m_0_5pct_exposure": capacity_exposure(safe_id, 10_000_000),
+            "capacity_200k_exposure": capacity_exposure(safe_id, 200_000),
+            "capacity_1m_exposure": capacity_exposure(safe_id, 1_000_000),
+            "capacity_2m_exposure": capacity_exposure(safe_id, 2_000_000),
+            "capacity_10m_exposure": capacity_exposure(safe_id, 10_000_000),
+            "pbo": safe_score["pbo"]["pbo"],
+            "deflated_sharpe_probability": safe_score["deflated_sharpe"][
+                "deflated_sharpe_probability"
+            ],
+            "trial_count": safe_score["experiment_count"],
+            "top1_contribution_share": safe_top["absolute_share"],
+            "top3_contribution_share": float(safe_contrib.head(3)["absolute_share"].sum()),
+            "core_risk_exposure": "dynamic ETF concentration; "
+            + "; ".join(
+                f"{row['name']}={float(row['value']):.3f}"
+                for _, row in safe_beta.iterrows()
+                if row["name"] != "intercept-annualized"
+            ),
+            "correlation_status": "historical-diagnostic-only-not-R2-eligible",
+            "key_data_gap": "preregistered liquidity-contraction sample; real JoinQuant export; six QDII production fields",
+            "next_action": "retain at R1; wait for genuinely new evidence and do not repair observed history",
+            "stop_reason": safe_supplement["decision"],
+            "platform_status": "local-source-preflight-passed-not-R2-eligible",
+            "production_data_status": safe_audit["production_data"]["status"],
         }
     )
 
@@ -383,6 +617,11 @@ def build_unified_results() -> pd.DataFrame:
         "causal_source_sha256",
         "frozen_source_sha256",
         "oos_evidence_grade",
+        "formal_source_sha256",
+        "platform_status",
+        "production_data_status",
+        "status_before_supplement",
+        "supplemental_failed_gates",
     ):
         if column not in result:
             result[column] = None
@@ -396,71 +635,229 @@ def platform_audit() -> pd.DataFrame:
         / "2026-08-16__platform-calibration-and-source-decomposition__local-jq-2014-2026-v2"
         / "raw/platform-comparison.json"
     )
+    rows = [
+        {
+            "candidate_id": "etf-core-rotation-calibration-control",
+            "candidate_status": "control",
+            "platform_status": "directionally-reconciled",
+            "matched_observation_dates": control["matched_dates"],
+            "mean_universe_jaccard": control["mean_universe_jaccard"],
+            "selected_exact_match_ratio": control["selected_exact_match_ratio"],
+            "mean_target_weight_l1": control["mean_target_weight_l1"],
+            "evidence": "Research replay plus official 2014-2026 JoinQuant backtest",
+            "gap": "static local tracking_target versus platform PIT FUND_INVEST_TARGET",
+        },
+        {
+            "candidate_id": "low-risk-medium-return",
+            "candidate_status": "R0",
+            "platform_status": "blocked-before-comparison",
+            "gap": "missing local 399317.XSHE PIT membership",
+        },
+        {
+            "candidate_id": "multi-asset-etf-momentum-epo",
+            "candidate_status": "R1",
+            "platform_status": "not-run",
+            "gap": "parameter neighborhood failed; order-level and QDII comparison absent",
+        },
+        {
+            "candidate_id": "white-horse-offense-defense",
+            "candidate_status": "R1",
+            "platform_status": "not-run",
+            "gap": "C-grade source and failed preregistered capacity gate",
+        },
+        {
+            "candidate_id": "lazy-etf-regime-switch",
+            "candidate_status": "R1",
+            "platform_status": "not-run",
+            "gap": "no order/weight golden comparison and no QDII production feed",
+        },
+        {
+            "candidate_id": "profitable-small-cap-a-share",
+            "candidate_status": "R1",
+            "platform_status": "not-run",
+            "gap": "archive explicitly requires full JoinQuant path reconciliation",
+        },
+        {
+            "candidate_id": "wufu-etf-rotation",
+            "candidate_status": "R1",
+            "platform_status": "partial-minute-events-only",
+            "gap": "A7 lacks complete portfolio equity/order comparison",
+        },
+    ]
+    safe_audit = read_json(
+        RESULTS / "multi-asset-etf-momentum-epo-safe/platform-production-audit.json"
+    )
+    safe_supplement = read_json(
+        RESULTS / "multi-asset-etf-momentum-epo-safe/supplemental-robustness-scorecard.json"
+    )
+    safe_preflight = safe_audit["local_source_preflight"]
+    rows.append(
+        {
+            "candidate_id": "multi-asset-etf-momentum-epo-safe",
+            "candidate_status": safe_supplement["status_after_supplement"],
+            "status_before_supplement": safe_supplement["status_before_supplement"],
+            "platform_status": "local-source-preflight-passed-not-R2-eligible",
+            "matched_observation_dates": safe_preflight["matched_observation_dates"],
+            "selected_exact_match_ratio": safe_preflight["exact_target_match_rate"],
+            "mean_target_weight_l1": safe_preflight["mean_target_weight_l1"],
+            "local_exact_target_match_ratio": safe_preflight["exact_target_match_rate"],
+            "real_joinquant_export_present": False,
+            "eligible_for_R3": False,
+            "evidence": "28-date local formal-source parity completed before the supplemental R1 downgrade",
+            "gap": "supplemental liquidity gate failed; real JoinQuant order/trade/equity export and QDII feeds absent",
+        }
+    )
+    existing = {row["candidate_id"] for row in rows}
+    unified = build_unified_results()
+    for row in unified.itertuples(index=False):
+        if row.candidate_id in existing:
+            continue
+        rows.append(
+            {
+                "candidate_id": row.candidate_id,
+                "candidate_status": row.status,
+                "platform_status": "not-run-stopped-before-R2",
+                "real_joinquant_export_present": False,
+                "eligible_for_R3": False,
+                "gap": row.key_data_gap,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def completion_audit() -> pd.DataFrame:
+    supplement = read_json(
+        RESULTS / "multi-asset-etf-momentum-epo-safe/supplemental-robustness-scorecard.json"
+    )
+    regime = supplement["regime_attribution"]
     return pd.DataFrame(
         [
             {
-                "candidate_id": "etf-core-rotation-calibration-control",
-                "candidate_status": "control",
-                "platform_status": "directionally-reconciled",
-                "matched_observation_dates": control["matched_dates"],
-                "mean_universe_jaccard": control["mean_universe_jaccard"],
-                "selected_exact_match_ratio": control["selected_exact_match_ratio"],
-                "mean_target_weight_l1": control["mean_target_weight_l1"],
-                "evidence": "Research replay plus official 2014-2026 JoinQuant backtest",
-                "gap": "static local tracking_target versus platform PIT FUND_INVEST_TARGET",
+                "stage": 0,
+                "status": "complete",
+                "evidence": "593 sources, 445 lineages, 50-family shortlist",
             },
             {
-                "candidate_id": "low-risk-medium-return",
-                "candidate_status": "R0",
-                "platform_status": "blocked-before-comparison",
-                "gap": "missing local 399317.XSHE PIT membership",
+                "stage": 1,
+                "status": "complete-with-version-downgrades",
+                "evidence": "P0 plus later B/C first-read replays; no C evidence called strict OOS",
             },
             {
-                "candidate_id": "multi-asset-etf-momentum-epo",
-                "candidate_status": "R1",
-                "platform_status": "not-run",
-                "gap": "parameter neighborhood failed; order-level and QDII comparison absent",
+                "stage": 2,
+                "status": "complete",
+                "evidence": "formal families mapped; safe EPO was promoted before a later mandatory-diagnostic downgrade",
             },
             {
-                "candidate_id": "white-horse-offense-defense",
-                "candidate_status": "R1",
-                "platform_status": "not-run",
-                "gap": "C-grade source and failed preregistered capacity gate",
+                "stage": 3,
+                "status": "complete-for-runnable-candidates",
+                "evidence": "causal/source, factor and concentration decomposition retained",
             },
             {
-                "candidate_id": "lazy-etf-regime-switch",
-                "candidate_status": "R1",
-                "platform_status": "not-run",
-                "gap": "no order/weight golden comparison and no QDII production feed",
+                "stage": 4,
+                "status": "complete-failed-gate-retained",
+                "evidence": f"walk-forward, three primary regimes and 24 placebos passed; liquidity contraction had {regime['liquidity_contraction_observations']} observations versus 5 required, so R2 was downgraded without repair",
             },
             {
-                "candidate_id": "profitable-small-cap-a-share",
-                "candidate_status": "R1",
-                "platform_status": "not-run",
-                "gap": "archive explicitly requires full JoinQuant path reconciliation",
+                "stage": 5,
+                "status": "complete-for-former-R2",
+                "evidence": "20m/100m/200m/10m capacity curve and delay/cost stress were completed before the downgrade",
             },
             {
-                "candidate_id": "wufu-etf-rotation",
-                "candidate_status": "R1",
-                "platform_status": "partial-minute-events-only",
-                "gap": "A7 lacks complete portfolio equity/order comparison",
+                "stage": 6,
+                "status": "complete-no-current-R2",
+                "evidence": "28/28 local source targets exact; candidate is now R1 and real JoinQuant export/QDII feeds remain absent",
+            },
+            {
+                "stage": 7,
+                "status": "not-entered-by-rule",
+                "evidence": "no R3 candidate; frozen paper trading must not start",
+            },
+            {
+                "stage": 8,
+                "status": "complete-no-r2-r3-candidates",
+                "evidence": "the former R2 diagnostic remains archived, but no candidate is eligible for portfolio selection",
             },
         ]
     )
 
 
-def completion_audit() -> pd.DataFrame:
+def return_metrics(returns: pd.Series) -> dict[str, float]:
+    clean = pd.to_numeric(returns, errors="coerce").fillna(0.0)
+    curve = (1.0 + clean).cumprod()
+    volatility = clean.std(ddof=1)
+    return {
+        "cagr": float(curve.iloc[-1] ** (250.0 / len(clean)) - 1.0),
+        "maximum_drawdown": float(-(curve / curve.cummax() - 1.0).min()),
+        "sharpe": float(clean.mean() / volatility * np.sqrt(250.0)) if volatility > 0.0 else np.nan,
+    }
+
+
+def build_portfolio_analysis(unified: pd.DataFrame) -> pd.DataFrame:
+    eligible = unified[unified["status"].isin(["R2", "R3"])]
+    safe_path = RESULTS / "multi-asset-etf-momentum-epo-safe/raw/safe__oos-equity.csv"
+    core_path = RESULTS / "multi-asset-etf-momentum-epo/raw/equal-pool-baseline-cost__equity.csv"
+    safe = pd.read_csv(safe_path)[["trade_date", "daily_return"]].rename(
+        columns={"daily_return": "candidate"}
+    )
+    core = pd.read_csv(core_path)[["trade_date", "daily_return"]].rename(
+        columns={"daily_return": "simple_core"}
+    )
+    aligned = safe.merge(core, on="trade_date", validate="one_to_one")
+    candidate = pd.to_numeric(aligned["candidate"], errors="raise")
+    simple_core = pd.to_numeric(aligned["simple_core"], errors="raise")
+    blend = 0.5 * candidate + 0.5 * simple_core
+    candidate_metrics = return_metrics(candidate)
+    core_metrics = return_metrics(simple_core)
+    blend_metrics = return_metrics(blend)
+    candidate_curve = (1.0 + candidate).cumprod()
+    core_curve = (1.0 + simple_core).cumprod()
+    shared_underwater = (
+        candidate_curve.lt(candidate_curve.cummax()) & core_curve.lt(core_curve.cummax())
+    ).mean()
+    if eligible.empty:
+        status = "complete-no-r2-r3-candidates"
+        decision = "do not propose a frozen portfolio"
+        reason = (
+            "the former sole R2 failed its preregistered supplemental liquidity "
+            "observation gate and was downgraded to R1"
+        )
+    elif len(eligible) == 1:
+        status = "analyzed-single-r2-no-multi-strategy-portfolio"
+        decision = (
+            "retain one R2 for platform/data evidence; do not manufacture a 2-4 strategy portfolio"
+        )
+        reason = "only one eligible lineage and it still lacks R3 platform and production evidence"
+    else:
+        status = "analyzed-eligible-r2-r3-set"
+        decision = "use the eligible set for portfolio diagnostics only"
+        reason = "portfolio freezing still requires candidate-level R3 evidence"
     return pd.DataFrame(
         [
-            {"stage": 0, "status": "complete", "evidence": "593 sources, 445 lineages, 50-family shortlist"},
-            {"stage": 1, "status": "complete-with-version-downgrades", "evidence": "three P0 audits; B/C replays and one C data block"},
-            {"stage": 2, "status": "complete", "evidence": "three formal families mapped to standard artifacts"},
-            {"stage": 3, "status": "complete-for-runnable-candidates", "evidence": "causal/source and concentration decomposition retained"},
-            {"stage": 4, "status": "complete-for-deep-candidates", "evidence": "EPO and white suites; formal archives mapped without reranking"},
-            {"stage": 5, "status": "complete-with-documented-gaps", "evidence": "three curves, one partial grid, and one missing ADV model"},
-            {"stage": 6, "status": "audited-no-candidate-eligible", "evidence": "ETF core control reconciled; all candidates below R2"},
-            {"stage": 7, "status": "not-entered-by-rule", "evidence": "no R3 candidate; no frozen paper portfolio"},
-            {"stage": 8, "status": "complete-no-eligible-set", "evidence": "zero R2/R3 inputs; no forced portfolio"},
+            {
+                "status": status,
+                "eligible_candidate_count": len(eligible),
+                "eligible_candidates": "|".join(eligible["candidate_id"]),
+                "required_status": "R2 or R3",
+                "analysis_period_start": aligned["trade_date"].iloc[0],
+                "analysis_period_end": aligned["trade_date"].iloc[-1],
+                "aligned_trading_days": len(aligned),
+                "simple_core": "13-ETF equal weight with baseline costs",
+                "simple_core_return_correlation": float(candidate.corr(simple_core)),
+                "shared_underwater_day_ratio": float(shared_underwater),
+                "candidate_historical_cagr": candidate_metrics["cagr"],
+                "candidate_historical_max_drawdown": candidate_metrics["maximum_drawdown"],
+                "candidate_historical_sharpe": candidate_metrics["sharpe"],
+                "simple_core_cagr": core_metrics["cagr"],
+                "simple_core_max_drawdown": core_metrics["maximum_drawdown"],
+                "simple_core_sharpe": core_metrics["sharpe"],
+                "candidate_plus_core_cagr": blend_metrics["cagr"],
+                "candidate_plus_core_max_drawdown": blend_metrics["maximum_drawdown"],
+                "candidate_plus_core_sharpe": blend_metrics["sharpe"],
+                "marginal_sharpe_vs_core": blend_metrics["sharpe"] - core_metrics["sharpe"],
+                "proposed_frozen_portfolio": False,
+                "decision": decision,
+                "reason": reason,
+            }
         ]
     )
 
@@ -470,64 +867,105 @@ def main() -> int:
     platform = platform_audit()
     completion = completion_audit()
     eligible = unified[unified["status"].isin(["R2", "R3"])]
-    portfolio = pd.DataFrame(
-        [
-            {
-                "status": "not-run-no-eligible-candidates",
-                "eligible_candidate_count": len(eligible),
-                "required_status": "R2 or R3",
-                "decision": "do not propose a 2-4 strategy frozen paper portfolio",
-                "correlation_matrix": "not-computed",
-                "reason": "all six shortlisted/deep candidates are R0 or R1",
-            }
-        ]
-    )
+    portfolio = build_portfolio_analysis(unified)
     unified.to_csv(STUDY_DIR / "unified-results.csv", index=False, encoding="utf-8-sig")
-    platform.to_csv(
-        STUDY_DIR / "platform-golden-audit.csv", index=False, encoding="utf-8-sig"
+    platform.to_csv(STUDY_DIR / "platform-golden-audit.csv", index=False, encoding="utf-8-sig")
+    portfolio.to_csv(STUDY_DIR / "portfolio-analysis.csv", index=False, encoding="utf-8-sig")
+    completion.to_csv(STUDY_DIR / "completion-audit.csv", index=False, encoding="utf-8-sig")
+    safe = unified[unified["candidate_id"].eq("multi-asset-etf-momentum-epo-safe")].iloc[0]
+    supplement = read_json(
+        RESULTS / "multi-asset-etf-momentum-epo-safe/supplemental-robustness-scorecard.json"
     )
-    portfolio.to_csv(
-        STUDY_DIR / "portfolio-analysis.csv", index=False, encoding="utf-8-sig"
+    supplement_protocol = read_json(
+        RESULTS / "multi-asset-etf-momentum-epo-safe/supplemental-robustness-protocol.json"
     )
-    completion.to_csv(
-        STUDY_DIR / "completion-audit.csv", index=False, encoding="utf-8-sig"
-    )
-    final = """# 可实盘策略研究：本轮最终判定
+    portfolio_row = portfolio.iloc[0]
+    status_counts = unified["status"].value_counts().to_dict()
+    final = f"""# 可实盘策略研究：本轮最终判定
 
 ## 结论
 
-本轮按预注册执行顺序完成了筛选、P0 审计与回放、两个候选深挖、三个正式策略族证据映射、平台
-差距审计和组合资格检查。最终 **R0 1 个、R1 5 个、R2/R3 0 个**。因此当前没有证据支持提出
-2—4 个冻结模拟盘组合，也没有策略可以进入小资金实盘。
+本轮按预注册执行顺序完成了 593 份来源筛选、P0 与后续候选首次回放、因果重建、稳健性、成本、
+容量、平台源码预检、生产数据合同和组合资格检查。统一纳入 15 个候选：**R0 {status_counts.get("R0", 0)}
+个、R1 {status_counts.get("R1", 0)} 个、R2 {status_counts.get("R2", 0)} 个、R3—R5 0 个**。
 
-## 值得保留的研究线索
+最终没有候选达到 R2。`multi-asset-etf-momentum-epo-safe` 曾按当时已完成的证据晋级 R2；完成性复核
+发现 walk-forward、市场状态和 placebo 三类强制诊断尚无独立机器结果后，先预注册补充协议再运行。
+它未满足流动性收缩观察数门槛，按事先规则降回 R1。当前不提出 2—4 个冻结组合，不启动模拟盘或
+实盘。
 
-- 懒人 ETF M4 历史最强，但缺容量、QDII 生产数据、PBO/DSR、平台对照和独立 OOS。
-- 白马攻防的参数、成本和延迟结果较稳健，但版本为 C，且预注册容量绝对暴露门槛失败；不能事后
-  改成相对口径追溯晋级。
-- ETF 动量 + EPO 的降级发布后回放亮眼，但只有 51.9% 参数邻域达到 Sharpe 0.5，保持 R1。
-- 盈利质量小市值保留期为正但跑输沪深300，全历史回撤 67.95%、水下 2,308 个交易日。
-- 五福 T3 只通过 9/16 项事前门槛，已按停止规则结束历史调参。
-- 低风险组合缺少 `399317.XSHE` 历史成分，保持 R0，不擅自更换股票池。
+## 最接近候选：为什么降级
 
-## 平台与组合
+- 4 个 expanding walk-forward 折全部完成；训练期冠军下一年收益和 Sharpe 为正的比例均为
+  {supplement["walk_forward"]["selected_test_positive_return_rate"]:.0%}，冻结基线下一年收益为正比例
+  {supplement["walk_forward"]["frozen_baseline_positive_return_rate"]:.0%}。
+- 牛市、熊市、震荡均有覆盖，单类最少
+  {supplement["regime_attribution"]["minimum_primary_regime_observations"]} 个交易日；极端市场日有
+  {supplement["regime_attribution"]["extreme_market_day_observations"]} 个观察。
+- 24 个随机月内调仓日试验全部完成，年化为正及 Sharpe 不低于 0.5 的比例均为
+  {supplement["placebo"]["sharpe_ge_0_5_rate"]:.0%}，最低 Sharpe
+  {supplement["placebo"]["minimum_sharpe"]:.2f}。
+- 唯一失败项是流动性收缩状态：实际
+  {supplement["regime_attribution"]["liquidity_contraction_observations"]} 个交易日，预注册要求至少
+  {supplement_protocol["regime_attribution"]["gates"]["minimum_liquidity_contraction_observations"]} 个。
+  决策规则要求全部门槛通过，因此状态从 R2 降为 R1；没有改历史参数，也没有事后修补定义。
 
-`etf-core-rotation` 校准控制证明本地与聚宽价格特征可高度一致，但静态跟踪标的会造成候选与权重
-差异；该控制不能替代候选自己的订单对账。由于没有 R2/R3，组合相关性、共同回撤和边际 Sharpe
-按规则不计算，避免用一组尚未过关的 R1 策略制造“分散化”假象。
+## 已有历史证据的边界
+
+- 34 日跨资产趋势先选前三名，再由 EPO 动态分配；因子暴露包含黄金、商品、海外科技和 A 股成长，
+  权重会阶段性高度集中。
+- B 级发布后窗口年化 {safe["oos_cagr"]:.2%}、最大回撤 {safe["oos_max_drawdown"]:.2%}、Sharpe
+  {safe["oos_sharpe"]:.2f}；缺少发布前源码哈希，因此不称严格天然 OOS。
+- 27/27 参数邻域完成、全部正收益且 Sharpe 不低于 0.5；回退占比 1.02%，PBO
+  {safe["pbo"]:.2%}，Deflated Sharpe 概率 {safe["deflated_sharpe_probability"]:.2%}。
+- 0—5 日延迟最低 Sharpe 0.84；20—200 万元最低平均风险暴露
+  {safe["primary_capacity_min_exposure"]:.2%}。1000 万元、0.5% ADV 下平均暴露
+  {safe["capacity_10m_0_5pct_exposure"]:.2%}。这些结果仍是有价值的历史诊断，但不足以越过失败的
+  R2 门槛。
+
+## 平台和生产边界
+
+- 正式聚宽源码已经在先前 R2 阶段建立；同一份本地行情输入下，28/28 个冻结目标完全一致，平均/
+  最大目标权重 L1 差异为 0。这是已保留的源码预检，不是真实聚宽黄金对照，也不恢复当前 R2 资格。
+- 候选自己的聚宽目标、订单、拒单、成交、费用和净值导出仍不存在，不能用 ETF core 控制组替代。
+- 13/13 只 ETF 有历史 OHLCV 和成交额，但 `513100.XSHG`、`159740.XSHE` 缺 IOPV/NAV、
+  折溢价、申赎状态与额度、境外市场会话和汇率生产数据，必须失败关闭。
+- 当前连 R2 都没有，阶段 7 按规则不启动；冻结模拟盘证据为零。
+
+## 组合分析
+
+当前 R2/R3 合格集合为空，不存在可供选择的 2—4 策略组合。前 R2 与 13 只 ETF 简单等权核心的
+历史日收益相关性为
+{portfolio_row["simple_core_return_correlation"]:.3f}，共同水下日占比
+{portfolio_row["shared_underwater_day_ratio"]:.1%}。50/50 诊断组合的 Sharpe 为
+{portfolio_row["candidate_plus_core_sharpe"]:.2f}，相比简单核心边际变化
+{portfolio_row["marginal_sharpe_vs_core"]:+.2f}；该结果只作为降级前已经完成的历史诊断保留，不再
+构成组合入选证据，更不能把一个 R1 候选和一个基准包装成“2—4 个策略组合”。
+
+## 资金规划压力
+
+- 历史年化只实现 50%：全期参考年化从 {safe["full_cagr"]:.2%} 折为
+  {safe["full_cagr"] * 0.5:.2%}；这不是收益预测。
+- 最大回撤放大 1.5 倍：发布后参考回撤从 {safe["oos_max_drawdown"]:.2%} 放大到
+  {safe["oos_max_drawdown"] * 1.5:.2%}。
+- 双倍摩擦：全期年化 {safe["double_cost_cagr"]:.2%}、最大回撤
+  {safe["double_cost_max_drawdown"]:.2%}、Sharpe {safe["double_cost_sharpe"]:.2f}。
+- 全期最长水下 {int(safe["full_longest_underwater_days"])} 个交易日；发布后最长水下
+  {int(safe["oos_longest_underwater_days"])} 个交易日。
 
 ## 后续触发条件
 
-只有出现以下新证据时才重启相应候选：取得缺失的 PIT 数据；按新协议补齐非 Alpha 容量/生产数据；
-完成候选自身平台黄金对照；或积累未参与调参的冻结模拟盘/真实前瞻数据。不得继续围绕现有历史收益
-搜索参数。
+本轮执行顺序到此完成，结论是“没有达到 R2 的可实盘候选”。前安全 EPO 候选只能等待真正新增、
+未参与本轮判断的流动性收缩证据，或以新的经济假设和事前协议另立候选；不能通过放宽 5 日门槛、
+改状态定义或继续搜索已观察历史来恢复 R2。真实聚宽导出和 QDII 数据仍是后续平台门槛，但仅补这
+两项也不能绕过当前稳健性失败。任何资产池、信号或权重规则变化都必须重新预注册。
 """
     (STUDY_DIR / "final-assessment.md").write_text(final, encoding="utf-8")
     print(
         json.dumps(
             {
                 "candidate_count": len(unified),
-                "status_counts": unified["status"].value_counts().to_dict(),
+                "status_counts": status_counts,
                 "eligible_portfolio_candidates": len(eligible),
                 "decision": portfolio.iloc[0]["decision"],
             },

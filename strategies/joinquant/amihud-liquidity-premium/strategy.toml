@@ -1,0 +1,19 @@
+schema_version = 1
+id = "amihud-liquidity-premium"
+title = "Amihud 流动性溢价"
+platform = "joinquant"
+market = "CN-A"
+status = "research"
+baseline = "baseline.py"
+
+[execution]
+language = "python3"
+frequency = "minute"
+signal_time = "previous_trading_day_close"
+execution_time = "next_trading_day_open_with_0935_retry"
+
+[research]
+primary_benchmark = "000905.XSHG"
+baseline_version = "v1"
+protocol = "studies/amihud-liquidity-premium/protocol.json"
+primary_capital = 1000000

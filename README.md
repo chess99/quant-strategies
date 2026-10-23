@@ -37,8 +37,11 @@ quant-strategies/
 - `strategies/joinquant/ktv-macd-resonance/`：KTV（Stochastic RSI 透明代理）与 MACD 共振策略。
 - `strategies/joinquant/oneil-canslim-a-share/`：欧奈尔 CAN SLIM 风格的 A 股成长突破策略。
 - `strategies/joinquant/social-security-shareholders/`：基于全国社保基金前十大流通股东披露的 A 股策略。
+- [Amihud 流动性溢价](strategies/joinquant/amihud-liquidity-premium/README.md)：独立基线与低触板、动量、行业分散、流动性权重的逐层实验。
 
 跨策略研究：
+
+- [Amihud 独立研究](studies/amihud-liquidity-premium/README.md)：统一实验协议、匹配对照、输入时间契约与参考证据复算。
 
 - `studies/joinquant-index-timing-replication/`：用本地 Qlib 日线数据独立复现聚宽
   MACD、基础 RSRS 和成交量加权 RSRS 指数择时结果。
@@ -49,7 +52,9 @@ quant-strategies/
 
 - `src/quant_research/`：日频数据契约、数据源适配、聚宽兼容接口与本地撮合器。
 - 研究环境使用仓库内 `.venv/`，数据默认保存在 `data/`；均不提交 Git。
-- 安装、数据迁移与跨平台配置见 [本地研究环境](docs/local-research/environment.md)。
+- 安装与跨平台配置见 [本地研究环境](docs/local-research/environment.md)。
+- 本机已预载 A 股日线、公告日财务、历史行业与交易状态；使用、更新和备份见
+  [本机研究数据](docs/local-research/local-data.md)。Amihud 已完成94组本机真实行情账户实验。
 - 建设范围与质量要求见
   [`docs/local-research/roadmap.md`](docs/local-research/roadmap.md)。
 

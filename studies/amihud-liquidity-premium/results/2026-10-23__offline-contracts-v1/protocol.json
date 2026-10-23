@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "study_id": "amihud-liquidity-premium",
+  "protocol_version": "v1",
+  "frozen_on": "2026-10-23",
+  "status": "frozen_before_own_market_experiments",
+  "objective": "验证可执行的 Amihud 溢价及各增强层的独立贡献",
+  "family": "strategies/joinquant/amihud-liquidity-premium",
+  "variant_order": [
+    "baseline",
+    "low_touch",
+    "momentum_filter",
+    "industry_cap",
+    "liquidity_tilt"
+  ],
+  "capital_rmb": {
+    "primary": [
+      200000,
+      1000000,
+      2000000
+    ],
+    "reference": [
+      70000
+    ],
+    "capacity": [
+      10000000
+    ]
+  },
+  "known_development_window": {
+    "start": "2021-01-01",
+    "end": "2026-09-30",
+    "independent_oos": false
+  },
+  "additional_regime_check": {
+    "start": "2015-01-01",
+    "end": "2020-12-31",
+    "role": "跨周期复核，先冻结后运行，不能冒充自然样本外"
+  },
+  "forward_evidence": "以精确源码和参数冻结后新增、未用于调整的交易日为准；累计 6 个月后评议，期间仅修正确性缺陷并另记版本",
+  "controls": [
+    "同一合格股票池内按市值和成交额匹配的确定性随机对照，固定种子 0..19",
+    "中证500全收益；价格指数只作辅助，指标口径分列",
+    "相邻增强层逐一比较，禁止只比较最终版本与最弱对照"
+  ],
+  "feature_contract": {
+    "observation_column": "observation_date",
+    "required": [
+      "code",
+      "eligible",
+      "tradable",
+      "cap_lag",
+      "amihud",
+      "turn_cv",
+      "limit_freq",
+      "amount_med20",
+      "close",
+      "industry",
+      "ovm",
+      "irm"
+    ],
+    "label": "forward_open_return_30",
+    "label_definition": "观察日后首个交易日开盘至第31个交易日开盘的含公司行为总收益；仅供评价，不进入选股",
+    "label_available_on": "label_end_date",
+    "asof_contract": "所有特征可见时间不得晚于 observation_date 收盘；cap_lag 来自更早一个交易日",
+    "signal_only": true,
+    "timestamp_columns": [
+      "feature_available_on",
+      "cap_observation_date",
+      "label_end_date"
+    ],
+    "control_matching": "同日同规模带，市值和成交额分位最近20只内按固定哈希抽样；不重复、不读取收益标签"
+  },
+  "experiments": [
+    {
+      "id": "E01",
+      "kind": "implementation",
+      "scope": "五版本因果性、集合排序、空槽、行业预算、最低流动性、先卖后买、跨日与部分成交"
+    },
+    {
+      "id": "E02",
+      "kind": "external_reference",
+      "scope": "独立复算外部 CSV，禁止把参考曲线作为本族业绩"
+    },
+    {
+      "id": "E03",
+      "kind": "signal_panel",
+      "scope": "固定30日信号网格，按市值/成交额匹配对照；跨截面样本不换算为账户年化"
+    },
+    {
+      "id": "E04",
+      "kind": "own_market_backtest",
+      "scope": "同一数据/资金/撮合下完整五版本，不选择历史赢家作为基线",
+      "status": "awaiting_data"
+    },
+    {
+      "id": "E05",
+      "kind": "robustness",
+      "holding_days": [
+        20,
+        30,
+        40
+      ],
+      "holdings": [
+        8,
+        10,
+        12
+      ],
+      "rebalance_phase": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "one_way_slippage_bps": [
+        15,
+        30,
+        50
+      ],
+      "rule": "单变量比较并完整报告；不重选已看过的测试区间",
+      "status": "awaiting_data"
+    }
+  ],
+  "promotion": {
+    "implementation_ready": "语义测试和数据契约通过；只说明可研究，不代表收益成立",
+    "historical_candidate": "独立撮合与平台校准通过；30bp单边滑点下相对匹配对照净增量为正；至少三分之二调仓相位方向一致；最大回撤与水下期同时报告",
+    "overlay_retention": "逐层增益在多数年份及相位同向，或在收益损失不超过2个百分点时使最大回撤至少下降3个百分点；依赖单一年度或单只股票则降级",
+    "statistical_evidence": "使用按时间分块的不确定性估计；多版本与后续实验纳入统一尝试台账，不以每个新规格 m=1 重置搜索历史",
+    "paper_candidate": "锁定后新增证据、平台成交和费用校准完成，异常数据与受阻卖出路径已验收"
+  },
+  "required_outputs": [
+    "收益/超额/最大回撤/Sharpe/单边换手/最长水下期",
+    "分年与2024年1-2月完整压力路径",
+    "行业与规模暴露/单票贡献/现金原因",
+    "成交参与率/拒单/最低佣金/实际成本",
+    "源码/协议/数据哈希及失败实验"
+  ],
+  "decision_rule": "缺少真实行情或执行证据时保留 research 状态；参考曲线与合成检查不能触发晋级"
+}

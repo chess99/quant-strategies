@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "dataset": "corporate_actions",
+  "provider": "eastmoney/sharebonus",
+  "quality_grade": "B",
+  "row_count": 45506,
+  "columns": [
+    "symbol",
+    "action_date",
+    "action_type",
+    "cash_per_share",
+    "share_multiplier"
+  ],
+  "data_files": [
+    {
+      "path": "normalized/corporate_actions/data.parquet",
+      "bytes": 225911,
+      "sha256": "72ad6a196426f3fa0ffe4d460e0094d9eb40d2c0d866add88f59f8d84cc91099"
+    }
+  ],
+  "created_at": "2026-10-23T17:19:06.055791+00:00",
+  "date_range": {
+    "start": "2015-01-09",
+    "end": "2026-11-02"
+  },
+  "source_files": [
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-001.json",
+      "bytes": 489794,
+      "sha256": "a7dc7f7a22d1e7e21a238f654bb6b61fa8b2c63d4ae0acb0f582ae6296499bc4"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-002.json",
+      "bytes": 488341,
+      "sha256": "f858d9492bc9f64eb7c1455123380ea626ea84d3d9b0ff71c7bf562085917ca5"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-003.json",
+      "bytes": 488845,
+      "sha256": "ad94637d4146cccab272199d3fe7380052030373e7430cf454650509d223bfea"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-004.json",
+      "bytes": 485273,
+      "sha256": "8830c77b2e75a57a29fa0fd9c3c68201b26ee6b42308d8ffb9d2acc8fa3e0ae8"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-005.json",
+      "bytes": 487102,
+      "sha256": "61acf851411655636b0c7c9c83e978eccb702246d3ac4452b0c073f7c6de3ce7"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-006.json",
+      "bytes": 490284,
+      "sha256": "49cf55f0e187f8fd0fe20c6da09bb778e52c5e3c1a656d03dd66e6366cc202ad"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-007.json",
+      "bytes": 490416,
+      "sha256": "03c59586e19abe9503cbe235cf4d875ea498ba124186c3d37eb486d9596c7d7d"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-008.json",
+      "bytes": 489429,
+      "sha256": "318402d4ff85d881a650925d4b5cb80b6832ddbb70cc333ef7db66d1a5f91143"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-009.json",
+      "bytes": 483010,
+      "sha256": "f5c3d5d1839d573ba2ba316af9465b9dec59cc802dfd2e4f81d32f3626660ff2"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-010.json",
+      "bytes": 486572,
+      "sha256": "cf5000108eccfb3bbd93597c186f02b1dbc89d3e4bc9463660899eab57db60e8"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-011.json",
+      "bytes": 487669,
+      "sha256": "5118e5ad55c8f2b179e2e5b3b3943163ea9a44c77328cce4f47b3bb39e41d1a0"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-012.json",
+      "bytes": 489153,
+      "sha256": "07b4a071e6cf2e3b33afa94189d3932a0013c8f6d8e852f9391f394378e840a1"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-013.json",
+      "bytes": 489482,
+      "sha256": "93e22537f4e9f61dc89d179f5a3b68f098bdec2a700c8d910034b078f00f5aa5"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-014.json",
+      "bytes": 484497,
+      "sha256": "3008392ee1a51b1a793422b160762676ee18d14b9c4222bfed26d4183ddfd53b"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-015.json",
+      "bytes": 490035,
+      "sha256": "e1583bac88b2c0320b05523223ed3b78493fe28b847b47300ed58099d59be82b"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-016.json",
+      "bytes": 490510,
+      "sha256": "31c99df5d82ff965a6ac3fb4381ea2539fa797f48baf67614c5aa7e68722b7ae"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-017.json",
+      "bytes": 490393,
+      "sha256": "86682da6e689066236fa2bccb08740fb71867ff9e17806ec8e403901a42f2b16"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-018.json",
+      "bytes": 490346,
+      "sha256": "a729ebca71a225078dc99d4b5eb9b7f994f156fb71bbfbe55a04e9938f26f35c"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-019.json",
+      "bytes": 486171,
+      "sha256": "a00b9c99625a970445bd2205c8128b58d1e0e9d89c08dcec22bede71e504f075"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-020.json",
+      "bytes": 488037,
+      "sha256": "bb6d53ed6a4d6d787df443f691122e663d38c7c0f43f455826aa810a3aa67096"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-021.json",
+      "bytes": 490521,
+      "sha256": "1d4b4c02f6781aff37ae6e2bfbc1d5e0f591f8169f356b64c7091f493181e939"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-022.json",
+      "bytes": 491572,
+      "sha256": "d4669f09904f013039bd14f84644c97ece44298c9955a6d6561e2b8b1120087f"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-023.json",
+      "bytes": 490344,
+      "sha256": "21fbf7cb594cac5e5b902fe44a070289816af6188f8162c4f623a8919fbc91f0"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-024.json",
+      "bytes": 490170,
+      "sha256": "9e98f7693ba59662f3a2b889aed70fa7ef68d08fd9f09a8a70f8964100d4af7c"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-025.json",
+      "bytes": 483059,
+      "sha256": "fb8c2d6576f52e4ec7b93ce825fe0d7b72ac50b8b5107473984e81cc4476f2b6"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-026.json",
+      "bytes": 490344,
+      "sha256": "714ae74b88d14f80c5d349bd95e567241bd4a278f0af8211b72dc6c7b9510915"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-027.json",
+      "bytes": 490085,
+      "sha256": "8ef19399cfccc828e0dfc4c7ccb0f00c66299ab4cc0e3e408bf4abccc8d23742"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-028.json",
+      "bytes": 490284,
+      "sha256": "7e851b0bb6f17e53e4b1360905743c9638805e6efaf1211458813e0354d2323e"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-029.json",
+      "bytes": 490244,
+      "sha256": "4b8fb7fc8c3591bb7c42f0eeca14963e3e0c5a7d3513f72172d12841becafaa4"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-030.json",
+      "bytes": 489723,
+      "sha256": "6e0df91dc532243dbc77150a9a1c84b5774447f600e8f006facbea1b018b616b"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-031.json",
+      "bytes": 483153,
+      "sha256": "1eeece507b75b0eed92faf861dd6db68d66bfd9d97b673bc94146fde2351a341"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-032.json",
+      "bytes": 490528,
+      "sha256": "6d083c7af8219e1d742fffeef98177149f5cd0a485cd2776186af1687017eb17"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-033.json",
+      "bytes": 490652,
+      "sha256": "b18a141bec7beba8774c302129d66b7956a19fc973c5e9064982404c95ab1c2b"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-034.json",
+      "bytes": 490708,
+      "sha256": "75711b01802479b30cb30f2ad1eb83c3a4b55c88641844cd95715ffbe948fe99"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-035.json",
+      "bytes": 490474,
+      "sha256": "a2caf5bf892e0b612ac4e411d663a0ac91160ab9c602903bcc0f95a55ef15dd3"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-036.json",
+      "bytes": 490019,
+      "sha256": "b6a3e59a05ea0221a10a260a5ff2aca48a00b460d1b51ad042662789276ca381"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-037.json",
+      "bytes": 487167,
+      "sha256": "0eafe0563afc61cc59877d903fdc74b514d71b449edca861977edf16ee1d6889"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-038.json",
+      "bytes": 486655,
+      "sha256": "92e798672f0677d655ab9460efe65226772beb384c84ada0671bab72b65075e2"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-039.json",
+      "bytes": 490512,
+      "sha256": "c0ac55e732cba81d384cb105abbef8bc21a8047e3a04eed247b764af5a68ccf3"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-040.json",
+      "bytes": 491130,
+      "sha256": "c0d1dc0eae58f32f9aa7ba964f92ce72bd5eeaa266133c8bf9adc8fd7c4e4b0b"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-041.json",
+      "bytes": 490216,
+      "sha256": "e9c85351e87008b3f3b516b1daaeae80d4db22c5f8831dcbb3ca878a5e4191f5"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-042.json",
+      "bytes": 490934,
+      "sha256": "c59141be0054dcaf865f94fa566b437fde8ec8b51f99258d2b695ffd26dc52c4"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-043.json",
+      "bytes": 490211,
+      "sha256": "bc32c997815ee28195782b48f6c77c44bf4bab10119c05f226b92a4c6f49f03a"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-044.json",
+      "bytes": 490221,
+      "sha256": "a705f43932d6126988bfbb79bd88bc0518f21bbaadb8ab35e21219632bd26278"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-045.json",
+      "bytes": 485873,
+      "sha256": "48d152e79b30f39f8506f597d65f5937e632cde715403b2c510f163eb1dca1e1"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-046.json",
+      "bytes": 490560,
+      "sha256": "0c2792591c1d40e9f38ac18cf04bf2e23c5cd4762a82d499296c7e66afe278d7"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-047.json",
+      "bytes": 490511,
+      "sha256": "1bd7f8b26c2ba7df0987fe06de23a1fbcef2663dbfaac1b4eab45f6bf375abc8"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-048.json",
+      "bytes": 490757,
+      "sha256": "8b84a9b2a51a3cd246d11a076b85ee13e401a3e78cb248575f772151474e7212"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-049.json",
+      "bytes": 490513,
+      "sha256": "2ba125167a01e24cdc86c8c6273fa0076cc93e00266a1a7f300bdb4298c58b23"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-050.json",
+      "bytes": 490112,
+      "sha256": "30d6506e7225135fe54898a0890f73d812d2ca70f13caf388aaa8de61e4940e8"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-051.json",
+      "bytes": 490156,
+      "sha256": "0b04451ed00b1fc54fbda2db7ada06f9f5b37e6c65f5864e512f52892a1700ed"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-052.json",
+      "bytes": 486852,
+      "sha256": "ecbe065b1ccf3db6fc743335240a1867336c5571ab3754650c9a16b0e928b89b"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-053.json",
+      "bytes": 490826,
+      "sha256": "acaf7fa900dd6883f978e1f08135aaa85e224a3590bfabdfaf6d1dbbbc5c7c2e"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-054.json",
+      "bytes": 490386,
+      "sha256": "8e7b2846a6add2000fc51964efbd457817e567df00d148d2c2b76f9c8eedc55c"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-055.json",
+      "bytes": 490748,
+      "sha256": "6e5481a47fa68c11643e66f6a4a004ecfb0058616c33acddede26d974e8c169d"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-056.json",
+      "bytes": 491088,
+      "sha256": "ab9c0a26a9cee9aa67276087fe013f009ebe05ea5bebd631c5d7a1c4583fe1be"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-057.json",
+      "bytes": 490726,
+      "sha256": "5d3969f5f5d46aa5099fa8754076466bb8bca1529d83ebe03c83c74a88af30ea"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-058.json",
+      "bytes": 490215,
+      "sha256": "a52819f9257f0fdbe5d3aab1075ed9f965653cc9eb46da3b927883d20669c068"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-059.json",
+      "bytes": 490480,
+      "sha256": "583a687f4737650dcc619875b78f093b0af5c4a589a414f3c52d77b02cbef705"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-060.json",
+      "bytes": 487196,
+      "sha256": "a2fb70405c399f816732ae257cf6b314d76f3504ce1d46be8fc0e21c572941f8"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-061.json",
+      "bytes": 490203,
+      "sha256": "15e050351619f9fa943b4dc5ecc2f71daa904b613b741c1fcf7d6de6d5f6a32b"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-062.json",
+      "bytes": 489844,
+      "sha256": "7559ada1d37632a51e3bcb0a5b6001ad1ddee23414b25d605500f70912572c21"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-063.json",
+      "bytes": 490347,
+      "sha256": "39dfa040c396b44a74ed241678ee23abc8d8168127cf2d4d922cb61fdf8af626"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-064.json",
+      "bytes": 489998,
+      "sha256": "38c8075776de3149b34ddd14ad41dd337fc21800d0db678e540443c85143fbee"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-065.json",
+      "bytes": 490129,
+      "sha256": "487a87bbe89a5a6ff1a71110f0e0a3d1dc98114e7baada61f6319a8cd77eee53"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-066.json",
+      "bytes": 490522,
+      "sha256": "a31ec521ad9d6d02677a20aae6cd6991af960f93db6d27b4f82651f1458544c5"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-067.json",
+      "bytes": 490080,
+      "sha256": "c31d2ddf2cad31ea2692bb7abbf8bdeeff72b040ac2c4d2f80de8c900c96baac"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-068.json",
+      "bytes": 489704,
+      "sha256": "c5504a6227d2ed68f613047e57103cdae1211a927404abaccff04708758cdcc0"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-069.json",
+      "bytes": 489195,
+      "sha256": "2e6ad05a72eab68bf5644320178802614fc131b3c68a60d242663b2d36bece88"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-070.json",
+      "bytes": 487802,
+      "sha256": "ed93d0409f39d3d36f955df6b88063f9ca49ddba6de6c927c94ea4d832baddcb"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-071.json",
+      "bytes": 490154,
+      "sha256": "64f269039585bf9ac2ba15e97e38a0bc1ff750b1053325632841ed39457f24cd"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-072.json",
+      "bytes": 490028,
+      "sha256": "0ec2a80a8a0501f66ccfea83af4c144421d58acadf21ae820177f7be6227fe5f"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-073.json",
+      "bytes": 490375,
+      "sha256": "80d9b18d2e56ee58d73852396e5c7c2b968bfe8984758ad3669e059947cc40ff"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-074.json",
+      "bytes": 490107,
+      "sha256": "e238e2a63c63f43259b4eecaf10f7cf14ad93b8fbe438af83f576f0d813fd9c6"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-075.json",
+      "bytes": 490338,
+      "sha256": "e1950db393e9267a3551d9e6ba956260e2669ffeae433f2a93d2dcf9449e6a08"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-076.json",
+      "bytes": 490433,
+      "sha256": "d6fb68f576bfa737ccedd59d6dce5b98ee5ee73c0e3807e29d6a28a89b6a7a1d"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-077.json",
+      "bytes": 490037,
+      "sha256": "9bc7ef97a96c4d96c0b6476b7925273e5d56fdd5248b1170a764488af1c46d90"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-078.json",
+      "bytes": 489990,
+      "sha256": "f5d84820c65bc2709a08c776b825255ccb108da5f8ea850c58fe456799d21f8d"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-079.json",
+      "bytes": 486868,
+      "sha256": "c407cc3cadc0fb7866989793fdbf14472e6fcdb9995b8b95c055d2f244e7d3d8"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-080.json",
+      "bytes": 486839,
+      "sha256": "426ff3b8305d6b64ce3c1d641b9d5ff7174feb12c997b7ff9ec237a2f4251e43"
+    },
+    {
+      "path": "${DATA_HOME}/downloads/corporate-actions/sorted-by-report-and-code/page-081.json",
+      "bytes": 289357,
+      "sha256": "4fca961ecf5933804f607f89775e128cf35e82f9b686ae17ff4277c97d84bd43"
+    }
+  ],
+  "notes": [],
+  "primary_key": [],
+  "date_fields": {},
+  "partitioning": null,
+  "coverage": {},
+  "failures": [],
+  "limitations": [
+    "现金在除息日按应收计入；真实到账日与持有期红利税另作保守情景。",
+    "只包含已实施分红送转，配股不自动参加。"
+  ],
+  "checks": {
+    "source_rows": 40298,
+    "source_pages": 81
+  }
+}

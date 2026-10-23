@@ -1,0 +1,42 @@
+{
+  "baseline": {
+    "annualized_mean_daily_difference": 0.06887854768669045,
+    "lower95": -0.02862647749919301,
+    "upper95": 0.1650132770332294,
+    "block_trading_days": 20,
+    "repeats": 1000,
+    "selection_adjusted": false
+  },
+  "low_touch": {
+    "annualized_mean_daily_difference": 0.05545004160356355,
+    "lower95": -0.037473936166396396,
+    "upper95": 0.1526439878958391,
+    "block_trading_days": 20,
+    "repeats": 1000,
+    "selection_adjusted": false
+  },
+  "momentum_filter": {
+    "annualized_mean_daily_difference": -0.0005563662427358522,
+    "lower95": -0.07823358742061133,
+    "upper95": 0.08259766460437087,
+    "block_trading_days": 20,
+    "repeats": 1000,
+    "selection_adjusted": false
+  },
+  "industry_cap": {
+    "annualized_mean_daily_difference": 0.009382530051444234,
+    "lower95": -0.06923665717151546,
+    "upper95": 0.0939662632076566,
+    "block_trading_days": 20,
+    "repeats": 1000,
+    "selection_adjusted": false
+  },
+  "liquidity_tilt": {
+    "annualized_mean_daily_difference": 0.0073720531123695155,
+    "lower95": -0.07181866646736124,
+    "upper95": 0.0918037772532786,
+    "block_trading_days": 20,
+    "repeats": 1000,
+    "selection_adjusted": false
+  }
+}

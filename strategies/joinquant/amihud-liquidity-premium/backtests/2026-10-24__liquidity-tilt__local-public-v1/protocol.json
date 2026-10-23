@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "study_id": "amihud-liquidity-premium",
+  "version": "local-market-v1",
+  "frozen_on": "2026-10-24",
+  "parent_protocol": "protocol.json",
+  "objective": "验证本机独立数据、真实账户账本与固定五层策略；完整保存失败情景",
+  "period": {
+    "start": "2015-01-05",
+    "end": "2026-10-23",
+    "feature_warmup_start": "2014-01-01"
+  },
+  "evidence": "全区间为回溯研究，2015–2020为跨周期复核，2021–2026已见开发资料；均不宣称独立自然样本外",
+  "backend": "自有DailyBacktester原始价账户回放；策略使用前收特征和前收净值预算，次日开盘撮合",
+  "execution": {
+    "lot": 100,
+    "t_plus_one": true,
+    "maximum_day_volume_ratio": 0.01,
+    "open_attempts_per_day": 1,
+    "intraday_0935_retry": false,
+    "note": "日线成交量仅用于保守容量代理，未验证集合竞价或09:35真实可成交性"
+  },
+  "costs": {
+    "commission_each_side": 0.0003,
+    "minimum_commission": 5,
+    "slippage_bps": [
+      15,
+      30,
+      50
+    ],
+    "stamp": "2023-08-28前卖出0.001，此后0.0005",
+    "transfer_fee": "2022-04-29前双边0.00002，此后0.00001，独立于最低佣金"
+  },
+  "corporate_actions": {
+    "cash": "除息日按应收入账，先分红后送股",
+    "bonus": "显式增加股份并调整成本",
+    "dividend_tax": [
+      0,
+      0.2
+    ],
+    "terminal": [
+      "zero_recovery_conservative",
+      "last_quote_diagnostic"
+    ],
+    "note": "真实到账日、持有期税率、配股和换码对价仍需平台校准；不使用连续复权价代替现金账"
+  },
+  "data": {
+    "quotes": "Qlib公开2026-10-23版本，校验发布者清单和SHA-256",
+    "volume": "原始成交股数=归一化成交量×当日factor×100",
+    "float_cap": "同日东方财富历史值优先；缺失时用BaoStock报告成交股数/报告换手率反推，严格滞后一交易日",
+    "st": "历史显式状态、官方简称变更与发行人风险警示公告按生效日回放",
+    "industry": "申万一级历史有效区间；这是本地数据版本，不冒充证监会分组的精确复刻",
+    "benchmark": "中证500全收益H00905；剔除接口非交易日锚点",
+    "quality": "B为主，具体代理和缺失覆盖率单列"
+  },
+  "matrix": {
+    "variants": [
+      "baseline",
+      "low_touch",
+      "momentum_filter",
+      "industry_cap",
+      "liquidity_tilt"
+    ],
+    "capital": [
+      70000,
+      200000,
+      1000000,
+      2000000,
+      10000000
+    ],
+    "main_capital": 1000000,
+    "phases": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "holding_days_diagnostic": [
+      20,
+      40
+    ],
+    "holdings_diagnostic": [
+      8,
+      12
+    ],
+    "control_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "control": "同规模及流动性邻近匹配，所有选股均不用未来收益"
+  },
+  "criteria": "沿用父协议；数据和执行未完成平台校准时保持research；不得依据本轮收益修改默认参数",
+  "offline_acceptance": "运行进程禁止AF_INET/AF_INET6连接；完整账户曲线、成交、现金与事件可在本机复现"
+}

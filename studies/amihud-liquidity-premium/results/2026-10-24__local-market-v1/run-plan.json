@@ -1,0 +1,21 @@
+{
+  "start": "2015-01-05",
+  "end": "2026-10-23",
+  "mode": "all",
+  "runner_sha256": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93",
+  "engine_sha256": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007",
+  "policy_sha256": {
+    "baseline": "347e38c6f823dd2aad9dacae02abf96278aedbaab743ab623ab55dc0bbbda038",
+    "low_touch": "9c14aa359735131efbc44506c817c501a8a6ac93ffe0d8469d3a834ea572d53e",
+    "momentum_filter": "3c4f4a28589771f22401fc76ba5ed2b4a4df1e17f48f17b2febb39c0455c797e",
+    "industry_cap": "6d0e25ec959131fba46d3c562e3302ea5f9befadf43c3703f1544833996fb147",
+    "liquidity_tilt": "fd0a49a62c659357783a69d96e6aa8376b85d4b0c6cc814e63eaddc47a4a555d"
+  },
+  "protocol_sha256": "1c3e62e1daaf90179642dadedde900d7baad5266427955b2748444aaf7a1f544",
+  "inputs": {
+    "price_liquidity_panel": "7a643e94ca55817d45eb10226da3f40c95fdf1af48119d5f86e2df63f769d265",
+    "corporate_actions": "d3c890119896c6b9679e216e6b96eee9689999b159f3bc27f1f475a5b0f85c27",
+    "security_master": "474dd967978a0eca4e9f600560930ecd6b97e71317073539dccb39d91fc95b61",
+    "benchmark_total_return": "7855abb9fba45aa6e42870faf21717576c1672cc25095f4cf3f882e6d308013a"
+  }
+}

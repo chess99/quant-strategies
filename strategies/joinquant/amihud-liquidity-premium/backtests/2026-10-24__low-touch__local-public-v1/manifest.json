@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "strategy_id": "amihud-liquidity-premium",
+  "variant": "low-touch",
+  "platform": "joinquant",
+  "execution_backend": "local_raw_price_daily_account_replay",
+  "platform_backtest": false,
+  "archived_at": "2026-10-24",
+  "source_file": "source.py",
+  "source_sha256": "9c14aa359735131efbc44506c817c501a8a6ac93ffe0d8469d3a834ea572d53e",
+  "engine_sha256": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93",
+  "matching_engine_sha256": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007",
+  "period": {
+    "start": "2015-01-05",
+    "end": "2026-10-23"
+  },
+  "benchmark": {
+    "symbol": "H00905",
+    "kind": "total_return"
+  },
+  "scenario": {
+    "name": "low_touch__capital-1000000",
+    "variant": "low_touch",
+    "capital": 1000000,
+    "slippage_bps": 15,
+    "phase": 0,
+    "holding_days": 30,
+    "holdings": 10,
+    "dividend_tax": 0.0,
+    "terminal": "zero",
+    "control_seed": null
+  },
+  "metrics": {
+    "total_return": 6.310647549495098,
+    "annualized_return": 0.19107447147593715,
+    "maximum_drawdown": 0.34154400539599794,
+    "sharpe": 0.9802903134749378,
+    "annualized_volatility": 0.19864540723247698,
+    "turnover": 243.5452996468309,
+    "average_cash_ratio": 0.34934500451600037,
+    "maximum_cash_ratio": 1.0,
+    "longest_underwater_trading_days": 341,
+    "yearly_returns": {
+      "2015": 0.6142122925010607,
+      "2016": 0.152648513079912,
+      "2017": 0.0369582217799298,
+      "2018": -0.18313335374945883,
+      "2019": 0.5829790188529613,
+      "2020": 0.03356492602391126,
+      "2021": 0.3155619627646018,
+      "2022": 0.23738055521935286,
+      "2023": 0.20017263268300622,
+      "2024": 0.0928598058916903,
+      "2025": 0.3608291085081503,
+      "2026": -0.024231937819329974
+    },
+    "calendar_cagr": 0.18344440606638135,
+    "benchmark_calendar_cagr": 0.03450108129608731,
+    "calendar_excess_pp": 0.14894332477029404,
+    "annualized_one_sided_turnover": 10.310027897079856,
+    "fees_total": 592571.7288048961,
+    "trade_count": 7756,
+    "rejected_order_count": 5,
+    "data_error_days": 0,
+    "blocked_sell_wait_days": 871,
+    "cash_over_80pct_days": 579,
+    "terminal_events_with_position": 0,
+    "dividend_net_cash": 204379.18,
+    "positive_years": 10
+  },
+  "raw_sha256": {
+    "cash.csv.gz": "60221cdbeab3a4801b466fcb876957f57d731f5d923d7c11dd40811ffe25e099",
+    "corporate_actions.csv.gz": "49fb10cf785afa0d93b8f646fd50af1c1a21c1b5ac8cad2d7a9f97777355aca4",
+    "equity.csv.gz": "a8997a144b3f6858fb02b6ea0ab9163c47d13e5e0b107ad50023af72f4104af6",
+    "trades.csv.gz": "446ccf7f1eb8a09b424632c9236a1ca83264af0eef72121e36036ae8fa0a9034",
+    "orders.csv.gz": "c348b68e425c71c239f994a2d1e0c2b930d7f2fd2e99ec5da281a1fb755ade5a",
+    "signals.csv.gz": "884a91448058a575b913ec2816177162a31a65b8fcc3f42fed622eb4f9fccd1b",
+    "holdings.csv.gz": "3eb2120e36d7eb512f58b58f7a0f8091f7e4ff2f4c9eb9ed1ddf94e7fce241b2"
+  },
+  "data_manifest_sha256": {
+    "price_liquidity_panel": "7a643e94ca55817d45eb10226da3f40c95fdf1af48119d5f86e2df63f769d265",
+    "corporate_actions": "d3c890119896c6b9679e216e6b96eee9689999b159f3bc27f1f475a5b0f85c27",
+    "security_master": "474dd967978a0eca4e9f600560930ecd6b97e71317073539dccb39d91fc95b61",
+    "benchmark_total_return": "7855abb9fba45aa6e42870faf21717576c1672cc25095f4cf3f882e6d308013a"
+  },
+  "status": "research",
+  "source_study": "studies/amihud-liquidity-premium/results/2026-10-24__local-market-v1"
+}

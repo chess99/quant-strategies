@@ -1,33 +1,25 @@
-"""显示本机数据路径和数据就绪状态。"""
+"""检查本机研究数据的完整文件清单与可用能力。"""
 
-from __future__ import annotations
-
+import argparse
 import json
 import sys
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
-from quant_research.paths import data_home, data_path  # noqa: E402
+
+from tools.prepare_local_research import readiness  # noqa: E402
+from quant_research.data.store import ResearchDataStore  # noqa: E402
 
 
-def main() -> int:
-    checks = {
-        "qlib_calendar": data_path("qlib/cn_data/calendars/day.txt"),
-        "qlib_instruments": data_path("qlib/cn_data/instruments/all.txt"),
-        "qlib_features": data_path("qlib/cn_data/features"),
-        "research_manifests": data_path("quant-research/manifests"),
-        "oneil_financials": data_path("oneil/financials.parquet"),
-    }
-    report = {
-        "data_home": str(data_home()),
-        "datasets": {
-            name: {"path": str(path), "present": path.exists()} for name, path in checks.items()
-        },
-    }
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify-hashes", action="store_true")
+    args = parser.parse_args()
+    report = readiness(ResearchDataStore(), verify_hashes=args.verify_hashes)
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    return 0
+    return 0 if report["local_research_ready"] else 2
 
 
 if __name__ == "__main__":

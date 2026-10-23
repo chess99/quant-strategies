@@ -44,3 +44,5 @@ target-version = "py310"
 "strategies/**/backtests/**/source.py" = ["F405", "F821", "F841"]
 # 历史快照保留原始 lambda 写法。
 "studies/**/results/**/source.py" = ["F405", "F821", "F841", "E731"]
+# 已执行的研究驱动脚本保留精确快照，避免格式化改变归档哈希。
+"studies/**/results/**/source/driver.py" = ["E701", "E702"]

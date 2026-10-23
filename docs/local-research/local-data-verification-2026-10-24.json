@@ -1,0 +1,315 @@
+{
+  "verified_on": "2026-10-24",
+  "execution": "本机Mac，研究工作进程禁止IP网络连接",
+  "scope": "A股日频、历史状态、公告日财务、主板流动性特征与账户回测",
+  "software": {
+    "status": "passed",
+    "python": "3.12.9",
+    "machine": "arm64",
+    "platform": "darwin",
+    "architecture": "64bit",
+    "packages": {
+      "akshare": "1.18.54",
+      "cvxpy": "1.7.5",
+      "lightgbm": "4.6.0",
+      "numpy": "1.26.4",
+      "optuna": "4.6.0",
+      "pandas": "2.2.3",
+      "pyarrow": "19.0.1",
+      "qlib": "0.9.7",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.13.1",
+      "statsmodels": "0.14.4",
+      "TA-Lib": "0.6.8",
+      "torch": "2.6.0",
+      "xgboost": "3.0.5"
+    }
+  },
+  "dependency_lock": {
+    "sha256": "2b41a866929e7b1438d281ae5c9ad452fe945d147c9eb634eb019947bdf2223c",
+    "exact_pin_count": 218,
+    "installed_distribution_count": 218,
+    "matches_installed_environment": true
+  },
+  "data": {
+    "scope": "A股日频价量、历史状态、基本面与本地账户研究",
+    "data_home": "${REPO_ROOT}/data",
+    "qlib_ready": true,
+    "qlib": {
+      "ready": true,
+      "end_date": "2026-10-23",
+      "symbols": 6172,
+      "problem_count": 0,
+      "problems": []
+    },
+    "verification": "normalized_sha256_and_parquet_rows",
+    "local_research_ready": true,
+    "datasets": {
+      "security_master": {
+        "ready": true,
+        "rows": 6172,
+        "date_range": {
+          "start": "2000-01-04",
+          "end": "2026-10-23"
+        },
+        "quality": "B",
+        "file_count": 1,
+        "manifest_sha256": "c79ad15e5632434ad5d9f9bc88aca15e717db3e98bb98545df7fb38291d9b17f",
+        "problems": [],
+        "damaged_file_count": 0,
+        "source_non_success_count": 0,
+        "source_failures": 0,
+        "coverage": {
+          "asset_type_counts": {
+            "index": 6,
+            "stock": 6166
+          },
+          "qlib_instrument_count": 6172,
+          "active_at_source_end": 5583,
+          "ended_before_source_end": 589,
+          "lifecycle_status_counts": {
+            "active": 5583,
+            "delisted": 336,
+            "code_migrated": 249,
+            "qlib_interval_ended": 4
+          },
+          "lifecycle_quality_counts": {
+            "A": 5764,
+            "B": 406,
+            "C": 2
+          },
+          "lifecycle_snapshot_as_of": "2026-10-24"
+        }
+      },
+      "trading_calendar": {
+        "ready": true,
+        "rows": 6494,
+        "date_range": {
+          "start": "2000-01-04",
+          "end": "2026-10-23"
+        },
+        "quality": "A",
+        "file_count": 1,
+        "manifest_sha256": "8b4b673dc0eb8b319b556a1531f0fbfb91240f4be5a89a0f250a34250c27c6e8",
+        "problems": [],
+        "damaged_file_count": 0,
+        "source_non_success_count": 0,
+        "source_failures": 0,
+        "coverage": {
+          "session_count": 6494
+        }
+      },
+      "daily_valuation": {
+        "ready": true,
+        "rows": 9420830,
+        "date_range": {
+          "start": "2018-01-02",
+          "end": "2026-10-23"
+        },
+        "quality": "B",
+        "file_count": 5599,
+        "manifest_sha256": "b79f22f1f91033ca8e77270ca0ca0e3cbe6ac6972bd98b1204e50fcc2c659981",
+        "problems": [],
+        "damaged_file_count": 0,
+        "source_non_success_count": 567,
+        "source_failures": 567,
+        "coverage": {
+          "requested_symbols": 6166,
+          "successful_symbols": 5599,
+          "failed_symbols": 567,
+          "current_expected": 5572,
+          "current_covered": 5572,
+          "current_coverage_ratio": 1.0
+        }
+      },
+      "daily_turnover": {
+        "ready": true,
+        "rows": 14341200,
+        "date_range": {
+          "start": "1990-12-19",
+          "end": "2023-06-09"
+        },
+        "quality": "B",
+        "file_count": 5182,
+        "manifest_sha256": "343414f7246770a0d72763fe6f38afc8f78391f051acf6e55d657356aee24d4b",
+        "problems": [],
+        "damaged_file_count": 0,
+        "source_non_success_count": 0,
+        "source_failures": 0,
+        "coverage": {
+          "symbols": 5182
+        }
+      },
+      "industry_membership": {
+        "ready": true,
+        "rows": 20425,
+        "date_range": {
+          "start": "1990-12-10",
+          "end": "2099-12-31"
+        },
+        "quality": "B",
+        "file_count": 5918,
+        "manifest_sha256": "6d8fb0149b7cf8e048459596d8eb92b5561d590e5917ccbd994a0c385d088bb4",
+        "problems": [],
+        "damaged_file_count": 0,
+        "source_non_success_count": 248,
+        "source_failures": 0,
+        "coverage": {
+          "historical_stock_universe": 6166,
+          "covered_symbols": 5918,
+          "missing_symbols": 248,
+          "current_expected": 5572,
+          "current_covered": 5572,
+          "current_coverage_ratio": 1.0,
+          "sw_l1_rows": 9215,
+          "sw_l2_rows": 11210
+        }
+      },
+      "corporate_actions": {
+        "ready": true,
+        "rows": 45506,
+        "date_range": {
+          "start": "2015-01-09",
+          "end": "2026-11-02"
+        },
+        "quality": "B",
+        "file_count": 1,
+        "manifest_sha256": "d3c890119896c6b9679e216e6b96eee9689999b159f3bc27f1f475a5b0f85c27",
+        "problems": [],
+        "damaged_file_count": 0,
+        "source_non_success_count": 0,
+        "source_failures": 0,
+        "coverage": {}
+      },
+      "daily_market_state": {
+        "ready": true,
+        "rows": 18012490,
+        "date_range": {
+          "start": "2000-01-04",
+          "end": "2026-10-23"
+        },
+        "quality": "C",
+        "file_count": 6166,
+        "manifest_sha256": "de277f3ca2b4386e4bdf59436040357adfce82b8486d66c210de1e92c1a9750a",
+        "problems": [],
+        "damaged_file_count": 0,
+        "source_non_success_count": 0,
+        "source_failures": 0,
+        "coverage": {
+          "target_symbols": 6166,
+          "successful_symbols": 6166,
+          "failed_symbols": 0,
+          "known_st_rows": 18012080,
+          "known_st_ratio": 0.9999772380165096,
+          "exact_limit_rows": 18008955,
+          "exact_limit_ratio": 0.9998037472886869,
+          "paused_rows": 576586
+        }
+      },
+      "price_liquidity_panel": {
+        "ready": true,
+        "rows": 8838604,
+        "date_range": {
+          "start": "2014-01-02",
+          "end": "2026-10-23"
+        },
+        "quality": "C",
+        "file_count": 13,
+        "manifest_sha256": "91263d017007651caefac4d58d4e1d6d28d7fb113ce9be485620c4a60f953028",
+        "problems": [],
+        "damaged_file_count": 0,
+        "source_non_success_count": 0,
+        "source_failures": 0,
+        "coverage": {
+          "symbols": 3409
+        }
+      },
+      "benchmark_total_return": {
+        "ready": true,
+        "rows": 3112,
+        "date_range": {
+          "start": "2014-01-02",
+          "end": "2026-10-23"
+        },
+        "quality": "B",
+        "file_count": 1,
+        "manifest_sha256": "7855abb9fba45aa6e42870faf21717576c1672cc25095f4cf3f882e6d308013a",
+        "problems": [],
+        "damaged_file_count": 0,
+        "source_non_success_count": 0,
+        "source_failures": 0,
+        "coverage": {}
+      },
+      "fundamentals_pit": {
+        "ready": true,
+        "rows": 346418,
+        "date_range": {
+          "start": "1991-07-29",
+          "end": "2026-10-24"
+        },
+        "quality": "B",
+        "file_count": 6109,
+        "manifest_sha256": "a6b96eb2785a712d1c70d5f5de7c4ec1c6fed524c0d0b83be7120e4ca757d83d",
+        "problems": [],
+        "damaged_file_count": 0,
+        "source_non_success_count": 57,
+        "source_failures": 0,
+        "coverage": {
+          "historical_stock_universe": 6166,
+          "successful_symbols": 6109,
+          "empty_symbols": 57,
+          "failed_symbols": 0,
+          "current_expected": 5577,
+          "current_core_covered": 5427,
+          "current_core_coverage_ratio": 0.9731038192576654
+        }
+      }
+    },
+    "fundamentals_preloaded": true
+  },
+  "current_universe_crosscheck": {
+    "daily_valuation": {
+      "current_expected": 5577,
+      "current_covered": 5577,
+      "missing": []
+    },
+    "industry_membership": {
+      "current_expected": 5577,
+      "current_covered": 5577,
+      "missing": []
+    }
+  },
+  "storage_bytes": 9203939630,
+  "qlib_release": {
+    "release_tag": "2026-10-23",
+    "target_trade_date": "2026-10-23",
+    "future_start_date": "2026-10-26",
+    "future_end_date": "2026-12-31",
+    "dolt_commit": "haei7rqio4mg70nfpnvi73254q3cco2a",
+    "investment_data_commit": "b8c129b4d9b838f050eac8b1135111b3b79fc894",
+    "qlib_commit": "b87a2c294d364a33fb739359886acffe8ec907d1",
+    "image_digest": "sha256:499bf932b7b967b6e5a06d120577a3fbed9d4fcf851dc0f6a1564d052e129f4e",
+    "archive_size_bytes": 569208696,
+    "archive_sha256": "sha256:6fd0a2f2fa4d61886d8b981d6c5066da5219b21f72302bc37b7879b997270b43"
+  },
+  "experiments": {
+    "scenarios": 94,
+    "data_error_days": 0,
+    "source_and_artifact_hashes_checked": 66,
+    "report": "studies/amihud-liquidity-premium/results/2026-10-24__local-market-v1/report.md",
+    "runner_sha256": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93",
+    "matching_engine_sha256": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007"
+  },
+  "checks": {
+    "pytest_passed": 459,
+    "pytest_warnings": 1,
+    "ruff": "passed",
+    "repository_families": 13
+  },
+  "metadata_versioning": "本机证券覆盖统计已按交易所校正表更新；实验使用的原输入清单在本机快照和不可变归档中保留，标准化数据文件哈希不变。",
+  "limitations": [
+    "整体研究数据为B/C级；历史空值保留，未知交易状态禁止买入。",
+    "本次预载不包含分钟行情及全市场ETF。",
+    "回溯研究与日线成交代理尚未完成平台逐笔校准。"
+  ]
+}

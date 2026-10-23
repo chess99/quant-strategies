@@ -514,6 +514,7 @@ def download_eastmoney_risk_notices(
     *,
     provider: EastmoneyRiskNoticeProvider | None = None,
     workers: int = 12,
+    period_frequency: str = "Q",
 ) -> tuple[pd.DataFrame, dict]:
     """按自然季度拆分下载，避免东财大区间限流和 50,000 条总量上限。"""
 
@@ -525,7 +526,7 @@ def download_eastmoney_risk_notices(
     periods = []
     period_start = start
     while period_start <= end:
-        quarter_end = period_start.to_period("Q").end_time.normalize()
+        quarter_end = period_start.to_period(period_frequency).end_time.normalize()
         period_end = min(end, quarter_end)
         periods.append((period_start, period_end))
         period_start = period_end + pd.Timedelta(days=1)
@@ -654,6 +655,7 @@ def collect_risk_warning_events(
     workers: int = 12,
     refresh: bool = False,
     provider: EastmoneyRiskNoticeProvider | None = None,
+    period_frequency: str = "Q",
 ) -> tuple[pd.DataFrame, DatasetManifest]:
     """固化发行人风险警示公告，并生成可逐日回放的 B 级事件。"""
 
@@ -688,6 +690,7 @@ def collect_risk_warning_events(
             end,
             provider=provider,
             workers=workers,
+            period_frequency=period_frequency,
         )
         payload_hash = hashlib.sha256(
             notices.to_csv(index=False).encode("utf-8-sig")

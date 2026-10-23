@@ -287,7 +287,10 @@ def build_market_state(
             .any(axis=1)
             | volume.fillna(0.0).le(0.0).to_numpy()
         )
-        previous_close = result["raw_close"].ffill().shift(1)
+        # 当日因子变化先映射到除权参考价，避免送转/分红日沿用未除权前收。
+        factor_on_calendar = pd.Series(factor.to_numpy(), index=active_dates).ffill()
+        previous_close = (result["raw_close"].ffill().shift(1)
+                          * factor_on_calendar.shift(1) / factor_on_calendar)
         result["previous_raw_close"] = previous_close
         rate = np.array(
             [price_limit_rate(str(security["board"]), date) for date in active_dates]

@@ -1,0 +1,52 @@
+{
+  "evidence_kind": "external_reference_recalculation_not_own_backtest",
+  "metrics": {
+    "s5": {
+      "start": "2021-01-04",
+      "end": "2026-09-30",
+      "observations": 1393,
+      "cumulative_return": 2.3355,
+      "calendar_cagr": 0.2332070142833731,
+      "maximum_drawdown": 0.32776993195532156,
+      "drawdown_peak": "2023-05-18",
+      "drawdown_trough": "2024-02-05",
+      "first_recovery": "2024-11-06",
+      "peak_to_recovery_calendar_days": 538,
+      "worst_month": "2024-01-31",
+      "worst_month_return": -0.1397494148423516,
+      "yearly": {
+        "2021": 0.1519999999999999,
+        "2022": 0.12855902777777795,
+        "2023": 0.11729866933312816,
+        "2024": 0.15276056725870868,
+        "2025": 0.575694237085697,
+        "2026": 0.2641652454045862
+      }
+    },
+    "v3": {
+      "start": "2021-01-04",
+      "end": "2026-09-30",
+      "observations": 1393,
+      "cumulative_return": 1.1707,
+      "calendar_cagr": 0.1443851536488583,
+      "maximum_drawdown": 0.30598112513788456,
+      "drawdown_peak": "2023-11-23",
+      "drawdown_trough": "2024-02-05",
+      "first_recovery": "2024-09-30",
+      "peak_to_recovery_calendar_days": 312,
+      "worst_month": "2022-04-30",
+      "worst_month_return": -0.14810789447683037,
+      "yearly": {
+        "2021": 0.07869999999999999,
+        "2022": 0.1457309724668583,
+        "2023": 0.23367586374302118,
+        "2024": 0.1515708008132748,
+        "2025": 0.3530584349014694,
+        "2026": -0.08629035652649752
+      }
+    }
+  },
+  "daily_return_correlation": 0.8267116987507602,
+  "daily_excess_correlation": 0.7481650393577146,
+  "precision_note": "源CSV累计收益舍入至0.01%；未据此声称还原平台未舍入Sharpe或费用"
+}

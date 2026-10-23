@@ -1,0 +1,145 @@
+{
+  "evidence_kind": "synthetic_constraint_experiment_not_market_performance",
+  "cases": [
+    {
+      "variant": "baseline",
+      "capital_rmb": 200000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "baseline",
+      "capital_rmb": 1000000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "baseline",
+      "capital_rmb": 2000000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "baseline",
+      "capital_rmb": 10000000,
+      "sparse_target_exposure": 0.07999999999999999,
+      "maximum_sector_target_exposure": 0.039999999999999994,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "low_touch",
+      "capital_rmb": 200000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "low_touch",
+      "capital_rmb": 1000000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "low_touch",
+      "capital_rmb": 2000000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "low_touch",
+      "capital_rmb": 10000000,
+      "sparse_target_exposure": 0.07999999999999999,
+      "maximum_sector_target_exposure": 0.039999999999999994,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "momentum_filter",
+      "capital_rmb": 200000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "momentum_filter",
+      "capital_rmb": 1000000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "momentum_filter",
+      "capital_rmb": 2000000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "momentum_filter",
+      "capital_rmb": 10000000,
+      "sparse_target_exposure": 0.07999999999999999,
+      "maximum_sector_target_exposure": 0.039999999999999994,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "industry_cap",
+      "capital_rmb": 200000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "industry_cap",
+      "capital_rmb": 1000000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "industry_cap",
+      "capital_rmb": 2000000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "industry_cap",
+      "capital_rmb": 10000000,
+      "sparse_target_exposure": 0.07999999999999999,
+      "maximum_sector_target_exposure": 0.039999999999999994,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "liquidity_tilt",
+      "capital_rmb": 200000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "liquidity_tilt",
+      "capital_rmb": 1000000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "liquidity_tilt",
+      "capital_rmb": 2000000,
+      "sparse_target_exposure": 0.392,
+      "maximum_sector_target_exposure": 0.196,
+      "selected_in_synthetic_full_cross_section": 10
+    },
+    {
+      "variant": "liquidity_tilt",
+      "capital_rmb": 10000000,
+      "sparse_target_exposure": 0.07999999999999999,
+      "maximum_sector_target_exposure": 0.039999999999999994,
+      "selected_in_synthetic_full_cross_section": 10
+    }
+  ]
+}

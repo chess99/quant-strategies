@@ -160,8 +160,8 @@ class QlibDailyBarSource:
             for field in price_fields:
                 frame[field] = pd.to_numeric(frame[field], errors="coerce") / last_factor
         if "volume" in fields:
-            # Qlib 社区中国包以手记录成交量；本地统一成股。
-            frame["volume"] = pd.to_numeric(frame["volume"], errors="coerce") * 100.0
+            # 社区包成交量经过价格因子逆向归一化；先乘回因子，再由手换算成股。
+            frame["volume"] = pd.to_numeric(frame["volume"], errors="coerce") * factor * 100.0
         if "money" in fields:
             frame.rename(columns={"amount": "money"}, inplace=True)
             frame["money"] = qlib_money_to_rmb(frame["money"])

@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "name": "liquidity_tilt__matched-window-70000",
+    "variant": "liquidity_tilt",
+    "capital": 70000,
+    "slippage_bps": 15,
+    "phase": 0,
+    "holding_days": 30,
+    "holdings": 10,
+    "dividend_tax": 0.0,
+    "terminal": "zero",
+    "control_seed": null
+  },
+  "metrics": {
+    "total_return": 2.7001387095174554,
+    "annualized_return": 0.2670484061933813,
+    "maximum_drawdown": 0.3253970333381604,
+    "sharpe": 1.1135833819808458,
+    "annualized_volatility": 0.23827474255588044,
+    "turnover": 149.81863864008633,
+    "average_cash_ratio": 0.07755017472477986,
+    "maximum_cash_ratio": 0.912724623406636,
+    "longest_underwater_trading_days": 298,
+    "yearly_returns": {
+      "2021": 0.1884729894047128,
+      "2022": 0.2720423049928249,
+      "2023": 0.2126825908502663,
+      "2024": 0.1782051250938752,
+      "2025": 0.3992428923329687,
+      "2026": 0.2242383334426381
+    },
+    "calendar_cagr": 0.2556726354654675,
+    "benchmark_calendar_cagr": 0.04452917709355986,
+    "calendar_excess_pp": 0.21114345837190762,
+    "annualized_one_sided_turnover": 13.035078076058012,
+    "fees_total": 21934.633093778,
+    "trade_count": 2915,
+    "rejected_order_count": 0,
+    "data_error_days": 0,
+    "blocked_sell_wait_days": 18,
+    "cash_over_80pct_days": 3,
+    "terminal_events_with_position": 0,
+    "dividend_net_cash": 9525.258460000001,
+    "positive_years": 6
+  }
+}

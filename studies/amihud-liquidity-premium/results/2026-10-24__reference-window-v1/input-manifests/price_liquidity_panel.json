@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "dataset": "price_liquidity_panel",
+  "provider": "local-public-source-assembly",
+  "quality_grade": "C",
+  "row_count": 8838604,
+  "columns": [
+    "trade_date",
+    "symbol",
+    "code",
+    "adj_open",
+    "adj_close",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "money",
+    "cap_source",
+    "cap_lag",
+    "turn_source",
+    "turn_cv",
+    "amihud",
+    "amount_med20",
+    "ovm",
+    "mom21",
+    "paused",
+    "is_st",
+    "high_limit",
+    "low_limit",
+    "buy_blocked",
+    "sell_blocked",
+    "state_known",
+    "limit_freq",
+    "eligible",
+    "tradable",
+    "industry",
+    "previous_reference_close",
+    "irm",
+    "observation_date",
+    "feature_available_on",
+    "cap_observation_date"
+  ],
+  "data_files": [
+    {
+      "path": "normalized/price_liquidity_panel/year=2014/data.parquet",
+      "bytes": 47205884,
+      "sha256": "fc3c01fc0006ce047de6f16edcb9e382ecf282fd1788b57d84256983506be530",
+      "partition_values": {
+        "year": 2014
+      }
+    },
+    {
+      "path": "normalized/price_liquidity_panel/year=2015/data.parquet",
+      "bytes": 46985887,
+      "sha256": "4ee19ced84cead23b3d12d5b8f6e5784111ff25727c6adeb3d9181bd85974037",
+      "partition_values": {
+        "year": 2015
+      }
+    },
+    {
+      "path": "normalized/price_liquidity_panel/year=2016/data.parquet",
+      "bytes": 52090274,
+      "sha256": "34d7b5a71813e4810bbab9be292a3d10aab97ab871fda611f57a610a20cca214",
+      "partition_values": {
+        "year": 2016
+      }
+    },
+    {
+      "path": "normalized/price_liquidity_panel/year=2017/data.parquet",
+      "bytes": 58147515,
+      "sha256": "72f3c06c6ae8713dfb8e8f58b3ec6292319216fb2ab6ebb9349167f595d4c5ad",
+      "partition_values": {
+        "year": 2017
+      }
+    },
+    {
+      "path": "normalized/price_liquidity_panel/year=2018/data.parquet",
+      "bytes": 62917747,
+      "sha256": "db85a63673984d9e80cf722cb2989eb1eeec7d9a92a9b116eee88a9cba621073",
+      "partition_values": {
+        "year": 2018
+      }
+    },
+    {
+      "path": "normalized/price_liquidity_panel/year=2019/data.parquet",
+      "bytes": 67658437,
+      "sha256": "f62a9ee12b1a41e0d93750479573f5b5ccdbba499783c2dc8d9f8d61d704b815",
+      "partition_values": {
+        "year": 2019
+      }
+    },
+    {
+      "path": "normalized/price_liquidity_panel/year=2020/data.parquet",
+      "bytes": 69226032,
+      "sha256": "50a2eaedbbbd9756421165f253abffebb90b1c7507deb8de13404b88aac9f12d",
+      "partition_values": {
+        "year": 2020
+      }
+    },
+    {
+      "path": "normalized/price_liquidity_panel/year=2021/data.parquet",
+      "bytes": 73295052,
+      "sha256": "9548a3431e9d21d81f253a4dbb530f5ed1ac624344755e6380c1decccd588ec4",
+      "partition_values": {
+        "year": 2021
+      }
+    },
+    {
+      "path": "normalized/price_liquidity_panel/year=2022/data.parquet",
+      "bytes": 74249411,
+      "sha256": "7b5cafcf6dd3454024c8bf6e3115ea1b52adfa60f35ed02a6bef92748c18d6dc",
+      "partition_values": {
+        "year": 2022
+      }
+    },
+    {
+      "path": "normalized/price_liquidity_panel/year=2023/data.parquet",
+      "bytes": 76479898,
+      "sha256": "73fa9399c4130e3021882b2c60169caa012070c7b07c11b858d720cdd83e8ee2",
+      "partition_values": {
+        "year": 2023
+      }
+    },
+    {
+      "path": "normalized/price_liquidity_panel/year=2024/data.parquet",
+      "bytes": 78427313,
+      "sha256": "74c4a8d2cbb497be51f95feb6ce85a0088f7412fdb42275197463fbac4d2eedc",
+      "partition_values": {
+        "year": 2024
+      }
+    },
+    {
+      "path": "normalized/price_liquidity_panel/year=2025/data.parquet",
+      "bytes": 78176180,
+      "sha256": "70a47eda0af4484671c801af57947a1d4696083421da2aca1e153c714b1be161",
+      "partition_values": {
+        "year": 2025
+      }
+    },
+    {
+      "path": "normalized/price_liquidity_panel/year=2026/data.parquet",
+      "bytes": 63710516,
+      "sha256": "3aef27cd1cadf23ee7074853a6d723154d57270db5315e8ff03e73d9ac26dd16",
+      "partition_values": {
+        "year": 2026
+      }
+    }
+  ],
+  "created_at": "2026-10-23T18:02:25.609638+00:00",
+  "date_range": {
+    "start": "2014-01-02",
+    "end": "2026-10-23"
+  },
+  "source_files": [
+    {
+      "path": "${RESEARCH_DATA}/snapshots/2026-10-24__local-market-v1-input-manifests/security_master.json",
+      "bytes": 3773,
+      "sha256": "474dd967978a0eca4e9f600560930ecd6b97e71317073539dccb39d91fc95b61"
+    },
+    {
+      "path": "${RESEARCH_DATA}/manifests/daily_valuation.json",
+      "bytes": 2629113,
+      "sha256": "b79f22f1f91033ca8e77270ca0ca0e3cbe6ac6972bd98b1204e50fcc2c659981"
+    },
+    {
+      "path": "${RESEARCH_DATA}/manifests/daily_turnover.json",
+      "bytes": 1330530,
+      "sha256": "343414f7246770a0d72763fe6f38afc8f78391f051acf6e55d657356aee24d4b"
+    },
+    {
+      "path": "${RESEARCH_DATA}/manifests/daily_market_state.json",
+      "bytes": 1609497,
+      "sha256": "de277f3ca2b4386e4bdf59436040357adfce82b8486d66c210de1e92c1a9750a"
+    },
+    {
+      "path": "${RESEARCH_DATA}/manifests/industry_membership.json",
+      "bytes": 1565285,
+      "sha256": "6d8fb0149b7cf8e048459596d8eb92b5561d590e5917ccbd994a0c385d088bb4"
+    },
+    {
+      "path": "${RESEARCH_DATA}/manifests/corporate_actions.json",
+      "bytes": 20587,
+      "sha256": "d3c890119896c6b9679e216e6b96eee9689999b159f3bc27f1f475a5b0f85c27"
+    }
+  ],
+  "notes": [],
+  "primary_key": [
+    "symbol",
+    "trade_date"
+  ],
+  "date_fields": {},
+  "partitioning": {
+    "style": "hive",
+    "columns": [
+      "year"
+    ]
+  },
+  "coverage": {
+    "symbols": 3409,
+    "by_year": [
+      {
+        "trade_date": 2014,
+        "rows": 526411,
+        "eligible": 367029,
+        "known_state": 526337
+      },
+      {
+        "trade_date": 2015,
+        "rows": 553468,
+        "eligible": 398660,
+        "known_state": 553184
+      },
+      {
+        "trade_date": 2016,
+        "rows": 577930,
+        "eligible": 477642,
+        "known_state": 577539
+      },
+      {
+        "trade_date": 2017,
+        "rows": 640855,
+        "eligible": 491250,
+        "known_state": 640540
+      },
+      {
+        "trade_date": 2018,
+        "rows": 680508,
+        "eligible": 435902,
+        "known_state": 680432
+      },
+      {
+        "trade_date": 2019,
+        "rows": 699680,
+        "eligible": 513272,
+        "known_state": 699601
+      },
+      {
+        "trade_date": 2020,
+        "rows": 716749,
+        "eligible": 570883,
+        "known_state": 716605
+      },
+      {
+        "trade_date": 2021,
+        "rows": 750681,
+        "eligible": 558469,
+        "known_state": 750561
+      },
+      {
+        "trade_date": 2022,
+        "rows": 762366,
+        "eligible": 655089,
+        "known_state": 762296
+      },
+      {
+        "trade_date": 2023,
+        "rows": 770776,
+        "eligible": 666554,
+        "known_state": 770754
+      },
+      {
+        "trade_date": 2024,
+        "rows": 770389,
+        "eligible": 683700,
+        "known_state": 770389
+      },
+      {
+        "trade_date": 2025,
+        "rows": 772480,
+        "eligible": 731777,
+        "known_state": 772480
+      },
+      {
+        "trade_date": 2026,
+        "rows": 616311,
+        "eligible": 578324,
+        "known_state": 616311
+      }
+    ]
+  },
+  "failures": [],
+  "limitations": [
+    "流通市值和换手优先使用同日公开历史记录，缺失值不以后来的股本回填。",
+    "历史行业采用申万一级有效区间，属于本地研究数据版本；不宣称与平台证监会行业分组完全相同。",
+    "供应商历史数据可能修订，非严格vintage数据。",
+    "面板保留未知状态行便于审计；eligible/tradable只允许A/B级已知状态。"
+  ],
+  "checks": {
+    "duplicate_primary_keys": 0,
+    "eligibility_requires_state_quality": "A_or_B"
+  }
+}

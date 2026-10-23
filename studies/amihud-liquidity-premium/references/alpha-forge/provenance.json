@@ -1,0 +1,40 @@
+{
+  "source_repository": "https://github.com/noel-blazblue/alpha-forge",
+  "source_commit": "f0bd66ca419b75c2a7aa9bce8a561c7d36de6ef7",
+  "captured_on": "2026-10-23",
+  "assets": [
+    {
+      "upstream_path": "joinquant/amihud_v21.py",
+      "local_file": "amihud_v21.py.txt",
+      "kind": "code_reference",
+      "sha256": "dda9cf6f371a4c39cfc83949490539a775db300b3a74f35f9f7faeddfe2bb14e"
+    },
+    {
+      "upstream_path": "artifacts/joinquant-performance/s5-summary-original.csv",
+      "local_file": "s5-summary-original.csv",
+      "kind": "external_platform_export",
+      "sha256": "7f72441c5a8b68d02b812437f433e7db543d7dd62fc6b6aa67b5231a2aa2c83b"
+    },
+    {
+      "upstream_path": "artifacts/joinquant-performance/v3-summary-original.csv",
+      "local_file": "v3-summary-original.csv",
+      "kind": "external_platform_export",
+      "sha256": "25c5032c8bd93d53d861c3bd61cad96800d9b772582dc5e76fcab73a184e65aa"
+    },
+    {
+      "upstream_path": "LICENSE",
+      "local_file": "LICENSE.alpha-forge",
+      "kind": "upstream_notice",
+      "sha256": "0ab2f6f10bd89a9cada74ae1457ea264d398b0c26fe46fb2f65d1a99ec01df80"
+    }
+  ],
+  "evidence_scope": "外部实现与平台摘要，只作研究来源；不属于本策略族的回测或独立样本外",
+  "material_changes": [
+    "当期净值预算",
+    "单票目标市值流动性额度",
+    "行业资金上限与补位一致性",
+    "缺失触板历史拒绝",
+    "排序消除量纲阈值与输入顺序依赖",
+    "独立五版本消融与匹配对照"
+  ]
+}

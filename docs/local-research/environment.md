@@ -65,7 +65,7 @@ quant-strategies/
     oneil/                 # 财务缓存、行业与元数据
     oneil-all-a/            # 全 A 股财务缓存（相关研究需要时）
     oneil-rebuild/          # 特定研究的派生数据
-    investment-data-dolt/  # 涨跌停与交易状态来源（相关任务需要时）
+    downloads/             # 公开源下载、校验回执和版本快照
   research.local.json      # 可选的本机路径配置
 ```
 
@@ -108,9 +108,10 @@ Dolt 默认从系统 `PATH` 查找，仅同步相关市场数据时需要安装�
 `qlib/cn_data` 复制到 `data/qlib/cn_data`，`quant-research` 复制到
 `data/quant-research`。保留 Windows 原文件即可继续在两端研究。
 
-先运行 `python tools/check_research_data.py` 检查路径和主要文件，再针对具体研究
-执行原有数据质量验收。该命令显示存在性，不代表覆盖区间、来源质量或文件哈希已通过
-验收。环境安装会检查软件依赖；全量行情下载和历史财务重建按研究需求执行。
+运行 `python tools/check_research_data.py --verify-hashes` 检查文件、大小、SHA-256、
+行数、关键日期和覆盖率门槛。首次下载、更新、断网研究及已预载数据范围见
+[本机研究数据](local-data.md)。软件环境与数据分别验收；具体研究还需遵守字段时间契约
+和成交模型边界。
 
 ## 环境验收与依赖更新
 

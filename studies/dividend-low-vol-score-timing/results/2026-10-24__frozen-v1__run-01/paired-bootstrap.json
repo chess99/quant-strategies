@@ -1,0 +1,114 @@
+{
+  "primary_hysteresis__vs__buy_hold": {
+    "n": 1529,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.011005391052740381,
+    "active_mean_annual_ci": [
+      -0.02553333353950802,
+      0.050731191458498
+    ],
+    "sharpe_difference_ci": [
+      0.025337222209883648,
+      0.5484580322610217
+    ]
+  },
+  "primary_hysteresis__vs__static_50": {
+    "n": 1529,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.056725061582456146,
+    "active_mean_annual_ci": [
+      0.017296899079025135,
+      0.10197252596022151
+    ],
+    "sharpe_difference_ci": [
+      0.028406082956711418,
+      0.535548610269601
+    ]
+  },
+  "primary_hysteresis__vs__static_75": {
+    "n": 1529,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.03327831165390182,
+    "active_mean_annual_ci": [
+      0.001766146187680972,
+      0.07213306305646498
+    ],
+    "sharpe_difference_ci": [
+      0.01888753894742349,
+      0.5423657743812218
+    ]
+  },
+  "primary_hysteresis__vs__expost_exposure_matched": {
+    "n": 1529,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.036782666349878576,
+    "active_mean_annual_ci": [
+      0.004499926586693852,
+      0.07605382935510742
+    ],
+    "sharpe_difference_ci": [
+      0.01899521305478809,
+      0.541101748247681
+    ]
+  },
+  "secondary_weekly_linear__vs__buy_hold": {
+    "n": 1529,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": -0.002375936792629616,
+    "active_mean_annual_ci": [
+      -0.026181492610636455,
+      0.021665138854228248
+    ],
+    "sharpe_difference_ci": [
+      0.0912851999555822,
+      0.29120247762527723
+    ]
+  },
+  "secondary_weekly_linear__vs__static_50": {
+    "n": 1529,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.043343733737086144,
+    "active_mean_annual_ci": [
+      0.018393161060996595,
+      0.07033312072581124
+    ],
+    "sharpe_difference_ci": [
+      0.09239872604168405,
+      0.27596646714242645
+    ]
+  },
+  "secondary_weekly_linear__vs__static_75": {
+    "n": 1529,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.01989698380853182,
+    "active_mean_annual_ci": [
+      0.007639070469921323,
+      0.035052686567531834
+    ],
+    "sharpe_difference_ci": [
+      0.0908361132675928,
+      0.2810460473127388
+    ]
+  },
+  "secondary_weekly_linear__vs__expost_exposure_matched": {
+    "n": 1529,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.023401338504508575,
+    "active_mean_annual_ci": [
+      0.010411748898929901,
+      0.03976678783102664
+    ],
+    "sharpe_difference_ci": [
+      0.090227263650977,
+      0.27826377844539396
+    ]
+  }
+}

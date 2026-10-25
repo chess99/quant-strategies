@@ -1,0 +1,173 @@
+{
+  "official_index_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+  "primary_etf_provider": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+  "corporate_actions": "https://fundf10.eastmoney.com/fhsp_512890.html 与 fhsp_563020.html；拆分另经新浪hfq.js与原始报价交叉核实",
+  "normalized_collection_manifest": {
+    "created_utc": "2026-10-23T20:23:23.866312+00:00",
+    "calendar_sha256": "245bb32a907fe942c1a4c3671e35c0c5f7ecbb73b5aae90bbbc4ff7e7e83ae46",
+    "sources": [
+      {
+        "file": "official-csindex-H30269-20140101-20261023.json",
+        "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+        "params": {
+          "indexCode": "H30269",
+          "startDate": "20140101",
+          "endDate": "20261023"
+        },
+        "sha256": "65d3d204866cb3f01897e9363e55dafb5376ac46bf0aecfd16bed127e1366854"
+      },
+      {
+        "file": "official-csindex-H20269-20140101-20261023.json",
+        "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+        "params": {
+          "indexCode": "H20269",
+          "startDate": "20140101",
+          "endDate": "20261023"
+        },
+        "sha256": "16c9412be1620ecc4b16c1798cd9e4185a7461e46f9f974364b62090372942fb"
+      },
+      {
+        "file": "tencent-sh512890-2018-raw.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh512890,day,2018-01-01,2020-12-31,640,"
+        },
+        "sha256": "c8f53d90878c733303f554575ca188940e526ebe9b8d12f4ec6171e87d46d4f7"
+      },
+      {
+        "file": "tencent-sh512890-2021-raw.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh512890,day,2021-01-01,2022-12-31,640,"
+        },
+        "sha256": "6a1421867b074ddb560ba2e2bec7b7137217b9ff74439cf6d93bc5029edf73b1"
+      },
+      {
+        "file": "tencent-sh512890-2023-raw.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh512890,day,2023-01-01,2024-12-31,640,"
+        },
+        "sha256": "120cb06235e0e1b6813a314232c4b8c209d1fa0405f4c573656558441df2ce91"
+      },
+      {
+        "file": "tencent-sh512890-2025-raw.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh512890,day,2025-01-01,2026-10-23,640,"
+        },
+        "sha256": "87eb736d72ebb6de45045ecca7e8d7ddac04471aac5d20d87da69d09f174f63c"
+      },
+      {
+        "file": "tencent-sh512890-2018-qfq.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh512890,day,2018-01-01,2020-12-31,640,qfq"
+        },
+        "sha256": "68bc3ee72b3585202108c528e5bddaba2fc44f99ca8704d1b5b41a47ce0bd506"
+      },
+      {
+        "file": "tencent-sh512890-2021-qfq.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh512890,day,2021-01-01,2022-12-31,640,qfq"
+        },
+        "sha256": "feee840f32d1c23a9a6d46187a57913a216ee5458ecabea8a6effc0e976314e4"
+      },
+      {
+        "file": "tencent-sh512890-2023-qfq.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh512890,day,2023-01-01,2024-12-31,640,qfq"
+        },
+        "sha256": "524814f2bea8c691fc7e81f0f9c96ef0bcc9f3944b857c8894adb9e1d5162b8b"
+      },
+      {
+        "file": "tencent-sh512890-2025-qfq.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh512890,day,2025-01-01,2026-10-23,640,qfq"
+        },
+        "sha256": "ca9b99037c22960dd71cb0401aebca18693ebc447f2425aa6680134f77bda88e"
+      },
+      {
+        "file": "sh512890-fhsp.html",
+        "url": "https://fundf10.eastmoney.com/fhsp_512890.html",
+        "params": null,
+        "sha256": "31f48f9460fd4d1b4f2925b372067d4415bcc979c3d56671a1717637518913f1"
+      },
+      {
+        "file": "tencent-sh563020-2018-raw.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh563020,day,2018-01-01,2020-12-31,640,"
+        },
+        "sha256": "bc762ffd979ad6b111bee2dd671d517c3a54d9ce2e8ed2b8fe6a67ece4236ad2"
+      },
+      {
+        "file": "tencent-sh563020-2021-raw.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh563020,day,2021-01-01,2022-12-31,640,"
+        },
+        "sha256": "bc762ffd979ad6b111bee2dd671d517c3a54d9ce2e8ed2b8fe6a67ece4236ad2"
+      },
+      {
+        "file": "tencent-sh563020-2023-raw.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh563020,day,2023-01-01,2024-12-31,640,"
+        },
+        "sha256": "4b810dbc1a55db9339d1e3b891af7d7f5bc627ee20fa00aad9dbdd7eb6e87c10"
+      },
+      {
+        "file": "tencent-sh563020-2025-raw.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh563020,day,2025-01-01,2026-10-23,640,"
+        },
+        "sha256": "a1c40f6c63800fc9a4b84eea17420e4b41f6a7d84f6bb6ae85968874b7fd270b"
+      },
+      {
+        "file": "tencent-sh563020-2018-qfq.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh563020,day,2018-01-01,2020-12-31,640,qfq"
+        },
+        "sha256": "bc762ffd979ad6b111bee2dd671d517c3a54d9ce2e8ed2b8fe6a67ece4236ad2"
+      },
+      {
+        "file": "tencent-sh563020-2021-qfq.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh563020,day,2021-01-01,2022-12-31,640,qfq"
+        },
+        "sha256": "bc762ffd979ad6b111bee2dd671d517c3a54d9ce2e8ed2b8fe6a67ece4236ad2"
+      },
+      {
+        "file": "tencent-sh563020-2023-qfq.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh563020,day,2023-01-01,2024-12-31,640,qfq"
+        },
+        "sha256": "7f4f26a538bdef15215f8b10e2088d33c10a0247c7d0ee729d4e73a94a124442"
+      },
+      {
+        "file": "tencent-sh563020-2025-qfq.json",
+        "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        "params": {
+          "param": "sh563020,day,2025-01-01,2026-10-23,640,qfq"
+        },
+        "sha256": "91617764feb318d8898430d5f3959c6bcf23e4c8a1f19346be812da7c30c9d51"
+      },
+      {
+        "file": "sh563020-fhsp.html",
+        "url": "https://fundf10.eastmoney.com/fhsp_563020.html",
+        "params": null,
+        "sha256": "b1c5f4922e3b623b924c5653aee3292781b25b4556237cc66885efdbe63033dd"
+      }
+    ],
+    "units": "指数amount为官方亿元；交易ETF volume已从手转为股；信号仅用指数close。"
+  },
+  "protocol_sha256": "e8e4f0654afb6ab142aa4b3234db21abb60f2ed5ff61ec57c7039f8f3c9c518a"
+}

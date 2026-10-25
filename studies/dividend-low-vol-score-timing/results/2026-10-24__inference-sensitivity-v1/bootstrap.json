@@ -1,0 +1,170 @@
+{
+  "etf_vs_buy_hold_block21": {
+    "n": 1860,
+    "reps": 2000,
+    "block": 21,
+    "active_mean_annual": 0.011119237568479335,
+    "active_mean_annual_ci": [
+      -0.029619010788721548,
+      0.0530496042444017
+    ],
+    "sharpe_difference_ci": [
+      0.03476640205868249,
+      0.5236110604918803
+    ]
+  },
+  "etf_vs_buy_hold_block63": {
+    "n": 1860,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.011119237568479335,
+    "active_mean_annual_ci": [
+      -0.022523553580249833,
+      0.04545175623905112
+    ],
+    "sharpe_difference_ci": [
+      0.07071120070868786,
+      0.4924506093964985
+    ]
+  },
+  "etf_vs_buy_hold_block126": {
+    "n": 1860,
+    "reps": 2000,
+    "block": 126,
+    "active_mean_annual": 0.011119237568479335,
+    "active_mean_annual_ci": [
+      -0.02197555941141839,
+      0.04510815217285878
+    ],
+    "sharpe_difference_ci": [
+      0.07720526394559452,
+      0.4990925983181529
+    ]
+  },
+  "etf_vs_static_75_block21": {
+    "n": 1860,
+    "reps": 2000,
+    "block": 21,
+    "active_mean_annual": 0.03581247961580407,
+    "active_mean_annual_ci": [
+      0.003830302654073145,
+      0.07005512102822825
+    ],
+    "sharpe_difference_ci": [
+      0.03256372988036864,
+      0.5133850409404704
+    ]
+  },
+  "etf_vs_static_75_block63": {
+    "n": 1860,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.03581247961580407,
+    "active_mean_annual_ci": [
+      0.008572471358898865,
+      0.06638244307306909
+    ],
+    "sharpe_difference_ci": [
+      0.07166509616730718,
+      0.4894748288449277
+    ]
+  },
+  "etf_vs_static_75_block126": {
+    "n": 1860,
+    "reps": 2000,
+    "block": 126,
+    "active_mean_annual": 0.03581247961580407,
+    "active_mean_annual_ci": [
+      0.007780983076898126,
+      0.06687395921708568
+    ],
+    "sharpe_difference_ci": [
+      0.07532392450691443,
+      0.4936833523135063
+    ]
+  },
+  "index_close_proxy_vs_buy_hold_block21": {
+    "n": 2993,
+    "reps": 2000,
+    "block": 21,
+    "active_mean_annual": -0.014897631029938413,
+    "active_mean_annual_ci": [
+      -0.05517299282689768,
+      0.024597232725256553
+    ],
+    "sharpe_difference_ci": [
+      -0.11075401740810097,
+      0.2581352178354521
+    ]
+  },
+  "index_close_proxy_vs_buy_hold_block63": {
+    "n": 2993,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": -0.014897631029938413,
+    "active_mean_annual_ci": [
+      -0.055545136691570976,
+      0.02379400604674149
+    ],
+    "sharpe_difference_ci": [
+      -0.08990979930199035,
+      0.25287383388696877
+    ]
+  },
+  "index_close_proxy_vs_buy_hold_block126": {
+    "n": 2993,
+    "reps": 2000,
+    "block": 126,
+    "active_mean_annual": -0.014897631029938413,
+    "active_mean_annual_ci": [
+      -0.06409453424891451,
+      0.027250825199500166
+    ],
+    "sharpe_difference_ci": [
+      -0.09767544095011102,
+      0.2939696090091735
+    ]
+  },
+  "index_close_proxy_vs_static_75_block21": {
+    "n": 2993,
+    "reps": 2000,
+    "block": 21,
+    "active_mean_annual": 0.015076141337996268,
+    "active_mean_annual_ci": [
+      -0.012022511958582633,
+      0.0413548048954338
+    ],
+    "sharpe_difference_ci": [
+      -0.11346361459276025,
+      0.2559447279550386
+    ]
+  },
+  "index_close_proxy_vs_static_75_block63": {
+    "n": 2993,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.015076141337996268,
+    "active_mean_annual_ci": [
+      -0.010158594059925308,
+      0.04137944490316074
+    ],
+    "sharpe_difference_ci": [
+      -0.09446851072444619,
+      0.25432402364112316
+    ]
+  },
+  "index_close_proxy_vs_static_75_block126": {
+    "n": 2993,
+    "reps": 2000,
+    "block": 126,
+    "active_mean_annual": 0.015076141337996268,
+    "active_mean_annual_ci": [
+      -0.012912694885119596,
+      0.04388397192830298
+    ],
+    "sharpe_difference_ci": [
+      -0.09968572147899533,
+      0.29262690411211684
+    ]
+  }
+}

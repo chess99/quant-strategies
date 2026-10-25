@@ -1,0 +1,142 @@
+{
+  "primary_hysteresis__vs__buy_hold": {
+    "n": 1860,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.011119237568479256,
+    "active_mean_annual_ci": [
+      -0.022523553580249597,
+      0.04545175623905103
+    ],
+    "sharpe_difference_ci": [
+      0.07071120070867926,
+      0.49245060939649277
+    ]
+  },
+  "primary_hysteresis__vs__static_50": {
+    "n": 1860,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.06088974296900928,
+    "active_mean_annual_ci": [
+      0.024913440136644097,
+      0.10178079015079987
+    ],
+    "sharpe_difference_ci": [
+      0.0671686861487967,
+      0.4790434152240151
+    ]
+  },
+  "primary_hysteresis__vs__static_75": {
+    "n": 1860,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.03581247961580388,
+    "active_mean_annual_ci": [
+      0.008572471358898937,
+      0.06638244307306881
+    ],
+    "sharpe_difference_ci": [
+      0.07166509616730873,
+      0.4894748288449251
+    ]
+  },
+  "primary_hysteresis__vs__expost_exposure_matched": {
+    "n": 1860,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.038028886597448325,
+    "active_mean_annual_ci": [
+      0.010677740632973984,
+      0.06916328431504627
+    ],
+    "sharpe_difference_ci": [
+      0.07196451490056796,
+      0.48826896317731244
+    ]
+  },
+  "secondary_weekly_linear__vs__buy_hold": {
+    "n": 1860,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": -0.003307530234716575,
+    "active_mean_annual_ci": [
+      -0.030780525441904814,
+      0.020716041120900117
+    ],
+    "sharpe_difference_ci": [
+      0.1036052633845877,
+      0.28249500596912985
+    ]
+  },
+  "secondary_weekly_linear__vs__static_50": {
+    "n": 1860,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.04646297516581345,
+    "active_mean_annual_ci": [
+      0.023123429733839025,
+      0.07310591720602189
+    ],
+    "sharpe_difference_ci": [
+      0.09585034200086319,
+      0.2688432556784737
+    ]
+  },
+  "secondary_weekly_linear__vs__static_75": {
+    "n": 1860,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.021385711812608052,
+    "active_mean_annual_ci": [
+      0.008716298162459174,
+      0.03487633781591493
+    ],
+    "sharpe_difference_ci": [
+      0.10167894096361058,
+      0.2744453962976767
+    ]
+  },
+  "secondary_weekly_linear__vs__expost_exposure_matched": {
+    "n": 1860,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.023602118794252492,
+    "active_mean_annual_ci": [
+      0.010986006813111312,
+      0.03737851551181941
+    ],
+    "sharpe_difference_ci": [
+      0.1012705353750304,
+      0.2741707803664452
+    ]
+  },
+  "index_close_proxy__vs__buy_hold": {
+    "n": 2993,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": -0.01489763102993841,
+    "active_mean_annual_ci": [
+      -0.05554513669157089,
+      0.023794006046741346
+    ],
+    "sharpe_difference_ci": [
+      -0.08990979930199472,
+      0.25287383388696455
+    ]
+  },
+  "index_close_proxy__vs__static_75": {
+    "n": 2993,
+    "reps": 2000,
+    "block": 63,
+    "active_mean_annual": 0.015076141337996214,
+    "active_mean_annual_ci": [
+      -0.010158594059925119,
+      0.04137944490316069
+    ],
+    "sharpe_difference_ci": [
+      -0.0944685107244456,
+      0.25432402364112233
+    ]
+  }
+}

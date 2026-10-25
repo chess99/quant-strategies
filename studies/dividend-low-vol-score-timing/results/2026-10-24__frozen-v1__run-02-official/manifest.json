@@ -1,0 +1,51 @@
+{
+  "study_id": "dividend-low-vol-score-timing",
+  "run_id": "2026-10-24__frozen-v1__run-02-official",
+  "created_utc": "2026-10-23T20:14:41.193851+00:00",
+  "protocol_sha256": "e8e4f0654afb6ab142aa4b3234db21abb60f2ed5ff61ec57c7039f8f3c9c518a",
+  "sources": {
+    "run_study.py": "db8bbd9de25935bcb75e7a2653f68056d21c03da84ad7a41ba5d62b6fb575995",
+    "research.py": "3ffeb409c1d357c205ec382b1888ecb6ea11964e097e95f2b5f1e44bbcd3c7bb",
+    "fetch_data.py": "0667f4da0c7a53ae909635ac9c060dd95f55a9822478aeeed7f4f20c54261a47"
+  },
+  "inputs": {
+    "sh563020-execution.csv": "0bdb25fd644c0e1a8577e5ce40265eea5460fbcc75ad536ba933c896fc6ed181",
+    "sh563020-actions.csv": "c142ad5d5760aeb37f8012457abf1e0c7345a9925bb0046857bf04f4963c9bf8",
+    "sh512890-execution.csv": "881124e545c0e7eed41904c857f11fa07aa980417cd27e554115437451a8122f",
+    "sh512890-qfq.csv": "45604d69d8278892fd4f1a32eb49f8721e4309d25ea4340b0e26d24f53f8bc12",
+    "index-total-return.csv": "cf27acfb1d771a0085e402ff2980fee40d39d03db6a9d9034a16d9c803e0b4b6",
+    "sh512890-actions.csv": "022bdee4c68754a0a39f3c0781dc43ec65ceba735b804159b5349474deb1b167",
+    "sh563020-qfq.csv": "77e4bdd5bfe46aaff014446798714385eae079cd87842bc00e27fec6c7bc9034",
+    "index.csv": "09f397b9a1890d3fd86dbe50bc198b4dffe0ea95d9311eebfaf42cc2476df50e"
+  },
+  "python": "3.12.9 (main, Mar 17 2025, 21:36:21) [Clang 20.1.0 ]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "trial_count": 33,
+  "result_selection": "所有预先定义试验均保存，没有挑最好结果",
+  "primary_result": {
+    "start": "2019-02-22",
+    "end": "2026-10-23",
+    "sessions": 1860,
+    "cumulative_return": 1.5197830449602971,
+    "cagr": 0.12812283309612527,
+    "max_drawdown": -0.14158798688538154,
+    "volatility": 0.12590987004586354,
+    "sharpe_excess_cash": 0.8944271424756032,
+    "turnover_annual_one_way": 1.3074618861365135,
+    "longest_underwater_sessions": 228,
+    "mean_equity_weight": 0.7277284309398379,
+    "fees": 4930.822721249999,
+    "slippage": 8028.146849999999,
+    "name": "primary_hysteresis",
+    "rule": "primary_hysteresis",
+    "asset": "sh512890",
+    "slippage_bps": 5,
+    "fill_delay": 1,
+    "cash_rate": 0.02,
+    "lookback": 120,
+    "low": 3,
+    "high": 7,
+    "trades": 286,
+    "blocked": 1
+  }
+}

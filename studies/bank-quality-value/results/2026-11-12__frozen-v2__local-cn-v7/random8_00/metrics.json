@@ -1,0 +1,49 @@
+{
+  "total_return": 0.30836330306807613,
+  "annualized_return": 0.030996430160516564,
+  "maximum_drawdown": 0.2780255467030869,
+  "sharpe": 0.26317040705183,
+  "annualized_volatility": 0.1864279263012281,
+  "turnover": 4.02091250430189,
+  "average_cash_ratio": 0.02807904890883922,
+  "maximum_cash_ratio": 1.0,
+  "longest_underwater_trading_days": 1613,
+  "yearly_returns": {
+    "2018": -0.1494550517150499,
+    "2019": 0.24084723917042883,
+    "2020": -0.027241642111674014,
+    "2021": -0.032050438265104564,
+    "2022": -0.05361763703867928,
+    "2023": -0.06271533527119788,
+    "2024": 0.3570116999602362,
+    "2025": 0.08976580530026235,
+    "2026": 0.003691277103873958
+  },
+  "annualized_two_sided_turnover": 0.45666613563316705,
+  "worst_3y_total_return": -0.19837015813353298,
+  "stages": {
+    "2018-2021": {
+      "total_return": -0.006258820908824236,
+      "annualized_return": -0.0015705394113117999,
+      "maximum_drawdown": 0.2780255467030869
+    },
+    "2022-2026": {
+      "total_return": 0.31660368977024533,
+      "annualized_return": 0.05898378857429165,
+      "maximum_drawdown": 0.19024624400541124
+    }
+  },
+  "scenario": {
+    "id": "random8_00",
+    "selection": "random",
+    "seed": 0
+  },
+  "gross_dividends": 367663.3150000001,
+  "dividend_tax_paid": 318.57428571428574,
+  "terminal_dividend_tax_liability": 260.1435,
+  "minimum_cash": 169.39351747593173,
+  "rejections": {
+    "below_lot": 105,
+    "up_limit": 3
+  }
+}

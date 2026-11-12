@@ -1,0 +1,1420 @@
+{
+  "quality_mode": "proxy_quality_plus_bank_metrics",
+  "bank_symbols_ever_in_history": [
+    "SH600000",
+    "SH600015",
+    "SH600016",
+    "SH600036",
+    "SH600908",
+    "SH600919",
+    "SH600926",
+    "SH600928",
+    "SH601009",
+    "SH601077",
+    "SH601128",
+    "SH601166",
+    "SH601169",
+    "SH601187",
+    "SH601229",
+    "SH601288",
+    "SH601328",
+    "SH601398",
+    "SH601528",
+    "SH601577",
+    "SH601658",
+    "SH601665",
+    "SH601818",
+    "SH601825",
+    "SH601838",
+    "SH601860",
+    "SH601916",
+    "SH601939",
+    "SH601963",
+    "SH601988",
+    "SH601997",
+    "SH601998",
+    "SH603323",
+    "SZ000001",
+    "SZ001227",
+    "SZ002142",
+    "SZ002807",
+    "SZ002839",
+    "SZ002936",
+    "SZ002948",
+    "SZ002958",
+    "SZ002966"
+  ],
+  "bank_count": 42,
+  "financial_rows": 2145,
+  "valuation_rows": 81477,
+  "financial_report_start": "1993-06-30",
+  "financial_notice_end": "2026-10-24",
+  "valuation_start": "2018-01-02",
+  "valuation_end": "2026-10-23",
+  "bank_total_equity_nonmissing": 0,
+  "missing_partitions": {
+    "fundamentals_pit": [],
+    "daily_valuation": []
+  },
+  "bank_specific_fields": {
+    "npl_ratio": true,
+    "provision_coverage": true,
+    "cet1_ratio": true,
+    "net_interest_margin": true
+  },
+  "limitations": [
+    "专用不良、拨备与资本指标来自可修订公开源，不能穿透或保证贷款真实回收。",
+    "银行通用资产负债表缓存为空，不能构建普通股权益桥或扣除永续债。",
+    "供应商可能修订历史值，公告日约束不等同于严格历史版本数据。",
+    "规范化公司行动按生效日记录，未保存全部银行实际付款日或权益登记日。",
+    "银行成员按历史申万一级480000有效区间确定，不使用当前42家固定股票池。"
+  ],
+  "stock_dividend_tax_events": [
+    {
+      "symbol": "SH601169",
+      "action_date": "2015-07-17",
+      "taxable_stock_dividend_per_old_share": 0.2
+    },
+    {
+      "symbol": "SH601169",
+      "action_date": "2016-07-11",
+      "taxable_stock_dividend_per_old_share": 0.2
+    },
+    {
+      "symbol": "SH601169",
+      "action_date": "2017-07-12",
+      "taxable_stock_dividend_per_old_share": 0.2
+    },
+    {
+      "symbol": "SH603323",
+      "action_date": "2019-06-12",
+      "taxable_stock_dividend_per_old_share": 0.1
+    },
+    {
+      "symbol": "SZ002807",
+      "action_date": "2019-04-17",
+      "taxable_stock_dividend_per_old_share": 0.2
+    },
+    {
+      "symbol": "SH601528",
+      "action_date": "2023-05-10",
+      "taxable_stock_dividend_per_old_share": 0.3
+    }
+  ],
+  "input_files": [
+    {
+      "path": "../downloads/corporate-actions/page-004.json",
+      "bytes": 485734,
+      "sha256": "acce9389fe25c306f30a00367fdd97a5117ac403a1f4528de3007d1201b119c4"
+    },
+    {
+      "path": "../downloads/corporate-actions/page-006.json",
+      "bytes": 489622,
+      "sha256": "8e75de2b74abf924e8dd5263ebbba59a19625505d55ff365666abd6c74e05273"
+    },
+    {
+      "path": "../downloads/corporate-actions/page-013.json",
+      "bytes": 487657,
+      "sha256": "ca5700423a0c7bc406d7b91d68b0f4528bbf1662c18f7d8d5a90078c4b55a490"
+    },
+    {
+      "path": "../downloads/corporate-actions/page-020.json",
+      "bytes": 487888,
+      "sha256": "7aa29a8c93d69298d329073ce180bb2f25ba86463e3082911ca8a6b46eee44a9"
+    },
+    {
+      "path": "../downloads/corporate-actions/page-022.json",
+      "bytes": 489292,
+      "sha256": "c7d786839b18fa9253b763e431bcff0775af51398c5fd846fa03c43aff4c0673"
+    },
+    {
+      "path": "../downloads/corporate-actions/page-051.json",
+      "bytes": 489859,
+      "sha256": "e69fe402b8bbcffe38a120ec1785791b68eeb70fd697c2736b7c9cf89baef744"
+    },
+    {
+      "path": "../downloads/corporate-actions/sorted-by-report-and-code/page-004.json",
+      "bytes": 485273,
+      "sha256": "8830c77b2e75a57a29fa0fd9c3c68201b26ee6b42308d8ffb9d2acc8fa3e0ae8"
+    },
+    {
+      "path": "../downloads/corporate-actions/sorted-by-report-and-code/page-008.json",
+      "bytes": 489429,
+      "sha256": "318402d4ff85d881a650925d4b5cb80b6832ddbb70cc333ef7db66d1a5f91143"
+    },
+    {
+      "path": "../downloads/corporate-actions/sorted-by-report-and-code/page-013.json",
+      "bytes": 489482,
+      "sha256": "93e22537f4e9f61dc89d179f5a3b68f098bdec2a700c8d910034b078f00f5aa5"
+    },
+    {
+      "path": "../downloads/corporate-actions/sorted-by-report-and-code/page-021.json",
+      "bytes": 490521,
+      "sha256": "1d4b4c02f6781aff37ae6e2bfbc1d5e0f591f8169f356b64c7091f493181e939"
+    },
+    {
+      "path": "../downloads/corporate-actions/sorted-by-report-and-code/page-024.json",
+      "bytes": 490170,
+      "sha256": "9e98f7693ba59662f3a2b889aed70fa7ef68d08fd9f09a8a70f8964100d4af7c"
+    },
+    {
+      "path": "../downloads/corporate-actions/sorted-by-report-and-code/page-050.json",
+      "bytes": 490112,
+      "sha256": "30d6506e7225135fe54898a0890f73d812d2ca70f13caf388aaa8de61e4940e8"
+    },
+    {
+      "path": "manifests/corporate_actions.json",
+      "bytes": 20587,
+      "sha256": "d3c890119896c6b9679e216e6b96eee9689999b159f3bc27f1f475a5b0f85c27"
+    },
+    {
+      "path": "manifests/daily_valuation.json",
+      "bytes": 2629113,
+      "sha256": "b79f22f1f91033ca8e77270ca0ca0e3cbe6ac6972bd98b1204e50fcc2c659981"
+    },
+    {
+      "path": "manifests/fundamentals_pit.json",
+      "bytes": 1601165,
+      "sha256": "a6b96eb2785a712d1c70d5f5de7c4ec1c6fed524c0d0b83be7120e4ca757d83d"
+    },
+    {
+      "path": "manifests/industry_membership.json",
+      "bytes": 1565285,
+      "sha256": "6d8fb0149b7cf8e048459596d8eb92b5561d590e5917ccbd994a0c385d088bb4"
+    },
+    {
+      "path": "normalized/corporate_actions/data.parquet",
+      "bytes": 225911,
+      "sha256": "72ad6a196426f3fa0ffe4d460e0094d9eb40d2c0d866add88f59f8d84cc91099"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH600000/data.parquet",
+      "bytes": 172202,
+      "sha256": "e69f65e4859b8a4d97ecd20b4f5a91baf497462d95101c3f968d9347e699261b"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH600015/data.parquet",
+      "bytes": 137542,
+      "sha256": "50d5950e47305f2eb85730f22ff0611609786e03d980f519c2ed5676ec92a095"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH600016/data.parquet",
+      "bytes": 120846,
+      "sha256": "f44f39abb927e96bc833f502b71beee9aa1e8e4786115cbb609e65c7dd4b1433"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH600036/data.parquet",
+      "bytes": 195976,
+      "sha256": "fde615feafa743923b6da2d9e62bdd755654b565094300664b14b62ef62c41b5"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH600908/data.parquet",
+      "bytes": 154662,
+      "sha256": "209e6449a5c5028457158419e27efbf9c427d2400810c3fbeab1118c191375fd"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH600919/data.parquet",
+      "bytes": 167428,
+      "sha256": "b279ea39cae1a05df08c8868ae90b0798b4940eca64ab1bdc2475d8e2adf1aaf"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH600926/data.parquet",
+      "bytes": 184772,
+      "sha256": "730b0a749968bc9d4c467a51e39ebc6c5d966cedfab660082bf5f9eef9045c2e"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH600928/data.parquet",
+      "bytes": 114852,
+      "sha256": "22443b9fef76868cfcc05234a9a4518e2729f102f20559113ed9dd6bccb00a7a"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601009/data.parquet",
+      "bytes": 173163,
+      "sha256": "116b2ff276f8672c20120bbff137a50191ab655bcf83bc7e636e297bfcec1fe0"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601077/data.parquet",
+      "bytes": 107124,
+      "sha256": "c00cb390fc927942dcec60ecb3d4d8635cb8f2c19d22d481c6af192a4b89efdd"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601128/data.parquet",
+      "bytes": 168423,
+      "sha256": "0936fc9c9c1770cfc8164a839cc86a22ba7a850f3a445c63c8889112a9b34d41"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601166/data.parquet",
+      "bytes": 191590,
+      "sha256": "b1039bca3d3ced26e3a5da29edaeb3ce018df67693fa37615e3a9e29c4514454"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601169/data.parquet",
+      "bytes": 118325,
+      "sha256": "9f194e94a5c025172715f899c4a469a3884c3e5883c32c5c1ee8c2fdb30be060"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601187/data.parquet",
+      "bytes": 105755,
+      "sha256": "c53309514444319b1bd93748778f68409cc3f8cb54ede19b0703c4b7c179bc70"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601229/data.parquet",
+      "bytes": 165836,
+      "sha256": "06cc5492db9db28e516cacdaeda763f2ccd9888286afecac5ec0dc5e492ef0ae"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601288/data.parquet",
+      "bytes": 120873,
+      "sha256": "245151d7791f22892cd0c1133a21de159b8004f33da7aab7df96bdd70b3a8af4"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601328/data.parquet",
+      "bytes": 128309,
+      "sha256": "b440f865c1aa579bbd4a91563e594ded94a1f26da2f1d030bf90449cfa5e612d"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601398/data.parquet",
+      "bytes": 127144,
+      "sha256": "7b6e58865bf28d90ca3f7311eedd4c0fe4a4759d99030d96a4ae183ef3b84235"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601528/data.parquet",
+      "bytes": 96162,
+      "sha256": "ba37fce5882e6b08d9c99dc7d0d1e4dab92cabb9d6b639cb9244d7ca2da9ee4f"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601577/data.parquet",
+      "bytes": 142063,
+      "sha256": "28b9451699ec1c95b1b12048e94c15eea408ba73b96eb60ae8f675c92d6c081b"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601658/data.parquet",
+      "bytes": 107434,
+      "sha256": "d77661bdf0f47cab983130134de1a996dd0a60bf07a3696f92c3f9514d1d8339"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601665/data.parquet",
+      "bytes": 99465,
+      "sha256": "6dc5fd48d07ddf824e4ff42c48f93d9c971ef85ad8a8d7dae625286dc198ce34"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601818/data.parquet",
+      "bytes": 134594,
+      "sha256": "d65b8c526e3c73b4cd2f2fa9e5b072791e2f06211cd835a5485908d584ff5abe"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601825/data.parquet",
+      "bytes": 89918,
+      "sha256": "3dcfd2848d6b467db97467054e7305741a51aa6ea6d4d2f35ae6f51eedd7defc"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601838/data.parquet",
+      "bytes": 183063,
+      "sha256": "1ccb01c4a47219984f49fddd9c3270d30d54f71f3538bd671cb2c9f795014c34"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601860/data.parquet",
+      "bytes": 124511,
+      "sha256": "9e9c5ac6dd90824bcae3085f3a7a4608ba41247fc4f383ba1bbd55dccd55184b"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601916/data.parquet",
+      "bytes": 85433,
+      "sha256": "b8253f48bcdc57f6e657d761d00162f9581998270a6596ae1b841b23bdc69b39"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601939/data.parquet",
+      "bytes": 140877,
+      "sha256": "5b5d85345e65cf3b8a80de1cd8dd74586ff552bb55a2706b55f918820a16fc19"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601963/data.parquet",
+      "bytes": 123049,
+      "sha256": "23e7824878da9d76744b4c0f5bffe8e7e2e1e5c7f4758ec2d97ca4232cb50eb0"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601988/data.parquet",
+      "bytes": 110459,
+      "sha256": "472a08a0cf1d49ede39b96e17e9026ef085a51891e3a0357d03e76192542237f"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601997/data.parquet",
+      "bytes": 145635,
+      "sha256": "b6b7012cdbddc11c377cbba90fefa2c8fc7c67f985ef22ccc001dbf28df0f7af"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH601998/data.parquet",
+      "bytes": 158172,
+      "sha256": "4806cbf2bf74bea1f69630fab84f10a9bc60895d4100a47b9bfe56c04ff6ef76"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SH603323/data.parquet",
+      "bytes": 152956,
+      "sha256": "c73a79ca8231e8578781b96409855f928c7549064f3e95a487969214f65c6bcc"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SZ000001/data.parquet",
+      "bytes": 182069,
+      "sha256": "fcbc572abbb2d028c6ca8bcab78a0699286065c5249e9d0edb9f3ef6eae0f4bb"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SZ001227/data.parquet",
+      "bytes": 68548,
+      "sha256": "edce12f109b64c33a2904f6fc5b0cecf124b3d3a4bdc3346a38e7cf6fed1bfc6"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SZ002142/data.parquet",
+      "bytes": 202630,
+      "sha256": "df158d6cc15bb67cf6f43c34f8e2163d589291b0108b2c1bd8f109fe148bad24"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SZ002807/data.parquet",
+      "bytes": 148308,
+      "sha256": "0fd222d70245eeb4ac0a95290b459a4cdcab5c673e7ab16e20d81ef351e19073"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SZ002839/data.parquet",
+      "bytes": 154552,
+      "sha256": "0768a24d4aae16ff879cd29042cb2ee4f914d6cbb567e4904a18d24877cc860b"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SZ002936/data.parquet",
+      "bytes": 106405,
+      "sha256": "2d389408397da4828a164f9b1ab465dd99b6aaf1813893046ded695386b79c53"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SZ002948/data.parquet",
+      "bytes": 122240,
+      "sha256": "47d27c05c94fbad9bd5818540c9877f32e703797a69cf81085a13b72a91927d0"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SZ002958/data.parquet",
+      "bytes": 122360,
+      "sha256": "8327f57bcd7651e1b4d77cdbb39812728ab528e6ddfaa4fb85534ba560356b9b"
+    },
+    {
+      "path": "normalized/daily_valuation/symbol=SZ002966/data.parquet",
+      "bytes": 139363,
+      "sha256": "e28020b98d9923400f1fffe7044ef87cdfe11882f01f75d481782599db456c8e"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH600000/data.parquet",
+      "bytes": 50680,
+      "sha256": "b5a86b35b8e4eccbcb96126b2ca6ef1b4e4988321ed075af841d51d5474ab497"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH600015/data.parquet",
+      "bytes": 48664,
+      "sha256": "ef7504f493fdd77caa624d0d98575354fbb1ab5959980373dc5ebf2262b91921"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH600016/data.parquet",
+      "bytes": 49735,
+      "sha256": "70dfe68ab2aa362fb8535c28c30a54233bc05714ca60492ad46622b13bf48db1"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH600036/data.parquet",
+      "bytes": 49321,
+      "sha256": "9ac8ec524de2e6fd22dff1ff991985dbfb15f25c8e144b159a29d600f81e3a4d"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH600908/data.parquet",
+      "bytes": 38561,
+      "sha256": "7c1eebfcf04422a67980aa7df6629cd1f36e9d115426b0fd587661b04dd6139b"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH600919/data.parquet",
+      "bytes": 38899,
+      "sha256": "7582d51a3d92a5299629f25cae958f54a2b47ceb1ee1987ff9fb4e5ef67daa89"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH600926/data.parquet",
+      "bytes": 38652,
+      "sha256": "01b35a84bf2e73cae8ccc110309c053d44366ce017971fcb8b34ddd0706b8404"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH600928/data.parquet",
+      "bytes": 36623,
+      "sha256": "e684201331560086dfdc3a9d0ff54e29c6d1567e2c9c6bc3d239751159e42aac"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601009/data.parquet",
+      "bytes": 46006,
+      "sha256": "459a06128a2f7f9f6b293017ae2a71ccffff46d284700a7fe358fdfeae9a5080"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601077/data.parquet",
+      "bytes": 36532,
+      "sha256": "d5e6cfc816329ba216f656475ae4db898b570d2eb12883d78d7832a69042ed7c"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601128/data.parquet",
+      "bytes": 38605,
+      "sha256": "1e7a400c5606f9b9ffa203e1c41826394912b9889dfdf70df4f62eddf686751a"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601166/data.parquet",
+      "bytes": 46059,
+      "sha256": "3dadf7c050a76820015a84a42587d2f629c82f59eb760391a7871479e06fccb8"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601169/data.parquet",
+      "bytes": 45114,
+      "sha256": "1303308310b9c83bdf813edc8b312e78df825fd4baddc82e746400627cfa9a42"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601187/data.parquet",
+      "bytes": 35698,
+      "sha256": "0675d7139a5011b88577e42ae0a3e6ec945e3ac837df1a0f5bed4c6a90713ae9"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601229/data.parquet",
+      "bytes": 38704,
+      "sha256": "fa828b4f41dd53b13afb7b2d4798f425af74e8be9b06084b12be7da3bb059410"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601288/data.parquet",
+      "bytes": 43370,
+      "sha256": "acc80d57b854cebd411f01708941d01c7bb8903fc43a975f0abd0ac5780ede78"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601328/data.parquet",
+      "bytes": 45652,
+      "sha256": "ff3ae260ba4715833c9f0066c0edf59d6483d9df7ee4c06eb86ea947a1260e26"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601398/data.parquet",
+      "bytes": 46427,
+      "sha256": "bc2c49f94b5f1d6ae6e862ddaddbd450dece397051aa7ca87af76be7b2c364ca"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601528/data.parquet",
+      "bytes": 35334,
+      "sha256": "bcc212817b4153b86af0dfbf1378e60e83a476d5cb905eed8102903fd353e4a8"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601577/data.parquet",
+      "bytes": 37195,
+      "sha256": "b8dff5b5aea48261b528b41220e9a573c4e7f4d95e5c9dc28255b8563aafb49c"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601658/data.parquet",
+      "bytes": 36479,
+      "sha256": "925ba0eed3177ccde4f772ce95fcef6e7f936bb0593c174f21a7335979bb9cff"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601665/data.parquet",
+      "bytes": 35370,
+      "sha256": "77f5a78010b16a9a2d29ef2952433d7437008e4fe16186a9b1cb90ba9550299f"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601818/data.parquet",
+      "bytes": 43006,
+      "sha256": "0a3e14528ee37e91509bec6c2179795deaac384b39d1504623e19543430041d1"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601825/data.parquet",
+      "bytes": 35196,
+      "sha256": "1e63b13b597af98f72b1135c8f2d076aa129acb56daebb2a5d5ff3692637b2b0"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601838/data.parquet",
+      "bytes": 37750,
+      "sha256": "b06e9569b8f12192b0acbc598a9c80bef59fad25ad9aee87012730e11239c30c"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601860/data.parquet",
+      "bytes": 36660,
+      "sha256": "2d47cf68ea0f817c9080d655560d7e9bf85662b51d4728434ed76b7df3b242d7"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601916/data.parquet",
+      "bytes": 36373,
+      "sha256": "403dafd2290334eedaa64cbefc127a64183afda9bec305cc8596ba1d7cd1372c"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601939/data.parquet",
+      "bytes": 45953,
+      "sha256": "6decedd937a68b8e3a1373861a09c486037467e0694aa103d629e80cf3d68eca"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601963/data.parquet",
+      "bytes": 35531,
+      "sha256": "e563499bafe78b834168dc3fad2025dd0e52a28ae8359e9f554259bff0d6832c"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601988/data.parquet",
+      "bytes": 46465,
+      "sha256": "92125f835e62ff190a2e594575caa21cda11b24b974476392b7f410e84325548"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601997/data.parquet",
+      "bytes": 38465,
+      "sha256": "9879b8da746b4570f83af98362c2d3472a89a73d55740a67e4e082c0a0911b3f"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH601998/data.parquet",
+      "bytes": 45591,
+      "sha256": "35f6ad38b6c06fbefd012ff99f95068c99f7eddd95ef8524a04042eeff92c1b2"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SH603323/data.parquet",
+      "bytes": 38259,
+      "sha256": "b962262581f0999698e2dcf12c43504a543bedaf57d53ee9d7b190bcb20abfb3"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SZ000001/data.parquet",
+      "bytes": 51892,
+      "sha256": "e632e2a44b9cf5e75d6afdce9b23f090b6bb76aaa7af0293c7ffc4bd402a2862"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SZ001227/data.parquet",
+      "bytes": 35084,
+      "sha256": "112bd74ca500fb7dc803cb08817ae897fd5ae2141040793e0aeee8d898e6395d"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SZ002142/data.parquet",
+      "bytes": 45606,
+      "sha256": "a8abe5e3b2160210068e91b97029268334cac2b1f2d9bbb2fcb957afee1d2a21"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SZ002807/data.parquet",
+      "bytes": 38677,
+      "sha256": "32f555fcb64775c66a595d64803add2e80fa915037788072401b3d5494c1e0ca"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SZ002839/data.parquet",
+      "bytes": 38872,
+      "sha256": "3478a95542e49a12d907cc750e1ac6cfef7d2656d5728491ca5a5682347cb970"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SZ002936/data.parquet",
+      "bytes": 37170,
+      "sha256": "a98347ae2906cc2d856719a9ae482d3c7954186ce2454fb53eea80634f871f3c"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SZ002948/data.parquet",
+      "bytes": 36905,
+      "sha256": "67e0e0d5027b765318365a9be2ffa0fa134a8108070e3b7df472f8817dbba209"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SZ002958/data.parquet",
+      "bytes": 36721,
+      "sha256": "a4d31afcdfc4088c1936c560883f70d8d5fd57c3cfb79e14916173d89e81f5be"
+    },
+    {
+      "path": "normalized/fundamentals_pit/symbol=SZ002966/data.parquet",
+      "bytes": 36760,
+      "sha256": "688fd02b20dea432270ba3ab39c3cf1a384cfaa5caa3dfc55b56998607f0cb60"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH600000/data.parquet",
+      "bytes": 5855,
+      "sha256": "ca6a6eb2c19836673693aaa4a0dec91a2c352b90ebb18f09f715373d85c42d96"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH600015/data.parquet",
+      "bytes": 5855,
+      "sha256": "8ac4740459853c5e8dce3ac34e5cd85ce6da749790d60d0854ae74cc31bd47be"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH600016/data.parquet",
+      "bytes": 5855,
+      "sha256": "6785f14ce5b36f649db562eef98b3525897930e79ddc09b4c3449407648a230c"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH600036/data.parquet",
+      "bytes": 5855,
+      "sha256": "a8a33ebbc4897a333103ba9acc2cebd0510a689dc2ffd25b19bac9d02bc7006f"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH600908/data.parquet",
+      "bytes": 5806,
+      "sha256": "65061a62a8cfddce4567776151e642d7bc1b1dad3d4f29d571f076a455cd309b"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH600919/data.parquet",
+      "bytes": 5806,
+      "sha256": "858b787265ca57c15e1220611ba13993f2d8652b0d24cd0765187881ceeff5b6"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH600926/data.parquet",
+      "bytes": 5806,
+      "sha256": "dfbf16a9449b3b40502e6ce1e5788e06ba8a1b3d7ae039173151b7a16ffdb3c2"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH600928/data.parquet",
+      "bytes": 5806,
+      "sha256": "25be29f837d8781eaf390dfc029eb9f8d5f1ed66ebcf9f95229600e8f52502a0"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601009/data.parquet",
+      "bytes": 5855,
+      "sha256": "75158abcee6afb6f0c2b99f002b4f1898e4b263c3a19a05245e91d6cacc11ce6"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601077/data.parquet",
+      "bytes": 5806,
+      "sha256": "a7d942ea016d35cef0f68b30d534b949b2ebeed514d45302d39578a34c5535a9"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601128/data.parquet",
+      "bytes": 5806,
+      "sha256": "dbcdfe24aacd8fefb1d097da308f22eaf5fb744ff83f41f6025814543c46cbac"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601166/data.parquet",
+      "bytes": 5855,
+      "sha256": "bf4dfdf5c98610469aeb9640fee263a359eacfa233f8c96b1a76193db1843de2"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601169/data.parquet",
+      "bytes": 5855,
+      "sha256": "d843ad677f1379fad39ffbf2decba1faeec67a7562a26016532e4e10d975deb5"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601187/data.parquet",
+      "bytes": 5806,
+      "sha256": "069c01feb4231e84762787f1044bb45d918ec7436103698ce674c711f3bab244"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601229/data.parquet",
+      "bytes": 5806,
+      "sha256": "fd569a2b7e5bc31d5c561d1fc205507291b9699071d08b62ac807b5b5124a2a6"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601288/data.parquet",
+      "bytes": 5855,
+      "sha256": "8400f399997f12eae93f49a6d2ee23019257956f5e05c7e94de5954d524c9821"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601328/data.parquet",
+      "bytes": 5855,
+      "sha256": "25d8b99d591325f19bc12fc6886dd70e10702d5823eb03095ca4306aa1e0a165"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601398/data.parquet",
+      "bytes": 5855,
+      "sha256": "8299ed95ddafaf2147b072a4a997385dcccc760363368b22dc89c1140c3409dc"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601528/data.parquet",
+      "bytes": 5806,
+      "sha256": "e3741c80e0e5427f3ce22713c6b77886d2c94819e2cc2605f04103d54e7279e4"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601577/data.parquet",
+      "bytes": 5806,
+      "sha256": "89c14268e3611f10eae58bb75f5826cd43a4bdc7799fe67c735cebec681ce52e"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601658/data.parquet",
+      "bytes": 5806,
+      "sha256": "bef1fe87c8746fc815eeca153607b15b97a5da077f9750536e5eba1aa81a695a"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601665/data.parquet",
+      "bytes": 5806,
+      "sha256": "87b3621c395efe5e46a1b83095a68688578df820f36d0074b9c5ac3e6a335d79"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601818/data.parquet",
+      "bytes": 5855,
+      "sha256": "fbb1b34b71ac99b3dacff6622948d8b8b39e33bb3fa5d55f8310aa739d026d72"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601825/data.parquet",
+      "bytes": 5768,
+      "sha256": "0d3c668be531379b49a0044bef98d934bab9f54aad5d654d34fc99a23068860b"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601838/data.parquet",
+      "bytes": 5806,
+      "sha256": "fdb85e1974dc99870f5d68f763307c38755637444aee75051af5ad95b724a169"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601860/data.parquet",
+      "bytes": 5806,
+      "sha256": "3c8e9de3068db98b75114578c98b5986095d741de2e564580d59c70f22724110"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601916/data.parquet",
+      "bytes": 5806,
+      "sha256": "abaa1f417ae6e92b33d059511473e69a42026d831cbff3d4afe2e2364b9de3e9"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601939/data.parquet",
+      "bytes": 5855,
+      "sha256": "95c0a9d181e3b7b97f488348a97482d8d84fbd4675db917bdad3612cb95f0927"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601963/data.parquet",
+      "bytes": 5806,
+      "sha256": "0d22634823cc5c1a5045572e0bf890888c2d0cf6a367d73963ce293ac6594f53"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601988/data.parquet",
+      "bytes": 5855,
+      "sha256": "e8d3132464a02ee0536aa316b74e524142fb12e3157c429ede48378b8ce1b4a4"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601997/data.parquet",
+      "bytes": 5806,
+      "sha256": "c0029d630c9826d1ca4f6212a26fe81d2bde80315206eecbb425847ee3d836bc"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH601998/data.parquet",
+      "bytes": 5855,
+      "sha256": "b9ca4c20226652d5b33121c7787615d6c4cd4ac9638a9fd6dc074acfdfb6968e"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SH603323/data.parquet",
+      "bytes": 5806,
+      "sha256": "57ca9259bb500ada965720de297b6c7676f876cfeec835cf2ffcc6f41e67381d"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SZ000001/data.parquet",
+      "bytes": 5855,
+      "sha256": "63b2eac3b634fa3691c27bbbd0f2bbce1e2489d0255c37833900a4c27d037ff4"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SZ001227/data.parquet",
+      "bytes": 5768,
+      "sha256": "18a0b1f6039edc7b23fd400366063ff121cbb5ee632599d0dd0baacf86589128"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SZ002142/data.parquet",
+      "bytes": 5855,
+      "sha256": "6f82bf59afaca4c917575a20be338916d54d721e7b3de4b06ceddf63dc0b0758"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SZ002807/data.parquet",
+      "bytes": 5806,
+      "sha256": "d5c02b55893f517448809451a418c5505031618b2df39190349fb377bc12e59d"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SZ002839/data.parquet",
+      "bytes": 5806,
+      "sha256": "123696e80a6e03a5a0fc9139ef3d05572b56270147763930e8a51d7a7851b0e6"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SZ002936/data.parquet",
+      "bytes": 5806,
+      "sha256": "1cd626121fb61c05f1a85954e4a02007f0ea0094660a72227b739c0bb76d275f"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SZ002948/data.parquet",
+      "bytes": 5806,
+      "sha256": "94189607296bbafad74c3df08142113aab93d74dfe2482908e82dec2f07ef50a"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SZ002958/data.parquet",
+      "bytes": 5806,
+      "sha256": "a31075059a95db63bdcb2a3c5e24e2a7f8f63bc00048962fd6b123c09fd809b0"
+    },
+    {
+      "path": "normalized/industry_membership/symbol=SZ002966/data.parquet",
+      "bytes": 5806,
+      "sha256": "e3f640da42d836e92a2b00aba78a167d45d9842fbc67e85b389691bc8c6907ca"
+    },
+    {
+      "path": "normalized/security_master/data.parquet",
+      "bytes": 215774,
+      "sha256": "ce3bf2be8fda1b76cb0181019ba7a96f9ca1b3f5727fd798d8651e851ee3a1f7"
+    }
+  ],
+  "bank_special_input": {
+    "path": "experiments/bank-quality-value/bank-special-2026-11-12/bank_special.parquet",
+    "bytes": 150299,
+    "sha256": "68f0e226894dc73470e39bccf1b352be02d5bd4deaa103f03c5882873a898159"
+  },
+  "bank_special_source_files": [
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH600000.json",
+      "bytes": 452090,
+      "sha256": "4d7fdfde9f57f1d8530ca8ee579d8e3dd6ac5ba6bfedba641019c60866446e72"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH600015.json",
+      "bytes": 409527,
+      "sha256": "8c58de4732f5b460fc927f3842010881f016ba5054d849f72305a32b4bda168d"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH600016.json",
+      "bytes": 447473,
+      "sha256": "ffd95852515a9a72f7c969ef54f1312b3c83ff801cb838f288c46ef54787c597"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH600036.json",
+      "bytes": 426704,
+      "sha256": "df135db70be243e06f3ebfb4d97aac673ca3af68b9e6f12c9be570c75505ab27"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH600908.json",
+      "bytes": 217830,
+      "sha256": "5fd4ccf808df063690e8e6cce4c32faccae57f0d61b31dc5048c14b4c85363ef"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH600919.json",
+      "bytes": 238654,
+      "sha256": "4019c6077e06c26040271cabe5d8b74fd24a4c5396a648b13275f3996dd583a1"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH600926.json",
+      "bytes": 257574,
+      "sha256": "dc0b07d5c3c437f6bdb13677cf777ec0b4193c67e95e6f05d2d41796b48dcb37"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH600928.json",
+      "bytes": 200593,
+      "sha256": "055055099e1ac9ac8ac09ab693acb64f1ba9ad28859515a1276a2c15438342c2"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601009.json",
+      "bytes": 351304,
+      "sha256": "dee5487cb6b3a27d72016de9c6f2e7e6668e4f16776eafb88d510ebd5d541023"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601077.json",
+      "bytes": 227491,
+      "sha256": "320bedcdd7e3a877a51c67a283d35d5bb176acb682179edd09316e590cd8f4e6"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601128.json",
+      "bytes": 244991,
+      "sha256": "8b4da5d175bca9c0001d003c856bbaa71fca85e2ba7f1eb7b89e8fe8a42d13db"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601166.json",
+      "bytes": 349644,
+      "sha256": "385e6bbc1245f7acfeb9c844885807b6182d79f15f76f165111c95dbfae957f5"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601169.json",
+      "bytes": 342875,
+      "sha256": "7e5ee31d59e45e2bf93d657c3c5cf4f82de63222a17dbf812c27c8c905a9312c"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601187.json",
+      "bytes": 250818,
+      "sha256": "23b182eef689a1e427c43453c62edc33f13f711c5c698b72746b6b90df220580"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601229.json",
+      "bytes": 285055,
+      "sha256": "6e78c4e49bf70a4b0ff4baa4e60a631e16f4bc3dd449050aa6292b5aa36f5c26"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601288.json",
+      "bytes": 317923,
+      "sha256": "c10c788faebd121b76ce18aea2055d491ba4e268b4fc3f29ee9ecc08debc553c"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601328.json",
+      "bytes": 364074,
+      "sha256": "13a2f2ed2611bd14f6f585ab492573d88434cbb07ee8a8f1b60fb94e1cebe411"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601398.json",
+      "bytes": 357317,
+      "sha256": "bfe407f3abded3e7105c40cb9ff30273f80151703f83d89bfb53cb031a029699"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601528.json",
+      "bytes": 182302,
+      "sha256": "1d8cd56d0855befb4eaae52f91fe8086cd0e76e94e180fac7522b612b2b5befc"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601577.json",
+      "bytes": 232731,
+      "sha256": "2cd96c95f4dcc56d835134ec0a771c6322f866e42010aeb6fd61b54bc15060ec"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601658.json",
+      "bytes": 197156,
+      "sha256": "03592f629e23c89c1a52e60fbac7b67668099b0a142118bf52a2394621ae0dfd"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601665.json",
+      "bytes": 248518,
+      "sha256": "210b2f7d72f50a13978b916bfeb7a63e019c889eb886e275e2a8c224b4394ed1"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601818.json",
+      "bytes": 302040,
+      "sha256": "dd092f71547ca58cbc45d1e9f94234d86ac6d8aeb7701dad2c17ff1890dfb9ca"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601825.json",
+      "bytes": 255431,
+      "sha256": "19425eba78a64b71913c94378a5e954ecf5f88b84cae85c53459ec6afda6f1c9"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601838.json",
+      "bytes": 224767,
+      "sha256": "1a9f3bb69b7a45d1bbbf58705d167b8bdea60df2900e26656cf927932c7b2b1c"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601860.json",
+      "bytes": 205190,
+      "sha256": "1f39c14bc00cde36be84ab1fab844516c4ab6ae8b0ee1c55ed7ab8945597ab1d"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601916.json",
+      "bytes": 276248,
+      "sha256": "e6ad9395abd6c0553cc09c7ec297fd32401dfaaa43fc4a7822172b1844cf3af4"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601939.json",
+      "bytes": 356698,
+      "sha256": "75f85b1fe3756436be90cfab5033cde458ae315d75ed9229ea95206596de6450"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601963.json",
+      "bytes": 227276,
+      "sha256": "d237284250b3aa86945ffb738723fdcca8ca70b066689bc505f9c98cb525f03e"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601988.json",
+      "bytes": 361270,
+      "sha256": "4fc3a5d15cee6384989bb7103929e540d007d3596a9e4e0d3a0f6b0ed189e56f"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601997.json",
+      "bytes": 237289,
+      "sha256": "3351d4ea4956e4a3485590f76f55702a3498593e89f01d6351cf8df920f97f0e"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH601998.json",
+      "bytes": 347999,
+      "sha256": "a98b0bd929a26e5d01e19934545cde3c5a278d70d1d9d47b7bbdb09b3159de63"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SH603323.json",
+      "bytes": 228668,
+      "sha256": "99782f786e57a305261fe2c2a06f90b4bbb4d2b03696cef6a23ad1e194a6a24e"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SZ000001.json",
+      "bytes": 504989,
+      "sha256": "32323d0e9ca86bf262ac23304360f57e77c7058335f1fb07e46a5943d63312e0"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SZ001227.json",
+      "bytes": 212918,
+      "sha256": "09522e5a7eb6a0411b6b96a4077ddf1a00553509a71df3f12450587613d258ba"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SZ002142.json",
+      "bytes": 346739,
+      "sha256": "6c13bb8694e4e9d058ed608acd030a9fdb21fd6aaa36885ca1da4a17a49b0188"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SZ002807.json",
+      "bytes": 234167,
+      "sha256": "e16d646ab155e607c1d2ba34f68335de9da81a5e5f7289506331789cc73c8c68"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SZ002839.json",
+      "bytes": 219615,
+      "sha256": "b028fad058bf87dd388999a727261a460a2ff30841e453144dd2bbd357344a14"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SZ002936.json",
+      "bytes": 240386,
+      "sha256": "ef2d3bdea3276ebdc3fe3cd3f6623ee98327e55ec73a64efa99696331004cf76"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SZ002948.json",
+      "bytes": 223822,
+      "sha256": "02d5197a942de226cec9d37e7a07b06ab1c539241705cdc436b546a748d3f6e7"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SZ002958.json",
+      "bytes": 188829,
+      "sha256": "bc03140f5c559ba49131fda8140c2357115067bc20a4dbbad0ebe2ff439a4b90"
+    },
+    {
+      "path": "experiments/bank-quality-value/bank-special-2026-11-12/SZ002966.json",
+      "bytes": 203517,
+      "sha256": "4576cb0f02492a0c986ec1b2e27b9584bca8f83c540cb8b6a99776100c33f869"
+    }
+  ],
+  "bank_special_rows": 2913,
+  "bank_special_coverage": {
+    "npl_ratio": 2572,
+    "provision_coverage": 2320,
+    "cet1_ratio": 1783,
+    "capital_adequacy_ratio": 1782,
+    "tier1_ratio": 1984,
+    "net_interest_margin": 1749,
+    "net_interest_spread": 1616,
+    "overdue_loans": 1130,
+    "gross_loans": 2595,
+    "nonperforming_loans": 2376,
+    "loan_provision_ratio": 1743,
+    "reported_bps": 2823
+  },
+  "bank_special_quarterly_coverage": [
+    {
+      "execution_date": "2018-01-02",
+      "observation_date": "2017-12-29",
+      "historical_bank_count": 25,
+      "npl_ratio": 25,
+      "provision_coverage": 25,
+      "cet1_ratio": 25,
+      "net_interest_margin": 24,
+      "all_three_quality_metrics": 25
+    },
+    {
+      "execution_date": "2018-04-02",
+      "observation_date": "2018-03-30",
+      "historical_bank_count": 26,
+      "npl_ratio": 26,
+      "provision_coverage": 26,
+      "cet1_ratio": 26,
+      "net_interest_margin": 25,
+      "all_three_quality_metrics": 26
+    },
+    {
+      "execution_date": "2018-07-02",
+      "observation_date": "2018-06-29",
+      "historical_bank_count": 26,
+      "npl_ratio": 26,
+      "provision_coverage": 26,
+      "cet1_ratio": 26,
+      "net_interest_margin": 25,
+      "all_three_quality_metrics": 26
+    },
+    {
+      "execution_date": "2018-10-08",
+      "observation_date": "2018-09-28",
+      "historical_bank_count": 28,
+      "npl_ratio": 28,
+      "provision_coverage": 28,
+      "cet1_ratio": 28,
+      "net_interest_margin": 27,
+      "all_three_quality_metrics": 28
+    },
+    {
+      "execution_date": "2019-01-02",
+      "observation_date": "2018-12-28",
+      "historical_bank_count": 28,
+      "npl_ratio": 28,
+      "provision_coverage": 28,
+      "cet1_ratio": 28,
+      "net_interest_margin": 27,
+      "all_three_quality_metrics": 28
+    },
+    {
+      "execution_date": "2019-04-01",
+      "observation_date": "2019-03-29",
+      "historical_bank_count": 32,
+      "npl_ratio": 32,
+      "provision_coverage": 32,
+      "cet1_ratio": 32,
+      "net_interest_margin": 31,
+      "all_three_quality_metrics": 32
+    },
+    {
+      "execution_date": "2019-07-01",
+      "observation_date": "2019-06-28",
+      "historical_bank_count": 32,
+      "npl_ratio": 32,
+      "provision_coverage": 32,
+      "cet1_ratio": 32,
+      "net_interest_margin": 32,
+      "all_three_quality_metrics": 32
+    },
+    {
+      "execution_date": "2019-10-08",
+      "observation_date": "2019-09-30",
+      "historical_bank_count": 33,
+      "npl_ratio": 33,
+      "provision_coverage": 33,
+      "cet1_ratio": 33,
+      "net_interest_margin": 33,
+      "all_three_quality_metrics": 33
+    },
+    {
+      "execution_date": "2020-01-02",
+      "observation_date": "2019-12-31",
+      "historical_bank_count": 36,
+      "npl_ratio": 36,
+      "provision_coverage": 36,
+      "cet1_ratio": 36,
+      "net_interest_margin": 36,
+      "all_three_quality_metrics": 36
+    },
+    {
+      "execution_date": "2020-04-01",
+      "observation_date": "2020-03-31",
+      "historical_bank_count": 36,
+      "npl_ratio": 36,
+      "provision_coverage": 36,
+      "cet1_ratio": 36,
+      "net_interest_margin": 36,
+      "all_three_quality_metrics": 36
+    },
+    {
+      "execution_date": "2020-07-01",
+      "observation_date": "2020-06-30",
+      "historical_bank_count": 36,
+      "npl_ratio": 36,
+      "provision_coverage": 36,
+      "cet1_ratio": 36,
+      "net_interest_margin": 36,
+      "all_three_quality_metrics": 36
+    },
+    {
+      "execution_date": "2020-10-09",
+      "observation_date": "2020-09-30",
+      "historical_bank_count": 36,
+      "npl_ratio": 36,
+      "provision_coverage": 36,
+      "cet1_ratio": 36,
+      "net_interest_margin": 36,
+      "all_three_quality_metrics": 36
+    },
+    {
+      "execution_date": "2021-01-04",
+      "observation_date": "2020-12-31",
+      "historical_bank_count": 37,
+      "npl_ratio": 37,
+      "provision_coverage": 37,
+      "cet1_ratio": 37,
+      "net_interest_margin": 37,
+      "all_three_quality_metrics": 37
+    },
+    {
+      "execution_date": "2021-04-01",
+      "observation_date": "2021-03-31",
+      "historical_bank_count": 38,
+      "npl_ratio": 38,
+      "provision_coverage": 38,
+      "cet1_ratio": 38,
+      "net_interest_margin": 38,
+      "all_three_quality_metrics": 38
+    },
+    {
+      "execution_date": "2021-07-01",
+      "observation_date": "2021-06-30",
+      "historical_bank_count": 40,
+      "npl_ratio": 40,
+      "provision_coverage": 40,
+      "cet1_ratio": 40,
+      "net_interest_margin": 40,
+      "all_three_quality_metrics": 40
+    },
+    {
+      "execution_date": "2021-10-08",
+      "observation_date": "2021-09-30",
+      "historical_bank_count": 41,
+      "npl_ratio": 41,
+      "provision_coverage": 41,
+      "cet1_ratio": 41,
+      "net_interest_margin": 41,
+      "all_three_quality_metrics": 41
+    },
+    {
+      "execution_date": "2022-01-04",
+      "observation_date": "2021-12-31",
+      "historical_bank_count": 41,
+      "npl_ratio": 41,
+      "provision_coverage": 41,
+      "cet1_ratio": 41,
+      "net_interest_margin": 41,
+      "all_three_quality_metrics": 41
+    },
+    {
+      "execution_date": "2022-04-01",
+      "observation_date": "2022-03-31",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2022-07-01",
+      "observation_date": "2022-06-30",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2022-10-10",
+      "observation_date": "2022-09-30",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2023-01-03",
+      "observation_date": "2022-12-30",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2023-04-03",
+      "observation_date": "2023-03-31",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 41,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2023-07-03",
+      "observation_date": "2023-06-30",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2023-10-09",
+      "observation_date": "2023-09-28",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2024-01-02",
+      "observation_date": "2023-12-29",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2024-04-01",
+      "observation_date": "2024-03-29",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2024-07-01",
+      "observation_date": "2024-06-28",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2024-10-08",
+      "observation_date": "2024-09-30",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2025-01-02",
+      "observation_date": "2024-12-31",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2025-04-01",
+      "observation_date": "2025-03-31",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2025-07-01",
+      "observation_date": "2025-06-30",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2025-10-09",
+      "observation_date": "2025-09-30",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2026-01-05",
+      "observation_date": "2025-12-31",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2026-04-01",
+      "observation_date": "2026-03-31",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2026-07-01",
+      "observation_date": "2026-06-30",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    },
+    {
+      "execution_date": "2026-10-08",
+      "observation_date": "2026-09-30",
+      "historical_bank_count": 42,
+      "npl_ratio": 42,
+      "provision_coverage": 42,
+      "cet1_ratio": 42,
+      "net_interest_margin": 42,
+      "all_three_quality_metrics": 42
+    }
+  ]
+}

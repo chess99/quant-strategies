@@ -1,0 +1,57 @@
+{
+  "total_return": 1.226739397520825,
+  "annualized_return": 0.10864455048291921,
+  "maximum_drawdown": 0.16324994774002566,
+  "sharpe": 0.7318799057335753,
+  "annualized_volatility": 0.16538221554133242,
+  "turnover": 0.6024353297096822,
+  "average_cash_ratio": 0.024222292335676743,
+  "maximum_cash_ratio": 1.0,
+  "longest_underwater_trading_days": 299,
+  "yearly_returns": {
+    "2019": 0.13348639752082447,
+    "2020": 0.09401894917582698,
+    "2021": 0.1941037163827315,
+    "2022": 0.02853963016890515,
+    "2023": 0.11581657247224553,
+    "2024": 0.22705232968686184,
+    "2025": 0.04581913931176307,
+    "2026": 0.021063328766310674
+  },
+  "annualized_two_sided_turnover": 0.07761534538852254,
+  "worst_3y_total_return": 0.06630287979885008,
+  "stages": {
+    "2018-2021": {
+      "total_return": 0.48075499752082496,
+      "annualized_return": 0.14225598646716753,
+      "maximum_drawdown": 0.16324994774002566
+    },
+    "2022-2026": {
+      "total_return": 0.5037865151554275,
+      "annualized_return": 0.08872451036163786,
+      "maximum_drawdown": 0.1403624153180898
+    }
+  },
+  "metadata": {
+    "display_name": "华泰柏瑞红利低波ETF",
+    "price_source": "dividend-low-vol-score-timing 冻结归档/腾讯原始日线",
+    "inputs": [
+      {
+        "file": "studies/dividend-low-vol-score-timing/results/2026-10-24__frozen-v1__run-02-official/inputs/sh512890-execution.csv",
+        "sha256": "881124e545c0e7eed41904c857f11fa07aa980417cd27e554115437451a8122f"
+      },
+      {
+        "file": "studies/dividend-low-vol-score-timing/results/2026-10-24__frozen-v1__run-02-official/inputs/sh512890-actions.csv",
+        "sha256": "022bdee4c68754a0a39f3c0781dc43ec65ceba735b804159b5349474deb1b167"
+      }
+    ],
+    "source_end": "2026-10-23",
+    "available_start": "2019-01-18",
+    "available_end": "2026-10-23",
+    "return_costs": "价格总收益未扣投资者交易费用；基金管理托管等费用已体现在净值和价格中",
+    "dividend_treatment": "研究截止前无基金层面现金分红；底层股票股息保留在基金净值，不重复计入",
+    "execution": "bars为原始价；actions另行调整持有份额，split_multiplier仅作核对，不能重复调整"
+  },
+  "entry_start": "2019-02-22",
+  "entry_end": "2019-02-28"
+}

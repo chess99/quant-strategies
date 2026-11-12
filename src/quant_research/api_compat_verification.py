@@ -6,6 +6,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from .result_export import validate_manifest_source
+
 
 def _sha256(path: Path) -> str:
     content = path.read_bytes()
@@ -33,9 +35,17 @@ def build_api_compat_verification(repo_root: Path | str) -> dict:
     supported = coverage["classification_counts"].get("supported", 0)
     target_calls = coverage["target_calls"]
     direct_ratio = supported / target_calls if target_calls else 0.0
-    source_matches = _sha256(result / "source.py") == manifest["source_sha256"]
+    source = manifest.get("source")
+    code_reference = isinstance(source, dict) and "kind" in source
+    if code_reference:
+        source_matches = not validate_manifest_source(manifest, repo_root=root, result_dir=result)
+    else:
+        source_path = result / manifest.get("source_file", "source.py")
+        source_matches = source_path.is_file() and _sha256(source_path) == manifest.get("source_sha256")
     raw_matches = all(
-        _sha256(result / "raw" / name) == expected
+        (result / "raw" / name).is_file() and expected in {
+            _sha256(result / "raw" / name),
+            hashlib.sha256((result / "raw" / name).read_bytes()).hexdigest()}
         for name, expected in manifest["raw_sha256"].items()
     )
     checks = {
@@ -53,7 +63,7 @@ def build_api_compat_verification(repo_root: Path | str) -> dict:
         "versioned_provenance_validation": manifest["checks"][
             "all_three_have_versioned_provenance"
         ],
-        "archive_source_sha256": source_matches,
+        ("repository_code_reference" if code_reference else "archive_source_sha256"): source_matches,
         "archive_raw_sha256": raw_matches,
     }
     return {
@@ -76,7 +86,8 @@ def build_api_compat_verification(repo_root: Path | str) -> dict:
         "sha256": {
             "coverage_report": _sha256(coverage_path),
             "study_manifest": _sha256(result / "manifest.json"),
-            "study_source": _sha256(result / "source.py"),
+            **({} if code_reference else {
+                "study_source": _sha256(source_path) if source_path.is_file() else None}),
         },
         "limitations": [
             "17个本地源码本身语法残缺，保留错误位置但无法做AST调用审计。",

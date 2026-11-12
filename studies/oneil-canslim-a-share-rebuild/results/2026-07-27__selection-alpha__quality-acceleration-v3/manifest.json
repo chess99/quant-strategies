@@ -85,27 +85,17 @@
       "positive_excess_year_ratio": 0.8571428571428571
     }
   },
-  "source_file": "source.py",
-  "source_sha256": "bef435bb5e59f21e5f3b1339a174d020532d5a7ec181d25f13d013dbc6f0230c",
-  "data_files": [
-    {
-      "path": "D:\\code\\_open-source\\_data\\oneil-all-a\\financials.parquet",
-      "sha256": "f49a2af599d30c42cf584419888ed93ae04a9dbb2c9abce7521e3ee47bd0b982"
-    },
-    {
-      "path": "D:\\code\\_open-source\\_data\\oneil-rebuild\\monthly-price-features.parquet",
-      "sha256": "76c6f05f4812142aba5a1a3b4c512d9c88fbd18808071ff50b8a6fc3e583f435"
-    },
-    {
-      "path": "D:\\code\\_open-source\\_data\\quant-research\\manifests\\security_master.json",
-      "sha256": "31e9df725f0d92bc043d8c206e1050d40d3b012cb72180a9946fccd314221be5"
-    }
-  ],
   "limitations": [
     "historical ST is unavailable and treated as unknown",
     "price limits are derived under non-ST board rules",
     "financial revisions may be backfilled despite notice-date control",
     "earnings previews, quick reports, consensus and historical industry are unavailable",
     "2024-2025 is excluded from model selection"
-  ]
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/oneil-canslim-a-share-rebuild/run_selection_alpha.py"
+    ]
+  }
 }

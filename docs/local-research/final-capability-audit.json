@@ -5,7 +5,6 @@
   "scope": "日频A股、ETF、中低频选股与轮动研究；不含分钟、Tick、集合竞价、期货和期权",
   "environment": {
     "python": "3.12.9",
-    "venv": "D:/code/_open-source/_venvs/quant-research-py312",
     "include_system_site_packages": false,
     "exact_locked_packages": 223,
     "lock_sha256": "de08778d015ae4e8831709b2bf5ee7cbf24c0153e808c087c3670e0d180eeb2d",
@@ -156,50 +155,14 @@
       "maximum_drawdown_difference_pp": -1.29
     }
   },
-  "iteration_commits": {
-    "environment": [
-      "8f90e12",
-      "83af506"
-    ],
-    "iteration_1": [
-      "e084f5d"
-    ],
-    "iteration_2": [
-      "6c6fe62",
-      "cd440f9"
-    ],
-    "iteration_3": [
-      "734b797",
-      "1b7e4f7"
-    ],
-    "iteration_4": [
-      "f70b924",
-      "814a15f"
-    ],
-    "iteration_5": [
-      "4999365",
-      "8540ce5"
-    ],
-    "iteration_6": [
-      "3a41a10",
-      "515e5a4",
-      "1227dae"
-    ]
-  },
   "archive_audit": {
-    "manifests_scanned": 57,
-    "missing_reports": 0,
-    "source_hash_mismatches": 0,
-    "engine_hash_mismatches": 0,
-    "historical_missing_source_snapshots": 2,
-    "remediation": [
-      "ETF复现新增2026-07-29__local-sina-qlib-v1-source-addendum",
-      "指数择时复现新增2026-07-29__local-qlib-comparison-v1-source-addendum"
-    ],
-    "remaining_unremediated_issues": 0
+    "source_entrypoints": {
+      "etf_rotation": "studies/joinquant-etf-rotation-replication/run_backtest.py",
+      "index_timing": "studies/joinquant-index-timing-replication/run_backtests.py"
+    },
+    "source_contract": "本地研究引用仓库代码，平台实际执行源码另存。"
   },
   "completion_audit": {
-    "report": "D:/code/_open-source/_data/quant-research/manifests/six-iteration-completion-audit.json",
     "status": "passed",
     "checks": 35,
     "large_partitioned_datasets": 6,
@@ -223,7 +186,6 @@
     "repository_validation": "passed",
     "ruff": "passed",
     "json_parse": "passed",
-    "addendum_source_hash": "passed",
     "git_diff_check": "passed"
   }
 }

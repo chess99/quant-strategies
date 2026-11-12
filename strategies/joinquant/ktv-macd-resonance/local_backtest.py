@@ -8,15 +8,24 @@ baseline.py 的信号公式。交易信号使用前一交易日及以前的数�
 import hashlib
 import importlib.util
 import json
+import sys
 import math
 import re
-import shutil
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+RESULT_REPO_ROOT = Path(__file__).resolve().parents[3]
+_RESULT_SRC = RESULT_REPO_ROOT / "src"
+if str(_RESULT_SRC) not in sys.path:
+    sys.path.insert(0, str(_RESULT_SRC))
+
+from quant_research.result_export import (
+    prepare_result_directory, public_metadata, write_local_result_manifest,
+)
 
 
 STRATEGY_DIR = Path(__file__).resolve().parent
@@ -1427,8 +1436,9 @@ def archive_result(
     archived_at=None,
     strategy_dir=STRATEGY_DIR,
     baseline_path=BASELINE_PATH,
+    output=None,
 ):
-    """写入不可变归档；目标目录已存在时拒绝覆盖。"""
+    """保存本地研究结果；同一实验可重复导出。"""
     strategy_dir = Path(strategy_dir).resolve()
     baseline_path = Path(baseline_path).resolve()
     variant = result.config.entry_mode if variant is None else str(variant)
@@ -1447,21 +1457,10 @@ def archive_result(
         if archived_at is None
         else pd.Timestamp(archived_at).normalize()
     )
-    target = (
-        strategy_dir
-        / "backtests"
-        / f"{archived_at:%Y-%m-%d}__{variant}__{run_id}"
-    )
-    if target.exists():
-        raise FileExistsError(f"archive already exists: {target}")
+    target = prepare_result_directory(output, experiment=f"ktv-macd-resonance--{variant}--{run_id}", repo_root=RESULT_REPO_ROOT)
     raw_dir = target / "raw"
-    target.mkdir(parents=True)
-    raw_dir.mkdir()
-
-    source_target = target / "source.py"
-    engine_target = target / "engine.py"
-    shutil.copy2(baseline_path, source_target)
-    shutil.copy2(Path(__file__).resolve(), engine_target)
+    target.mkdir(parents=True, exist_ok=True)
+    raw_dir.mkdir(exist_ok=True)
 
     equity_output = result.equity.reset_index()
     equity_output.to_csv(raw_dir / "equity.csv", index=False, encoding="utf-8")
@@ -1497,10 +1496,6 @@ def archive_result(
         "engine": "local-qlib-daily-v1",
         "run_id": run_id,
         "archived_at": archived_at.strftime("%Y-%m-%d"),
-        "source_file": "source.py",
-        "source_sha256": sha256_file(source_target),
-        "engine_file": "engine.py",
-        "engine_sha256": sha256_file(engine_target),
         "period": {
             "start": result.config.start_date.strftime("%Y-%m-%d"),
             "end": result.config.end_date.strftime("%Y-%m-%d"),
@@ -1527,10 +1522,7 @@ def archive_result(
             "config": "config.json",
         },
     }
-    (target / "manifest.json").write_text(
-        json.dumps(_json_safe(manifest), ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    write_local_result_manifest(target, manifest, source_paths=[baseline_path, Path(__file__)], repo_root=RESULT_REPO_ROOT)
     (target / "report.md").write_text(
         build_report(result, run_id, variant=variant),
         encoding="utf-8",

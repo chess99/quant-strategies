@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest
+
 import argparse
 import importlib.util
 import json
@@ -124,11 +130,9 @@ def segment_metrics(outputs, benchmark_returns, calendar):
 
 
 def archive(args, selections, outputs, segments):
-    result_dir = Path(args.result_dir)
-    if result_dir.exists():
-        raise FileExistsError(f"不可覆盖已有验收：{result_dir}")
+    result_dir = prepare_result_directory(args.result_dir, experiment="oneil-canslim-a-share-rebuild-run-parameter-robustness", repo_root=REPOSITORY_ROOT)
     raw_dir = result_dir / "raw"
-    raw_dir.mkdir(parents=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
     selections.to_csv(raw_dir / "selections.csv", index=False)
     segments.to_csv(raw_dir / "segments.csv", index=False)
     comparison = []
@@ -139,23 +143,8 @@ def archive(args, selections, outputs, segments):
     pd.DataFrame(comparison).to_csv(raw_dir / "comparison.csv", index=False)
     source = Path(__file__).resolve()
     selection_source = Path(__file__).with_name("run_selection_alpha.py")
-    shutil.copy2(source, result_dir / "source.py")
-    shutil.copy2(selection_source, result_dir / "selection_engine.py")
-    manifest = {
-        "schema_version": 1,
-        "study": "oneil-canslim-a-share-rebuild",
-        "stage": "parameter-neighborhood",
-        "candidate": "h18",
-        "period": "2010-01-01/2021-12-31",
-        "grid": parameter_grid(),
-        "metrics": {name: output["metrics"] for name, output in outputs.items()},
-        "source_file": "source.py",
-        "source_sha256": SELECTION.sha256_file(result_dir / "source.py"),
-    }
-    (result_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2, default=str) + "\n",
-        encoding="utf-8",
-    )
+    manifest = {'schema_version': 1, 'study': 'oneil-canslim-a-share-rebuild', 'stage': 'parameter-neighborhood', 'candidate': 'h18', 'period': '2010-01-01/2021-12-31', 'grid': parameter_grid(), 'metrics': {name: output['metrics'] for name, output in outputs.items()}}
+    write_local_result_manifest(result_dir, manifest, source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     lines = [
         "# h18 参数邻域验收",
         "",
@@ -198,7 +187,7 @@ def parse_args():
     parser.add_argument(
         "--result-dir",
         type=Path,
-        default=base / "2026-07-27__parameter-neighborhood__h18-v1",
+        default=None,
     )
     return parser.parse_args()
 

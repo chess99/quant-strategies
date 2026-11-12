@@ -60,6 +60,7 @@ def build_parser():
         "--run-id", default="local-qlib-eastmoney-2019-2025-v1"
     )
     parser.add_argument("--archived-at")
+    parser.add_argument("--output", type=Path, help="结果目录；默认写入忽略的数据目录")
     parser.add_argument("--no-archive", action="store_true")
     parser.add_argument("--verbose", action="store_true")
     return parser
@@ -101,6 +102,7 @@ def main():
             result,
             run_id=args.run_id,
             archived_at=args.archived_at,
+            output=args.output,
         )
         print(f"归档完成：{target}")
     return 0

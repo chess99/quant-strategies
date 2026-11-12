@@ -29,6 +29,9 @@ from quant_research.backtest import (  # noqa: E402
     scheduled_dates,
 )
 from quant_research.data.store import ResearchDataStore  # noqa: E402
+from quant_research.result_export import (  # noqa: E402
+    local_code_source, public_input_summary, public_metadata, validate_result_manifest,
+)
 
 
 CANDIDATE_ID = "multi-asset-etf-momentum-epo"
@@ -161,6 +164,30 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def write_public_research_manifest(path: Path, metadata: dict, store, code_paths) -> None:
+    """发布代码引用和输入范围，不绑定某台电脑的缓存位置。"""
+    inputs = []
+    for dataset in ("etf_daily", "etf_master"):
+        scope = dict(store.read_manifest(dataset))
+        scope["version"] = (scope.get("version") or scope.get("data_version")
+                            or sha256_file(store.manifest_path(dataset)))
+        inputs.append(public_input_summary(dataset, scope))
+    payload = public_metadata({
+        **metadata, "schema_version": 2,
+        "source": local_code_source(code_paths, repo_root=ROOT),
+        "inputs": inputs,
+        "input_version_semantics": "version为该次实验记录的输入版本标识，不表示当前机器缓存内容。",
+    }, repo_root=ROOT)
+    errors = validate_result_manifest(payload, repo_root=ROOT, result_dir=path.parent)
+    if errors:
+        raise ValueError("; ".join(errors))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(_json_safe(payload), ensure_ascii=False, indent=2,
+                                    allow_nan=False) + "\n", encoding="utf-8")
+    temporary.replace(path)
 
 
 def momentum_score(close: pd.Series, days: int = MOMENTUM_DAYS) -> float:
@@ -520,10 +547,6 @@ def write_outputs(
         index=False,
         encoding="utf-8-sig",
     )
-    data_manifests = {}
-    for dataset in ("etf_daily", "etf_master"):
-        path = store.manifest_path(dataset)
-        data_manifests[dataset] = {"path": str(path), "sha256": sha256_file(path)}
     manifest = {
         "schema_version": 1,
         "study_id": "live-strategy-readiness",
@@ -537,8 +560,6 @@ def write_outputs(
         "source_path": SOURCE_PATH.relative_to(ROOT).as_posix(),
         "source_sha256": sha256_file(SOURCE_PATH),
         "engine_path": Path(__file__).resolve().relative_to(ROOT).as_posix(),
-        "engine_sha256": sha256_file(Path(__file__).resolve()),
-        "data_manifests": data_manifests,
         "frozen_parameters": {
             "etf_pool": list(JQ_SYMBOLS),
             "stock_num": STOCK_NUM,
@@ -563,9 +584,9 @@ def write_outputs(
         ],
         "results": _json_safe(results),
     }
-    (CANDIDATE_DIR / "oos-run-manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
+    write_public_research_manifest(
+        CANDIDATE_DIR / "oos-run-manifest.json", manifest, store,
+        [Path(__file__), SOURCE_PATH, ROOT / "src/quant_research/backtest.py"],
     )
 
 

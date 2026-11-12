@@ -3,23 +3,9 @@
   "study_id": "joinquant-etf-rotation-replication",
   "run_id": "local-sina-qlib-v1",
   "archived_at": "2026-07-27",
-  "source_path": "joinquant_archive/sources/2024年度精选策略/3.【回顾3】ETF策略之核心资产轮动.py",
-  "source_sha256": "7f1eecf4411183cecb8992a6574a7d3f340a1e28645a522028040c1a88bfea96",
-  "engine_file": "engine.py",
-  "engine_sha256": "ea07b6d050b521f3aa06a1d07f4242cc94412a5bb8283b2aeb223d7a234ea984",
   "period": {
     "start": "2014-01-01",
     "end": "2023-06-09"
-  },
-  "data_manifests": {
-    "etf_daily": {
-      "path": "D:\\code\\_open-source\\_data\\quant-research\\manifests\\etf_daily.json",
-      "sha256": "286cd491e3803b7de6234078f1738ee60e1d7cc9cd0cae95998a8f1e52b949f8"
-    },
-    "security_master": {
-      "path": "D:\\code\\_open-source\\_data\\quant-research\\manifests\\security_master.json",
-      "sha256": "31e9df725f0d92bc043d8c206e1050d40d3b012cb72180a9946fccd314221be5"
-    }
   },
   "joinquant_metrics": {
     "total_return": 16.95179316,
@@ -46,5 +32,26 @@
     "equity": "raw/equity.csv",
     "trades": "raw/trades.csv",
     "scores": "raw/scores.csv"
-  }
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/joinquant-etf-rotation-replication/run_backtest.py",
+      "joinquant_archive/sources/2024年度精选策略/3.【回顾3】ETF策略之核心资产轮动.py"
+    ]
+  },
+  "inputs": [
+    {
+      "dataset": "etf-daily",
+      "provider": "public ETF daily prices",
+      "date_range": {
+        "start": "2014-01-01",
+        "end": "2023-06-09"
+      }
+    },
+    {
+      "dataset": "historical-etf-universe",
+      "provider": "exchange public lifecycle records"
+    }
+  ]
 }

@@ -583,15 +583,7 @@ def run_research(data_root: Path | None = None) -> dict[str, Any]:
         "run_id": "safe-equal-fallback-v1",
         "created_at": "2026-08-25",
         "source_sha256": sha256_file(base.SOURCE_PATH),
-        "engine_sha256": sha256_file(Path(__file__).resolve()),
         "protocol_sha256": sha256_file(PROTOCOL_PATH),
-        "data_manifests": {
-            name: {
-                "path": str(store.manifest_path(name)),
-                "sha256": sha256_file(store.manifest_path(name)),
-            }
-            for name in ("etf_daily", "etf_master")
-        },
         "parameter_selection_used_parent_oos": False,
         "scorecard": scorecard,
         "artifacts": {
@@ -601,9 +593,10 @@ def run_research(data_root: Path | None = None) -> dict[str, Any]:
             "oos": "oos.csv",
         },
     }
-    (CANDIDATE_DIR / "safe-run-manifest.json").write_text(
-        json.dumps(_json_safe(manifest), ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
+    base.write_public_research_manifest(
+        CANDIDATE_DIR / "safe-run-manifest.json", manifest, store,
+        [Path(__file__), Path(base.__file__), Path(deep.__file__), base.SOURCE_PATH,
+         PROTOCOL_PATH, ROOT / "src/quant_research/backtest.py"],
     )
     conclusion = f"""# ETF 动量 + EPO 安全回退：研究结论
 

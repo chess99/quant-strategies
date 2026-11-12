@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "status": "local_preflight_passed",
   "platform": "local-qlib-eastmoney-swsresearch",
   "study": "joinquant-value-quality-golden-comparison",
@@ -25,50 +25,43 @@
       "dataset": "security_master",
       "quality_grade": "B",
       "provider": "qlib-community-cn + akshare/exchange-lists + supplemental point-in-time masters",
-      "row_count": 7864,
-      "manifest_sha256": "50cc55dffa7730579dba53347c05e5167a42fb4f0f38662556a86c927bf18483"
+      "row_count": 7864
     },
     {
       "dataset": "daily_valuation",
       "quality_grade": "B",
       "provider": "akshare/eastmoney-stock-value + baidu-stock-valuation + qlib raw-price scaling",
-      "row_count": 10493253,
-      "manifest_sha256": "366cfeba63db02a26abfedab714b317ee1ce50e7939b96abbbc7faedbbd6b6fd"
+      "row_count": 10493253
     },
     {
       "dataset": "daily_market_state",
       "quality_grade": "C",
       "provider": "qlib-community-cn + dolthub/chenditc-investment-data",
-      "row_count": 17679198,
-      "manifest_sha256": "645a2e4f0432f6281e70061756249f5e7443918f3201a4571f28ede4b162fa8f"
+      "row_count": 17679198
     },
     {
       "dataset": "fundamentals_pit",
       "quality_grade": "B",
       "provider": "eastmoney/securities-financial-statements",
-      "row_count": 340162,
-      "manifest_sha256": "146b7f59dc0c7e9e1b0ded47e6f5a2c429085cd2439f9d8a7b5df74492286aa6"
+      "row_count": 340162
     },
     {
       "dataset": "industry_membership",
       "quality_grade": "B",
       "provider": "swsresearch/official-industry-history",
-      "row_count": 20354,
-      "manifest_sha256": "022c96bd34bf7dc1b9f95f8f7bcb84145e077e50de58ab4a4756adf38b60a96d"
+      "row_count": 20354
     },
     {
       "dataset": "st_name_events",
       "quality_grade": "B",
       "provider": "SZSE official name changes + Eastmoney issuer title prefixes",
-      "row_count": 14713,
-      "manifest_sha256": "fdc832ae70d8f2cdcecc3e8671f3f43b74093ec1b24d45e50de953e3fc656f98"
+      "row_count": 14713
     },
     {
       "dataset": "delisting_events",
       "quality_grade": "B",
       "provider": "exchange delisting-period rules + local historical trading sessions",
-      "row_count": 166,
-      "manifest_sha256": "684fe9ed6f74436a07a973be6ae465f49200fa8621cf7feabaf4827053045bdd"
+      "row_count": 166
     }
   ],
   "quality": {
@@ -111,10 +104,7 @@
     "trades_present": true,
     "delisting_actions_audited": true
   },
-  "coverage_sha256": "6eb5734a1a4904d104223bbac75b8eca48673300e56c6fee6614eba07d132918",
-  "source_sha256": "8d14ae2681f268ec27683283b3f59bb0aa68e12fa6f3fc476bf5b5a112a2537f",
-  "engine_sha256": "58a9849c0d8bf58162a5858eac5534e6a166dc11e1bc6907418103916f4f0fd0",
-  "joinquant_strategy_sha256": "553598e6814591fef34c007d8fb58b91ca7228adbcec2fd9c45f7f5abfe94b61",
+  "coverage_sha256": "7a352c4097bc6cecd48c5711b28ec4e9994c2776f1ec012371f64f68df56c1e7",
   "raw_sha256": {
     "equity.csv": "9a6452b23d19ff25361a22cb8aea908d3f8a4515b934a72618f32c4eb7142e0e",
     "orders.csv": "f2cd4ff9d666f4c4cb5c3ac62c1f21d566e74a0bc9319c0db70be032fec860e6",
@@ -128,5 +118,13 @@
     "rejections.csv": "6ec26f6948520984a9a4144526bdcfa204d572274072fd2f7fd11c5876a3b9a5",
     "corporate-actions.csv": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
   },
-  "joinquant_golden_status": "pending_single_run"
+  "joinquant_golden_status": "pending_single_run",
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/joinquant-value-quality-golden-comparison/run_local.py",
+      "src/quant_research/backtest.py",
+      "studies/joinquant-value-quality-golden-comparison/joinquant_strategy.py"
+    ]
+  }
 }

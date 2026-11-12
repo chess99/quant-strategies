@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "status": "failed",
   "platform": "joinquant-vs-local",
   "study": "joinquant-value-quality-golden-comparison",
@@ -14,10 +14,7 @@
     "platform_source_sha256": "553598e6814591fef34c007d8fb58b91ca7228adbcec2fd9c45f7f5abfe94b61",
     "prepared_source_sha256": "553598e6814591fef34c007d8fb58b91ca7228adbcec2fd9c45f7f5abfe94b61"
   },
-  "local_result": "studies/joinquant-value-quality-golden-comparison/results/2026-07-28__monthly-value-quality__local-preflight-v5",
-  "local_manifest_sha256": "2346087c47c18229db60f6b29a7c833cae76b80e1a476b1ca21d0bab7f89bc6b",
   "source_sha256": "553598e6814591fef34c007d8fb58b91ca7228adbcec2fd9c45f7f5abfe94b61",
-  "importer_sha256": "1bcf8e077ae60bbbcedc6a88b83858d721fb56ab857c2d123ccd726a16c7126b",
   "comparison_sha256": "bb2e70887f77b683c1fbff1dc681b0b56e74ddec9d251513a4005bc5cce1fb45",
   "raw_sha256": {
     "joinquant-candidates.csv": "22344ae2933cdb53486f82617d175968648df5a1829d35ef568f5f265bbbc387",
@@ -36,5 +33,17 @@
     "drawdown_difference_at_most_3pp": false,
     "initial_cash_matches_platform": true,
     "platform_source_matches_prepared_strategy": true
-  }
+  },
+  "source": {
+    "kind": "platform-snapshot",
+    "file": "source.py",
+    "sha256": "553598e6814591fef34c007d8fb58b91ca7228adbcec2fd9c45f7f5abfe94b61"
+  },
+  "importer": {
+    "kind": "local-reference",
+    "files": [
+      "studies/joinquant-value-quality-golden-comparison/import_joinquant.py"
+    ]
+  },
+  "comparison_scope": "原平台实际运行证据；旧本地实现对照已由自主选股最终验收取代。"
 }

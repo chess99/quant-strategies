@@ -14,6 +14,7 @@ if str(SRC) not in sys.path:
 
 from quant_research.backtest_verification import verify_daily_backtester  # noqa: E402
 from quant_research.data.store import sha256_file  # noqa: E402
+from quant_research.result_export import public_metadata  # noqa: E402
 
 
 RESULT_DIR = (
@@ -140,6 +141,7 @@ def main():
         "最终严格结论使用本地点时自主选股，不以聚宽目标回放冒充自主复现。",
         "历史目标回放仅作为隔离撮合差异的中间证据保留。",
     ]
+    report = public_metadata(report, repo_root=ROOT)
     OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if report["iteration_status"] != "completed":
         raise SystemExit(1)

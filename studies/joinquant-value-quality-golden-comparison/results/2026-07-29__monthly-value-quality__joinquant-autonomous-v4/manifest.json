@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "status": "passed",
   "platform": "joinquant-vs-local",
   "study": "joinquant-value-quality-golden-comparison",
@@ -16,9 +16,8 @@
     "new_platform_run_required": false
   },
   "local_result": "studies/joinquant-value-quality-golden-comparison/results/2026-07-29__monthly-value-quality__local-preflight-v9",
-  "local_manifest_sha256": "8a05ae77127cf71345194dae1d80bbc3e17f75f4e94f8a5d295aac5caab7d452",
+  "local_manifest_sha256": "96cc661c546e1a8238f7cef56fd4c2742a8889367d165c1a22c68e9f8f431f24",
   "source_sha256": "553598e6814591fef34c007d8fb58b91ca7228adbcec2fd9c45f7f5abfe94b61",
-  "importer_sha256": "b1c84997b53d4e7bd10ee75a9e4ef9a9ee7a7b643196d3e2c03239e6ab691820",
   "comparison_sha256": "3bdeed8a298e6949208189769620abfe7b242e74a09765ad5c708e21dc295180",
   "raw_sha256": {
     "joinquant-candidates.csv": "22344ae2933cdb53486f82617d175968648df5a1829d35ef568f5f265bbbc387",
@@ -37,5 +36,16 @@
     "drawdown_difference_at_most_3pp": true,
     "initial_cash_matches_platform": true,
     "platform_source_matches_prepared_strategy": true
+  },
+  "source": {
+    "kind": "platform-snapshot",
+    "file": "source.py",
+    "sha256": "553598e6814591fef34c007d8fb58b91ca7228adbcec2fd9c45f7f5abfe94b61"
+  },
+  "importer": {
+    "kind": "local-reference",
+    "files": [
+      "studies/joinquant-value-quality-golden-comparison/import_joinquant.py"
+    ]
   }
 }

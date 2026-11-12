@@ -123,7 +123,7 @@ python tools/run_ktv_macd_local_backtest.py \
   --run-id local-qlib-2019-2025-v2
 ```
 
-默认会创建新的不可变归档；目标目录已存在时拒绝覆盖。只做诊断试跑可添加 `--no-archive`。
+默认写入忽略的数据目录；同一实验重跑更新结果。使用 `--output` 可明确结果目录，`--no-archive` 只计算不导出。
 `--entry-mode` 还支持 `ktv-entry-only`、`macd-entry-only`、`left-only`
 、`right-only`、`right-no-volume`、`right-no-trend` 和
 `right-low-extension`。这些模式只改变入场确认或候选排序层，退出、仓位和成本保持基线不变。
@@ -146,7 +146,7 @@ python tools/run_ktv_macd_local_backtest.py `
 - 初始买入执行100股整数手；模拟双边万分之三佣金、最低5元佣金、卖出千分之一印花税和每股0.002元固定滑点。
 - 使用调整价计算信号与持仓总收益，用 `factor` 恢复原始开盘价和成交股数。
 - 自动拒绝复权因子导致的异常跳变证券；本次识别并排除了 `SZ302132` 与 `SH600745`。
-- 输出不可变回测归档、逐日净值、成交记录、年度表现和主要风险指标。
+- 输出有效实验的逐日净值、成交记录、年度表现和风险指标；本地代码引用仓库版本。
 
 ### 已知口径差异
 
@@ -173,7 +173,7 @@ python tools/run_ktv_macd_local_backtest.py `
 
 ## 变体与回测
 
-小参数实验放入 `variants/`，实际聚宽结果按 `backtests/YYYY-MM-DD__{variant}__{run-id}/` 不可变归档。没有跑过的结果不得写成已验证结论。
+小参数实验放入 `variants/`，实际聚宽结果在 `backtests/` 保存运行源码；同一实验修错重跑不新建调试版本。没有跑过的结果不得写成已验证结论。
 
 ### 已完成结果
 

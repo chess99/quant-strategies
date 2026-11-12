@@ -17,4 +17,4 @@ python \
   studies/joinquant-csi300-reversal-replication/run_backtest.py
 ```
 
-归档目录不可覆盖；重复实验必须使用新的 `--run-id`。
+默认结果写入忽略的 `data/quant-research/experiments/csi300-reversal-original-reversal/`。发布有效结果时可通过 `--output` 指定目录；同一实验修错重跑可更新原结果，投资假设或参数变化时另设实验。

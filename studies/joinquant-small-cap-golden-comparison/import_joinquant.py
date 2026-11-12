@@ -1,4 +1,4 @@
-"""复用已归档聚宽日志，创建新的本地自主选股黄金对照。"""
+"""复用已归档聚宽日志，更新本地自主选股黄金对照。"""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from quant_research.data.store import sha256_file  # noqa: E402
+from quant_research.result_export import prepare_result_directory, local_code_source, write_result_manifest  # noqa: E402
 from quant_research.golden_comparison import (  # noqa: E402
     compare_small_cap_results,
     load_joinquant_stats,
@@ -88,13 +89,14 @@ def run(args) -> Path:
         "local_initial_cash": local_manifest["initial_cash"],
         "new_platform_run_required": False,
     }
-    result_dir = STUDY_DIR / "results" / args.run_id
-    if result_dir.exists():
-        raise FileExistsError(f"immutable result directory already exists: {result_dir}")
+    result_dir = prepare_result_directory(
+        getattr(args, "output", None), experiment=f"{STUDY_DIR.name}__{args.run_id}", repo_root=ROOT)
     raw_dir = result_dir / "raw"
-    raw_dir.mkdir(parents=True)
-    shutil.copy2(log_file, raw_dir / "joinquant.log")
-    shutil.copy2(stats_file, raw_dir / "joinquant-stats.json")
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    if Path(log_file).resolve() != (raw_dir / "joinquant.log").resolve():
+        shutil.copy2(log_file, raw_dir / "joinquant.log")
+    if Path(stats_file).resolve() != (raw_dir / "joinquant-stats.json").resolve():
+        shutil.copy2(stats_file, raw_dir / "joinquant-stats.json")
     parsed["candidates"].to_csv(raw_dir / "joinquant-candidates.csv", index=False)
     parsed["orders"].to_csv(raw_dir / "joinquant-orders.csv", index=False)
     parsed["holdings"].to_csv(raw_dir / "joinquant-holdings.csv", index=False)
@@ -105,16 +107,17 @@ def run(args) -> Path:
         encoding="utf-8",
     )
     source = result_dir / "source.py"
-    importer = result_dir / "importer.py"
-    shutil.copy2(platform_source, source)
-    shutil.copy2(Path(__file__), importer)
+    if platform_source != source.resolve():
+        shutil.copy2(platform_source, source)
     raw_hashes = {
         path.name: sha256_file(path)
         for path in sorted(raw_dir.iterdir())
         if path.is_file()
     }
     manifest = {
-        "schema_version": 1,
+        "schema_version": 2,
+        "source": {"kind": "platform-snapshot", "file": "source.py", "sha256": sha256_file(source)},
+        "importer": local_code_source([Path(__file__)], repo_root=ROOT),
         "status": comparison["status"],
         "platform": "joinquant-vs-local",
         "study": "joinquant-small-cap-golden-comparison",
@@ -130,15 +133,11 @@ def run(args) -> Path:
         "local_result": str(local_dir.relative_to(ROOT)).replace("\\", "/"),
         "local_manifest_sha256": sha256_file(local_dir / "manifest.json"),
         "source_sha256": sha256_file(source),
-        "importer_sha256": sha256_file(importer),
         "comparison_sha256": sha256_file(comparison_path),
         "raw_sha256": raw_hashes,
         "checks": comparison["checks"],
     }
-    (result_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    write_result_manifest(result_dir, manifest, repo_root=ROOT)
     (result_dir / "report.md").write_text(
         build_report(comparison), encoding="utf-8"
     )
@@ -161,6 +160,7 @@ def parse_args():
     parser.add_argument("--joinquant-initial-cash", type=float, required=True)
     parser.add_argument("--local-result-dir", type=Path, required=True)
     parser.add_argument("--run-id", required=True)
+    parser.add_argument("--output", type=Path, default=None, help="显式发布目录；默认写入忽略的数据目录")
     return parser.parse_args()
 
 

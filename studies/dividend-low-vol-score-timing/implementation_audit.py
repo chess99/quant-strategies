@@ -1,11 +1,17 @@
 """事后实现诊断：原始账本独立重放与容量归因，不用于重选参数。"""
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest
+
 from pathlib import Path
 import json,hashlib
 import pandas as pd,numpy as np
 import research as r
 ROOT=Path(__file__).resolve().parent
 PARENT=ROOT/'results/2026-10-24__frozen-v1__run-02-official'
-OUT=ROOT/'results/2026-10-24__implementation-audit-v1'
+OUT=prepare_result_directory(None, experiment="dividend-low-vol-implementation-audit", repo_root=REPOSITORY_ROOT)
 
 def reconcile(name,code,cash_rate=.02):
  e=pd.read_csv(PARENT/'raw'/f'{name}__equity.csv',index_col=0,parse_dates=True)
@@ -25,8 +31,7 @@ def reconcile(name,code,cash_rate=.02):
  return {'name':name,'rows':len(f),'max_nav_difference':max(errors)}
 
 def main():
- if OUT.exists():raise SystemExit('拒绝覆盖诊断归档')
- OUT.mkdir(parents=True);idx=pd.read_csv(PARENT/'inputs/index.csv',index_col=0,parse_dates=True)
+ OUT.mkdir(parents=True, exist_ok=True);idx=pd.read_csv(PARENT/'inputs/index.csv',index_col=0,parse_dates=True)
  rows=[];checks=[]
  for code,prefix in [('sh512890','matched_restart_'),('sh563020','replication_')]:
   checks.append(reconcile(prefix+'primary_hysteresis',code))
@@ -38,7 +43,7 @@ def main():
     rows.append({'asset':code,'rule':rule,'initial_cash':capital,'capacity':label,**r.metrics(z['equity'])})
  pd.DataFrame(rows).to_csv(OUT/'capacity-diagnostic.csv',index=False)
  (OUT/'ledger-check.json').write_text(json.dumps(checks,ensure_ascii=False,indent=2)+'\n')
- source=Path(__file__).read_bytes();(OUT/'source.py').write_bytes(source)
- (OUT/'manifest.json').write_text(json.dumps({'parent_run':PARENT.name,'source_sha256':hashlib.sha256(source).hexdigest(),'posthoc':True,'purpose':'解释两只同指数ETF在相同区间下的执行差异，不能用诊断最佳结果代替冻结主结果','checks':checks},ensure_ascii=False,indent=2)+'\n')
+ source=Path(__file__).read_bytes()
+ write_local_result_manifest(OUT, {'parent_run': PARENT.name, 'posthoc': True, 'purpose': '解释两只同指数ETF在相同区间下的执行差异，不能用诊断最佳结果代替冻结主结果', 'checks': checks}, source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
  print(pd.DataFrame(rows)[['asset','rule','initial_cash','capacity','cagr','max_drawdown']].to_string(index=False));print(checks)
 if __name__=='__main__':main()

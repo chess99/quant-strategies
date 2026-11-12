@@ -280,14 +280,17 @@
       "positive_excess_year_ratio": 0.75
     }
   },
-  "source_file": "source.py",
-  "source_sha256": "0ebff6ce37b88d43d16ccc4251278b13586307ea33d890c49871be245620b222",
-  "industry_file": "D:\\code\\_open-source\\_data\\oneil-rebuild\\cninfo-industry-history.parquet",
   "industry_sha256": "bf6d5e361e58ebb0e0649f658d00d3a143cfc67699c934feab42a16c53c69484",
   "limitations": [
     "CNInfo CSRC-2012 industry changes cover candidate symbols only; missing symbols are explicit Unknown",
     "liquidity layers use trailing amount as an investability/size proxy because full-A PIT market cap is unavailable",
     "historical ST remains unavailable and is a hard residual data risk",
     "2018-2021 is selection validation rather than a pristine final holdout"
-  ]
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/oneil-canslim-a-share-rebuild/run_acceptance.py"
+    ]
+  }
 }

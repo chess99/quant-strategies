@@ -15,6 +15,7 @@ if str(SRC) not in sys.path:
 
 from quant_research.completion_audit import build_completion_audit  # noqa: E402
 from quant_research.paths import data_path  # noqa: E402
+from quant_research.result_export import public_metadata  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
@@ -37,12 +38,12 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    report = build_completion_audit(
+    report = public_metadata(build_completion_audit(
         ROOT,
         args.data_root,
         qlib_root=args.qlib_root,
         verify_hashes=args.verify_hashes,
-    )
+    ), repo_root=ROOT)
     rendered = json.dumps(report, ensure_ascii=False, indent=2)
     if args.output is not None:
         args.output.parent.mkdir(parents=True, exist_ok=True)

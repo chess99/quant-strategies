@@ -64,8 +64,8 @@ python studies/star50-single-asset-timing/run_shadow_signals.py `
   --output snapshot.json
 ```
 
-成功取得冻结日之后的新完整交易日时，使用独立命令保存输入、信号、源码和哈希；已存在的
-同日目录会拒绝覆盖：
+成功取得冻结日之后的新完整交易日时，使用独立命令保存输入与信号，并引用仓库源码；结果默认写入忽略的数据目录，
+同日修正会更新同一目录：
 
 ```powershell
 python studies/star50-single-asset-timing/archive_shadow_observation.py `

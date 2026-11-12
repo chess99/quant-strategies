@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -66,3 +67,28 @@ def test_completion_audit_records_supplemental_failure_without_repair():
     assert robustness["status"] == "complete-failed-gate-retained"
     assert "4" in robustness["evidence"]
     assert portfolio["status"] == "complete-no-r2-r3-candidates"
+
+
+def test_unified_results_accept_public_code_references_without_changing_financial_or_status_fields(monkeypatch):
+    current = MODULE.build_unified_results()
+    current_safe = current[current.candidate_id.eq("multi-asset-etf-momentum-epo-safe")].iloc[0]
+    assert pd.isna(current_safe["causal_source_sha256"])
+    references = json.loads(current_safe["causal_code_reference"])
+    assert "studies/live-strategy-readiness/run_epo_safe_research.py" in references
+
+    original_read = MODULE.read_json
+    legacy_hash = "e" * 64
+    def legacy_read(path):
+        value = original_read(path)
+        if Path(path).name == "safe-run-manifest.json":
+            value.pop("source", None)
+            value["engine_sha256"] = legacy_hash
+        return value
+    monkeypatch.setattr(MODULE, "read_json", legacy_read)
+    legacy = MODULE.build_unified_results()
+    legacy_safe = legacy[legacy.candidate_id.eq("multi-asset-etf-momentum-epo-safe")].iloc[0]
+    assert legacy_safe["causal_source_sha256"] == legacy_hash
+    assert pd.isna(legacy_safe["causal_code_reference"])
+    financial_and_status = [column for column in current.columns
+                            if column not in {"causal_source_sha256", "causal_code_reference"}]
+    pd.testing.assert_frame_equal(current[financial_and_status], legacy[financial_and_status])

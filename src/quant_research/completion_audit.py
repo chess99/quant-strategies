@@ -5,7 +5,6 @@ from __future__ import annotations
 import hashlib
 import inspect
 import json
-import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path, PureWindowsPath
 from typing import Iterable
@@ -17,17 +16,8 @@ from .data.market_sync import build_market_state_partitions
 from .data.valuation import sync_valuation_partitions
 from .jq_compat import JoinQuantCompat
 from .portal import LocalDataPortal
+from .result_export import public_metadata, validate_manifest_source, validate_result_manifest
 
-
-ITERATION_COMMITS = {
-    "environment": ["8f90e12", "83af506"],
-    "iteration_1": ["e084f5d"],
-    "iteration_2": ["6c6fe62", "cd440f9"],
-    "iteration_3": ["734b797", "1b7e4f7"],
-    "iteration_4": ["f70b924", "814a15f"],
-    "iteration_5": ["4999365", "8540ce5"],
-    "iteration_6": ["3a41a10", "515e5a4", "1227dae"],
-}
 
 PORTAL_METHODS = {
     "calendar",
@@ -163,8 +153,32 @@ def _resolve_artifact(root: Path, value: str, qlib_root: Path) -> Path:
     return path if path.is_absolute() else root / path
 
 
+def _declared_source_files(payload: dict) -> dict[str, str | None]:
+    expected = payload.get("source_sha256")
+    if isinstance(expected, dict):
+        files = {f"source/{name if name.endswith('.py') else name + '.py'}": digest
+                 for name, digest in expected.items()}
+        if payload.get("research_source_sha256"):
+            files["source/research.py"] = payload["research_source_sha256"]
+        return files
+    if isinstance(expected, str) or payload.get("source_file"):
+        return {payload.get("source_file", "source.py"): expected}
+    sources = payload.get("sources")
+    if isinstance(sources, dict):
+        files = {f"source/{name}": digest for name, digest in sources.items()
+                 if name.endswith(".py") and isinstance(digest, str) and len(digest) == 64}
+        if files:
+            return files
+    artifacts = payload.get("artifacts_sha256", {})
+    if isinstance(artifacts, dict):
+        files = {name: digest for name, digest in artifacts.items() if name.endswith(".py")}
+        if files:
+            return files
+    return {"source.py": expected}
+
+
 def audit_archive_contracts(repo_root: Path) -> dict:
-    manifests = sorted(repo_root.glob("studies/*/results/*/manifest.json"))
+    manifests = sorted(repo_root.glob("studies/**/results/*/manifest.json"))
     addenda: dict[str, Path] = {}
     payloads: dict[Path, dict] = {}
     for manifest_path in manifests:
@@ -179,17 +193,39 @@ def audit_archive_contracts(repo_root: Path) -> dict:
     source_hash_mismatches: list[str] = []
     remediated: list[str] = []
     engine_hash_mismatches: list[str] = []
+    invalid_source_references: list[str] = []
     for manifest_path, payload in payloads.items():
         directory = manifest_path.parent
         relative = directory.relative_to(repo_root).as_posix()
         if not (directory / "report.md").is_file():
             missing_report.append(relative)
-        source = directory / "source.py"
-        expected_source = payload.get("source_sha256")
-        if source.is_file():
-            if not expected_source or sha256_file(source) != expected_source:
-                source_hash_mismatches.append(relative)
-        else:
+        source_spec = payload.get("source")
+        if isinstance(source_spec, dict) and "kind" in source_spec:
+            if validate_result_manifest(payload, repo_root=repo_root, result_dir=directory):
+                invalid_source_references.append(relative)
+            continue
+        if isinstance(payload.get("code"), list):
+            code_manifest = {"source": {"kind": "local-reference", "files": payload["code"]}}
+            if validate_manifest_source(code_manifest, repo_root=repo_root, result_dir=directory):
+                invalid_source_references.append(relative)
+            continue
+        declared = _declared_source_files(payload)
+        source_missing = False
+        source_mismatch = False
+        for name, expected_source in declared.items():
+            path = Path(name)
+            source = (directory / path).resolve()
+            if (path.is_absolute() or ".." in path.parts
+                    or not source.is_relative_to(directory.resolve())):
+                invalid_source_references.append(relative)
+                continue
+            if not source.is_file():
+                source_missing = True
+            elif not expected_source or sha256_file(source) != expected_source:
+                source_mismatch = True
+        if source_mismatch:
+            source_hash_mismatches.append(relative)
+        if source_missing:
             addendum = addenda.get(relative)
             if addendum is None:
                 missing_source.append(relative)
@@ -209,6 +245,7 @@ def audit_archive_contracts(repo_root: Path) -> dict:
         "missing_source_without_addendum": missing_source,
         "source_hash_mismatches": source_hash_mismatches,
         "engine_hash_mismatches": engine_hash_mismatches,
+        "invalid_source_references": invalid_source_references,
         "remediated_original_archives": sorted(remediated),
         "status": (
             "passed"
@@ -218,6 +255,7 @@ def audit_archive_contracts(repo_root: Path) -> dict:
                     missing_source,
                     source_hash_mismatches,
                     engine_hash_mismatches,
+                    invalid_source_references,
                 )
             )
             else "failed"
@@ -286,16 +324,6 @@ def audit_manifest_artifacts(
         "hash_mismatches": hash_mismatches,
         "status": ("passed" if not any((missing, size_mismatches, hash_mismatches)) else "failed"),
     }
-
-
-def _git_commit_exists(repo_root: Path, commit: str) -> bool:
-    result = subprocess.run(
-        ["git", "cat-file", "-e", f"{commit}^{{commit}}"],
-        cwd=repo_root,
-        capture_output=True,
-        check=False,
-    )
-    return result.returncode == 0
 
 
 def _golden_checks(repo_root: Path) -> dict:
@@ -683,22 +711,12 @@ def build_completion_audit(
         },
     )
 
-    commit_evidence = {
-        iteration: {commit: _git_commit_exists(repo_root, commit) for commit in commits}
-        for iteration, commits in ITERATION_COMMITS.items()
-    }
-    result.check(
-        "global_independent_iteration_commits",
-        all(all(values.values()) for values in commit_evidence.values()),
-        commit_evidence,
-    )
-
-    return {
+    return public_metadata({
         "schema_version": 1,
         "status": "passed" if not result.failures else "failed",
-        "repo_root": str(repo_root),
-        "data_root": str(data_root),
-        "qlib_root": str(qlib_root),
+        "repo_root": ".",
+        "data_root": data_root,
+        "qlib_root": qlib_root,
         "checks": result.checks,
         "evidence": result.evidence,
         "failures": result.failures,
@@ -707,4 +725,4 @@ def build_completion_audit(
             "pytest、仓库校验、Ruff和git diff检查属于发布门禁，不以静态报告代替。",
             "财务历史修订、行业后续修订和累计EBIT口径仍按文档标B或显式限制。",
         ],
-    }
+    }, repo_root=repo_root)

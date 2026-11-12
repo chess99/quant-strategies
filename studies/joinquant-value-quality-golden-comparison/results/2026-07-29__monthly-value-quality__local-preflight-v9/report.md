@@ -13,9 +13,13 @@
 - 本地累计收益 116.59%，年化 19.56%，
   最大回撤 25.68%，Sharpe 0.927，
   换手 41.06，平均现金 0.09%。
-- 拒单 9 次；点时和数据质量检查：{'all_rebalances_have_20_targets': True, 'future_notice_rows_zero': True, 'fundamental_partition_failures_zero': True, 'industry_partition_failures_zero': True, 'future_industry_intervals_zero': True, 'future_name_events_zero': True, 'future_delisting_events_zero': True, 'selected_execution_state_quality_at_least_b': True, 'filled_trade_state_quality_at_least_b': True, 'trades_present': True, 'delisting_actions_audited': True}。
+- 拒单 9 次；点时和数据质量检查全部通过：True。
 
 ## 限制
 
 - 东方财富可能把后来修订值回填到旧公告记录，因此财务和估值均为 B，不宣称严格 vintage A。
-- 本归档完成本地全量预检，但在聚宽候选、持仓、成交和净值黄金对照通过前，迭代 6 仍未完成。
+- 本结果为本地全量预检，平台一致性另见自主选股与目标回放的对照报告。
+
+## 数据与执行口径
+
+初始资金与平台匹配为1,000万元。历史风险简称、状态有效期、观察日估值日历和下单顺序采用当前实现；这些输入与执行口径修复没有改变投资排名规则。公开数据可能修订，精确复算仍需同口径输入。

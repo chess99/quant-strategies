@@ -4,10 +4,7 @@
   "run_id": "local-qlib-comparison-v1",
   "archived_at": "2026-07-27",
   "engine": "local-qlib-daily-index-timing-v1",
-  "engine_file": "engine.py",
-  "engine_sha256": "58c3c219ad1b0ac9078aa947a563cbcc4e9b01df0d02ed4995d8559e1ac2a4fc",
   "qlib": {
-    "provider_uri": "D:\\code\\_open-source\\_data\\qlib\\cn_data",
     "qlib_version": "0.9.7",
     "requested_start": "2005-01-04",
     "requested_end": "2020-05-13",
@@ -201,5 +198,26 @@
   "artifacts": {
     "comparison": "raw/comparison.csv",
     "report": "report.md"
-  }
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/joinquant-index-timing-replication/run_backtests.py",
+      "joinquant_archive/sources/2020年度精选策略/76 MACD——大盘择时.py",
+      "joinquant_archive/sources/2020年度精选策略/93 RSRS——大盘择时.py",
+      "joinquant_archive/sources/2025年度精选策略/67.RSRS择时改进-【成交量加权-钝化-右偏】.py"
+    ]
+  },
+  "inputs": [
+    {
+      "dataset": "qlib-cn-indices",
+      "provider": "qlib-community-cn",
+      "version": "0.9.7",
+      "date_range": {
+        "start": "2005-01-04",
+        "end": "2020-05-13"
+      },
+      "row_count": 7462
+    }
+  ]
 }

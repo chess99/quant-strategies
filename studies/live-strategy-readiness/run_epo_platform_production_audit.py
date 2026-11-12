@@ -307,16 +307,8 @@ def run_audit(data_root: Path | None = None) -> dict[str, Any]:
         "run_id": "formal-source-and-production-preflight-v1",
         "created_at": "2026-08-25",
         "formal_source_sha256": sha256_file(FORMAL_SOURCE),
-        "audit_engine_sha256": sha256_file(Path(__file__).resolve()),
         "protocol_sha256": sha256_file(PROTOCOL_PATH),
         "parent_target_snapshot_sha256": sha256_file(PARENT_TARGETS),
-        "data_manifests": {
-            name: {
-                "path": str(store.manifest_path(name)),
-                "sha256": sha256_file(store.manifest_path(name)),
-            }
-            for name in ("etf_daily", "etf_master")
-        },
         "artifacts": {
             "platform_source_preflight": "platform-source-preflight.csv",
             "production_asset_audit": "production-asset-audit.csv",
@@ -324,9 +316,9 @@ def run_audit(data_root: Path | None = None) -> dict[str, Any]:
             "audit": "platform-production-audit.json",
         },
     }
-    (CANDIDATE_DIR / "platform-production-manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
+    parent.write_public_research_manifest(
+        CANDIDATE_DIR / "platform-production-manifest.json", manifest, store,
+        [Path(__file__), FORMAL_SOURCE, PROTOCOL_PATH, Path(parent.__file__)],
     )
     conclusion = """# ETF 动量 + EPO：平台与生产数据审计
 

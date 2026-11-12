@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest, public_input_summary
+
 import sys
 import argparse
 import hashlib
@@ -697,7 +703,7 @@ def build_report(
 
 ## 事实
 
-- 数据目录：`{qlib_fingerprint['provider_uri']}`
+- 数据目录：`配置的 Qlib 中国日线目录`
 - Qlib 版本：`{qlib_fingerprint['qlib_version']}`
 - 行情：`SH000300` 与 `SZ399300`，日线 OHLCV
 - 数据预热：{qlib_fingerprint['requested_start']} 至 {qlib_fingerprint['requested_end']}
@@ -731,11 +737,9 @@ def archive_results(
     run_id: str,
     archived_at: str,
 ) -> Path:
-    target = STUDY_DIR / "results" / f"{archived_at}__{run_id}"
-    if target.exists():
-        raise FileExistsError(f"result directory already exists: {target}")
+    target = prepare_result_directory(None, experiment="joinquant-index-timing-replication-run-backtests", repo_root=REPOSITORY_ROOT)
     raw_dir = target / "raw"
-    raw_dir.mkdir(parents=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
 
     comparison = comparison_rows(primary_results + [sensitivity_result])
     comparison.to_csv(raw_dir / "comparison.csv", index=False, encoding="utf-8")
@@ -757,44 +761,16 @@ def archive_results(
         )
 
     engine_target = target / "engine.py"
-    shutil.copy2(Path(__file__).resolve(), engine_target)
     strategy_records = []
     for result in primary_results:
         spec = result["spec"]
         source = ROOT / spec.source_path
         strategy_records.append(
-            {
-                "spec": _json_safe(asdict(spec)),
-                "source_sha256": sha256_file(source),
-                "execution_field": result["execution_field"],
-                "local_metrics": _json_safe(result["metrics"]),
-            }
+            {'spec': _json_safe(asdict(spec)), 'execution_field': result['execution_field'], 'local_metrics': _json_safe(result['metrics'])}
         )
-    manifest = {
-        "schema_version": 1,
-        "study_id": "joinquant-index-timing-replication",
-        "run_id": run_id,
-        "archived_at": archived_at,
-        "engine": "local-qlib-daily-index-timing-v1",
-        "engine_file": "engine.py",
-        "engine_sha256": sha256_file(engine_target),
-        "qlib": qlib_fingerprint,
-        "success_threshold_pp": 5.0,
-        "strategies": strategy_records,
-        "sensitivity": {
-            "strategy_id": sensitivity_result["spec"].strategy_id,
-            "execution_field": sensitivity_result["execution_field"],
-            "metrics": _json_safe(sensitivity_result["metrics"]),
-        },
-        "artifacts": {
-            "comparison": "raw/comparison.csv",
-            "report": "report.md",
-        },
-    }
-    (target / "manifest.json").write_text(
-        json.dumps(_json_safe(manifest), ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    manifest = {'schema_version': 1, 'study_id': 'joinquant-index-timing-replication', 'run_id': run_id, 'archived_at': archived_at, 'engine': 'local-qlib-daily-index-timing-v1', 'qlib': qlib_fingerprint, 'success_threshold_pp': 5.0, 'strategies': strategy_records, 'sensitivity': {'strategy_id': sensitivity_result['spec'].strategy_id, 'execution_field': sensitivity_result['execution_field'], 'metrics': _json_safe(sensitivity_result['metrics'])}, 'artifacts': {'comparison': 'raw/comparison.csv', 'report': 'report.md'}}
+    manifest["inputs"] = [public_input_summary("qlib-cn-indices", {"provider": "qlib-community-cn", "version": qlib_fingerprint.get("qlib_version"), "date_range": {"start": qlib_fingerprint.get("requested_start"), "end": qlib_fingerprint.get("requested_end")}, "row_count": sum(qlib_fingerprint.get("rows", {}).values())})]
+    write_local_result_manifest(target, _json_safe(manifest), source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     (target / "report.md").write_text(
         build_report(
             primary_results,

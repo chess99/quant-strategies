@@ -24,11 +24,15 @@
   },
   "pbo": 0.2987012987012987,
   "pbo_splits": 924,
-  "source_file": "source.py",
-  "source_sha256": "8e5ec4a5c33730857280151d1147d32f5c8bd7b34fedc0744696f689e7644e4d",
   "limitations": [
     "rolling windows audit a fixed rule; early windows are not pristine researcher-level OOS",
     "PBO uses highly correlated local parameter-neighborhood configurations and is diagnostic",
     "2026 is a partial year through 2026-07-23"
-  ]
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/oneil-canslim-a-share-rebuild/analyze_validation.py"
+    ]
+  }
 }

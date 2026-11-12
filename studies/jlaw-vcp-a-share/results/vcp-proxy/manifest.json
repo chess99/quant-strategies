@@ -84,10 +84,6 @@
       }
     ]
   },
-  "code": [
-    "studies/jlaw-vcp-a-share/run_study.py",
-    "src/quant_research/backtest.py"
-  ],
   "inputs": [
     {
       "dataset": "price_liquidity_panel",
@@ -201,5 +197,12 @@
       "mean_20d_excess": 0.007756569247278744,
       "mean_60d_excess": 0.015184068661663282
     }
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/jlaw-vcp-a-share/run_study.py",
+      "src/quant_research/backtest.py"
+    ]
   }
 }

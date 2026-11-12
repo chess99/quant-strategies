@@ -6,7 +6,7 @@ import argparse
 import json
 import socket
 import sys
-from pathlib import Path, PureWindowsPath
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -17,6 +17,10 @@ ROOT = next(p for p in STUDY.parents if (p / "src/quant_research/backtest.py").i
 sys.path.insert(0, str(ROOT / "src"))
 from quant_research.backtest import BacktestConfig, CostModel, DailyBacktester, performance_metrics
 from quant_research.data.store import ResearchDataStore
+from quant_research.result_export import (
+    local_code_source, prepare_result_directory, write_result_manifest,
+    public_metadata as public_result_metadata,
+)
 
 
 def symbol_signals(prices):
@@ -430,22 +434,8 @@ def write_json(path, value):
 
 
 def public_metadata(value):
-    """结果只包含公开来源和仓库相对路径，不复制机器专属目录。"""
-    if isinstance(value, dict):
-        result = {key: public_metadata(item) for key, item in value.items()}
-        return {key: item for key, item in result.items() if item is not None}
-    if isinstance(value, (list, tuple)):
-        return [item for item in (public_metadata(item) for item in value) if item is not None]
-    if isinstance(value, (str, Path)):
-        value = str(value)
-        if PureWindowsPath(value).is_absolute() and not Path(value).is_absolute():
-            return None
-        if Path(value).is_absolute() or PureWindowsPath(value).is_absolute():
-            try:
-                return Path(value).resolve().relative_to(ROOT).as_posix()
-            except ValueError:
-                return None
-    return value
+    """Use the repository-wide public result metadata contract."""
+    return public_result_metadata(value, repo_root=ROOT)
 
 
 def input_summary(dataset, manifest):
@@ -470,7 +460,7 @@ def study_manifest(protocol, market, metrics, study, code, sources):
         "benchmark": protocol.get("analysis", {}).get("benchmark", "H00905 CSI500 total return"),
         "costs": protocol.get("execution", {}),
         "configuration": {key: protocol[key] for key in configuration_keys if key in protocol},
-        "code": code, "inputs": inputs, "sources": sources,
+        "source": local_code_source(code, repo_root=ROOT), "inputs": inputs, "sources": sources,
         "input_rows": market.input_rows, "historical_symbols": len(market.symbols),
         "metrics_file": "metrics.json", "metrics": {
             name: {key: values[key] for key in metric_keys if key in values}
@@ -479,10 +469,9 @@ def study_manifest(protocol, market, metrics, study, code, sources):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=Path, help="结果目录；默认写入忽略的数据目录")
     args = parser.parse_args()
-    output = args.output.resolve()
-    output.mkdir(parents=True, exist_ok=True)
+    output = prepare_result_directory(args.output, experiment="jlaw-vcp-proxy", repo_root=ROOT)
     protocol = json.loads((STUDY / "protocol.json").read_text())
     def reject_network(instance, address):
         raise RuntimeError("offline study forbids IP network access")
@@ -523,7 +512,7 @@ def main():
         [Path(__file__).relative_to(ROOT).as_posix(), "src/quant_research/backtest.py"],
         {"video": protocol["source_video"]})
     manifest["event_diagnostics"] = event_summary
-    write_json(output / "manifest.json", manifest)
+    write_result_manifest(output, manifest, repo_root=ROOT)
     print("completed " + str(output), flush=True)
 
 

@@ -7,7 +7,6 @@ import hashlib
 import itertools
 import json
 import math
-import shutil
 import sys
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
@@ -15,6 +14,15 @@ from pathlib import Path
 import matplotlib
 import numpy as np
 import pandas as pd
+
+RESULT_REPO_ROOT = Path(__file__).resolve().parents[3]
+_RESULT_SRC = RESULT_REPO_ROOT / "src"
+if str(_RESULT_SRC) not in sys.path:
+    sys.path.insert(0, str(_RESULT_SRC))
+
+from quant_research.result_export import (
+    prepare_result_directory, public_metadata, write_local_result_manifest,
+)
 from scipy import stats
 
 
@@ -2312,7 +2320,7 @@ expanding-window 从 2019 年起，每年只用此前历史，在 {counts["param
 
 ## 归档清单
 
-- `source.py`：冻结后的聚宽 baseline；`engine.py`：本地实验引擎。
+- 策略和本地引擎入口见 manifest，代码历史由 Git 管理。
 - `raw/`：baseline 净值/交易/持仓/决策、逐年、滚动三年、市场状态、消融、完整参数网格、成本、容量、贡献、删除、walk-forward、PBO。
 - `assets/`：净值回撤、逐年、消融、参数高原、成本容量、贡献图。
 - `audit.json`、`pbo-dsr.json`、`manifest.json`：数据哈希、偏差声明、试验次数与机器可读指标。
@@ -2320,12 +2328,10 @@ expanding-window 从 2019 年起，每年只用此前历史，在 {counts["param
 
 
 def write_results(bundle: dict, target: Path, run_id: str) -> Path:
-    if target.exists():
-        raise FileExistsError(f"result directory already exists: {target}")
     raw = target / "raw"
     assets = target / "assets"
-    raw.mkdir(parents=True)
-    assets.mkdir(parents=True)
+    raw.mkdir(parents=True, exist_ok=True)
+    assets.mkdir(parents=True, exist_ok=True)
     baseline = bundle["baseline"]
     frames = {
         "baseline-equity.csv": baseline.equity,
@@ -2351,10 +2357,6 @@ def write_results(bundle: dict, target: Path, run_id: str) -> Path:
     for name, frame in frames.items():
         frame.to_csv(raw / name, index=False, encoding="utf-8-sig")
     create_charts(bundle, assets)
-    source_path = target / "source.py"
-    engine_path = target / "engine.py"
-    shutil.copy2(FAMILY_DIR / "baseline.py", source_path)
-    shutil.copy2(FAMILY_DIR / "local_backtest.py", engine_path)
     (target / "config.json").write_text(
         json.dumps(_json_safe(asdict(StrategyConfig())), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -2375,7 +2377,7 @@ def write_results(bundle: dict, target: Path, run_id: str) -> Path:
     }
     for name, payload in json_payloads.items():
         (target / name).write_text(
-            json.dumps(_json_safe(payload), ensure_ascii=False, indent=2) + "\n",
+            json.dumps(public_metadata(_json_safe(payload), repo_root=RESULT_REPO_ROOT), ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
     report = build_report(bundle, run_id)
@@ -2396,8 +2398,6 @@ def write_results(bundle: dict, target: Path, run_id: str) -> Path:
             "fund_tax": 0.0,
         },
         "metrics": _json_safe(baseline.metrics),
-        "source_sha256": file_sha256(source_path),
-        "engine_sha256": file_sha256(engine_path),
         "original_download_sha256": ORIGINAL_DOWNLOAD_SHA256,
         "data_manifest_sha256": bundle["data"].manifest_hashes,
         "experiment_counts": bundle["experiment_counts"],
@@ -2408,10 +2408,7 @@ def write_results(bundle: dict, target: Path, run_id: str) -> Path:
             "All robustness tests still use the same 2014-2026 historical record.",
         ],
     }
-    (target / "manifest.json").write_text(
-        json.dumps(_json_safe(manifest), ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    write_local_result_manifest(target, manifest, source_paths=[FAMILY_DIR / "baseline.py", Path(__file__)], repo_root=RESULT_REPO_ROOT)
     print("[8/8] results written to", target, flush=True)
     return target
 
@@ -2441,7 +2438,7 @@ def main() -> int:
     elif args.output_dir:
         target = Path(args.output_dir).resolve()
     else:
-        raise ValueError("specify --archive or --output-dir")
+        target = prepare_result_directory(None, experiment="etf-core-rotation--" + args.run_id, repo_root=RESULT_REPO_ROOT)
     bundle = run_experiment_suite(args.data_root, args.start, args.end)
     write_results(bundle, target, args.run_id)
     return 0

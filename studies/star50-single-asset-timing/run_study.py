@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest
+
 import argparse
 import hashlib
 import itertools
@@ -1981,12 +1987,9 @@ def archive_result(
     archived_at: str,
     run_id: str,
 ) -> Path:
-    target = STUDY_DIR / "results" / f"{archived_at}__walk-forward-technical-families__{run_id}"
-    if target.exists():
-        raise FileExistsError(f"结果目录已存在，拒绝覆盖：{target}")
+    target = prepare_result_directory(None, experiment="star50-single-asset-timing-run-study", repo_root=REPOSITORY_ROOT)
     raw = target / "raw"
-    raw.mkdir(parents=True)
-    shutil.copy2(SOURCE_PATH, target / "source.py")
+    raw.mkdir(parents=True, exist_ok=True)
     _write_csv(frame.reset_index(), raw / "input-sh588000.csv")
     registry = pd.DataFrame(
         [
@@ -2054,74 +2057,9 @@ def archive_result(
                 "sha256": file_sha256(path),
                 "bytes": path.stat().st_size,
             }
-    manifest = {
-        "schema_version": 2,
-        "study_id": "star50-single-asset-timing",
-        "archived_at": archived_at,
-        "run_id": run_id,
-        "symbol": SYMBOL,
-        "data": {
-            "source": frame.attrs.get("source", "archived cross-checked input"),
-            "input_file": "raw/input-sh588000.csv",
-            "input_sha256": artifacts["raw/input-sh588000.csv"]["sha256"],
-            "start": frame.index.min(),
-            "end": frame.index.max(),
-            "sessions": len(frame),
-            "maximum_ohlc_relative_error": frame.attrs.get(
-                "maximum_ohlc_relative_error"
-            ),
-            "median_volume_relative_error": frame.attrs.get(
-                "median_volume_relative_error"
-            ),
-            "cross_checked_common_sessions": frame.attrs.get(
-                "cross_checked_common_sessions"
-            ),
-            "verification_missing_sessions": frame.attrs.get(
-                "verification_missing_sessions"
-            ),
-            "amount_quality": frame.attrs.get("amount_quality"),
-        },
-        "protocol": {
-            "warmup_sessions": WARMUP_SESSIONS,
-            "initial_train_sessions": INITIAL_TRAIN_SESSIONS,
-            "test_sessions": TEST_SESSIONS,
-            "evaluation_start": bundle["evaluation_start"],
-            "walk_forward_start": bundle["first_oos"],
-            "walk_forward_end": bundle["last_oos"],
-            "family_count": len(FAMILY_ORDER),
-            "config_count": len(bundle["configs"]),
-        },
-        "execution": {
-            "signal": "observation close and earlier",
-            "fill": "next trading day open",
-            "initial_cash": INITIAL_CASH,
-            "maximum_target_weight": TARGET_WEIGHT,
-            "lot_size": 100,
-            "maximum_volume_ratio": 0.10,
-        },
-        "costs": {
-            "etf_commission": BASE_COMMISSION,
-            "minimum_commission": 5.0,
-            "base_slippage": BASE_SLIPPAGE,
-            "stress_slippages": STRESS_SLIPPAGES,
-            "stamp_tax": 0.0,
-        },
-        "statistics": {
-            "pbo": bundle["global_pbo"],
-            "global_dsr": bundle["global_dsr"],
-            "white_reality_check": bundle["reality_checks"],
-            "bootstrap_repetitions": 2000,
-            "bootstrap_blocks": [20, 60],
-            "multiple_testing": "Holm",
-        },
-        "candidate_families": bundle["gates"].loc[
-            bundle["gates"]["candidate"], "family"
-        ].tolist(),
-        "source_file": "source.py",
-        "source_sha256": file_sha256(target / "source.py"),
-        "artifacts": artifacts,
-    }
-    _write_json(manifest, target / "manifest.json")
+    manifest = {'schema_version': 2, 'study_id': 'star50-single-asset-timing', 'archived_at': archived_at, 'run_id': run_id, 'symbol': SYMBOL, 'data': {'source': frame.attrs.get('source', 'archived cross-checked input'), 'input_file': 'raw/input-sh588000.csv', 'input_sha256': artifacts['raw/input-sh588000.csv']['sha256'], 'start': frame.index.min(), 'end': frame.index.max(), 'sessions': len(frame), 'maximum_ohlc_relative_error': frame.attrs.get('maximum_ohlc_relative_error'), 'median_volume_relative_error': frame.attrs.get('median_volume_relative_error'), 'cross_checked_common_sessions': frame.attrs.get('cross_checked_common_sessions'), 'verification_missing_sessions': frame.attrs.get('verification_missing_sessions'), 'amount_quality': frame.attrs.get('amount_quality')}, 'protocol': {'warmup_sessions': WARMUP_SESSIONS, 'initial_train_sessions': INITIAL_TRAIN_SESSIONS, 'test_sessions': TEST_SESSIONS, 'evaluation_start': bundle['evaluation_start'], 'walk_forward_start': bundle['first_oos'], 'walk_forward_end': bundle['last_oos'], 'family_count': len(FAMILY_ORDER), 'config_count': len(bundle['configs'])}, 'execution': {'signal': 'observation close and earlier', 'fill': 'next trading day open', 'initial_cash': INITIAL_CASH, 'maximum_target_weight': TARGET_WEIGHT, 'lot_size': 100, 'maximum_volume_ratio': 0.1}, 'costs': {'etf_commission': BASE_COMMISSION, 'minimum_commission': 5.0, 'base_slippage': BASE_SLIPPAGE, 'stress_slippages': STRESS_SLIPPAGES, 'stamp_tax': 0.0}, 'statistics': {'pbo': bundle['global_pbo'], 'global_dsr': bundle['global_dsr'], 'white_reality_check': bundle['reality_checks'], 'bootstrap_repetitions': 2000, 'bootstrap_blocks': [20, 60], 'multiple_testing': 'Holm'}, 'candidate_families': bundle['gates'].loc[bundle['gates']['candidate'], 'family'].tolist(), 'artifacts': artifacts}
+    manifest["inputs"] = [{"dataset": "SH588000-daily", "provider": "tencent/yahoo public daily prices", "date_range": {"start": str(frame.index.min().date()), "end": str(frame.index.max().date())}, "row_count": len(frame)}]
+    write_local_result_manifest(target, _json_safe(manifest), source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     return target
 
 
@@ -2130,7 +2068,7 @@ def parse_args():
     parser.add_argument("--input-csv", type=Path, default=None)
     parser.add_argument("--end-date", default=None)
     parser.add_argument("--archived-at", default=None)
-    parser.add_argument("--run-id", default="tencent-yahoo-2020-2026-v1")
+    parser.add_argument("--run-id", default="tencent-yahoo-2020-2026")
     parser.add_argument("--no-archive", action="store_true")
     return parser.parse_args()
 

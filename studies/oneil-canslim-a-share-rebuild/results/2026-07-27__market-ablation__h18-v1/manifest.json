@@ -105,15 +105,11 @@
       "annualized_turnover": 4.498203797970992
     }
   },
-  "source_file": "source.py",
-  "source_sha256": "f142d9efaf77814a4359178d026f323e723554a4fe800d40753178469fd40b1a",
   "selection_inputs": [
     {
-      "path": "D:\\code\\quant-strategies\\studies\\oneil-canslim-a-share-rebuild\\results\\2026-07-27__selection-alpha__quality-backward-confirmation-v4\\raw\\selections.csv",
       "sha256": "98c6791a4d1fb94707c2c4ddb01cdbfc1292f1667d8949799a50a695ea25554a"
     },
     {
-      "path": "D:\\code\\quant-strategies\\studies\\oneil-canslim-a-share-rebuild\\results\\2026-07-27__selection-alpha__quality-acceleration-v3\\raw\\selections.csv",
       "sha256": "b7787ad9f75aa4c300424466835183b9ddf64076c6719e1246cbc0f624ba5e60"
     }
   ],
@@ -121,5 +117,11 @@
     "historical ST is unavailable and treated as unknown",
     "breadth uses securities with valid Qlib close and 200-day history on each observation date",
     "2018-2021 is selection validation, not a pristine final holdout"
-  ]
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/oneil-canslim-a-share-rebuild/run_market_ablation.py"
+    ]
+  }
 }

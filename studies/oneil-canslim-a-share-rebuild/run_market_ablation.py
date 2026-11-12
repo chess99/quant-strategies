@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest
+
 import argparse
 import hashlib
 import importlib.util
@@ -207,11 +213,9 @@ def run_model(
 
 
 def archive(args, selections, market_regime, outputs):
-    result_dir = Path(args.result_dir)
-    if result_dir.exists():
-        raise FileExistsError(f"不可覆盖已有实验：{result_dir}")
+    result_dir = prepare_result_directory(args.result_dir, experiment="oneil-canslim-a-share-rebuild-run-market-ablation", repo_root=REPOSITORY_ROOT)
     raw_dir = result_dir / "raw"
-    raw_dir.mkdir(parents=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
     selections.to_csv(raw_dir / "frozen-selections.csv", index=False)
     market_regime.to_csv(raw_dir / "market-regime.csv", index=False)
     comparison = []
@@ -229,34 +233,8 @@ def archive(args, selections, market_regime, outputs):
     segment_frame.to_csv(raw_dir / "segments.csv", index=False)
     source = Path(__file__).resolve()
     holding_source = Path(__file__).with_name("run_holding_ablation.py")
-    shutil.copy2(source, result_dir / "source.py")
-    shutil.copy2(holding_source, result_dir / "holding_engine.py")
-    shutil.copy2(ROOT / "src" / "quant_research" / "backtest.py", result_dir / "engine.py")
-    manifest = {
-        "schema_version": 1,
-        "study": "oneil-canslim-a-share-rebuild",
-        "stage": "market-ablation",
-        "candidate_model": "h18 quality-growth-momentum, direct monthly entry and exit",
-        "period": "2010-01-01/2021-12-31",
-        "models": list(outputs),
-        "market_rule": "all-A MA200 breadth >=50% and >=50% of available CSI300/500/1000/ChiNext/STAR50 above MA200",
-        "metrics": {model: output["metrics"] for model, output in outputs.items()},
-        "source_file": "source.py",
-        "source_sha256": sha256_file(result_dir / "source.py"),
-        "selection_inputs": [
-            {"path": str(Path(path).resolve()), "sha256": sha256_file(Path(path))}
-            for path in args.selections
-        ],
-        "limitations": [
-            "historical ST is unavailable and treated as unknown",
-            "breadth uses securities with valid Qlib close and 200-day history on each observation date",
-            "2018-2021 is selection validation, not a pristine final holdout",
-        ],
-    }
-    (result_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2, default=str) + "\n",
-        encoding="utf-8",
-    )
+    manifest = {'schema_version': 1, 'study': 'oneil-canslim-a-share-rebuild', 'stage': 'market-ablation', 'candidate_model': 'h18 quality-growth-momentum, direct monthly entry and exit', 'period': '2010-01-01/2021-12-31', 'models': list(outputs), 'market_rule': 'all-A MA200 breadth >=50% and >=50% of available CSI300/500/1000/ChiNext/STAR50 above MA200', 'metrics': {model: output['metrics'] for model, output in outputs.items()}, 'selection_inputs': [{'path': str(Path(path).resolve()), 'sha256': sha256_file(Path(path))} for path in args.selections], 'limitations': ['historical ST is unavailable and treated as unknown', 'breadth uses securities with valid Qlib close and 200-day history on each observation date', '2018-2021 is selection validation, not a pristine final holdout']}
+    write_local_result_manifest(result_dir, manifest, source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     lines = [
         "# h18 市场风险层独立消融",
         "",
@@ -301,7 +279,7 @@ def parse_args():
     parser.add_argument(
         "--result-dir",
         type=Path,
-        default=base / "2026-07-27__market-ablation__h18-v1",
+        default=None,
     )
     return parser.parse_args()
 

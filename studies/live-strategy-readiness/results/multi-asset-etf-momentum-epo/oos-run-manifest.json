@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "study_id": "live-strategy-readiness",
   "candidate_id": "multi-asset-etf-momentum-epo",
   "run_id": "untuned-post-publication-oos-v1",
@@ -11,17 +11,6 @@
   "source_path": "joinquant_archive/sources/聚宽2026年精选/17多品种ETF动量轮动+EPO优化.py",
   "source_sha256": "438cb254e50a3056eb125b67b17b051fea7ef78bd7f6a1f079349730feb331ba",
   "engine_path": "studies/live-strategy-readiness/run_epo_oos.py",
-  "engine_sha256": "8ddf250f318dce1c2bbb225fb12a4c8913bcc29dec7a43a8d35d9d99c78e80ef",
-  "data_manifests": {
-    "etf_daily": {
-      "path": "D:\\code\\_open-source\\_data\\quant-research\\manifests\\etf_daily.json",
-      "sha256": "df62ef9d3b84c453f1259f8ff2763bb0204010e6a853179bf9076a757e6413c2"
-    },
-    "etf_master": {
-      "path": "D:\\code\\_open-source\\_data\\quant-research\\manifests\\etf_master.json",
-      "sha256": "53e2862faf4a1efc35b6e78744e1c7b087f550be8357f1bcc45a08fe12e51008"
-    }
-  },
   "frozen_parameters": {
     "etf_pool": [
       "518880.XSHG",
@@ -280,5 +269,24 @@
       "execution_policy": "sell-first",
       "parameter_selection_used_oos": false
     }
-  ]
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/live-strategy-readiness/run_epo_oos.py",
+      "joinquant_archive/sources/聚宽2026年精选/17多品种ETF动量轮动+EPO优化.py",
+      "src/quant_research/backtest.py"
+    ]
+  },
+  "inputs": [
+    {
+      "dataset": "etf_daily",
+      "version": "df62ef9d3b84c453f1259f8ff2763bb0204010e6a853179bf9076a757e6413c2"
+    },
+    {
+      "dataset": "etf_master",
+      "version": "53e2862faf4a1efc35b6e78744e1c7b087f550be8357f1bcc45a08fe12e51008"
+    }
+  ],
+  "input_version_semantics": "version为原实验记录的输入清单摘要标识；未读取当前机器缓存，也未推断未记录的数据范围。"
 }

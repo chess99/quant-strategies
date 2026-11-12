@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "status": "passed",
   "platform": "joinquant-vs-local",
   "study": "joinquant-small-cap-golden-comparison",
@@ -16,9 +16,8 @@
     "new_platform_run_required": false
   },
   "local_result": "studies/joinquant-small-cap-golden-comparison/results/2026-07-29__monthly-small-cap__local-preflight-v12",
-  "local_manifest_sha256": "5a4ae56d7d0b5c299d2c28c1e4418959990bbf7bbab72228b171446203fdc1f8",
+  "local_manifest_sha256": "9d6885368fe04235d6b5c2988dbf5b356644f2555bc241c7a99bbcff75be51e4",
   "source_sha256": "6d3ab7ecb83f82acf66b57e66544a0799f89e3f96fba7b551a0da20ea77b272d",
-  "importer_sha256": "3c3de60b5298c5fd72eec482b58dc455c038ce7ed09d75cc5251315906b7c509",
   "comparison_sha256": "c77a9a84c092682e53887ceedca86fd6c395653780e076fe4de9c3c90e193a90",
   "raw_sha256": {
     "joinquant-candidates.csv": "66064b9da2ab97dfab967bc7014650b65cfb67be1bd55b1d06b52c8ed19278a7",
@@ -37,5 +36,16 @@
     "drawdown_difference_at_most_3pp": true,
     "initial_cash_matches_platform": true,
     "platform_source_matches_prepared_strategy": true
+  },
+  "source": {
+    "kind": "platform-snapshot",
+    "file": "source.py",
+    "sha256": "6d3ab7ecb83f82acf66b57e66544a0799f89e3f96fba7b551a0da20ea77b272d"
+  },
+  "importer": {
+    "kind": "local-reference",
+    "files": [
+      "studies/joinquant-small-cap-golden-comparison/import_joinquant.py"
+    ]
   }
 }

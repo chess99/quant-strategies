@@ -8,14 +8,23 @@
 import hashlib
 import importlib.util
 import json
+import sys
 import math
-import shutil
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+RESULT_REPO_ROOT = Path(__file__).resolve().parents[3]
+_RESULT_SRC = RESULT_REPO_ROOT / "src"
+if str(_RESULT_SRC) not in sys.path:
+    sys.path.insert(0, str(_RESULT_SRC))
+
+from quant_research.result_export import (
+    prepare_result_directory, public_metadata, write_local_result_manifest,
+)
 
 
 STRATEGY_DIR = Path(__file__).resolve().parent
@@ -1126,26 +1135,16 @@ def render_report(result, run_id):
     )
 
 
-def archive_result(result, run_id, archived_at=None):
+def archive_result(result, run_id, archived_at=None, output=None):
     archived_at = (
         pd.Timestamp(archived_at).normalize()
         if archived_at is not None
         else pd.Timestamp.now().normalize()
     )
     model = result.config.model
-    target = (
-        STRATEGY_DIR
-        / "backtests"
-        / "{}__{}__{}".format(
-            archived_at.strftime("%Y-%m-%d"), model, str(run_id)
-        )
-    )
-    if target.exists():
-        raise FileExistsError("回测归档已存在，不可覆盖：{}".format(target))
+    target = prepare_result_directory(output, experiment=f"oneil-factor--{model}--{run_id}", repo_root=RESULT_REPO_ROOT)
     raw = target / "raw"
-    raw.mkdir(parents=True)
-    source = target / "source.py"
-    shutil.copy2(Path(__file__).resolve(), source)
+    raw.mkdir(parents=True, exist_ok=True)
     result.equity.to_csv(raw / "equity.csv", encoding="utf-8-sig")
     result.trades.to_csv(raw / "trades.csv", index=False, encoding="utf-8-sig")
     result.yearly.to_csv(raw / "yearly.csv", encoding="utf-8-sig")
@@ -1158,8 +1157,6 @@ def archive_result(result, run_id, archived_at=None):
         "variant": model,
         "platform": "joinquant",
         "archived_at": archived_at.strftime("%Y-%m-%d"),
-        "source_file": "source.py",
-        "source_sha256": sha256_file(source),
         "period": {
             "start": result.config.start_date.strftime("%Y-%m-%d"),
             "end": result.config.end_date.strftime("%Y-%m-%d"),
@@ -1185,10 +1182,7 @@ def archive_result(result, run_id, archived_at=None):
         ],
         "run_id": str(run_id),
     }
-    (target / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    write_local_result_manifest(target, manifest, source_paths=[Path(__file__), COMMON_ENGINE_PATH, FINANCIAL_ENGINE_PATH], repo_root=RESULT_REPO_ROOT)
     (target / "report.md").write_text(
         render_report(result, run_id), encoding="utf-8"
     )

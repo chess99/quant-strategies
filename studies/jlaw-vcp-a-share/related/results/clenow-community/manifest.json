@@ -107,11 +107,6 @@
       }
     ]
   },
-  "code": [
-    "studies/jlaw-vcp-a-share/related/run_related.py",
-    "studies/jlaw-vcp-a-share/run_study.py",
-    "src/quant_research/backtest.py"
-  ],
   "inputs": [
     {
       "dataset": "price_liquidity_panel",
@@ -187,5 +182,13 @@
       "open_positions_at_end": 11,
       "fees_total": 1477505.8452421704
     }
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/jlaw-vcp-a-share/related/run_related.py",
+      "studies/jlaw-vcp-a-share/run_study.py",
+      "src/quant_research/backtest.py"
+    ]
   }
 }

@@ -10,6 +10,7 @@ import pandas as pd
 
 from .backtest import CostModel, DailyBacktester, performance_metrics, scheduled_dates
 from .data.store import sha256_file
+from .result_export import validate_manifest_source
 
 
 REQUIRED_ORDER_APIS = (
@@ -60,6 +61,17 @@ def verify_daily_backtester(root: Path, result_dir: Path) -> dict:
     candidates = pd.read_csv(raw_dir / "candidates-top50.csv")
     coverage_table = pd.read_csv(raw_dir / "rebalance-coverage.csv")
     trades = pd.read_csv(raw_dir / "trades.csv")
+    source = manifest.get("source")
+    if isinstance(source, dict) and "kind" in source:
+        source_checks = {"code_reference_valid": not validate_manifest_source(
+            manifest, repo_root=root, result_dir=result_dir)}
+    else:
+        source_checks = {
+            name: (result_dir / file).is_file() and sha256_file(result_dir / file) == manifest.get(field)
+            for name, file, field in (
+                ("source_sha256_valid", "source.py", "source_sha256"),
+                ("engine_sha256_valid", "engine.py", "engine_sha256"),
+                ("joinquant_source_sha256_valid", "joinquant_strategy.py", "joinquant_strategy_sha256"))}
     checks = {
         "local_preflight_status_passed": manifest.get("status") == "local_preflight_passed",
         "full_history_master_used": coverage.get("checks", {}).get("full_master_is_6115") is True,
@@ -69,12 +81,7 @@ def verify_daily_backtester(root: Path, result_dir: Path) -> dict:
             "all_filled_orders_use_a_or_b_state"
         )
         is True,
-        "source_sha256_valid": sha256_file(result_dir / "source.py")
-        == manifest.get("source_sha256"),
-        "engine_sha256_valid": sha256_file(result_dir / "engine.py")
-        == manifest.get("engine_sha256"),
-        "joinquant_source_sha256_valid": sha256_file(result_dir / "joinquant_strategy.py")
-        == manifest.get("joinquant_strategy_sha256"),
+        **source_checks,
         "coverage_sha256_valid": sha256_file(coverage_path) == manifest.get("coverage_sha256"),
         "all_raw_sha256_valid": bool(raw_hash_checks) and all(raw_hash_checks.values()),
         "all_order_apis_present": all(order_api_checks.values()),
@@ -120,5 +127,5 @@ def verify_daily_backtester(root: Path, result_dir: Path) -> dict:
             "pass >=80% candidate and holding overlap",
             "pass <=3 percentage-point annualized and drawdown differences",
         ],
-        "root": str(root),
+        "root": ".",
     }

@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import shutil
 import sys
 from pathlib import Path
 
@@ -19,6 +18,9 @@ if str(SRC) not in sys.path:
 
 from quant_research.data.store import ResearchDataStore  # noqa: E402
 from quant_research.jq_compat import JoinQuantCompat  # noqa: E402
+from quant_research.result_export import (  # noqa: E402
+    prepare_result_directory, local_code_source, public_input_summary, write_result_manifest,
+)
 from quant_research.portal import (  # noqa: E402
     CompositeDailyBarSource,
     LocalDataPortal,
@@ -28,7 +30,7 @@ from quant_research.portal import (  # noqa: E402
 
 
 OBSERVATION_DATE = pd.Timestamp("2026-07-23")
-DEFAULT_RUN_ID = "three-strategy-migration__v4"
+DEFAULT_RUN_ID = "three-strategy-migration"
 
 
 def index_timing_logic(api: JoinQuantCompat) -> dict:
@@ -105,19 +107,30 @@ def _versioned(provenance: dict) -> bool:
     )
 
 
+def query_provenance_summary(dataset: str, provenance: dict) -> dict:
+    metadata = dict(provenance)
+    version = provenance.get("data_version") or provenance.get("manifest_sha256")
+    if version:
+        metadata["version"] = version
+    result = public_input_summary(provenance.get("dataset", dataset), metadata)
+    if provenance.get("sources"):
+        result["sources"] = [query_provenance_summary("source", item) for item in provenance["sources"]]
+    return result
+
+
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-id", default=DEFAULT_RUN_ID)
+    parser.add_argument("--output", type=Path, default=None, help="显式发布目录；默认写入忽略的数据目录")
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
-    result = Path(__file__).parent / "results" / f"2026-07-27__{args.run_id}"
-    if result.exists():
-        raise FileExistsError(f"immutable validation archive already exists: {result}")
+    result = prepare_result_directory(
+        args.output, experiment=f"joinquant-api-compat-validation__{args.run_id}", repo_root=ROOT)
     raw = result / "raw"
-    raw.mkdir(parents=True)
+    raw.mkdir(parents=True, exist_ok=True)
     store = ResearchDataStore()
     daily_bars = CompositeDailyBarSource(
         store,
@@ -138,7 +151,6 @@ def main() -> int:
     (raw / "index-timing.json").write_text(
         json.dumps(timing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    shutil.copy2(__file__, result / "source.py")
     checks = {
         "index_60_sessions": timing["observations"] == 60,
         "etf_four_ranked": bool(len(etf) == 4 and etf["momentum_20d"].notna().all()),
@@ -159,9 +171,9 @@ def main() -> int:
             and _versioned(fundamental_provenance["market_state"])
         ),
     }
-    source_path = result / "source.py"
     manifest = {
-        "schema_version": 1,
+        "schema_version": 2,
+        "source": local_code_source([Path(__file__)], repo_root=ROOT),
         "study": "joinquant-api-compat-validation",
         "observation_date": OBSERVATION_DATE.strftime("%Y-%m-%d"),
         "status": "passed" if all(checks.values()) else "failed",
@@ -174,11 +186,13 @@ def main() -> int:
             ].astype(str).to_dict(),
         },
         "provenance": {
-            "index_timing": timing_provenance,
-            "etf_rotation": etf_provenance,
-            "fundamental_quality": fundamental_provenance,
+            "index_timing": query_provenance_summary("index_timing", timing_provenance),
+            "etf_rotation": query_provenance_summary("etf_rotation", etf_provenance),
+            "fundamental_quality": {
+                name: query_provenance_summary(name, provenance)
+                for name, provenance in fundamental_provenance.items()
+            },
         },
-        "source_sha256": _sha256(source_path),
         "raw_sha256": {
             path.name: _sha256(path) for path in sorted(raw.iterdir())
         },
@@ -187,10 +201,7 @@ def main() -> int:
             "聚宽query DSL不模拟，基本面策略显式传入symbols和fields。",
         ],
     }
-    (result / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2, default=str) + "\n",
-        encoding="utf-8",
-    )
+    write_result_manifest(result, manifest, repo_root=ROOT)
     (result / "report.md").write_text(
         "# 聚宽日频兼容层三策略验收\n\n"
         f"观察日：{OBSERVATION_DATE:%Y-%m-%d}。\n\n"

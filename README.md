@@ -66,6 +66,7 @@ quant-strategies/
 
 ```bash
 python tools/validate_repo.py
+python tools/validate_repo.py --changed
 pytest -q
 ```
 

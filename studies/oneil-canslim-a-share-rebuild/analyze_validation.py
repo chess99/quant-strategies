@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest
+
 import argparse
 import hashlib
 import itertools
@@ -146,7 +152,7 @@ def parse_args():
     parser.add_argument(
         "--result-dir",
         type=Path,
-        default=base / "2026-07-27__validation-audit__h18-v1",
+        default=None,
     )
     return parser.parse_args()
 
@@ -236,34 +242,14 @@ def main():
         stitched_metrics["annualized_return"] - benchmark_stitched_annualized
     )
 
-    result_dir = Path(args.result_dir)
-    if result_dir.exists():
-        raise FileExistsError(f"不可覆盖已有审计：{result_dir}")
+    result_dir = prepare_result_directory(args.result_dir, experiment="oneil-canslim-a-share-rebuild-analyze-validation", repo_root=REPOSITORY_ROOT)
     raw_dir = result_dir / "raw"
-    raw_dir.mkdir(parents=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rolling_rows).to_csv(raw_dir / "rolling-windows.csv", index=False)
     pbo_records.to_csv(raw_dir / "pbo-records.csv", index=False)
     source = Path(__file__).resolve()
-    shutil.copy2(source, result_dir / "source.py")
-    manifest = {
-        "schema_version": 1,
-        "study": "oneil-canslim-a-share-rebuild",
-        "stage": "validation-and-overfitting-audit",
-        "rolling_stitched": stitched_metrics,
-        "deflated_sharpe": dsr,
-        "pbo": pbo,
-        "pbo_splits": len(pbo_records),
-        "source_file": "source.py",
-        "source_sha256": sha256_file(result_dir / "source.py"),
-        "limitations": [
-            "rolling windows audit a fixed rule; early windows are not pristine researcher-level OOS",
-            "PBO uses highly correlated local parameter-neighborhood configurations and is diagnostic",
-            "2026 is a partial year through 2026-07-23",
-        ],
-    }
-    (result_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    manifest = {'schema_version': 1, 'study': 'oneil-canslim-a-share-rebuild', 'stage': 'validation-and-overfitting-audit', 'rolling_stitched': stitched_metrics, 'deflated_sharpe': dsr, 'pbo': pbo, 'pbo_splits': len(pbo_records), 'limitations': ['rolling windows audit a fixed rule; early windows are not pristine researcher-level OOS', 'PBO uses highly correlated local parameter-neighborhood configurations and is diagnostic', '2026 is a partial year through 2026-07-23']}
+    write_local_result_manifest(result_dir, manifest, source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     lines = [
         "# h18 滚动与过拟合风险审计",
         "",

@@ -106,7 +106,7 @@
 - `research/quantification.md`：资料校对、规则翻译和未量化边界。
 - `tests/`：财务口径、价格信号、市场状态、风控和平台兼容性测试。
 - `variants/`：一次只改变一个假设的实验版本。
-- `backtests/`：不可变回测归档。
+- `backtests/`：入库的有效回测结果。
 
 ## 本地回测
 

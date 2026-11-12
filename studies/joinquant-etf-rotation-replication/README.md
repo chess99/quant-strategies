@@ -27,7 +27,7 @@ python \
   --run-id local-full-etf-universe-v4
 ```
 
-归档目录存在时程序拒绝覆盖。
+默认输出到忽略的 `data/quant-research/experiments/`，同一实验可重跑更新。
 
 ## 首次验收结果
 
@@ -44,10 +44,7 @@ python \
 年化差 `-0.07` 个百分点，最大回撤差小于 `0.01` 个百分点，ETF 数据和轮动逻辑
 通过首次近似复现验收。固定资产池仍有事后选择风险，本结果不证明策略未来有效。
 
-首次归档当时只记录了原策略路径和 SHA-256，没有保存 `source.py`。为遵守不可变归档规则，
-原目录未被改写；同哈希源码已另存到
-[`2026-07-29__local-sina-qlib-v1-source-addendum`](results/2026-07-29__local-sina-qlib-v1-source-addendum/)，
-该附录不是一次新回测，也不产生新指标。
+复现入口为 `run_backtest.py`，原策略源码保存在 `joinquant_archive/sources/`；结果清单直接引用仓库内代码，不另建源码补遗实验。
 
 ## 全量 ETF 数据验收
 
@@ -63,9 +60,7 @@ python \
 - 订单事件日期 Jaccard 98.55%；
 - 年化和最大回撤与首次结果一致。
 
-`local-full-etf-universe-v3` 是过滤巨潮公告假阳性之前生成的中间归档；它没有覆盖或
-删除，但不作为最终数据底座证据。v4 已排除标题仅表示“流动性服务商终止”的
-`SZ159892` 假阳性，并锁定最终 ETF 日线与统一证券主表 manifest 哈希。
+全量数据底座已排除公告标题仅表示“流动性服务商终止”的 `SZ159892` 假阳性，历史池与交易日期口径见有效结果。
 
 ETF 全量覆盖、历史终止产品和质量限制见
 [`docs/local-research/etf-data.md`](../../docs/local-research/etf-data.md)。

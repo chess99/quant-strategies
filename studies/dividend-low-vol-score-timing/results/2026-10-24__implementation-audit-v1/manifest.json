@@ -1,6 +1,5 @@
 {
   "parent_run": "2026-10-24__frozen-v1__run-02-official",
-  "source_sha256": "cfecf1820d7bd7433103211f03d212943bc0496639cd1bad8199bc11b6466938",
   "posthoc": true,
   "purpose": "解释两只同指数ETF在相同区间下的执行差异，不能用诊断最佳结果代替冻结主结果",
   "checks": [
@@ -14,5 +13,12 @@
       "rows": 670,
       "max_nav_difference": 4.656612873077393e-10
     }
-  ]
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/dividend-low-vol-score-timing/implementation_audit.py",
+      "studies/dividend-low-vol-score-timing/research.py"
+    ]
+  }
 }

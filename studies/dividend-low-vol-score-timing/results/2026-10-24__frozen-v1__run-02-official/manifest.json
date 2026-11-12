@@ -8,18 +8,7 @@
     "research.py": "3ffeb409c1d357c205ec382b1888ecb6ea11964e097e95f2b5f1e44bbcd3c7bb",
     "fetch_data.py": "0667f4da0c7a53ae909635ac9c060dd95f55a9822478aeeed7f4f20c54261a47"
   },
-  "inputs": {
-    "sh563020-execution.csv": "0bdb25fd644c0e1a8577e5ce40265eea5460fbcc75ad536ba933c896fc6ed181",
-    "sh563020-actions.csv": "c142ad5d5760aeb37f8012457abf1e0c7345a9925bb0046857bf04f4963c9bf8",
-    "sh512890-execution.csv": "881124e545c0e7eed41904c857f11fa07aa980417cd27e554115437451a8122f",
-    "sh512890-qfq.csv": "45604d69d8278892fd4f1a32eb49f8721e4309d25ea4340b0e26d24f53f8bc12",
-    "index-total-return.csv": "cf27acfb1d771a0085e402ff2980fee40d39d03db6a9d9034a16d9c803e0b4b6",
-    "sh512890-actions.csv": "022bdee4c68754a0a39f3c0781dc43ec65ceba735b804159b5349474deb1b167",
-    "sh563020-qfq.csv": "77e4bdd5bfe46aaff014446798714385eae079cd87842bc00e27fec6c7bc9034",
-    "index.csv": "09f397b9a1890d3fd86dbe50bc198b4dffe0ea95d9311eebfaf42cc2476df50e"
-  },
-  "python": "3.12.9 (main, Mar 17 2025, 21:36:21) [Clang 20.1.0 ]",
-  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "platform": "local-daily-research",
   "trial_count": 33,
   "result_selection": "所有预先定义试验均保存，没有挑最好结果",
   "primary_result": {
@@ -47,5 +36,38 @@
     "high": 7,
     "trades": 286,
     "blocked": 1
-  }
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/dividend-low-vol-score-timing/run_study.py",
+      "studies/dividend-low-vol-score-timing/research.py"
+    ]
+  },
+  "inputs": [
+    {
+      "dataset": "sh563020-execution"
+    },
+    {
+      "dataset": "sh563020-actions"
+    },
+    {
+      "dataset": "sh512890-execution"
+    },
+    {
+      "dataset": "sh512890-qfq"
+    },
+    {
+      "dataset": "index-total-return"
+    },
+    {
+      "dataset": "sh512890-actions"
+    },
+    {
+      "dataset": "sh563020-qfq"
+    },
+    {
+      "dataset": "index"
+    }
+  ]
 }

@@ -3,9 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
-import json
-import shutil
 import sys
 from pathlib import Path
 
@@ -22,6 +19,7 @@ from quant_research.data.market_state import build_market_state  # noqa: E402
 from quant_research.data.store import ResearchDataStore  # noqa: E402
 from quant_research.portal import LocalDataPortal, QlibDailyBarSource  # noqa: E402
 from quant_research.paths import data_path  # noqa: E402
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest  # noqa: E402
 
 
 POST_URL = "https://www.joinquant.com/post/30350"
@@ -40,14 +38,6 @@ JQ_METRICS = {
     "maximum_drawdown": 0.19882631,
     "sharpe": 5.466020,
 }
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def rebalance_dates(calendar: pd.DatetimeIndex) -> set[pd.Timestamp]:
@@ -118,7 +108,7 @@ def build_report(local_metrics, turnover, rejections, selected_counts) -> str:
 ## 下一步实验
 
 若要缩小差异，应先从聚宽导出同区间每日净值、两次调仓候选和成交记录，再逐层对齐
-信号、复权价格、订单数量与费用。本归档保持不变；修订应新增 run-id。
+信号、复权价格、订单数量与费用。同一实验修正可更新原结果。
 """
 
 
@@ -212,28 +202,30 @@ def run(args) -> Path:
     benchmark["equity"] = (
         args.initial_cash * benchmark["close"] / benchmark["close"].iloc[0]
     )
-    result_dir = Path(__file__).resolve().parent / "results" / args.run_id
-    if result_dir.exists():
-        raise FileExistsError(f"immutable result directory already exists: {result_dir}")
+    return save_result(args, engine, local_metrics, benchmark, signals, turnover,
+                       rejected, selected_counts,
+                       {"start": str(run_calendar[0].date()), "end": str(run_calendar[-1].date())})
+
+
+def save_result(args, engine, local_metrics, benchmark, signals, turnover,
+                rejected, selected_counts, period) -> Path:
+    result_dir = prepare_result_directory(
+        getattr(args, "output", None), experiment="csi300-reversal-" + args.run_id, repo_root=ROOT)
     raw_dir = result_dir / "raw"
-    raw_dir.mkdir(parents=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
     engine.equity.to_csv(raw_dir / "equity.csv", index=False)
     engine.orders.to_csv(raw_dir / "orders.csv", index=False)
     engine.trades.to_csv(raw_dir / "trades.csv", index=False)
     engine.holdings.to_csv(raw_dir / "holdings.csv", index=False)
     pd.DataFrame(signals).to_csv(raw_dir / "signals.csv", index=False)
     benchmark.to_csv(raw_dir / "benchmark.csv", index=False)
-    source_copy = result_dir / "source.py"
-    engine_copy = result_dir / "engine.py"
-    shutil.copy2(Path(__file__), source_copy)
-    shutil.copy2(ROOT / "src" / "quant_research" / "backtest.py", engine_copy)
     manifest = {
         "schema_version": 1,
         "platform": "local-qlib",
         "study": "joinquant-csi300-reversal-replication",
         "variant": "original-reversal-branch",
         "run_id": args.run_id,
-        "period": {"start": str(run_calendar[0].date()), "end": str(run_calendar[-1].date())},
+        "period": period,
         "benchmark": "SH000300",
         "initial_cash": args.initial_cash,
         "costs": {
@@ -250,18 +242,14 @@ def run(args) -> Path:
         "rejected_orders": rejected,
         "source_post": POST_URL,
         "source_strategy_path": str(SOURCE_PATH.relative_to(ROOT)).replace("\\", "/"),
-        "source_strategy_sha256": sha256_file(SOURCE_PATH),
-        "source_sha256": sha256_file(source_copy),
-        "engine_sha256": sha256_file(engine_copy),
         "limitations": [
             "历史 ST 缺失，按非 ST 涨跌停规则进行探索性复现。",
             "聚宽 5d 聚合边界以 150 日窗口近似。",
             "免费 Qlib 价格、复权与聚宽数据可能不同。",
         ],
     }
-    (result_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    write_local_result_manifest(result_dir, manifest, source_paths=[
+        Path(__file__), SOURCE_PATH, ROOT / "src/quant_research/backtest.py"], repo_root=ROOT)
     (result_dir / "report.md").write_text(
         build_report(local_metrics, turnover, rejected, selected_counts), encoding="utf-8"
     )
@@ -271,6 +259,7 @@ def run(args) -> Path:
 def parse_args():
     parser = argparse.ArgumentParser(description="复现沪深300中期反转策略")
     parser.add_argument("--data-root", type=Path, default=None)
+    parser.add_argument("--output", type=Path, default=None)
     parser.add_argument(
         "--qlib-dir",
         type=Path,
@@ -281,7 +270,7 @@ def parse_args():
     parser.add_argument("--initial-cash", type=float, default=10_000_000.0)
     parser.add_argument(
         "--run-id",
-        default="2026-07-27__original-reversal__local-qlib-v1",
+        default="original-reversal",
     )
     return parser.parse_args()
 

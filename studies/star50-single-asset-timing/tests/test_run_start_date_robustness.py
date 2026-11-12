@@ -214,3 +214,20 @@ def test_protocol_and_source_contain_no_machine_absolute_paths():
     assert module.HORIZONS == (63, 126, 252, 504)
     assert not windows_absolute.search(protocol)
     assert not windows_absolute.search(source)
+
+
+def test_start_date_export_updates_same_result_without_model_copies(tmp_path, monkeypatch):
+    import json
+    module = load_module()
+    frame = synthetic_bars()
+    bundle = {key: pd.DataFrame() for key in
+              ('windows', 'results', 'summaries', 'gates', 'regime_summary', 'worst_starts', 'anchor')}
+    monkeypatch.setattr(module, 'prepare_result_directory', lambda *args, **kwargs: tmp_path)
+    monkeypatch.setattr(module, 'build_report', lambda *args: 'start-date research')
+    first = module.archive_result(bundle, frame, '2026-11-13', 'fixed-models')
+    second = module.archive_result(bundle, frame, '2026-11-13', 'fixed-models')
+    assert first == second == tmp_path
+    metadata = json.loads((tmp_path / 'manifest.json').read_text())
+    assert metadata['source']['kind'] == 'local-reference'
+    assert metadata['inputs'][0]['date_range']['start'] == str(frame.index.min().date())
+    assert not {'source.py', 'model.py', 'engine.py', 'protocol.md'} & {p.name for p in tmp_path.iterdir()}

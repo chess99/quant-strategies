@@ -16,9 +16,11 @@ from quant_research.api_compat_verification import (  # noqa: E402
     build_api_compat_verification,
 )
 
+from quant_research.result_export import public_metadata  # noqa: E402
+
 
 def main() -> int:
-    report = build_api_compat_verification(ROOT)
+    report = public_metadata(build_api_compat_verification(ROOT), repo_root=ROOT)
     target = ROOT / "docs" / "local-research" / "api-compat-verification.json"
     target.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",

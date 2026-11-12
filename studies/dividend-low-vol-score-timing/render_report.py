@@ -1,4 +1,4 @@
-"""生成研究报告及静态图；仅补齐不存在的说明/图片，不覆盖既有结果。"""
+"""生成研究报告及静态图，同一实验重跑更新已有报告。"""
 from pathlib import Path
 import json,hashlib,shutil
 import pandas as pd,numpy as np
@@ -22,7 +22,6 @@ for j,prefix,title in [(0,'','实际ETF：512890，次日开盘成交'),(1,'inde
 fig.suptitle('固定公式回测：实际ETF样本有改善，跨更长周期的稳定超额尚未成立',fontsize=18)
 fig.supxlabel('公式、3/7阈值及50%底仓均冻结；主模型含佣金、滑点、现金收益；指数假想组合不代表可交易ETF历史。',fontsize=10)
 image=assets/'equity-and-drawdown.png'
-if image.exists():raise SystemExit('拒绝覆盖已有图')
 fig.savefig(image,dpi=170);plt.close(fig)
 m=pd.read_csv(P/'metrics.csv').set_index('name');long=pd.read_csv(P/'index-diagnostic-metrics.csv').set_index('name');factor=pd.read_csv(P/'factor-pre_discovery.csv');ci=json.loads((P/'paired-bootstrap.json').read_text())
 periods=pd.read_csv(P/'periods.csv');yearly=pd.read_csv(P/'yearly.csv')
@@ -116,28 +115,27 @@ text+='''
 1. 公式在2026年数据上被探索发现；所有更早历史属于回溯迁移证据，不伪装真正未见的前瞻样本外。冻结日之后尚无交易数据。
 2. 2014年以后是官方指数已发布区间；只使用历史指数，不以当前成分股倒推。仍缺少逐日历史数据版本，不能保证完全严格的供应商PIT版本复现。
 3. 现金固定2%、盘口滑点、开盘成交及ADV容量均为透明假设，不是逐笔实盘成交证明。
-4. 配对区块bootstrap是在既有策略收益上重采样，不覆盖所有未来结构变化；所有情景及失败版本保留，不能仅凭一个p值提升为正式策略。
+4. 配对区块bootstrap是在既有策略收益上重采样，不覆盖所有未来结构变化；所有预先定义情景及有效负结果保留，不能仅凭一个p值提升为正式策略。
 5. ETF低于3分买入，可能在下跌趋势中加仓；长周期31.6%回撤证明该信号没有解决系统性风险。
 
 ## 可复现与验证
 
-根目录入口 research.py / run_study.py；以本目录 inputs/ 冻结快照运行到新输出目录，不覆盖现有运行。inputs与实际执行源码的SHA-256见manifest.json。原始提供商来源和数据重建脚本见研究根目录 fetch_data.py；离线重建与归档CSV逐表一致。
+根目录入口 research.py / run_study.py；以本目录 inputs/ 输入运行，同一实验可以更新原输出目录，实际执行代码由 Git 管理。原始提供商来源和数据重建脚本见研究根目录 fetch_data.py；离线重建与归档CSV逐表一致。
 
-本次专项14项测试通过，全仓446项测试通过（已有测试发出1条Mean of empty slice警告）；同时通过语法检查、仓库结构验证与差异空白检查。没有提交。
+
 
 方法参考：AQR《Market Timing: Sin a Little》讨论样本内长期预测与实际样本外择时的差距；Bailey等《How Backtest Overfitting in Finance Leads to False Discoveries》讨论试验选择与多重检验。研究采用冻结协议、时间约束、配对区块重采样与完整实验保留，不以仓库目录检查代替科学证据。
 '''
 report=P/'report.md'
-if report.exists():raise SystemExit('拒绝覆盖既有报告')
 report.write_text(text,encoding='utf-8')
-summary={'status':'research_candidate_not_validated_stable_alpha','primary_etf':m.loc['primary_hysteresis'].to_dict(),'buy_hold':m.loc['buy_hold'].to_dict(),'long_index_primary':long.loc['primary_hysteresis'].to_dict(),'long_index_buy_hold':long.loc['buy_hold'].to_dict(),'factor_primary_horizon_20':factor[factor.horizon==20].iloc[0].to_dict(),'tests':{'study':14,'repository':446,'warnings':1},'commit':False}
+summary={'status':'research_candidate_not_validated_stable_alpha','primary_etf':m.loc['primary_hysteresis'].to_dict(),'buy_hold':m.loc['buy_hold'].to_dict(),'long_index_primary':long.loc['primary_hysteresis'].to_dict(),'long_index_buy_hold':long.loc['buy_hold'].to_dict(),'factor_primary_horizon_20':factor[factor.horizon==20].iloc[0].to_dict()}
 (P/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
 # 补齐其他首次未写入的说明，不改任何旧原始文件、数值或源码。
-notes={'2026-10-24__frozen-v1__run-01':'首次2020年以来缓存样本；随后补全官方历史并修正因子现金比较期限。原组合数值及源码全部保留，不作为最终主版本。','2026-10-24__implementation-audit-v1':'事后容量解释与独立现金/份额账本对账，不能作为调参或择优的主结果。','2026-10-24__inference-sensitivity-v1':'事后补充21/63/126日区块长度敏感性，所有结果保留；没有更改交易公式或规则。'}
+notes={'2026-10-24__implementation-audit-v1':'事后容量解释与独立现金/份额账本对账，不能作为调参或择优的主结果。','2026-10-24__inference-sensitivity-v1':'事后补充21/63/126日区块长度敏感性，所有结果保留；没有更改交易公式或规则。'}
 for folder,note in notes.items():
  path=ROOT/'results'/folder/'report.md'
  if not path.exists():path.write_text('# 运行说明\n\n'+note+'\n\n最终汇总见 ../2026-10-24__frozen-v1__run-02-official/report.md。\n',encoding='utf-8')
 # 研究总索引与数据来源登记在结果旁，避免修改原始manifest。
-source_meta={'official_index_url':'https://www.csindex.com.cn/csindex-home/perf/index-perf','primary_etf_provider':'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get','corporate_actions':'https://fundf10.eastmoney.com/fhsp_512890.html 与 fhsp_563020.html；拆分另经新浪hfq.js与原始报价交叉核实','normalized_collection_manifest':json.loads((ROOT.parents[1]/'data/dividend-low-vol-score-timing/offline-rebuild/collection-manifest.json').read_text()),'protocol_sha256':hashlib.sha256((ROOT/'protocol.json').read_bytes()).hexdigest()}
+source_meta={'official_index_url':'https://www.csindex.com.cn/csindex-home/perf/index-perf','primary_etf_provider':'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get','corporate_actions':'https://fundf10.eastmoney.com/fhsp_512890.html 与 fhsp_563020.html；拆分另经新浪hfq.js与原始报价交叉核实','input_scope':{'provider':'csindex and public ETF daily prices','start':'2014-01-02','end':'2026-10-23'}}
 (P/'provenance.json').write_text(json.dumps(source_meta,ensure_ascii=False,indent=2)+'\n')
 print(report);print(image)

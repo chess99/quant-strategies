@@ -111,17 +111,11 @@
       "annualized_turnover": 15.145951638426302
     }
   },
-  "source_file": "source.py",
-  "source_sha256": "25cad5b5ceff5ae66e145e5ed6d3c31d62c5461302701d7163920b787daa4124",
-  "engine_file": "engine.py",
-  "engine_sha256": "06b5a1f59248f65be39d4c6be9e0e0ddfe5a90116f8084b9e9c02824043963dc",
   "selection_inputs": [
     {
-      "path": "D:\\code\\quant-strategies\\studies\\oneil-canslim-a-share-rebuild\\results\\2026-07-27__selection-alpha__quality-backward-confirmation-v4\\raw\\selections.csv",
       "sha256": "98c6791a4d1fb94707c2c4ddb01cdbfc1292f1667d8949799a50a695ea25554a"
     },
     {
-      "path": "D:\\code\\quant-strategies\\studies\\oneil-canslim-a-share-rebuild\\results\\2026-07-27__selection-alpha__quality-acceleration-v3\\raw\\selections.csv",
       "sha256": "b7787ad9f75aa4c300424466835183b9ddf64076c6719e1246cbc0f624ba5e60"
     }
   ],
@@ -130,5 +124,11 @@
     "price limits use non-ST board-rule approximations",
     "2018-2021 is selection validation, not a pristine final holdout",
     "2022-2025 is intentionally excluded from this model-selection experiment"
-  ]
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/oneil-canslim-a-share-rebuild/run_holding_ablation.py"
+    ]
+  }
 }

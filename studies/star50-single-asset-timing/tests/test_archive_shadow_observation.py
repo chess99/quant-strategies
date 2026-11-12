@@ -47,37 +47,28 @@ def future_frame(module):
     return frame
 
 
-def test_future_observation_archive_is_immutable_and_hash_complete(tmp_path):
+def test_same_observation_updates_one_result_and_references_repository_code(tmp_path):
     module = load_module()
     frame = future_frame(module)
     snapshot = module.shadow.compute_shadow_snapshot(frame)
-
     destination = module.archive_observation(frame, snapshot, tmp_path)
-
     manifest = json.loads((destination / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["evidence_class"] == "frozen future shadow observation"
     assert manifest["observation_date"] == "2026-09-02"
     assert manifest["new_sessions_since_freeze"] == 1
-    for relative, record in manifest["artifacts"].items():
-        digest = hashlib.sha256((destination / relative).read_bytes()).hexdigest()
-        assert digest == record["sha256"]
-    with pytest.raises(FileExistsError):
-        module.archive_observation(frame, snapshot, tmp_path)
-
-    corrected = module.archive_observation(
-        frame,
-        snapshot,
-        tmp_path,
-        version=2,
-        supersedes="results/2026-09-02__shadow-observation__tencent-yahoo-2026-09-02-v1",
-        correction_note="补充最新双源日期证明。",
-    )
-    corrected_manifest = json.loads(
-        (corrected / "manifest.json").read_text(encoding="utf-8")
-    )
-    assert corrected.name.endswith("-v2")
-    assert corrected_manifest["supersedes"].endswith("-v1")
+    assert manifest["source"]["kind"] == "local-reference"
+    assert manifest["source"]["files"] == ["studies/star50-single-asset-timing/archive_shadow_observation.py"]
+    assert not {"source.py", "engine.py", "signals.py", "extension.py"} & {p.name for p in destination.iterdir()}
+    frame.loc[frame.index[-1], "close"] = 1.709
+    corrected = module.archive_observation(frame, module.shadow.compute_shadow_snapshot(frame), tmp_path,
+                                          version=2, correction_note="补充最新双源日期证明。")
+    assert corrected == destination
+    assert len(list(tmp_path.iterdir())) == 1
+    updated = pd.read_csv(destination / "raw/input-sh588000.csv")
+    assert updated.close.iloc[-1] == 1.709
+    corrected_manifest = json.loads((corrected / "manifest.json").read_text(encoding="utf-8"))
     assert corrected_manifest["correction_note"] == "补充最新双源日期证明。"
+    assert "supersedes" not in corrected_manifest
 
 
 def test_observation_must_be_strictly_after_freeze(tmp_path):

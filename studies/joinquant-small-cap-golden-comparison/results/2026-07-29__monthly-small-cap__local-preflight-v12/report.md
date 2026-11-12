@@ -11,11 +11,15 @@
 - 本地累计收益 66.51%，年化 12.51%，
   最大回撤 47.56%，Sharpe 0.553，
   换手 28.47，平均现金比例 0.01%。
-- 拒单 83 次；点时、覆盖和归档检查：{'full_master_is_6115': True, 'all_rebalances_have_ten_targets': True, 'no_valuation_future_data': True, 'no_partition_read_failures': True, 'no_future_name_events': True, 'no_future_delisting_events': True, 'known_st_for_archived_candidates': True, 'all_filled_orders_use_a_or_b_state': True, 'nonnegative_cash': True, 'orders_and_ledgers_present': True, 'delisting_actions_audited': True}。
+- 拒单 83 次；点时、覆盖与账本检查全部通过：True。
 
 ## 限制
 
 - 本地用连续复权价格表示分红送转影响；撮合器同时支持原始价加显式公司行为账本，
   但免费数据尚无全市场公司行为事件表。
-- 本归档是聚宽运行前的本地审计，不包含聚宽黄金结果，不能单独完成迭代 5。
-- 聚宽侧仅在本地规则、数据覆盖和未来数据检查通过后运行一次，并输出逐月候选、订单和持仓。
+- 本结果为本地链路验收，平台一致性须另看自主选股与目标回放的对照报告。
+- 平台实际运行保留逐月候选、订单和持仓，供独立对齐。
+
+## 数据与执行口径
+
+初始资金与平台匹配为1,000万元。历史风险简称、状态有效期、观察日估值日历和下单顺序采用当前实现；这些输入与执行口径修复没有改变投资排名规则。公开数据可能修订，精确复算仍需同口径输入。

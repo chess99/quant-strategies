@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest
+
 import sys
 import argparse
 import hashlib
@@ -316,42 +322,15 @@ def summarize_events(events: pd.DataFrame, selections: pd.DataFrame) -> pd.DataF
 
 
 def archive(args, selections, events, summary) -> Path:
-    result_dir = Path(args.result_dir)
-    if result_dir.exists():
-        raise FileExistsError(f"不可覆盖已有实验：{result_dir}")
+    result_dir = prepare_result_directory(args.result_dir, experiment="oneil-canslim-a-share-rebuild-run-entry-event-study", repo_root=REPOSITORY_ROOT)
     raw_dir = result_dir / "raw"
-    raw_dir.mkdir(parents=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
     selections.to_csv(raw_dir / "frozen-selections.csv", index=False)
     events.to_csv(raw_dir / "events.csv", index=False)
     summary.to_csv(raw_dir / "summary.csv", index=False)
     source = Path(__file__).resolve()
-    shutil.copy2(source, result_dir / "source.py")
-    manifest = {
-        "schema_version": 1,
-        "study": "oneil-canslim-a-share-rebuild",
-        "stage": "entry-event-study",
-        "candidate_model": "h18 quality-growth-momentum",
-        "period": "2010-01-01/2021-12-31",
-        "entry_rules": ENTRY_SIGNALS,
-        "horizons": list(HORIZONS),
-        "execution": "signal close; next-session open; pivot and volume mean exclude signal day",
-        "source_file": "source.py",
-        "source_sha256": sha256_file(result_dir / "source.py"),
-        "selection_inputs": [
-            {"path": str(Path(path).resolve()), "sha256": sha256_file(Path(path))}
-            for path in args.selections
-        ],
-        "qlib_dir": str(Path(args.qlib_dir).resolve()),
-        "limitations": [
-            "events are candidate-month observations and are not statistically independent",
-            "event returns do not include trading costs; portfolio experiments are required before promotion",
-            "historical ST and exact price-limit states remain unavailable",
-            "2018-2021 entry validation follows prior selection-model research and is not a pristine final holdout",
-        ],
-    }
-    (result_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    manifest = {'schema_version': 1, 'study': 'oneil-canslim-a-share-rebuild', 'stage': 'entry-event-study', 'candidate_model': 'h18 quality-growth-momentum', 'period': '2010-01-01/2021-12-31', 'entry_rules': ENTRY_SIGNALS, 'horizons': list(HORIZONS), 'execution': 'signal close; next-session open; pivot and volume mean exclude signal day', 'selection_inputs': [{'path': str(Path(path).resolve()), 'sha256': sha256_file(Path(path))} for path in args.selections], 'limitations': ['events are candidate-month observations and are not statistically independent', 'event returns do not include trading costs; portfolio experiments are required before promotion', 'historical ST and exact price-limit states remain unavailable', '2018-2021 entry validation follows prior selection-model research and is not a pristine final holdout']}
+    write_local_result_manifest(result_dir, manifest, source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     focus = summary[
         summary["period"].isin(["development", "selection-validation"])
         & summary["horizon"].isin([60, 120])
@@ -401,7 +380,7 @@ def parse_args():
     parser.add_argument(
         "--result-dir",
         type=Path,
-        default=base / "2026-07-27__entry-event-study__h18-v1",
+        default=None,
     )
     return parser.parse_args()
 

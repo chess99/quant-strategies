@@ -314,6 +314,10 @@
       "positive_excess_year_ratio": 0.75
     }
   },
-  "source_file": "source.py",
-  "source_sha256": "435ca29ce2c08b5454e5085616a440c8c44c1d3142696d122b6c47747f03e1c0"
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/oneil-canslim-a-share-rebuild/run_parameter_robustness.py"
+    ]
+  }
 }

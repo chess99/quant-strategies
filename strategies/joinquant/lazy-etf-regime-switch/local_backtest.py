@@ -4,13 +4,21 @@ import argparse
 import hashlib
 import json
 import math
-import shutil
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+RESULT_REPO_ROOT = Path(__file__).resolve().parents[3]
+_RESULT_SRC = RESULT_REPO_ROOT / "src"
+if str(_RESULT_SRC) not in sys.path:
+    sys.path.insert(0, str(_RESULT_SRC))
+
+from quant_research.result_export import (
+    prepare_result_directory, public_metadata, write_local_result_manifest,
+)
 
 
 FAMILY_DIR = Path(__file__).resolve().parent
@@ -1233,13 +1241,11 @@ close-only CCI，因此两者差异只来自 CCI 定义。
     )
 
 
-def archive_results(bundle, run_id, archived_at="2026-08-11"):
+def archive_results(bundle, run_id, archived_at="2026-08-11", output=None):
     variant = "causal-experiment-suite"
-    target = FAMILY_DIR / "backtests" / (archived_at + "__" + variant + "__" + run_id)
-    if target.exists():
-        raise FileExistsError("回测归档已存在，不可覆盖：%s" % target)
+    target = prepare_result_directory(output, experiment=f"lazy-etf-regime-switch--{run_id}", repo_root=RESULT_REPO_ROOT)
     raw = target / "raw"
-    raw.mkdir(parents=True)
+    raw.mkdir(parents=True, exist_ok=True)
 
     bundle["model_metrics"].to_csv(raw / "model-metrics.csv", index=False, encoding="utf-8")
     bundle["period_metrics"].to_csv(raw / "period-metrics.csv", index=False, encoding="utf-8")
@@ -1275,8 +1281,6 @@ def archive_results(bundle, run_id, archived_at="2026-08-11"):
         raw / "model-decisions.csv", index=False, encoding="utf-8"
     )
 
-    shutil.copy2(FAMILY_DIR / "baseline.py", target / "source.py")
-    shutil.copy2(Path(__file__).resolve(), target / "engine.py")
     artifacts = {}
     for path in sorted(raw.iterdir()):
         artifacts[path.name] = {
@@ -1284,8 +1288,6 @@ def archive_results(bundle, run_id, archived_at="2026-08-11"):
             "sha256": sha256_file(path),
             "bytes": path.stat().st_size,
         }
-    source_hash = file_sha256(target / "source.py")
-    engine_hash = file_sha256(target / "engine.py")
     m4_metrics = bundle["results"]["m4"].metrics
     manifest = {
         "schema_version": 1,
@@ -1294,10 +1296,6 @@ def archive_results(bundle, run_id, archived_at="2026-08-11"):
         "platform": "joinquant",
         "archived_at": archived_at,
         "run_id": run_id,
-        "source_file": "source.py",
-        "source_sha256": source_hash,
-        "engine_file": "engine.py",
-        "engine_sha256": engine_hash,
         "period": {
             "start": str(bundle["dates"].min().date()),
             "end": str(bundle["dates"].max().date()),
@@ -1335,10 +1333,7 @@ def archive_results(bundle, run_id, archived_at="2026-08-11"):
             "archive_commit": "02ec2a7",
         },
     }
-    (target / "manifest.json").write_text(
-        json.dumps(_json_safe(manifest), ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    write_local_result_manifest(target, manifest, source_paths=[FAMILY_DIR / "baseline.py", Path(__file__)], repo_root=RESULT_REPO_ROOT)
     (target / "report.md").write_text(
         build_report(bundle, run_id), encoding="utf-8"
     )
@@ -1357,6 +1352,7 @@ def parse_args():
     parser.add_argument("--end", default="2026-07-24")
     parser.add_argument("--run-id", default="local-etf-2014-2026-v1")
     parser.add_argument("--archived-at", default="2026-08-11")
+    parser.add_argument("--output", type=Path, help="结果目录；默认写入忽略的数据目录")
     parser.add_argument("--no-archive", action="store_true")
     return parser.parse_args()
 
@@ -1378,7 +1374,7 @@ def main():
     }
     print(json.dumps(_json_safe(summary), ensure_ascii=False, indent=2))
     if not args.no_archive:
-        target = archive_results(bundle, args.run_id, archived_at=args.archived_at)
+        target = archive_results(bundle, args.run_id, archived_at=args.archived_at, output=args.output)
         print("结果已归档：%s" % target)
     return 0
 

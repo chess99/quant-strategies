@@ -45,6 +45,7 @@ description: Create, modify, test, organize, and archive JoinQuant strategy fami
 5. 必要原始结果放进 `raw/`，图表放进 `assets/`。压缩后仍超过 25 MB 的文件留在忽略目录，公开说明获取或生成方式。
 6. 不写个人绝对路径、用户名、缓存清单、视频下载属性或媒体校验记录。公开文档只保留读者理解与复验需要的信息。
 7. 尚未推送的同任务修正优先 amend 或合并提交；已公开引用的结论修正时说明影响，并保留其他任务的内容。
+8. 使用 `quant_research.result_export`；本地默认写入忽略的数据目录，显式指定目录后再保存入库结果。新增或修改的结果声明 `source.kind`，不继续沿用旧转储格式。
 
 ## 验证和提交
 
@@ -53,6 +54,7 @@ description: Create, modify, test, organize, and archive JoinQuant strategy fami
 ```bash
 pytest -q
 python tools/validate_repo.py
+python tools/validate_repo.py --changed
 git diff --check
 ```
 

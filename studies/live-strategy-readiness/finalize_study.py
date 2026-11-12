@@ -62,6 +62,25 @@ def capacity_exposure(
     return float(selected.iloc[0]) if not selected.empty else None
 
 
+def causal_implementation_provenance(manifest: dict[str, Any]) -> dict[str, Any]:
+    """区分仓库代码引用与历史执行快照，不把当前文件哈希充当过去的运行版本。"""
+    source = manifest.get("source")
+    if source is None:
+        return {"causal_source_sha256": manifest["engine_sha256"],
+                "causal_code_reference": None}
+    kind = source.get("kind")
+    if kind == "local-reference":
+        files = source.get("files")
+        if not isinstance(files, list) or not files:
+            raise ValueError("local-reference requires repository code files")
+        return {"causal_source_sha256": None,
+                "causal_code_reference": json.dumps(files, ensure_ascii=False)}
+    if kind == "platform-snapshot":
+        return {"causal_source_sha256": source["sha256"],
+                "causal_code_reference": source["file"]}
+    raise ValueError(f"unsupported causal source kind: {kind}")
+
+
 def source_hash(candidate: str) -> str | None:
     scorecard_path = RESULTS / candidate / "live-readiness-scorecard.json"
     if scorecard_path.exists():
@@ -496,6 +515,7 @@ def build_unified_results() -> pd.DataFrame:
         rows.append(generic_candidate_row(candidate))
 
     safe_id = "multi-asset-etf-momentum-epo-safe"
+    safe_manifest = read_json(RESULTS / safe_id / "safe-run-manifest.json")
     safe_score = read_json(RESULTS / safe_id / "live-readiness-scorecard.json")
     safe_supplement = read_json(RESULTS / safe_id / "supplemental-robustness-scorecard.json")
     safe_failed_gates = [gate for gate, passed in safe_supplement["gates"].items() if not passed]
@@ -524,15 +544,9 @@ def build_unified_results() -> pd.DataFrame:
                 "liquidity_contraction_observations"
             ],
             "source_vintage_grade": safe_score["source_vintage_grade"],
-            "source_sha256": read_json(RESULTS / safe_id / "safe-run-manifest.json")[
-                "source_sha256"
-            ],
-            "original_source_sha256": read_json(RESULTS / safe_id / "safe-run-manifest.json")[
-                "source_sha256"
-            ],
-            "causal_source_sha256": read_json(RESULTS / safe_id / "safe-run-manifest.json")[
-                "engine_sha256"
-            ],
+            "source_sha256": safe_manifest["source_sha256"],
+            "original_source_sha256": safe_manifest["source_sha256"],
+            **causal_implementation_provenance(safe_manifest),
             "formal_source_sha256": safe_audit["formal_source_sha256"],
             "strict_natural_oos": False,
             "oos_evidence_grade": "B-downgraded-path-preserved",
@@ -615,6 +629,7 @@ def build_unified_results() -> pd.DataFrame:
     for column in (
         "original_source_sha256",
         "causal_source_sha256",
+        "causal_code_reference",
         "frozen_source_sha256",
         "oos_evidence_grade",
         "formal_source_sha256",

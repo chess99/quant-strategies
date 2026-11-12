@@ -68,9 +68,10 @@ def parse_args():
     parser.add_argument(
         "--run-id",
         default="local-qlib-2019-2025-v1",
-        help="稳定运行标识；归档目录已存在时不会覆盖",
+        help="实验标识；同一实验重跑更新结果",
     )
     parser.add_argument("--archived-at", default=None)
+    parser.add_argument("--output", type=Path, help="结果目录；默认写入忽略的数据目录")
     parser.add_argument("--no-archive", action="store_true")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
@@ -113,6 +114,7 @@ def main():
             run_id=args.run_id,
             variant=args.variant or args.entry_mode,
             archived_at=args.archived_at,
+            output=args.output,
         )
         print(f"归档完成：{target}")
     return 0

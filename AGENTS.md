@@ -37,6 +37,7 @@ strategies/{platform}/{strategy-family}/
 - 目录和变体名使用小写 kebab-case，例如 `bill-miller-a-share`、`catalyst-filter`。
 - Python 文件使用 snake_case；基线固定为 `baseline.py`。
 - 回测目录名包含归档日期、变体名和稳定运行标识，不使用 `latest`。
+- 运行标识区分投资实验，不区分修错次数；改变假设或参数时使用新标识，同参数修复重用原标识。
 - `strategy.toml` 中的 `id` 必须与策略族目录名一致。
 
 ## 开发流程
@@ -52,7 +53,7 @@ strategies/{platform}/{strategy-family}/
 1. 明确本次修改属于基线、变体还是独立策略族。
 2. 先补测试，再修改可执行源码。
 3. 聚宽文件保持单文件、自包含和旧运行环境兼容。
-4. 运行相关测试与 `python tools/validate_repo.py`。
+4. 运行相关测试、`python tools/validate_repo.py` 和 `python tools/validate_repo.py --changed`。
 5. 实验完成后保存规则、输入口径、指标和必要原始结果；平台实际运行源码与仓库不同时保存精确快照。
 6. 更新策略族 `README.md` 中的结果索引和已知限制。
 
@@ -65,6 +66,8 @@ strategies/{platform}/{strategy-family}/
 - 必要的净值、成交等结果放入 `raw/`；超过 25 MB 的单文件先压缩，仍过大则留在忽略目录，仓库保留摘要和公开数据的获取方法。
 - 不根据同一全样本反复调参后只保存最好结果；真实投资实验的负结果保留。程序报错和不合格输入只记录原因，不保存错误净值及整套调试快照。
 - 公开文件不写本机绝对路径、用户名、个人缓存清单、视频下载属性或媒体校验记录；视频只保留公开来源和与策略理解有关的内容。
+- 本地试跑默认写入忽略的 `data/quant-research/experiments/`，入库时显式指定结果目录。使用 `quant_research.result_export` 生成来源和输入摘要，避免各脚本自行转储缓存。
+- 新增或修改的结果清单必须声明 `source.kind`：本地为 `local-reference`，真实平台快照为 `platform-snapshot`。提交前的 `--changed` 检查会拒绝旧式重复快照和机器路径。
 
 ## 聚宽硬规则
 

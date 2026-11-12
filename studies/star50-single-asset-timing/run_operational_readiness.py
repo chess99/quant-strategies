@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest
+
 import argparse
 import hashlib
 import importlib.util
@@ -653,11 +659,9 @@ def _sha256(path: Path) -> str:
 
 
 def archive_result(bundle: dict, frame: pd.DataFrame, input_path: Path) -> Path:
-    destination = RESULTS_DIR / ARCHIVE_NAME
-    if destination.exists():
-        raise FileExistsError(f"不可覆盖既有归档：{destination.name}")
+    destination = prepare_result_directory(None, experiment="star50-shadow-operations", repo_root=REPOSITORY_ROOT)
     raw = destination / "raw"
-    raw.mkdir(parents=True)
+    raw.mkdir(parents=True, exist_ok=True)
     bundle["scenario_metrics"].to_csv(raw / "scenario-metrics.csv", index=False)
     bundle["capacity_summary"].to_csv(raw / "capacity-summary.csv", index=False)
     bundle["causality_audit"].to_csv(raw / "causality-audit.csv", index=False)
@@ -666,12 +670,8 @@ def archive_result(bundle: dict, frame: pd.DataFrame, input_path: Path) -> Path:
     bundle["baseline_events"].to_csv(raw / "baseline-events.csv", index=False)
     _write_json(bundle["fault_injection"], raw / "fault-injection.json")
     _write_json(bundle["live_check"], raw / "live-cross-check.json")
-    shutil.copy2(input_path, raw / "input-sh588000.csv")
-    shutil.copy2(SOURCE_PATH, destination / "source.py")
-    shutil.copy2(OPERATIONS_PATH, destination / "operations.py")
-    shutil.copy2(SIGNAL_PATH, destination / "signals.py")
-    shutil.copy2(extension.SOURCE_PATH, destination / "extension.py")
-    shutil.copy2(engine.SOURCE_PATH, destination / "engine.py")
+    if input_path.resolve() != (raw / "input-sh588000.csv").resolve():
+        shutil.copy2(input_path, raw / "input-sh588000.csv")
     report_path = destination / "report.md"
     report_path.write_text(build_report(bundle, frame), encoding="utf-8")
     artifact_paths = sorted(
@@ -684,46 +684,9 @@ def archive_result(bundle: dict, frame: pd.DataFrame, input_path: Path) -> Path:
         }
         for path in artifact_paths
     }
-    manifest = {
-        "schema_version": 1,
-        "study_id": "star50-single-asset-shadow-operations",
-        "archived_at": "2026-09-02",
-        "run_id": "tencent-yahoo-2020-2026-v1",
-        "symbol": engine.SYMBOL,
-        "evidence_class": "post-selection engineering validation; no new alpha evidence",
-        "data": {
-            "input_file": "raw/input-sh588000.csv",
-            "input_sha256": _sha256(raw / "input-sh588000.csv"),
-            "start": frame.index.min().strftime("%Y-%m-%d"),
-            "end": frame.index.max().strftime("%Y-%m-%d"),
-            "sessions": len(frame),
-        },
-        "protocol": {
-            "operations_generations": ["O0", "O1", "O2", "O3", "O4"],
-            "scenario_count": len(bundle["scenario_metrics"]),
-            "capital_grid": list(CAPITAL_GRID),
-            "volume_ratios": list(VOLUME_RATIOS),
-            "slippages": list(SLIPPAGES),
-            "oos_start": OOS_START.strftime("%Y-%m-%d"),
-            "signal_rules_frozen": True,
-        },
-        "results": {
-            "causality_checks": len(bundle["causality_audit"]),
-            "causality_failures": int((~bundle["causality_audit"]["matched"]).sum()),
-            "fault_cases": len(bundle["fault_injection"]["cases"]),
-            "fault_failures": int(
-                sum(not case["passed"] for case in bundle["fault_injection"]["cases"])
-            ),
-            "capacity_summary": bundle["capacity_summary"].to_dict(orient="records"),
-            "live_check_status": bundle["live_check"].get("status"),
-        },
-        "source_file": "source.py",
-        "source_sha256": _sha256(destination / "source.py"),
-        "operations_file": "operations.py",
-        "operations_sha256": _sha256(destination / "operations.py"),
-        "artifacts": artifacts,
-    }
-    _write_json(manifest, destination / "manifest.json")
+    manifest = {'schema_version': 1, 'study_id': 'star50-single-asset-shadow-operations', 'archived_at': '2026-09-02', 'run_id': 'tencent-yahoo-2020-2026-v1', 'symbol': engine.SYMBOL, 'evidence_class': 'post-selection engineering validation; no new alpha evidence', 'data': {'input_file': 'raw/input-sh588000.csv', 'input_sha256': _sha256(raw / 'input-sh588000.csv'), 'start': frame.index.min().strftime('%Y-%m-%d'), 'end': frame.index.max().strftime('%Y-%m-%d'), 'sessions': len(frame)}, 'protocol': {'operations_generations': ['O0', 'O1', 'O2', 'O3', 'O4'], 'scenario_count': len(bundle['scenario_metrics']), 'capital_grid': list(CAPITAL_GRID), 'volume_ratios': list(VOLUME_RATIOS), 'slippages': list(SLIPPAGES), 'oos_start': OOS_START.strftime('%Y-%m-%d'), 'signal_rules_frozen': True}, 'results': {'causality_checks': len(bundle['causality_audit']), 'causality_failures': int((~bundle['causality_audit']['matched']).sum()), 'fault_cases': len(bundle['fault_injection']['cases']), 'fault_failures': int(sum((not case['passed'] for case in bundle['fault_injection']['cases']))), 'capacity_summary': bundle['capacity_summary'].to_dict(orient='records'), 'live_check_status': bundle['live_check'].get('status')}, 'artifacts': artifacts}
+    manifest["inputs"] = [{"dataset": "SH588000-daily", "provider": "tencent/yahoo public daily prices", "date_range": {"start": str(frame.index.min().date()), "end": str(frame.index.max().date())}, "row_count": len(frame)}]
+    write_local_result_manifest(destination, _json_safe(manifest), source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     return destination
 
 

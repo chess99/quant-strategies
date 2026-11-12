@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest
+
 import argparse
 import hashlib
 import importlib.util
@@ -257,11 +263,9 @@ def liquidity_layer_diagnostic(selections, direct_events):
 
 
 def archive(args, selections, outputs, top_symbols, top_industry, liquidity_diagnostic):
-    result_dir = Path(args.result_dir)
-    if result_dir.exists():
-        raise FileExistsError(f"不可覆盖已有验收：{result_dir}")
+    result_dir = prepare_result_directory(args.result_dir, experiment="oneil-canslim-a-share-rebuild-run-acceptance", repo_root=REPOSITORY_ROOT)
     raw_dir = result_dir / "raw"
-    raw_dir.mkdir(parents=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
     selections.to_csv(raw_dir / "selections-with-industry.csv", index=False)
     liquidity_diagnostic.to_csv(raw_dir / "liquidity-layers.csv", index=False)
     comparison = []
@@ -283,33 +287,8 @@ def archive(args, selections, outputs, top_symbols, top_industry, liquidity_diag
     yearly_frame.to_csv(raw_dir / "yearly.csv", index=False)
     source = Path(__file__).resolve()
     holding_source = Path(__file__).with_name("run_holding_ablation.py")
-    shutil.copy2(source, result_dir / "source.py")
-    shutil.copy2(holding_source, result_dir / "holding_engine.py")
-    manifest = {
-        "schema_version": 1,
-        "study": "oneil-canslim-a-share-rebuild",
-        "stage": "acceptance-stress",
-        "candidate": "h18 quality-growth-momentum, direct monthly entry and exit",
-        "period": "2010-01-01/2021-12-31",
-        "variants": list(outputs),
-        "top_five_contributors": top_symbols,
-        "top_contributing_industry": top_industry,
-        "metrics": {name: output["metrics"] for name, output in outputs.items()},
-        "source_file": "source.py",
-        "source_sha256": sha256_file(result_dir / "source.py"),
-        "industry_file": str(Path(args.industry_history).resolve()),
-        "industry_sha256": sha256_file(Path(args.industry_history)),
-        "limitations": [
-            "CNInfo CSRC-2012 industry changes cover candidate symbols only; missing symbols are explicit Unknown",
-            "liquidity layers use trailing amount as an investability/size proxy because full-A PIT market cap is unavailable",
-            "historical ST remains unavailable and is a hard residual data risk",
-            "2018-2021 is selection validation rather than a pristine final holdout",
-        ],
-    }
-    (result_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2, default=str) + "\n",
-        encoding="utf-8",
-    )
+    manifest = {'schema_version': 1, 'study': 'oneil-canslim-a-share-rebuild', 'stage': 'acceptance-stress', 'candidate': 'h18 quality-growth-momentum, direct monthly entry and exit', 'period': '2010-01-01/2021-12-31', 'variants': list(outputs), 'top_five_contributors': top_symbols, 'top_contributing_industry': top_industry, 'metrics': {name: output['metrics'] for name, output in outputs.items()}, 'industry_file': str(Path(args.industry_history).resolve()), 'industry_sha256': sha256_file(Path(args.industry_history)), 'limitations': ['CNInfo CSRC-2012 industry changes cover candidate symbols only; missing symbols are explicit Unknown', 'liquidity layers use trailing amount as an investability/size proxy because full-A PIT market cap is unavailable', 'historical ST remains unavailable and is a hard residual data risk', '2018-2021 is selection validation rather than a pristine final holdout']}
+    write_local_result_manifest(result_dir, manifest, source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     lines = [
         "# h18 强制验收：交易、集中度与时点压力",
         "",
@@ -361,7 +340,7 @@ def parse_args():
     parser.add_argument(
         "--result-dir",
         type=Path,
-        default=base / "2026-07-27__acceptance-stress__h18-v1",
+        default=None,
     )
     return parser.parse_args()
 

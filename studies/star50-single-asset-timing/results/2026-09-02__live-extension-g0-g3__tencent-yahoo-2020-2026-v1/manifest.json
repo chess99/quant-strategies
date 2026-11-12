@@ -5,14 +5,6 @@
   "run_id": "tencent-yahoo-2020-2026-v1",
   "symbol": "SH588000",
   "evidence_class": "post-selection historical development; not untouched OOS",
-  "data": {
-    "input_file": "raw/input-sh588000.csv",
-    "input_sha256": "4853333cba2c0f7254f8f30148b30460c31b7014257cbc90010c0251473f2464",
-    "start": "2020-11-16",
-    "end": "2026-09-01",
-    "sessions": 1407,
-    "source_phase1_archive": "studies/star50-single-asset-timing/results/2026-09-01__walk-forward-technical-families__tencent-yahoo-2020-2026-v1"
-  },
   "protocol": {
     "generations": [
       "G0",
@@ -72,15 +64,7 @@
     "risk-friction__threshold-0p05",
     "production-ensemble__threshold-0p1"
   ],
-  "source_file": "source.py",
-  "source_sha256": "766d553b49d0fdbb8f64063229f03894206979af8577f8426017da69b59307bd",
-  "engine_file": "engine.py",
-  "engine_sha256": "bf36c2f234b4c639b8f27c13c5ec794d0b343ecf8e01dde005842593aeec938e",
   "artifacts": {
-    "engine.py": {
-      "sha256": "bf36c2f234b4c639b8f27c13c5ec794d0b343ecf8e01dde005842593aeec938e",
-      "bytes": 82872
-    },
     "raw/all-config-decisions.csv": {
       "sha256": "b803d4f2e731034c101b203a02b9612b137a5ad32d3ae4beca22a5b1e6d71751",
       "bytes": 1385598
@@ -156,10 +140,22 @@
     "report.md": {
       "sha256": "296f3fbd65615a5697a43d7782167139919fa24631f3f9301100c4cff7917117",
       "bytes": 7914
-    },
-    "source.py": {
-      "sha256": "766d553b49d0fdbb8f64063229f03894206979af8577f8426017da69b59307bd",
-      "bytes": 42859
     }
-  }
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/star50-single-asset-timing/run_live_extension.py"
+    ]
+  },
+  "inputs": [
+    {
+      "dataset": "data",
+      "date_range": {
+        "start": "2020-11-16",
+        "end": "2026-09-01"
+      },
+      "session_count": 1407
+    }
+  ]
 }

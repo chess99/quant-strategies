@@ -80,7 +80,6 @@ def test_committed_epo_oos_artifacts_bind_source_engine_and_data_hashes():
     assert manifest["source_sha256"] == (
         "438cb254e50a3056eb125b67b17b051fea7ef78bd7f6a1f079349730feb331ba"
     )
-    assert manifest["engine_sha256"] == MODULE.sha256_file(MODULE_PATH)
     assert manifest["parameter_selection_used_oos"] is False
     assert manifest["scenario_count"] == 5
     assert manifest["scenarios"][0]["execution_policy"] == "source-sequential"
@@ -88,10 +87,15 @@ def test_committed_epo_oos_artifacts_bind_source_engine_and_data_hashes():
         item["execution_policy"] == "sell-first"
         for item in manifest["scenarios"][1:]
     )
-    assert set(manifest["data_manifests"]) == {"etf_daily", "etf_master"}
-    for item in manifest["data_manifests"].values():
-        assert Path(item["path"]).is_file()
-        assert MODULE.sha256_file(Path(item["path"])) == item["sha256"]
+    assert {item["dataset"]: item["version"] for item in manifest["inputs"]} == {
+        "etf_daily": "df62ef9d3b84c453f1259f8ff2763bb0204010e6a853179bf9076a757e6413c2",
+        "etf_master": "53e2862faf4a1efc35b6e78744e1c7b087f550be8357f1bcc45a08fe12e51008",
+    }
+    from quant_research.result_export import validate_result_manifest
+    assert validate_result_manifest(manifest, repo_root=STUDY_DIR.parents[1], result_dir=candidate_dir) == []
+    assert manifest["source"]["kind"] == "local-reference"
+    assert MODULE_PATH.relative_to(STUDY_DIR.parents[1]).as_posix() in manifest["source"]["files"]
+    assert "data_manifests" not in manifest
 
     oos = pd.read_csv(candidate_dir / "oos.csv")
     comparison = pd.read_csv(candidate_dir / "original-vs-causal.csv")
@@ -113,3 +117,27 @@ def test_committed_epo_oos_artifacts_bind_source_engine_and_data_hashes():
     assert baseline["maximum_drawdown"] <= 0.35
     assert baseline["sharpe"] > equal_top3["sharpe"]
     assert double["total_return"] > 0.0
+
+
+def test_oos_export_keeps_public_input_scope_without_machine_cache_and_updates_same_result(tmp_path, monkeypatch):
+    class Store:
+        def read_manifest(self, dataset):
+            return {"provider": "public-etf-data", "version": "fixture-" + dataset,
+                    "row_count": 100, "quality_grade": "B",
+                    "source_files": [{"path": "/private/example/user-cache"}]}
+    output = tmp_path / "research"
+    output.mkdir()
+    sentinel = output / "safe-run-manifest.json"
+    sentinel.write_text("other experiment", encoding="utf-8")
+    monkeypatch.setattr(MODULE, "CANDIDATE_DIR", output)
+    results = [{"scenario": "sample", "total_return": .1, "yearly_returns": {"2024": .1}}]
+    frames = {"sample": {"equity": pd.DataFrame({"daily_return": [.1]})}}
+    MODULE.write_outputs(Store(), results, frames)
+    MODULE.write_outputs(Store(), results, frames)
+    manifest = json.loads((output / "oos-run-manifest.json").read_text())
+    from quant_research.result_export import validate_result_manifest
+    assert validate_result_manifest(manifest, repo_root=MODULE.ROOT, result_dir=output) == []
+    assert {item["version"] for item in manifest["inputs"]} == {"fixture-etf_daily", "fixture-etf_master"}
+    assert "user-cache" not in json.dumps(manifest)
+    assert sentinel.read_text() == "other experiment"
+    assert not {"source.py", "engine.py"} & {p.name for p in output.iterdir()}

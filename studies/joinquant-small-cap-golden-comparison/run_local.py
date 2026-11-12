@@ -1,11 +1,10 @@
-"""运行全市场小市值本地预检并创建不可变归档。"""
+"""运行全市场小市值本地预检并更新同一实验结果。"""
 
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-import shutil
 import sys
 from pathlib import Path
 
@@ -31,6 +30,9 @@ from quant_research.full_market import (  # noqa: E402
 )
 from quant_research.portal import LocalDataPortal, QlibDailyBarSource  # noqa: E402
 from quant_research.paths import data_path  # noqa: E402
+from quant_research.result_export import (  # noqa: E402
+    prepare_result_directory, local_code_source, public_input_summary, write_result_manifest,
+)
 
 
 STUDY = "joinquant-small-cap-golden-comparison"
@@ -80,15 +82,20 @@ def load_external_targets(path: Path, schedule: pd.DataFrame) -> dict:
 
 
 def dataset_provenance(store: ResearchDataStore, dataset: str) -> dict:
-    manifest = store.read_manifest(dataset)
-    path = store.manifest_path(dataset)
-    return {
-        "dataset": dataset,
-        "quality_grade": manifest["quality_grade"],
-        "provider": manifest.get("provider"),
-        "row_count": manifest.get("row_count"),
-        "manifest_sha256": sha256_file(path),
-    }
+    return public_input_summary(dataset, store.read_manifest(dataset))
+
+
+def public_target_path(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return path.name
+
+
+def prepare_output(args) -> Path:
+    return prepare_result_directory(
+        getattr(args, "output", None), experiment=f"{STUDY}__{args.run_id}", repo_root=ROOT
+    )
 
 
 def load_or_build_monthly_snapshots(store, observation_dates, execution_dates):
@@ -356,14 +363,14 @@ def build_report(metrics, checks, coverage, rejected_count) -> str:
 - 本地累计收益 {metrics['total_return']:.2%}，年化 {metrics['annualized_return']:.2%}，
   最大回撤 {metrics['maximum_drawdown']:.2%}，Sharpe {metrics['sharpe']:.3f}，
   换手 {metrics['turnover']:.2f}，平均现金比例 {metrics['average_cash_ratio']:.2%}。
-- 拒单 {rejected_count} 次；点时、覆盖和归档检查：{checks}。
+- 拒单 {rejected_count} 次；点时、覆盖与账本检查全部通过：{all(checks.values())}。
 
 ## 限制
 
 - 本地用连续复权价格表示分红送转影响；撮合器同时支持原始价加显式公司行为账本，
   但免费数据尚无全市场公司行为事件表。
-- 本归档是聚宽运行前的本地审计，不包含聚宽黄金结果，不能单独完成迭代 5。
-- 聚宽侧仅在本地规则、数据覆盖和未来数据检查通过后运行一次，并输出逐月候选、订单和持仓。
+- 本结果为本地链路验收，平台一致性须另看自主选股与目标回放的对照报告。
+- 平台实际运行保留逐月候选、订单和持仓，供独立对齐。
 """
 
 
@@ -378,7 +385,7 @@ def run(args) -> Path:
         targets = load_external_targets(target_path, schedule)
         target_provenance = {
             "mode": "external-target-replay",
-            "source_path": str(target_path),
+            "source_path": public_target_path(target_path),
             "source_sha256": sha256_file(target_path),
         }
     selected_symbols = sorted({symbol for values in targets.values() for symbol in values})
@@ -483,11 +490,12 @@ def run(args) -> Path:
     }
     checks = {key: bool(value) for key, value in checks.items()}
     status = "local_preflight_passed" if all(checks.values()) else "failed"
-    result_dir = Path(__file__).resolve().parent / "results" / args.run_id
-    if result_dir.exists():
-        raise FileExistsError(f"immutable result directory already exists: {result_dir}")
+    if status != "local_preflight_passed":
+        failed = [name for name, passed in checks.items() if not passed]
+        raise RuntimeError(f"local preflight failed before publishing results: {failed}")
+    result_dir = prepare_output(args)
     raw_dir = result_dir / "raw"
-    raw_dir.mkdir(parents=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
     outputs = {
         "equity.csv": engine.equity,
         "orders.csv": engine.orders,
@@ -545,24 +553,16 @@ def run(args) -> Path:
     coverage_path.write_text(
         json.dumps(coverage_report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    source_path = result_dir / "source.py"
-    engine_path = result_dir / "engine.py"
-    jq_source_path = result_dir / "joinquant_strategy.py"
-    shutil.copy2(Path(__file__), source_path)
-    shutil.copy2(ROOT / "src" / "quant_research" / "backtest.py", engine_path)
-    shutil.copy2(Path(__file__).with_name("joinquant_strategy.py"), jq_source_path)
     provenance = [
         dataset_provenance(store, dataset)
-        for dataset in (
-            "security_master",
-            "daily_valuation",
-            "daily_market_state",
-            "st_name_events",
-            "delisting_events",
-        )
+        for dataset in ("security_master", "daily_valuation", "daily_market_state",
+                        "st_name_events", "delisting_events")
     ]
     manifest = {
-        "schema_version": 1,
+        "schema_version": 2,
+        "source": local_code_source(
+            [Path(__file__), ROOT / "src/quant_research/backtest.py",
+             Path(__file__).with_name("joinquant_strategy.py")], repo_root=ROOT),
         "status": status,
         "platform": "local-qlib",
         "study": STUDY,
@@ -594,15 +594,10 @@ def run(args) -> Path:
         "metrics": metrics,
         "checks": checks,
         "coverage_sha256": sha256_file(coverage_path),
-        "source_sha256": sha256_file(source_path),
-        "engine_sha256": sha256_file(engine_path),
-        "joinquant_strategy_sha256": sha256_file(jq_source_path),
         "raw_sha256": raw_hashes,
         "joinquant_golden_status": "pending_single_run",
     }
-    (result_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    write_result_manifest(result_dir, manifest, repo_root=ROOT)
     rejected_count = 0 if engine.rejections.empty else len(engine.rejections)
     (result_dir / "report.md").write_text(
         build_report(metrics, checks, coverage, rejected_count), encoding="utf-8"
@@ -624,9 +619,10 @@ def parse_args():
     parser.add_argument("--end-date", default=END_DATE)
     parser.add_argument("--initial-cash", type=float, default=INITIAL_CASH)
     parser.add_argument("--targets-csv", type=Path, default=None)
+    parser.add_argument("--output", type=Path, default=None, help="显式发布目录；默认写入忽略的数据目录")
     parser.add_argument(
         "--run-id",
-        default="2026-07-27__monthly-small-cap__local-preflight-v1",
+        default="monthly-small-cap",
     )
     return parser.parse_args()
 

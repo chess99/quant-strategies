@@ -5,15 +5,6 @@
   "run_id": "tencent-yahoo-2020-2026-v2",
   "symbol": "SH588000",
   "evidence_class": "post-selection start-date sensitivity; not untouched OOS",
-  "data": {
-    "input_file": "raw/input-sh588000.csv",
-    "input_sha256": "4853333cba2c0f7254f8f30148b30460c31b7014257cbc90010c0251473f2464",
-    "start": "2020-11-16",
-    "end": "2026-09-01",
-    "sessions": 1407,
-    "source_phase1_archive": "studies/star50-single-asset-timing/results/2026-09-01__walk-forward-technical-families__tencent-yahoo-2020-2026-v1",
-    "source_phase2_archive": "studies/star50-single-asset-timing/results/2026-09-02__live-extension-g0-g3__tencent-yahoo-2020-2026-v1"
-  },
   "protocol": {
     "warmup_sessions": 252,
     "horizons": [
@@ -85,23 +76,9 @@
       "return_timing_robust": false
     }
   ],
-  "source_file": "source.py",
-  "source_sha256": "ddb860fe9db77e1191517ca67ca69caf0444d97e3a532c64f9e8a902959ecdbe",
-  "model_file": "model.py",
-  "model_sha256": "766d553b49d0fdbb8f64063229f03894206979af8577f8426017da69b59307bd",
-  "engine_file": "engine.py",
-  "engine_sha256": "999c3e31ef300f65f0ac1ae98a8a2bd4f2e99598ee5df71156ce6523e2f23457",
   "protocol_file": "protocol.md",
   "protocol_sha256": "eb8ca0409801086380997270ce1c3faa16b9e9578258cb11f9e270b2c38c70ec",
   "artifacts": {
-    "engine.py": {
-      "sha256": "999c3e31ef300f65f0ac1ae98a8a2bd4f2e99598ee5df71156ce6523e2f23457",
-      "bytes": 85194
-    },
-    "model.py": {
-      "sha256": "766d553b49d0fdbb8f64063229f03894206979af8577f8426017da69b59307bd",
-      "bytes": 42859
-    },
     "protocol.md": {
       "sha256": "eb8ca0409801086380997270ce1c3faa16b9e9578258cb11f9e270b2c38c70ec",
       "bytes": 4101
@@ -141,10 +118,22 @@
     "report.md": {
       "sha256": "67f20464d89474247cb50a939db7bdde7897a318af1714f802207e3e91b85115",
       "bytes": 4336
-    },
-    "source.py": {
-      "sha256": "ddb860fe9db77e1191517ca67ca69caf0444d97e3a532c64f9e8a902959ecdbe",
-      "bytes": 35974
     }
-  }
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/star50-single-asset-timing/run_start_date_robustness.py"
+    ]
+  },
+  "inputs": [
+    {
+      "dataset": "data",
+      "date_range": {
+        "start": "2020-11-16",
+        "end": "2026-09-01"
+      },
+      "session_count": 1407
+    }
+  ]
 }

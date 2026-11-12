@@ -2,8 +2,6 @@
 
 观察日：2026-07-23。
 
-同一 `JoinQuantCompat` 实例依次执行指数60日均线择时、四ETF动量轮动、四股票公告日基本面质量排序；未为三类逻辑各写一套数据读取代码。
+同一 `JoinQuantCompat` 依次取得指数60日数据、四只ETF动量排序、四只股票的已公告基本面排序。三个查询类别均保留来源、质量及数据版本，财务公告日期不晚于观察日，验收通过。
 
-机器检查：`{"index_60_sessions": true, "etf_four_ranked": true, "fundamental_four_visible": true, "notice_dates_point_in_time": true, "all_three_have_provenance": true, "all_three_have_versioned_provenance": true}`。
-
-本轮只验收接口迁移与点时语义；策略收益黄金对照不在此报告中冒充完成。
+本验收范围为接口迁移与点时语义，不提供策略收益结论。详细检查和公开数据摘要见 [manifest.json](manifest.json)，代码见 [run_validation.py](../../run_validation.py)。

@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest
+
 import argparse
 import hashlib
 import json
@@ -646,11 +652,9 @@ def run_models(args, schedule, master, selections, market_feature, calendar, rea
 
 
 def archive(args, outputs, selections, schedule, data_files) -> Path:
-    result_dir = Path(args.result_dir)
-    if result_dir.exists():
-        raise FileExistsError(f"不可覆盖已有实验：{result_dir}")
+    result_dir = prepare_result_directory(args.result_dir, experiment="oneil-canslim-a-share-rebuild-run-selection-alpha", repo_root=REPOSITORY_ROOT)
     raw_dir = result_dir / "raw"
-    raw_dir.mkdir(parents=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
     comparison = []
     for model, output in outputs.items():
         output["equity"].to_csv(raw_dir / f"{model}__equity.csv", index=False)
@@ -663,42 +667,9 @@ def archive(args, outputs, selections, schedule, data_files) -> Path:
     schedule.to_csv(raw_dir / "schedule.csv", index=False)
     pd.DataFrame(comparison).to_csv(raw_dir / "comparison.csv", index=False)
     source = Path(__file__).resolve()
-    shutil.copy2(source, result_dir / "source.py")
-    source_hash = sha256_file(result_dir / "source.py")
-    manifest = {
-        "schema_version": 1,
-        "study": "oneil-canslim-a-share-rebuild",
-        "stage": "selection-alpha",
-        "models": list(args.models),
-        "period": {"start": args.start_date, "end": args.end_date},
-        "benchmark": args.benchmark,
-        "execution": "previous-session signal, next monthly open",
-        "costs": {
-            "commission": 0.0003,
-            "minimum_commission": 5.0,
-            "stamp_tax": "0.1% before 2023-08-28, 0.05% thereafter",
-            "slippage_rate": args.slippage_rate,
-            "maximum_volume_ratio": args.maximum_volume_ratio,
-        },
-        "metrics": {model: output["metrics"] for model, output in outputs.items()},
-        "source_file": "source.py",
-        "source_sha256": source_hash,
-        "data_files": [
-            {"path": str(Path(path).resolve()), "sha256": sha256_file(Path(path))}
-            for path in data_files
-        ],
-        "limitations": [
-            "historical ST is unavailable and treated as unknown",
-            "price limits are derived under non-ST board rules",
-            "financial revisions may be backfilled despite notice-date control",
-            "earnings previews, quick reports, consensus and historical industry are unavailable",
-            "2024-2025 is excluded from model selection",
-        ],
-    }
-    (result_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2, default=str) + "\n",
-        encoding="utf-8",
-    )
+    source_hash = None
+    manifest = {'schema_version': 1, 'study': 'oneil-canslim-a-share-rebuild', 'stage': 'selection-alpha', 'models': list(args.models), 'period': {'start': args.start_date, 'end': args.end_date}, 'benchmark': args.benchmark, 'execution': 'previous-session signal, next monthly open', 'costs': {'commission': 0.0003, 'minimum_commission': 5.0, 'stamp_tax': '0.1% before 2023-08-28, 0.05% thereafter', 'slippage_rate': args.slippage_rate, 'maximum_volume_ratio': args.maximum_volume_ratio}, 'metrics': {model: output['metrics'] for model, output in outputs.items()}, 'limitations': ['historical ST is unavailable and treated as unknown', 'price limits are derived under non-ST board rules', 'financial revisions may be backfilled despite notice-date control', 'earnings previews, quick reports, consensus and historical industry are unavailable', '2024-2025 is excluded from model selection']}
+    write_local_result_manifest(result_dir, manifest, source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     lines = [
         "# CANSLIM 重建：选股 Alpha 第一阶段",
         "",
@@ -751,9 +722,7 @@ def parse_args():
     parser.add_argument(
         "--result-dir",
         type=Path,
-        default=Path(__file__).resolve().parent
-        / "results"
-        / "2026-07-27__selection-alpha__local-qlib-eastmoney-all-a-v1",
+        default=None,
     )
     return parser.parse_args()
 

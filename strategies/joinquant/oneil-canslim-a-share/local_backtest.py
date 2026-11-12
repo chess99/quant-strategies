@@ -7,8 +7,8 @@
 import hashlib
 import importlib.util
 import json
+import sys
 import math
-import shutil
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -16,6 +16,15 @@ from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
+
+RESULT_REPO_ROOT = Path(__file__).resolve().parents[3]
+_RESULT_SRC = RESULT_REPO_ROOT / "src"
+if str(_RESULT_SRC) not in sys.path:
+    sys.path.insert(0, str(_RESULT_SRC))
+
+from quant_research.result_export import (
+    prepare_result_directory, public_metadata, write_local_result_manifest,
+)
 
 
 STRATEGY_DIR = Path(__file__).resolve().parent
@@ -1078,23 +1087,13 @@ def render_report(result, run_id):
 """
 
 
-def archive_result(result, run_id, archived_at=None):
+def archive_result(result, run_id, archived_at=None, output=None):
     archived_at = pd.Timestamp(
         archived_at if archived_at is not None else pd.Timestamp.now()
     ).normalize()
-    target = (
-        STRATEGY_DIR
-        / "backtests"
-        / f"{archived_at:%Y-%m-%d}__{result.config.variant}__{run_id}"
-    )
-    if target.exists():
-        raise FileExistsError(f"回测归档已存在，禁止覆盖：{target}")
+    target = prepare_result_directory(output, experiment=f"oneil-canslim-a-share--{result.config.variant}--{run_id}", repo_root=RESULT_REPO_ROOT)
     raw_dir = target / "raw"
-    raw_dir.mkdir(parents=True)
-    source_path = STRATEGY_PATHS[result.config.variant]
-    shutil.copy2(source_path, target / "source.py")
-    shutil.copy2(Path(__file__), target / "engine.py")
-    shutil.copy2(COMMON_ENGINE_PATH, target / "common_engine.py")
+    raw_dir.mkdir(parents=True, exist_ok=True)
     result.equity.to_csv(raw_dir / "equity.csv", encoding="utf-8-sig")
     result.trades.to_csv(raw_dir / "trades.csv", index=False, encoding="utf-8-sig")
     result.yearly.to_csv(raw_dir / "yearly.csv", encoding="utf-8-sig")
@@ -1128,12 +1127,6 @@ def archive_result(result, run_id, archived_at=None):
             "fixed_slippage_per_share": result.config.fixed_slippage_per_share,
         },
         "metrics": _json_safe(result.metrics),
-        "source_file": "source.py",
-        "source_sha256": sha256_file(target / "source.py"),
-        "engine_file": "engine.py",
-        "engine_sha256": sha256_file(target / "engine.py"),
-        "common_engine_file": "common_engine.py",
-        "common_engine_sha256": sha256_file(target / "common_engine.py"),
         "data": {
             "qlib": result.qlib_fingerprint,
             "financials": result.financial_fingerprint,
@@ -1148,10 +1141,7 @@ def archive_result(result, run_id, archived_at=None):
             "universe limited to historical CSI300 and CSI500 constituents",
         ],
     }
-    (target / "manifest.json").write_text(
-        json.dumps(_json_safe(manifest), ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    write_local_result_manifest(target, manifest, source_paths=[STRATEGY_PATHS[result.config.variant], Path(__file__), COMMON_ENGINE_PATH], repo_root=RESULT_REPO_ROOT)
     (target / "report.md").write_text(
         render_report(result, run_id), encoding="utf-8"
     )

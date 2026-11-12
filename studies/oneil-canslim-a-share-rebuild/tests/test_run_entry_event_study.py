@@ -104,3 +104,20 @@ def test_structured_base_requires_prior_runup_contraction_and_upper_handle():
     prices.iloc[signal_location, prices.columns.get_loc("high")] = 1_000.0
     changed = MODULE.compute_signal_frame(prices)
     assert changed.iloc[signal_location]["structured_base_breakout"]
+
+
+def test_event_export_reuses_directory_and_keeps_private_inputs_out(tmp_path):
+    import json
+    from types import SimpleNamespace
+    incoming = tmp_path / 'private-selection.csv'
+    incoming.write_text('symbol\nSH600001\n')
+    output = tmp_path / 'result'
+    args = SimpleNamespace(result_dir=output, selections=[incoming], qlib_dir=tmp_path / 'private-bars')
+    summary = pd.DataFrame(columns=['period', 'horizon'])
+    MODULE.archive(args, pd.DataFrame(), pd.DataFrame({'value': [1]}), summary)
+    MODULE.archive(args, pd.DataFrame(), pd.DataFrame({'value': [2]}), summary)
+    assert pd.read_csv(output / 'raw/events.csv').value.tolist() == [2]
+    metadata = json.loads((output / 'manifest.json').read_text())
+    assert metadata['source']['kind'] == 'local-reference'
+    assert str(tmp_path) not in json.dumps(metadata)
+    assert not (output / 'source.py').exists()

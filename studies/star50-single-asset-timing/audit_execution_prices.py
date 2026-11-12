@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest
+
 import argparse
 import hashlib
 import importlib.util
@@ -189,20 +195,13 @@ def archive_result(
 ) -> Path:
     if not isinstance(version, int) or version < 1:
         raise ValueError("归档版本必须是正整数")
-    if version > 1 and not supersedes:
-        raise ValueError("更正版归档必须声明 supersedes")
-    archive_name = f"{ARCHIVE_PREFIX}-v{version}"
-    destination = RESULTS_DIR / archive_name
-    if destination.exists():
-        raise FileExistsError(f"不可覆盖既有归档：{archive_name}")
+    destination = prepare_result_directory(None, experiment="star50-execution-price-audit", repo_root=REPOSITORY_ROOT)
     raw_dir = destination / "raw"
-    raw_dir.mkdir(parents=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
     qfq.to_csv(raw_dir / "tencent-qfq.csv", index=False)
     raw.to_csv(raw_dir / "tencent-raw.csv", index=False)
     comparison.to_csv(raw_dir / "price-comparison.csv", index=False)
     _write_json(summary, raw_dir / "summary.json")
-    shutil.copy2(SOURCE_PATH, destination / "source.py")
-    shutil.copy2(ENGINE_PATH, destination / "engine.py")
     (destination / "report.md").write_text(
         build_report(summary, supersedes=supersedes),
         encoding="utf-8",
@@ -217,20 +216,9 @@ def archive_result(
         }
         for path in artifact_paths
     }
-    manifest = {
-        "schema_version": 1,
-        "study_id": "star50-execution-price-audit",
-        "archived_at": "2026-09-02",
-        "symbol": engine.SYMBOL,
-        "evidence_class": "execution data engineering audit; no alpha evidence",
-        "revision": version,
-        "supersedes": supersedes,
-        "summary": summary,
-        "source_file": "source.py",
-        "source_sha256": _sha256(destination / "source.py"),
-        "artifacts": artifacts,
-    }
-    _write_json(manifest, destination / "manifest.json")
+    manifest = {'schema_version': 1, 'study_id': 'star50-execution-price-audit', 'archived_at': '2026-09-02', 'symbol': engine.SYMBOL, 'evidence_class': 'execution data engineering audit; no alpha evidence', 'summary': summary, 'artifacts': artifacts}
+    manifest["inputs"] = [{"dataset": "SH588000-daily", "provider": "tencent public daily prices", "date_range": {"start": summary["start"], "end": summary["end"]}, "row_count": summary["common_sessions"]}]
+    write_local_result_manifest(destination, manifest, source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     return destination
 
 

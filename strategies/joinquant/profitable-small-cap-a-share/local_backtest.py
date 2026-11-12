@@ -6,11 +6,19 @@ import argparse
 import hashlib
 import json
 import math
-import shutil
 import sys
 from pathlib import Path
 
 import pandas as pd
+
+RESULT_REPO_ROOT = Path(__file__).resolve().parents[3]
+_RESULT_SRC = RESULT_REPO_ROOT / "src"
+if str(_RESULT_SRC) not in sys.path:
+    sys.path.insert(0, str(_RESULT_SRC))
+
+from quant_research.result_export import (
+    prepare_result_directory, public_metadata, write_local_result_manifest,
+)
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -657,11 +665,9 @@ def run(args):
         missing = requested.difference(config.name for config in configs)
         if missing:
             raise ValueError("unknown experiments: %s" % sorted(missing))
-    result_dir = STUDY_ROOT / "results" / args.run_id
-    if result_dir.exists():
-        raise FileExistsError("immutable result directory exists: %s" % result_dir)
+    result_dir = prepare_result_directory(getattr(args, "output", None), experiment="profitable-small-cap--" + args.run_id, repo_root=RESULT_REPO_ROOT)
     raw_dir = result_dir / "raw"
-    raw_dir.mkdir(parents=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
     results = []
     for config in configs:
         result = run_experiment(
@@ -682,9 +688,6 @@ def run(args):
     comparison.to_csv(raw_dir / "comparison.csv", index=False)
     cross.to_csv(raw_dir / "monthly-candidates.csv", index=False)
     schedule.to_csv(raw_dir / "schedule.csv", index=False)
-    shutil.copy2(Path(__file__), result_dir / "source.py")
-    shutil.copy2(FAMILY / "baseline.py", result_dir / "platform-candidate.py")
-    shutil.copy2(ROOT / "src" / "quant_research" / "backtest.py", result_dir / "engine.py")
     manifest = {
         "schema_version": 1,
         "platform": "local-qlib",
@@ -703,18 +706,13 @@ def run(args):
             )
         ],
         "snapshot_audits": snapshot_audits,
-        "source_sha256": sha256_file(result_dir / "source.py"),
-        "platform_candidate_sha256": sha256_file(result_dir / "platform-candidate.py"),
-        "engine_sha256": sha256_file(result_dir / "engine.py"),
         "limitations": [
             "post-2023-06 market state is C-grade rule-derived exploratory evidence",
             "continuous adjusted prices stand in for a full corporate-action event feed",
             "published 14:00 intraday limit-open exit is not represented in daily bars",
         ],
     }
-    (result_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8"
-    )
+    write_local_result_manifest(result_dir, manifest, source_paths=[Path(__file__), FAMILY / "baseline.py", ROOT / "src/quant_research/backtest.py"], repo_root=RESULT_REPO_ROOT)
     (result_dir / "report.md").write_text(
         build_report(comparison, args), encoding="utf-8"
     )
@@ -723,6 +721,7 @@ def run(args):
 
 def parse_args():
     parser = argparse.ArgumentParser(description="复现并验证盈利质量小市值策略")
+    parser.add_argument("--output", type=Path, help="结果目录；默认写入忽略的数据目录")
     parser.add_argument("--data-root", type=Path, default=DEFAULT_DATA_ROOT)
     parser.add_argument("--qlib-root", type=Path, default=DEFAULT_QLIB_ROOT)
     parser.add_argument("--start-date", default="2014-01-02")

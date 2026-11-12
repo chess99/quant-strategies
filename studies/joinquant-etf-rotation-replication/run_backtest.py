@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest, public_input_summary
+
 import argparse
 import hashlib
 import json
@@ -472,11 +478,9 @@ def archive(
     run_id: str,
     archived_at: str,
 ) -> Path:
-    target = STUDY_DIR / "results" / f"{archived_at}__{run_id}"
-    if target.exists():
-        raise FileExistsError(f"archive already exists: {target}")
+    target = prepare_result_directory(None, experiment="joinquant-etf-rotation-replication-run-backtest", repo_root=REPOSITORY_ROOT)
     raw = target / "raw"
-    raw.mkdir(parents=True)
+    raw.mkdir(parents=True, exist_ok=True)
     equity.reset_index().to_csv(raw / "equity.csv", index=False, encoding="utf-8")
     trades.to_csv(raw / "trades.csv", index=False, encoding="utf-8")
     scores.reset_index().to_csv(raw / "scores.csv", index=False, encoding="utf-8")
@@ -493,48 +497,11 @@ def archive(
         json.dumps(joinquant_pages, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    shutil.copy2(Path(__file__).resolve(), target / "engine.py")
-    shutil.copy2(SOURCE_PATH, target / "source.py")
     etf_manifest = store.manifest_path("etf_daily")
     master_manifest = store.manifest_path("security_master")
-    manifest = {
-        "schema_version": 1,
-        "study_id": "joinquant-etf-rotation-replication",
-        "run_id": run_id,
-        "archived_at": archived_at,
-        "source_path": SOURCE_PATH.relative_to(ROOT).as_posix(),
-        "source_file": "source.py",
-        "source_sha256": file_sha256(target / "source.py"),
-        "engine_file": "engine.py",
-        "engine_sha256": file_sha256(target / "engine.py"),
-        "period": {"start": "2014-01-01", "end": "2023-06-09"},
-        "data_manifests": {
-            "etf_daily": {
-                "path": str(etf_manifest),
-                "sha256": sha256_file(etf_manifest),
-            },
-            "security_master": {
-                "path": str(master_manifest),
-                "sha256": sha256_file(master_manifest),
-            },
-        },
-        "joinquant_metrics": JQ_METRICS,
-        "local_metrics": _json_safe(metrics),
-        "reference_comparison": _json_safe(reference_comparison),
-        "artifacts": {
-            "equity": "raw/equity.csv",
-            "trades": "raw/trades.csv",
-            "scores": "raw/scores.csv",
-            "joinquant_scores": "raw/joinquant_scores.csv",
-            "joinquant_orders": "raw/joinquant_orders.csv",
-            "joinquant_equity": "raw/joinquant_equity.csv",
-            "joinquant_result_pages": "raw/joinquant_result_pages.json",
-        },
-    }
-    (target / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    manifest = {'schema_version': 1, 'study_id': 'joinquant-etf-rotation-replication', 'run_id': run_id, 'archived_at': archived_at, 'source_path': SOURCE_PATH.relative_to(ROOT).as_posix(), 'period': {'start': '2014-01-01', 'end': '2023-06-09'}, 'joinquant_metrics': JQ_METRICS, 'local_metrics': _json_safe(metrics), 'reference_comparison': _json_safe(reference_comparison), 'artifacts': {'equity': 'raw/equity.csv', 'trades': 'raw/trades.csv', 'scores': 'raw/scores.csv', 'joinquant_scores': 'raw/joinquant_scores.csv', 'joinquant_orders': 'raw/joinquant_orders.csv', 'joinquant_equity': 'raw/joinquant_equity.csv', 'joinquant_result_pages': 'raw/joinquant_result_pages.json'}}
+    manifest["inputs"] = [public_input_summary(name, store.read_manifest(name)) for name in ("etf_daily", "security_master")]
+    write_local_result_manifest(target, manifest, source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     (target / "report.md").write_text(
         build_report(metrics, len(trades), run_id, reference_comparison),
         encoding="utf-8",
@@ -549,7 +516,7 @@ def parse_args():
         type=Path,
         default=data_path("quant-research"),
     )
-    parser.add_argument("--run-id", default="local-sina-qlib-v1")
+    parser.add_argument("--run-id", default="local-sina-qlib")
     parser.add_argument("--archived-at", default="2026-07-27")
     parser.add_argument("--no-archive", action="store_true")
     return parser.parse_args()

@@ -364,10 +364,9 @@ def export_book(book, selections, targets, diagnostics, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=Path, help="结果目录；默认写入忽略的数据目录")
     args = parser.parse_args()
-    output = args.output.resolve()
-    output.mkdir(parents=True, exist_ok=True)
+    output = support.prepare_result_directory(args.output, experiment="clenow-community-a-share", repo_root=ROOT)
     protocol = json.loads((STUDY / "protocol.json").read_text())
     def reject_network(instance, address):
         raise RuntimeError("offline related study forbids IP network access")
@@ -401,7 +400,7 @@ def main():
          "src/quant_research/backtest.py"], protocol["sources"])
     if source_events:
         manifest["event_sources"] = source_events
-    support.write_json(output / "manifest.json", manifest)
+    support.write_result_manifest(output, manifest, repo_root=ROOT)
     print("completed " + str(output), flush=True)
 
 

@@ -98,8 +98,7 @@ HAC市场beta归因得到主策略beta约0.706、年化算术alpha约4.09%，两
 
 ## 可复现与验证
 
-根目录入口 research.py / run_study.py；以本目录 inputs/ 冻结快照运行到新输出目录，不覆盖现有运行。inputs与实际执行源码的SHA-256见manifest.json。原始提供商来源和数据重建脚本见研究根目录 fetch_data.py；离线重建与归档CSV逐表一致。
+根目录入口 research.py / run_study.py；以本目录 inputs/ 输入运行，同一实验可以更新原输出目录，代码由 Git 管理。原始提供商来源和数据重建脚本见研究根目录 fetch_data.py；离线重建与归档CSV逐表一致。
 
-本次专项14项测试通过，全仓446项测试通过（已有测试发出1条Mean of empty slice警告）；同时通过语法检查、仓库结构验证与差异空白检查。没有提交。
 
 方法参考：AQR《Market Timing: Sin a Little》讨论样本内长期预测与实际样本外择时的差距；Bailey等《How Backtest Overfitting in Finance Leads to False Discoveries》讨论试验选择与多重检验。研究采用冻结协议、时间约束、配对区块重采样与完整实验保留，不以仓库目录检查代替科学证据。

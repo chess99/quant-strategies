@@ -182,3 +182,73 @@ def test_value_quality_external_targets_require_complete_twenty_stock_schedule(
     assert list(targets) == list(schedule["execution_date"])
     assert all(len(symbols) == 20 for symbols in targets.values())
     assert targets[pd.Timestamp("2023-01-03")][0] == "SH600001"
+
+
+@pytest.mark.parametrize("module", [SMALL_CAP_MODULE, VALUE_QUALITY_MODULE])
+def test_local_preflight_default_output_is_ignored_and_same_experiment_updates(tmp_path, monkeypatch, module):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    args = SimpleNamespace(output=None, run_id="monthly-validation")
+    first = module.prepare_output(args)
+    assert first == tmp_path / "data/quant-research/experiments" / f"{module.STUDY}__monthly-validation"
+    (first / "report.md").write_text("valid report", encoding="utf-8")
+    assert module.prepare_output(args) == first
+    assert (first / "report.md").read_text(encoding="utf-8") == "valid report"
+
+
+@pytest.mark.parametrize("module", [SMALL_CAP_MODULE, VALUE_QUALITY_MODULE])
+def test_external_target_reference_does_not_publish_machine_directory(tmp_path, module):
+    targets = tmp_path / "private-account" / "targets.csv"
+    assert module.public_target_path(targets) == "targets.csv"
+
+
+@pytest.mark.parametrize("relative", [
+    "studies/joinquant-small-cap-golden-comparison/import_joinquant.py",
+    "studies/joinquant-value-quality-golden-comparison/import_joinquant.py",
+    "tools/import_joinquant_small_cap_golden.py",
+    "tools/import_joinquant_value_quality_golden.py",
+])
+def test_platform_import_update_preserves_actual_source_without_importer_snapshot(tmp_path, monkeypatch, relative):
+    import copy
+    import json
+    from types import SimpleNamespace
+
+    spec = importlib.util.spec_from_file_location("golden_import_" + Path(relative).stem, ROOT / relative)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    source = tmp_path / "actual_platform.py"
+    source.write_text("# exact source submitted to platform\n", encoding="utf-8")
+    importer = tmp_path / "importer.py"
+    importer.write_text("# importer fixture\n", encoding="utf-8")
+    log = tmp_path / "input.log"; log.write_text("platform log", encoding="utf-8")
+    stats = tmp_path / "stats.json"; stats.write_text("{}", encoding="utf-8")
+    local = tmp_path / "local"; local.mkdir()
+    (local / "manifest.json").write_text(json.dumps({"initial_cash": 10_000_000}), encoding="utf-8")
+    output = tmp_path / "published"
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    monkeypatch.setattr(module, "STUDY_DIR", tmp_path / "study")
+    monkeypatch.setattr(module, "__file__", str(importer))
+    parsed = {name: pd.DataFrame({"symbol": ["SH600001"]}) for name in ["candidates", "orders", "holdings"]}
+    comparison = {"checks": {}, "local_metrics": {"annualized_return": .1, "maximum_drawdown": .2},
+        "joinquant_metrics": {"annualized_return": .1, "maximum_drawdown": .2},
+        "mean_overlap": {"selected_candidates": 1, "holdings": 1, "ordered_symbols": 1},
+        "differences": {"annualized_return": 0, "maximum_drawdown": 0},
+        "joinquant_candidate_dates": 54, "expected_rebalance_dates": 54, "joinquant_holding_dates": 54}
+    parse_name = "parse_joinquant_value_quality_log" if hasattr(module, "parse_joinquant_value_quality_log") else "parse_joinquant_small_cap_log"
+    compare_name = "compare_value_quality_results" if hasattr(module, "compare_value_quality_results") else "compare_small_cap_results"
+    monkeypatch.setattr(module, parse_name, lambda *args, **kwargs: parsed)
+    monkeypatch.setattr(module, compare_name, lambda *args, **kwargs: (copy.deepcopy(comparison), pd.DataFrame({"overlap": [1.0]})))
+    monkeypatch.setattr(module, "load_joinquant_stats", lambda *args: {})
+    args = SimpleNamespace(local_result_dir=local, log_file=log, stats_json=stats,
+        platform_source_file=source, prepared_source_file=source, joinquant_initial_cash=10_000_000,
+        backtest_url="https://example.org/backtest/1", run_id="same-experiment", output=output)
+    module.run(args)
+    args.log_file = output / "raw/joinquant.log"
+    args.stats_json = output / "raw/joinquant-stats.json"
+    args.platform_source_file = output / "source.py"
+    module.run(args)
+    metadata = json.loads((output / "manifest.json").read_text())
+    assert metadata["source"]["kind"] == "platform-snapshot"
+    assert (output / "source.py").read_bytes() == source.read_bytes()
+    assert not (output / "importer.py").exists()

@@ -4,19 +4,6 @@
   "archived_at": "2026-09-01",
   "run_id": "tencent-yahoo-2020-2026-v1",
   "symbol": "SH588000",
-  "data": {
-    "source": "Tencent qfq cross-checked with Yahoo adjusted daily data",
-    "input_file": "raw/input-sh588000.csv",
-    "input_sha256": "568a65a29192b2e3f3a6a643cd7cecb588263cf4f794066e3379df8a290899db",
-    "start": "2020-11-16",
-    "end": "2026-09-01",
-    "sessions": 1407,
-    "maximum_ohlc_relative_error": 0.006920378674688139,
-    "median_volume_relative_error": 1.1962483624149922e-08,
-    "cross_checked_common_sessions": 1404,
-    "verification_missing_sessions": 3,
-    "amount_quality": "close_times_volume_proxy_not_used_by_signals"
-  },
   "protocol": {
     "warmup_sessions": 252,
     "initial_train_sessions": 504,
@@ -88,8 +75,6 @@
     "multiple_testing": "Holm"
   },
   "candidate_families": [],
-  "source_file": "source.py",
-  "source_sha256": "bf36c2f234b4c639b8f27c13c5ec794d0b343ecf8e01dde005842593aeec938e",
   "artifacts": {
     "raw/all-config-metrics.csv": {
       "sha256": "e6cbf24f44cedb55a2ac4f916e837f5621c8af7feb89af9049653c6a2df5a399",
@@ -202,10 +187,22 @@
     "report.md": {
       "sha256": "387c787e295809e49150c7eaec3a39c6f629381c7827ae329add0ad6e8c9d86b",
       "bytes": 12466
-    },
-    "source.py": {
-      "sha256": "bf36c2f234b4c639b8f27c13c5ec794d0b343ecf8e01dde005842593aeec938e",
-      "bytes": 82872
     }
-  }
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/star50-single-asset-timing/run_study.py"
+    ]
+  },
+  "inputs": [
+    {
+      "dataset": "data",
+      "date_range": {
+        "start": "2020-11-16",
+        "end": "2026-09-01"
+      },
+      "session_count": 1407
+    }
+  ]
 }

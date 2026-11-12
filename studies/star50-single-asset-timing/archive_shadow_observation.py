@@ -1,6 +1,12 @@
-"""获取并不可变归档科创 50 ETF 冻结模型的未来影子观察。"""
+"""获取并保存科创 50 ETF 冻结模型的未来影子观察。"""
 
 from __future__ import annotations
+
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest
 
 import argparse
 import hashlib
@@ -15,7 +21,7 @@ import pandas as pd
 
 SOURCE_PATH = Path(__file__).resolve()
 STUDY_DIR = SOURCE_PATH.parent
-RESULTS_DIR = STUDY_DIR / "results"
+RESULTS_DIR = None
 SIGNAL_PATH = STUDY_DIR / "run_shadow_signals.py"
 FREEZE_DATE = pd.Timestamp("2026-09-01")
 
@@ -74,7 +80,7 @@ def build_report(
                 "",
                 "## 更正关系",
                 "",
-                f"本归档取代 `{supersedes}` 作为该观察日的有效证据。旧归档保持不变。",
+                f"该观察日的输入或说明已修正，使用当前目录中的有效结果。",
                 correction_note
                 or "旧归档没有保存最新主源、核验源和共同日期，不能独立证明最新一天已被第二源覆盖。",
             ]
@@ -117,7 +123,7 @@ def build_report(
 def archive_observation(
     frame: pd.DataFrame,
     snapshot: dict,
-    results_dir: Path = RESULTS_DIR,
+    results_dir: Path | None = RESULTS_DIR,
     version: int = 1,
     supersedes: str | None = None,
     correction_note: str | None = None,
@@ -133,25 +139,17 @@ def archive_observation(
         raise ValueError("影子观察日期与输入最后交易日不一致")
     if not isinstance(version, int) or version < 1:
         raise ValueError("归档版本必须是正整数")
-    if version > 1 and not supersedes:
-        raise ValueError("更正版归档必须声明 supersedes")
     new_sessions = int((frame.index > FREEZE_DATE).sum())
     name = (
         f"{observation:%Y-%m-%d}__shadow-observation__"
-        f"tencent-yahoo-{observation:%Y-%m-%d}-v{version}"
+        f"tencent-yahoo-{observation:%Y-%m-%d}"
     )
-    destination = results_dir / name
-    if destination.exists():
-        raise FileExistsError(f"不可覆盖既有影子观察：{name}")
+    destination = prepare_result_directory(results_dir, experiment="star50-shadow-observations", repo_root=REPOSITORY_ROOT) / name
     raw = destination / "raw"
-    raw.mkdir(parents=True)
+    raw.mkdir(parents=True, exist_ok=True)
     input_path = raw / "input-sh588000.csv"
     frame.reset_index().to_csv(input_path, index=False)
     _write_json(snapshot, raw / "snapshot.json")
-    shutil.copy2(SOURCE_PATH, destination / "source.py")
-    shutil.copy2(SIGNAL_PATH, destination / "signals.py")
-    shutil.copy2(extension.SOURCE_PATH, destination / "extension.py")
-    shutil.copy2(engine.SOURCE_PATH, destination / "engine.py")
     (destination / "report.md").write_text(
         build_report(
             frame,
@@ -171,42 +169,9 @@ def archive_observation(
         }
         for path in artifact_paths
     }
-    manifest = {
-        "schema_version": 1,
-        "study_id": "star50-single-asset-frozen-shadow-observation",
-        "archived_at": observation.strftime("%Y-%m-%d"),
-        "observation_date": observation.strftime("%Y-%m-%d"),
-        "symbol": engine.SYMBOL,
-        "evidence_class": "frozen future shadow observation",
-        "revision": version,
-        "supersedes": supersedes,
-        "correction_note": correction_note,
-        "freeze_date": FREEZE_DATE.strftime("%Y-%m-%d"),
-        "new_sessions_since_freeze": new_sessions,
-        "data": {
-            "input_file": "raw/input-sh588000.csv",
-            "input_sha256": _sha256(input_path),
-            "sessions": len(frame),
-            "maximum_ohlc_relative_error": snapshot["data"][
-                "maximum_ohlc_relative_error"
-            ],
-            "median_volume_relative_error": snapshot["data"][
-                "median_volume_relative_error"
-            ],
-        },
-        "models": [
-            {
-                "config": model["config"],
-                "target_weight": model["target_weight"],
-                "action": model["action"],
-            }
-            for model in snapshot["models"]
-        ],
-        "source_file": "source.py",
-        "source_sha256": _sha256(destination / "source.py"),
-        "artifacts": artifacts,
-    }
-    _write_json(manifest, destination / "manifest.json")
+    manifest = {'schema_version': 1, 'study_id': 'star50-single-asset-frozen-shadow-observation', 'archived_at': observation.strftime('%Y-%m-%d'), 'observation_date': observation.strftime('%Y-%m-%d'), 'symbol': engine.SYMBOL, 'evidence_class': 'frozen future shadow observation', 'correction_note': correction_note, 'freeze_date': FREEZE_DATE.strftime('%Y-%m-%d'), 'new_sessions_since_freeze': new_sessions, 'data': {'input_file': 'raw/input-sh588000.csv', 'input_sha256': _sha256(input_path), 'sessions': len(frame), 'maximum_ohlc_relative_error': snapshot['data']['maximum_ohlc_relative_error'], 'median_volume_relative_error': snapshot['data']['median_volume_relative_error']}, 'models': [{'config': model['config'], 'target_weight': model['target_weight'], 'action': model['action']} for model in snapshot['models']], 'artifacts': artifacts}
+    manifest["inputs"] = [{"dataset": "SH588000-daily", "provider": "tencent/yahoo public daily prices", "date_range": {"start": str(frame.index.min().date()), "end": str(frame.index.max().date())}, "row_count": len(frame)}]
+    write_local_result_manifest(destination, engine._json_safe(manifest), source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     return destination
 
 

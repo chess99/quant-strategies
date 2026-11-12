@@ -9,9 +9,7 @@
     "all_rebalances_have_ten_targets": true,
     "all_future_data_checks_passed": true,
     "all_filled_orders_use_a_or_b_state": true,
-    "source_sha256_valid": true,
-    "engine_sha256_valid": true,
-    "joinquant_source_sha256_valid": true,
+    "code_reference_valid": true,
     "coverage_sha256_valid": true,
     "all_raw_sha256_valid": true,
     "all_order_apis_present": true,
@@ -99,11 +97,11 @@
       "historical_names": "A where available; unavailable names are not backfilled",
       "delisting_events": "B"
     },
-    "result_manifest_sha256": "5a4ae56d7d0b5c299d2c28c1e4418959990bbf7bbab72228b171446203fdc1f8",
+    "result_manifest_sha256": "9d6885368fe04235d6b5c2988dbf5b356644f2555bc241c7a99bbcff75be51e4",
     "result_run_id": "2026-07-29__monthly-small-cap__local-preflight-v12"
   },
   "remaining": [],
-  "root": "D:\\code\\quant-strategies",
+  "root": ".",
   "joinquant_golden_v1": {
     "status": "failed",
     "run_id": "2026-07-28__monthly-small-cap__joinquant-golden-v1",
@@ -119,8 +117,8 @@
     "annualized_difference": 0.17249809862176466,
     "drawdown_difference": -0.1425191302548418,
     "diagnosis": "JoinQuant rejected STAR Market market orders without a protection price",
-    "archive_manifest_sha256": "2c37333a9a84b536169dba96a2688c0d026498d8a93400dc701cef0deb2bf151",
-    "comparison_sha256": "0f4b344141af953b48a0b745ddec5e4dd7698459f0e979041c3b3b490835ac41"
+    "archive_manifest_sha256": "0bc6735eade31d8170ba5a3c361d6d86731e7ff56308f58669fd85579c7d9b47",
+    "comparison_sha256": "69f7e83f400e08b16b4db5192e21e4284085fa4753652ff925c4086f2475a285"
   },
   "joinquant_golden_v2": {
     "status": "failed",
@@ -137,8 +135,8 @@
     "annualized_difference": 0.18507248947472466,
     "drawdown_difference": -0.1425191302548418,
     "diagnosis": "protection prices removed the STAR Market rejection and lifted holding overlap from 69.79% to 77.87%, but valuation selection and platform execution differences remain material",
-    "archive_manifest_sha256": "b3744fcfc37c7384e3ba5303038efb7eed86967687434610b47f58bb3d84e2f9",
-    "comparison_sha256": "e7249496db606c9c2f28c5d61247e86baa3d39873acd1809f86377c2b4b5d30b"
+    "archive_manifest_sha256": "4a0084d9a79a6f56d78a2285b00cb50795a1fbce91692e2bfe19cde266dd5720",
+    "comparison_sha256": "0350b6577b6f3b8de3f938d78844d638e4a79e48adb56c7d40395d4b21a46fd4"
   },
   "joinquant_target_replay_v3": {
     "status": "passed",
@@ -154,9 +152,9 @@
     "local_maximum_drawdown": 0.4734121949970649,
     "joinquant_maximum_drawdown": 0.48022828321327,
     "drawdown_difference": -0.006816088216205107,
-    "local_manifest_sha256": "b99a8c32e49871543e270c216741e775d73227fa0d0eda45d8d54e3b553f4406",
-    "archive_manifest_sha256": "d00bfea300ee19071c9a06570a387ba96fa7b7e67ca1b3f1e630f9f78f8e3695",
-    "comparison_sha256": "566e3e17c654fd6eefc106febc3006a857998bef043f24050b0bbd86711e133d",
+    "local_manifest_sha256": "a49c419f38509ef9e2da4b6eb45ca8012acd76bb107220f4e9bf38bb1049aaf3",
+    "archive_manifest_sha256": "3c8fc9a7b2690879f4a768f0292ccb5ced10a4c566cb59f9b2d06982ff25c589",
+    "comparison_sha256": "dcfcd71bdc39e7965fce553265f9b74b64694b8763691e1af9f286f98d7aef53",
     "source_local_run_id": "2026-07-29__monthly-small-cap__local-jq-target-replay-v2"
   },
   "joinquant_autonomous_v4": {
@@ -173,8 +171,8 @@
     "local_maximum_drawdown": 0.47557862580539134,
     "joinquant_maximum_drawdown": 0.48022828321327,
     "drawdown_difference": -0.004649657407878649,
-    "local_manifest_sha256": "5a4ae56d7d0b5c299d2c28c1e4418959990bbf7bbab72228b171446203fdc1f8",
-    "archive_manifest_sha256": "73159f8c0f8ffa2c57a71a9d67a09a95c05e24218a6ab5206a40b21141ff15a7",
+    "local_manifest_sha256": "9d6885368fe04235d6b5c2988dbf5b356644f2555bc241c7a99bbcff75be51e4",
+    "archive_manifest_sha256": "60701aed77c0b07beaaef2b5f77e3e74a369d2c6cb3498e556f20c33898122d8",
     "comparison_sha256": "c77a9a84c092682e53887ceedca86fd6c395653780e076fe4de9c3c90e193a90",
     "diagnosis": "估值日历和状态有效期语义修复后，自主选股、持仓、撮合与收益回撤全部严格过线"
   },

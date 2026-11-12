@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest
+
 import argparse
 import hashlib
 import json
@@ -317,11 +323,9 @@ def run_model(
 
 
 def archive(args, selections, outputs):
-    result_dir = Path(args.result_dir)
-    if result_dir.exists():
-        raise FileExistsError(f"不可覆盖已有实验：{result_dir}")
+    result_dir = prepare_result_directory(args.result_dir, experiment="oneil-canslim-a-share-rebuild-run-holding-ablation", repo_root=REPOSITORY_ROOT)
     raw_dir = result_dir / "raw"
-    raw_dir.mkdir(parents=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
     selections.to_csv(raw_dir / "frozen-selections.csv", index=False)
     comparison = []
     segments = []
@@ -337,42 +341,8 @@ def archive(args, selections, outputs):
     comparison_frame.to_csv(raw_dir / "comparison.csv", index=False)
     segment_frame.to_csv(raw_dir / "segments.csv", index=False)
     source = Path(__file__).resolve()
-    shutil.copy2(source, result_dir / "source.py")
-    shutil.copy2(ROOT / "src" / "quant_research" / "backtest.py", result_dir / "engine.py")
-    manifest = {
-        "schema_version": 1,
-        "study": "oneil-canslim-a-share-rebuild",
-        "stage": "holding-ablation",
-        "candidate_model": "h18 quality-growth-momentum with direct entry",
-        "period": "2010-01-01/2021-12-31",
-        "models": list(outputs),
-        "costs": {
-            "commission": 0.0003,
-            "minimum_commission": 5.0,
-            "stamp_tax": "0.1% in this period",
-            "slippage_rate": args.slippage_rate,
-            "maximum_volume_ratio": args.maximum_volume_ratio,
-        },
-        "metrics": {model: output["metrics"] for model, output in outputs.items()},
-        "source_file": "source.py",
-        "source_sha256": sha256_file(result_dir / "source.py"),
-        "engine_file": "engine.py",
-        "engine_sha256": sha256_file(result_dir / "engine.py"),
-        "selection_inputs": [
-            {"path": str(Path(path).resolve()), "sha256": sha256_file(Path(path))}
-            for path in args.selections
-        ],
-        "limitations": [
-            "historical ST is unavailable and treated as unknown",
-            "price limits use non-ST board-rule approximations",
-            "2018-2021 is selection validation, not a pristine final holdout",
-            "2022-2025 is intentionally excluded from this model-selection experiment",
-        ],
-    }
-    (result_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2, default=str) + "\n",
-        encoding="utf-8",
-    )
+    manifest = {'schema_version': 1, 'study': 'oneil-canslim-a-share-rebuild', 'stage': 'holding-ablation', 'candidate_model': 'h18 quality-growth-momentum with direct entry', 'period': '2010-01-01/2021-12-31', 'models': list(outputs), 'costs': {'commission': 0.0003, 'minimum_commission': 5.0, 'stamp_tax': '0.1% in this period', 'slippage_rate': args.slippage_rate, 'maximum_volume_ratio': args.maximum_volume_ratio}, 'metrics': {model: output['metrics'] for model, output in outputs.items()}, 'selection_inputs': [{'path': str(Path(path).resolve()), 'sha256': sha256_file(Path(path))} for path in args.selections], 'limitations': ['historical ST is unavailable and treated as unknown', 'price limits use non-ST board-rule approximations', '2018-2021 is selection validation, not a pristine final holdout', '2022-2025 is intentionally excluded from this model-selection experiment']}
+    write_local_result_manifest(result_dir, manifest, source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     lines = [
         "# h18 持仓管理独立消融",
         "",
@@ -423,7 +393,7 @@ def parse_args():
     parser.add_argument(
         "--result-dir",
         type=Path,
-        default=base / "2026-07-27__holding-ablation__h18-v1",
+        default=None,
     )
     return parser.parse_args()
 

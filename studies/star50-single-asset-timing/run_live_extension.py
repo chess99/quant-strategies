@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest
+
 import argparse
 import hashlib
 import importlib.util
@@ -975,13 +981,9 @@ def archive_result(
     archived_at: str,
     run_id: str,
 ) -> Path:
-    target = STUDY_DIR / "results" / f"{archived_at}__live-extension-g0-g3__{run_id}"
-    if target.exists():
-        raise FileExistsError(f"结果目录已存在，拒绝覆盖：{target}")
+    target = prepare_result_directory(None, experiment="star50-single-asset-timing-run-live-extension", repo_root=REPOSITORY_ROOT)
     raw = target / "raw"
-    raw.mkdir(parents=True)
-    shutil.copy2(SOURCE_PATH, target / "source.py")
-    shutil.copy2(ENGINE_PATH, target / "engine.py")
+    raw.mkdir(parents=True, exist_ok=True)
     _write_csv(frame.reset_index(), raw / "input-sh588000.csv")
     registry = pd.DataFrame(
         [
@@ -1033,43 +1035,9 @@ def archive_result(
                 "sha256": _sha256(path),
                 "bytes": path.stat().st_size,
             }
-    manifest = {
-        "schema_version": 2,
-        "study_id": "star50-single-asset-timing-live-extension",
-        "archived_at": archived_at,
-        "run_id": run_id,
-        "symbol": engine.SYMBOL,
-        "evidence_class": "post-selection historical development; not untouched OOS",
-        "data": {
-            "input_file": "raw/input-sh588000.csv",
-            "input_sha256": artifacts["raw/input-sh588000.csv"]["sha256"],
-            "start": frame.index.min(),
-            "end": frame.index.max(),
-            "sessions": len(frame),
-            "source_phase1_archive": PHASE1_RESULT.relative_to(ROOT).as_posix(),
-        },
-        "protocol": {
-            "generations": ["G0", "G1", "G2", "G3"],
-            "config_count": len(bundle["configs"]),
-            "oos_start": bundle["oos_start"],
-            "oos_end": bundle["oos_end"],
-            "future_confirmation_quarters": 8,
-            "historical_stop_rule": "no new rules after G3 results",
-        },
-        "benchmark_metrics": bundle["benchmark_metrics"],
-        "white_reality_check": bundle["reality_checks"],
-        "engineering_candidate_count": int(bundle["gates"]["candidate"].sum()),
-        "pareto_candidate_count": len(bundle["finalists"]),
-        "shadow_specs": choose_shadow_specs(bundle)["config"].tolist()
-        if not choose_shadow_specs(bundle).empty
-        else [],
-        "source_file": "source.py",
-        "source_sha256": _sha256(target / "source.py"),
-        "engine_file": "engine.py",
-        "engine_sha256": _sha256(target / "engine.py"),
-        "artifacts": artifacts,
-    }
-    _write_json(manifest, target / "manifest.json")
+    manifest = {'schema_version': 2, 'study_id': 'star50-single-asset-timing-live-extension', 'archived_at': archived_at, 'run_id': run_id, 'symbol': engine.SYMBOL, 'evidence_class': 'post-selection historical development; not untouched OOS', 'data': {'input_file': 'raw/input-sh588000.csv', 'input_sha256': artifacts['raw/input-sh588000.csv']['sha256'], 'start': frame.index.min(), 'end': frame.index.max(), 'sessions': len(frame), 'source_phase1_archive': PHASE1_RESULT.relative_to(ROOT).as_posix()}, 'protocol': {'generations': ['G0', 'G1', 'G2', 'G3'], 'config_count': len(bundle['configs']), 'oos_start': bundle['oos_start'], 'oos_end': bundle['oos_end'], 'future_confirmation_quarters': 8, 'historical_stop_rule': 'no new rules after G3 results'}, 'benchmark_metrics': bundle['benchmark_metrics'], 'white_reality_check': bundle['reality_checks'], 'engineering_candidate_count': int(bundle['gates']['candidate'].sum()), 'pareto_candidate_count': len(bundle['finalists']), 'shadow_specs': choose_shadow_specs(bundle)['config'].tolist() if not choose_shadow_specs(bundle).empty else [], 'artifacts': artifacts}
+    manifest["inputs"] = [{"dataset": "SH588000-daily", "provider": "tencent/yahoo public daily prices", "date_range": {"start": str(frame.index.min().date()), "end": str(frame.index.max().date())}, "row_count": len(frame)}]
+    write_local_result_manifest(target, engine._json_safe(manifest), source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     return target
 
 
@@ -1078,7 +1046,7 @@ def parse_args():
     parser.add_argument("--input-csv", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--bootstrap-repetitions", type=int, default=1000)
     parser.add_argument("--archived-at", default=None)
-    parser.add_argument("--run-id", default="tencent-yahoo-2020-2026-v1")
+    parser.add_argument("--run-id", default="tencent-yahoo-2020-2026")
     parser.add_argument("--no-archive", action="store_true")
     return parser.parse_args()
 

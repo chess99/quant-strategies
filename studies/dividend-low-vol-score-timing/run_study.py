@@ -1,4 +1,10 @@
 """执行冻结协议，完整导出组合、因子与不确定性结果。"""
+from pathlib import Path as _ResultPath
+import sys as _result_sys
+REPOSITORY_ROOT = next(p for p in _ResultPath(__file__).resolve().parents if (p / "src/quant_research").is_dir())
+_result_sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+from quant_research.result_export import prepare_result_directory, write_local_result_manifest
+
 from pathlib import Path
 import argparse,hashlib,json,shutil,platform,sys
 from datetime import datetime,timezone
@@ -19,14 +25,13 @@ def clean_json(value):
  return value
 
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--data',type=Path,default=ROOT.parents[1]/'data/dividend-low-vol-score-timing');ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
- out=args.output
- if out.exists():raise SystemExit('结果目录已存在，拒绝覆盖；请使用新运行标识')
- out.mkdir(parents=True);(out/'raw').mkdir();(out/'inputs').mkdir();(out/'source').mkdir()
- protocol=json.loads((ROOT/'protocol.json').read_text());shutil.copy2(ROOT/'protocol.json',out/'protocol.json');shutil.copy2(ROOT/'data-exceptions.json',out/'data-exceptions.json');shutil.copy2(ROOT/'execution-notes.json',out/'execution-notes.json')
- for name in ['research.py','run_study.py','fetch_data.py']:shutil.copy2(ROOT/name,out/'source'/name)
+ ap=argparse.ArgumentParser();ap.add_argument('--data',type=Path,default=ROOT.parents[1]/'data/dividend-low-vol-score-timing');ap.add_argument('--output',type=Path,default=None);args=ap.parse_args()
+ out=prepare_result_directory(args.output, experiment="dividend-low-vol-score-timing", repo_root=REPOSITORY_ROOT)
+ out.mkdir(parents=True, exist_ok=True);(out/'raw').mkdir(exist_ok=True);(out/'inputs').mkdir(exist_ok=True)
+ protocol=json.loads((ROOT/'protocol.json').read_text())
  for name in ['index-total-return.csv','index.csv','sh512890-execution.csv','sh512890-qfq.csv','sh512890-actions.csv','sh563020-execution.csv','sh563020-qfq.csv','sh563020-actions.csv']:
-  shutil.copy2(args.data/name,out/'inputs'/name)
+  source_input=args.data/name; target_input=out/'inputs'/name
+  if source_input.resolve()!=target_input.resolve():shutil.copy2(source_input,target_input)
  idx=pd.read_csv(args.data/'index.csv',index_col=0,parse_dates=True)
  score=r.score(idx.close);score.to_csv(out/'raw/score.csv',header=['score'])
  results={};rows=[];annual=[];period_rows=[]
@@ -112,7 +117,7 @@ def main():
  for n,z in results.items():
   assert (z['equity'].cash>=-1e-6).all();t=z['trades']
   if len(t):assert (pd.to_datetime(t.signal_date)<pd.to_datetime(t.date)).all();assert (t.quantity%100==0).all()
- manifest={'study_id':protocol['study_id'],'run_id':out.name,'created_utc':datetime.now(timezone.utc).isoformat(),'protocol_sha256':digest(out/'protocol.json'),'sources':{p.name:digest(p) for p in (out/'source').glob('*.py')},'inputs':{p.name:digest(p) for p in (out/'inputs').glob('*.csv')},'python':sys.version,'platform':platform.platform(),'trial_count':len(results),'result_selection':'所有预先定义试验均保存，没有挑最好结果','primary_result':next(x for x in rows if x['name']=='primary_hysteresis')}
- (out/'manifest.json').write_text(json.dumps(clean_json(manifest),ensure_ascii=False,indent=2)+'\n')
+ manifest={'study_id': protocol['study_id'], 'run_id': out.name, 'inputs': [{'dataset': p.stem, 'provider': 'public-source-normalized-csv'} for p in (out / 'inputs').glob('*.csv')], 'platform': 'local-cn-daily', 'trial_count': len(results), 'result_selection': '所有预先定义试验均保存，没有挑最好结果', 'primary_result': next((x for x in rows if x['name'] == 'primary_hysteresis'))}
+ write_local_result_manifest(out, clean_json(manifest), source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
  print('FINISHED',out,flush=True)
 if __name__=='__main__':main()

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "status": "failed",
   "platform": "joinquant-vs-local",
   "study": "joinquant-small-cap-golden-comparison",
@@ -14,10 +14,7 @@
     "platform_source_sha256": "346c7cb9d207e49ef10889991e77178da9bfd904579a83114e0d01ac2a949170",
     "prepared_source_sha256": "346c7cb9d207e49ef10889991e77178da9bfd904579a83114e0d01ac2a949170"
   },
-  "local_result": "studies/joinquant-small-cap-golden-comparison/results/2026-07-28__monthly-small-cap__local-preflight-v5",
-  "local_manifest_sha256": "550d104c0389b73bc142cf170f31af85e8e2ee266a8c9f11b70eac554f959fc1",
   "source_sha256": "346c7cb9d207e49ef10889991e77178da9bfd904579a83114e0d01ac2a949170",
-  "importer_sha256": "b7bd278617612df38ce4b556abc40b2f2a9a0c22ea42ef5bf0267bc8e00788c8",
   "comparison_sha256": "0f4b344141af953b48a0b745ddec5e4dd7698459f0e979041c3b3b490835ac41",
   "raw_sha256": {
     "joinquant-candidates.csv": "66064b9da2ab97dfab967bc7014650b65cfb67be1bd55b1d06b52c8ed19278a7",
@@ -36,5 +33,17 @@
     "drawdown_difference_at_most_3pp": false,
     "initial_cash_matches_platform": true,
     "platform_source_matches_prepared_strategy": true
-  }
+  },
+  "source": {
+    "kind": "platform-snapshot",
+    "file": "source.py",
+    "sha256": "346c7cb9d207e49ef10889991e77178da9bfd904579a83114e0d01ac2a949170"
+  },
+  "importer": {
+    "kind": "local-reference",
+    "files": [
+      "studies/joinquant-small-cap-golden-comparison/import_joinquant.py"
+    ]
+  },
+  "comparison_scope": "原平台实际运行证据；旧本地实现对照已由自主选股最终验收取代。"
 }

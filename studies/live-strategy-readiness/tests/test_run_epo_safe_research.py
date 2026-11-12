@@ -148,14 +148,17 @@ def test_committed_safe_epo_manifest_binds_all_research_inputs():
 
     assert manifest["candidate_id"] == "multi-asset-etf-momentum-epo-safe"
     assert manifest["source_sha256"] == MODULE.sha256_file(MODULE.base.SOURCE_PATH)
-    assert manifest["engine_sha256"] == MODULE.sha256_file(MODULE_PATH)
     assert manifest["protocol_sha256"] == MODULE.sha256_file(protocol_path)
     assert manifest["parameter_selection_used_parent_oos"] is False
-    assert set(manifest["data_manifests"]) == {"etf_daily", "etf_master"}
-    for item in manifest["data_manifests"].values():
-        path = Path(item["path"])
-        assert path.is_file()
-        assert item["sha256"] == MODULE.sha256_file(path)
+    assert {item["dataset"]: item["version"] for item in manifest["inputs"]} == {
+        "etf_daily": "df62ef9d3b84c453f1259f8ff2763bb0204010e6a853179bf9076a757e6413c2",
+        "etf_master": "53e2862faf4a1efc35b6e78744e1c7b087f550be8357f1bcc45a08fe12e51008",
+    }
+    from quant_research.result_export import validate_result_manifest
+    assert validate_result_manifest(manifest, repo_root=STUDY_DIR.parents[1], result_dir=candidate) == []
+    assert manifest["source"]["kind"] == "local-reference"
+    assert MODULE_PATH.relative_to(STUDY_DIR.parents[1]).as_posix() in manifest["source"]["files"]
+    assert "data_manifests" not in manifest
 
 
 def test_committed_safe_epo_oos_summary_uses_oos_period_metrics():

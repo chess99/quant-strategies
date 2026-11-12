@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "study": "clenow-community-a-share",
+  "purpose": "检验完整Clenow社区趋势规则在A股历史沪深300主板交集上的含费表现。",
+  "sources": {
+    "paper": "https://www.bauer.uh.edu/tgeorge/papers/gh4-paper.pdf",
+    "community": "https://www.joinquant.com/post/36489",
+    "community_local_source": "joinquant_archive/sources/2022年度精选策略/31.《趋势永存》持续16年跑赢大盘的真正靠谱策略.py"
+  },
+  "universe": {
+    "period": [
+      "2015-01-05",
+      "2026-10-23"
+    ],
+    "warmup_start": "2014-01-02",
+    "market": "本机3406历史主板经济证券，换码规范复用已审计VCP研究；含历史结束证券",
+    "formation_eligibility": "论文组要求当日已知A/B状态、非ST非停牌、有正价格和至少253个历史有效收盘；Clenow先按全部历史成分排名，状态在执行时门禁；不使用当前成分股",
+    "clenow_universe": "Qlib csi300.txt历史沪深300成分与本机主板面板交集；逐月记录全指数与可覆盖子集数。非全沪深300精确复现。"
+  },
+  "capital": {
+    "initial_cash": 10000000,
+    "leverage": 1.0
+  },
+  "paper_rules": {
+    "observation": "每月最后一个交易日收盘，下一交易日开盘交易；Tables I-IV不跳月",
+    "gh_score": "当日连续复权close/过去12个日历月内最高连续复权daily close；daily-close字段选择是明确的A股适配",
+    "jt_score": "当日连续复权close/6个月前的月末最后一个交易日close-1；例如2020-02月末锚定2019-08月末",
+    "selection": "GH与JT共用当日合格且两种score均有限的历史主板池，按各自score降序取ceil(30%*N)，同分代码升序",
+    "holding": "每月新增一个cohort，保留最近6个；每个cohort占当前NAV的95%/6，内部等权，每月重平衡全部存续cohort；初期逐月建仓，不虚构2014年持仓",
+    "side": "只做多高分组，不含论文低分组卖空；不声称US原论文精确复现"
+  },
+  "clenow_rules": {
+    "version": "严格选择本地聚宽post36489，非TuringTrader版本",
+    "score": "90根连续复权close的log OLS，(exp(250*slope)-1)*R_squared",
+    "bar_count": "依原attribute_history默认skip_paused，特征在非停牌且HLC正价完整的bar序列计算后映射日历；停牌期间前填最近特征，撮合仍拒绝停牌交易。",
+    "rank_then_filter": "历史CSI300可覆盖主板成分先score前60，再要求close>=MA100且100根窗口内max(low[t]/high[t-2]-1)<=15%；不补满60",
+    "sizing": "target_value=NAV*0.001*前收close/ATR20；ATR对应原码每次21根HLC计算的20个TR均值，缺失或非正ATR拒绝而非原码ATR=1",
+    "schedule": "每周第3个实际交易日为执行日，不足3日周取该周末日；首周从回测起始计。使用执行日前收信号，于下一开盘先trade再adjust；原9:32/9:35统一开盘属执行适配。依据https://cdn.joinquant.com/help/img/JoinQuantAPI.pdf的run_weekly参数语义。",
+    "trade": "先卖不在pool或不good_stock持仓；指数前收>MA200时按pool排名顺序，只有cash>整笔target才order_target_value（现有持仓同样重下目标），否则立即停止本轮买入",
+    "adjust": "第一交易周开启，此后隔周，对现有持仓abs(now/target-1)>10%且cash>target-now时按目标调整；即使市场门禁关闭也可增加现有仓位",
+    "market_gate": "沪深300指数前收close>MA200；不强制清仓，且不门禁adjust",
+    "order_iteration": "原set遍历无稳定顺序，适配固定代码排序；不改变前60股票池排名顺序"
+  },
+  "execution": {
+    "engine": "现有DailyBacktester加已审计ReplayBook数组读取；引擎文件和support精确快照均保存",
+    "commission_per_side": 0.0003,
+    "minimum_commission": 5,
+    "slippage_per_side": 0.001,
+    "volume_participation": 0.01,
+    "stamp_and_transfer_tax": "历史印花税与既有简化过户费；压力组仅佣金/最低费/滑点加倍",
+    "constraints": "100股整手、T+1、停牌/ST/开盘涨跌停、失败卖出不释放现金；同日两阶段共享成交量额度",
+    "corporate_actions": "原始价+显式公司行动，分红税保守20%；两项已公告换股保留旧码经济权益，不在摘牌时归零，到新股份实际可交易日开盘转换并合并既有新码成本。剩余真实退市仍零回收，报告实际命中。",
+    "limitations": "仅开盘尝试；当日成交量1%是事后容量上限；供应商数据可能修订；并购退市零回收可能低估收益",
+    "share_exchange_valuation": "从权利形成/旧码摘牌至新股可交易日，旧持仓作为不可交易的换股应收权益，沿用最后可得报价估值；不声称该期间严格公允价值。可交易日开盘转换，新股用正常原始价格估值和撮合。",
+    "fractional_shares": "未知中登全市场尾数分配结果时，接收股数向下取整，不虚构现金；每次至多少1股，明确记录discarded_fractional_shares。",
+    "event_state_override": "仅SZ001979于2015-12-30，原公司公告确认普通换股A股可售且首日无涨跌幅；有实际正开盘价时以该事实补当日未知状态，status/ST为B、limit为A，不放松其他证券/日期质量门禁。"
+  },
+  "scenarios": [
+    {
+      "id": "clenow-community",
+      "model": "clenow",
+      "cost_multiplier": 1.0
+    },
+    {
+      "id": "clenow-double-cost",
+      "model": "clenow",
+      "cost_multiplier": 2.0
+    }
+  ],
+  "analysis": {
+    "segments": [
+      "2015-2018",
+      "2019-2022",
+      "2023-2026"
+    ],
+    "benchmark": "中证500全收益，仅背景；Clenow另列沪深300价格指数背景，不风险匹配",
+    "outputs": "净值、成交、持仓、费用、拒单和必要输入覆盖。",
+    "criteria": "GH只比较同规则JT的净年化/Sharpe/分段稳定性；Clenow独立报告绝对收益、回撤、现金及双倍成本。不据结果改参，不只保留赢家。",
+    "sample_status": "历史区间诊断；与VCP代理的初始资金、股票池不同，不作严格排名。",
+    "runs": "标准成本与佣金滑点加倍两个固定场景，无参数搜索。"
+  },
+  "share_exchange_events": [
+    {
+      "old_symbol": "SZ000024",
+      "new_symbol": "SZ001979",
+      "ratio": 1.6008,
+      "rights_date": "2015-12-29",
+      "tradable_date": "2015-12-30",
+      "no_price_limit_on_first_day": true,
+      "source_urls": [
+        "https://static.cninfo.com.cn/finalpage/2015-12-29/1201871229.PDF",
+        "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESZ_STOCK/2015/2015-12/2015-12-28/2122943.PDF"
+      ]
+    },
+    {
+      "old_symbol": "SH600005",
+      "new_symbol": "SH600019",
+      "ratio": 0.56,
+      "rights_date": "2017-02-14",
+      "registration_date": "2017-02-17",
+      "tradable_date": "2017-02-27",
+      "source_urls": [
+        "https://static.cninfo.com.cn/finalpage/2017-02-17/1203088431.PDF",
+        "https://static.cninfo.com.cn/finalpage/2017-02-22/1203098192.PDF"
+      ]
+    }
+  ]
+}

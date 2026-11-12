@@ -1,0 +1,338 @@
+{
+  "clenow-community": {
+    "total_return": 0.6708080038818942,
+    "annualized_return": 0.04615135128190695,
+    "maximum_drawdown": 0.4762154447391139,
+    "sharpe": 0.3442712733246787,
+    "annualized_volatility": 0.17657782892105642,
+    "turnover": 100.81059321392097,
+    "average_cash_ratio": 0.3730109944264231,
+    "maximum_cash_ratio": 1.0,
+    "longest_underwater_trading_days": 1377,
+    "yearly_returns": {
+      "2015": 0.1304406007451795,
+      "2016": -0.034100555440033764,
+      "2017": 0.22388016614547945,
+      "2018": -0.12427570772350172,
+      "2019": 0.22115698068848721,
+      "2020": 0.5435444418385489,
+      "2021": -0.1092328535069731,
+      "2022": -0.06450926069334628,
+      "2023": -0.1085495767078003,
+      "2024": -0.07213296161600813,
+      "2025": 0.19623294162257454,
+      "2026": -0.08135530560339532
+    },
+    "annualized_two_way_turnover": 8.860924133208261,
+    "benchmark": {
+      "total_return": 0.49275501408165634,
+      "annualized_return": 0.03584083583178099,
+      "maximum_drawdown": 0.6414329390404533,
+      "sharpe": 0.266549624714739,
+      "annualized_volatility": 0.2556370467480192,
+      "turnover": 0.0,
+      "average_cash_ratio": null,
+      "maximum_cash_ratio": null,
+      "longest_underwater_trading_days": 2759,
+      "yearly_returns": {
+        "2015": 0.43846822291942034,
+        "2016": -0.1717404647935501,
+        "2017": 0.006120485245075136,
+        "2018": -0.32537468994188845,
+        "2019": 0.2814006378305116,
+        "2020": 0.22255750513589012,
+        "2021": 0.1724437624995181,
+        "2022": -0.1890588526914675,
+        "2023": -0.05901245119840104,
+        "2024": 0.07681673258318589,
+        "2025": 0.3246079810595641,
+        "2026": -0.07666229540045688
+      }
+    },
+    "filled_orders": 11156,
+    "open_positions_at_end": 11,
+    "fees_total": 1126576.9257931497,
+    "rejections": {
+      "missing_open": 79,
+      "down_limit": 50,
+      "below_lot": 5,
+      "volume_limit": 2,
+      "up_limit": 1
+    },
+    "segments": {
+      "2015-2018": {
+        "total_return": 0.17026969107284762,
+        "annualized_return": 0.04147606515059499,
+        "maximum_drawdown": 0.3307019726785929,
+        "sharpe": 0.32948255788554204,
+        "annualized_volatility": 0.16469887887831183,
+        "turnover": 28.57208547558166,
+        "average_cash_ratio": 0.46272542250844906,
+        "maximum_cash_ratio": 1.0,
+        "longest_underwater_trading_days": 867,
+        "yearly_returns": {
+          "2015": 0.1304406007451795,
+          "2016": -0.034100555440033764,
+          "2017": 0.22388016614547945,
+          "2018": -0.12427570772350172
+        },
+        "annualized_two_way_turnover": 7.384785169073413,
+        "benchmark": {
+          "total_return": -0.19131509057977336,
+          "annualized_return": -0.053404346295260474,
+          "maximum_drawdown": 0.6414329390404533,
+          "sharpe": -0.0252479673450891,
+          "annualized_volatility": 0.3052170486620149,
+          "turnover": 0.0,
+          "average_cash_ratio": null,
+          "maximum_cash_ratio": null,
+          "longest_underwater_trading_days": 867,
+          "yearly_returns": {
+            "2015": 0.43846822291942034,
+            "2016": -0.1717404647935501,
+            "2017": 0.006120485245075136,
+            "2018": -0.32537468994188845
+          }
+        }
+      },
+      "2019-2022": {
+        "total_return": 0.5707038860192668,
+        "annualized_return": 0.12418883486361332,
+        "maximum_drawdown": 0.30266887248369334,
+        "sharpe": 0.6869297162766425,
+        "annualized_volatility": 0.19966162078531027,
+        "turnover": 31.972195690970665,
+        "average_cash_ratio": 0.37234789057572043,
+        "maximum_cash_ratio": 1.0,
+        "longest_underwater_trading_days": 457,
+        "yearly_returns": {
+          "2019": 0.22115698068848721,
+          "2020": 0.5435444418385489,
+          "2021": -0.1092328535069731,
+          "2022": -0.06450926069334628
+        },
+        "annualized_two_way_turnover": 8.289087771733135,
+        "benchmark": {
+          "total_return": 0.4894831328784799,
+          "annualized_return": 0.1088200714490648,
+          "maximum_drawdown": 0.3149440890502776,
+          "sharpe": 0.581226576602569,
+          "annualized_volatility": 0.2193998506137329,
+          "turnover": 0.0,
+          "average_cash_ratio": null,
+          "maximum_cash_ratio": null,
+          "longest_underwater_trading_days": 314,
+          "yearly_returns": {
+            "2019": 0.2814006378305127,
+            "2020": 0.2225575051358908,
+            "2021": 0.17244376249951743,
+            "2022": -0.18905885269146716
+          }
+        }
+      },
+      "2023-2026": {
+        "total_return": -0.09103686146345802,
+        "annualized_return": -0.025806375479224042,
+        "maximum_drawdown": 0.28264188615983843,
+        "sharpe": -0.07996196957262815,
+        "annualized_volatility": 0.1622389843415592,
+        "turnover": 38.654301724935344,
+        "average_cash_ratio": 0.27863378742958334,
+        "maximum_cash_ratio": 1.0,
+        "longest_underwater_trading_days": 665,
+        "yearly_returns": {
+          "2023": -0.1085495767078003,
+          "2024": -0.07213296161600813,
+          "2025": 0.19623294162257454,
+          "2026": -0.08135530560339532
+        },
+        "annualized_two_way_turnover": 10.58791742900403,
+        "benchmark": {
+          "total_return": 0.23929189694261166,
+          "annualized_return": 0.060526358736522345,
+          "maximum_drawdown": 0.2987411135494552,
+          "sharpe": 0.36857475384239946,
+          "annualized_volatility": 0.2327422497340775,
+          "turnover": 0.0,
+          "average_cash_ratio": null,
+          "maximum_cash_ratio": null,
+          "longest_underwater_trading_days": 382,
+          "yearly_returns": {
+            "2023": -0.05901245119840093,
+            "2024": 0.07681673258318344,
+            "2025": 0.32460798105956723,
+            "2026": -0.07666229540045677
+          }
+        }
+      }
+    }
+  },
+  "clenow-double-cost": {
+    "total_return": 0.4445522773389796,
+    "annualized_return": 0.0328566158812198,
+    "maximum_drawdown": 0.4929054468769246,
+    "sharpe": 0.2718499524817568,
+    "annualized_volatility": 0.17655807635013065,
+    "turnover": 100.36144777698489,
+    "average_cash_ratio": 0.3730723069745564,
+    "maximum_cash_ratio": 1.0,
+    "longest_underwater_trading_days": 1377,
+    "yearly_returns": {
+      "2015": 0.1192197516555007,
+      "2016": -0.042210241138583515,
+      "2017": 0.2092886974808108,
+      "2018": -0.13139943740069226,
+      "2019": 0.20190390180536943,
+      "2020": 0.49950697842791003,
+      "2021": -0.11936396397033289,
+      "2022": -0.06295166850577627,
+      "2023": -0.11804194498229514,
+      "2024": -0.0805704991620767,
+      "2025": 0.17872545096688008,
+      "2026": -0.09751103385345872
+    },
+    "annualized_two_way_turnover": 8.821445706243527,
+    "benchmark": {
+      "total_return": 0.49275501408165634,
+      "annualized_return": 0.03584083583178099,
+      "maximum_drawdown": 0.6414329390404533,
+      "sharpe": 0.266549624714739,
+      "annualized_volatility": 0.2556370467480192,
+      "turnover": 0.0,
+      "average_cash_ratio": null,
+      "maximum_cash_ratio": null,
+      "longest_underwater_trading_days": 2759,
+      "yearly_returns": {
+        "2015": 0.43846822291942034,
+        "2016": -0.1717404647935501,
+        "2017": 0.006120485245075136,
+        "2018": -0.32537468994188845,
+        "2019": 0.2814006378305116,
+        "2020": 0.22255750513589012,
+        "2021": 0.1724437624995181,
+        "2022": -0.1890588526914675,
+        "2023": -0.05901245119840104,
+        "2024": 0.07681673258318589,
+        "2025": 0.3246079810595641,
+        "2026": -0.07666229540045688
+      }
+    },
+    "filled_orders": 11136,
+    "open_positions_at_end": 11,
+    "fees_total": 1477505.8452421704,
+    "rejections": {
+      "missing_open": 79,
+      "down_limit": 51,
+      "below_lot": 15,
+      "volume_limit": 1,
+      "up_limit": 1
+    },
+    "segments": {
+      "2015-2018": {
+        "total_return": 0.1259929076653774,
+        "annualized_return": 0.03114558039538662,
+        "maximum_drawdown": 0.3336804705716079,
+        "sharpe": 0.26899059727087293,
+        "annualized_volatility": 0.16463733369587086,
+        "turnover": 28.642486192482718,
+        "average_cash_ratio": 0.46304725966669746,
+        "maximum_cash_ratio": 1.0,
+        "longest_underwater_trading_days": 867,
+        "yearly_returns": {
+          "2015": 0.1192197516555007,
+          "2016": -0.042210241138583515,
+          "2017": 0.2092886974808108,
+          "2018": -0.13139943740069226
+        },
+        "annualized_two_way_turnover": 7.402981046672457,
+        "benchmark": {
+          "total_return": -0.19131509057977336,
+          "annualized_return": -0.053404346295260474,
+          "maximum_drawdown": 0.6414329390404533,
+          "sharpe": -0.0252479673450891,
+          "annualized_volatility": 0.3052170486620149,
+          "turnover": 0.0,
+          "average_cash_ratio": null,
+          "maximum_cash_ratio": null,
+          "longest_underwater_trading_days": 867,
+          "yearly_returns": {
+            "2015": 0.43846822291942034,
+            "2016": -0.1717404647935501,
+            "2017": 0.006120485245075136,
+            "2018": -0.32537468994188845
+          }
+        }
+      },
+      "2019-2022": {
+        "total_return": 0.48722501284350384,
+        "annualized_return": 0.10838400689060146,
+        "maximum_drawdown": 0.3083918097612691,
+        "sharpe": 0.615929316273825,
+        "annualized_volatility": 0.19969732484328248,
+        "turnover": 32.08827399550604,
+        "average_cash_ratio": 0.372377170099418,
+        "maximum_cash_ratio": 1.0,
+        "longest_underwater_trading_days": 457,
+        "yearly_returns": {
+          "2019": 0.20190390180536943,
+          "2020": 0.49950697842791003,
+          "2021": -0.11936396397033289,
+          "2022": -0.06295166850577627
+        },
+        "annualized_two_way_turnover": 8.319182146983048,
+        "benchmark": {
+          "total_return": 0.4894831328784799,
+          "annualized_return": 0.1088200714490648,
+          "maximum_drawdown": 0.3149440890502776,
+          "sharpe": 0.581226576602569,
+          "annualized_volatility": 0.2193998506137329,
+          "turnover": 0.0,
+          "average_cash_ratio": null,
+          "maximum_cash_ratio": null,
+          "longest_underwater_trading_days": 314,
+          "yearly_returns": {
+            "2019": 0.2814006378305127,
+            "2020": 0.2225575051358908,
+            "2021": 0.17244376249951743,
+            "2022": -0.18905885269146716
+          }
+        }
+      },
+      "2023-2026": {
+        "total_return": -0.13737721099915245,
+        "annualized_return": -0.03966995854742572,
+        "maximum_drawdown": 0.2959421403720549,
+        "sharpe": -0.16838563151488906,
+        "annualized_volatility": 0.1621919305598841,
+        "turnover": 38.538265359946436,
+        "average_cash_ratio": 0.27845284411346627,
+        "maximum_cash_ratio": 1.0,
+        "longest_underwater_trading_days": 670,
+        "yearly_returns": {
+          "2023": -0.11804194498229514,
+          "2024": -0.0805704991620767,
+          "2025": 0.17872545096688008,
+          "2026": -0.09751103385345872
+        },
+        "annualized_two_way_turnover": 10.556133555115764,
+        "benchmark": {
+          "total_return": 0.23929189694261166,
+          "annualized_return": 0.060526358736522345,
+          "maximum_drawdown": 0.2987411135494552,
+          "sharpe": 0.36857475384239946,
+          "annualized_volatility": 0.2327422497340775,
+          "turnover": 0.0,
+          "average_cash_ratio": null,
+          "maximum_cash_ratio": null,
+          "longest_underwater_trading_days": 382,
+          "yearly_returns": {
+            "2023": -0.05901245119840093,
+            "2024": 0.07681673258318344,
+            "2025": 0.32460798105956723,
+            "2026": -0.07666229540045677
+          }
+        }
+      }
+    }
+  }
+}

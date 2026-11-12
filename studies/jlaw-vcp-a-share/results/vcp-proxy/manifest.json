@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "platform": "local-cn-daily",
+  "study": "jlaw-vcp-a-share",
+  "start": "2015-01-05",
+  "end": "2026-10-23",
+  "benchmark": "官方中证500全收益H00905；用于背景比较，不是严格风险匹配基准",
+  "costs": {
+    "engine": "quant_research.backtest.DailyBacktester；研究内仅做数组读取适配和过户费扩展，不修改共享引擎",
+    "commission_per_side": 0.0003,
+    "minimum_commission": 5.0,
+    "slippage_per_side": 0.001,
+    "maximum_daily_volume_participation": 0.01,
+    "lot_size": 100,
+    "t_plus_one": true,
+    "stamp_tax": "使用共享引擎历史生效日和费率",
+    "transfer_fee": "2022-04-29起双向十万分之一，此前双向十万分之二；早期及交易所差异采用保守简化",
+    "tradability": "停牌、ST买入、开盘涨停买入、开盘跌停卖出、未知状态均阻止成交；卖出失败不释放现金；公司行动显式入账",
+    "volume_limit_caveat": "当日总成交量1%为事后容量上限，无法保证开盘即可获得该成交量"
+  },
+  "configuration": {
+    "universe": {
+      "market": "历史主板A股，代码SH60与SZ00，保留退市及换码历史证券",
+      "start": "2015-01-01",
+      "end": "2026-10-23",
+      "warmup_start": "2014-01-02",
+      "minimum_history": 253,
+      "eligible_on_signal_day": "非停牌、非ST、状态A/B、正价和正成交额；历史证券生命周期由输入面板限定"
+    },
+    "signal": {
+      "observation": "信号日收盘后；执行日为下一交易日开盘",
+      "prices": "连续复权close及以adj_close/raw_close还原的高低价，用于MA、突破、收缩、风险退出；原始价格用于真实账户撮合",
+      "volume": "原始股数除以当日复权因子，保持跨拆股连续相对单位",
+      "trend": "close > MA50 > MA200；MA200 > 20交易日前MA200；close >= 0.85 * 252日最高high；252日close收益在当日历史主板非停牌非ST且状态A/B、有253日历史及正价格证券横截面中百分位>=0.89（收益相同时按平均秩）",
+      "liquidity": "截至信号日的20交易日平均原始成交额 >= 20000000元",
+      "breakout": "pivot=前20交易日high最大值（不含信号日）；close > pivot且close <= 1.05 * pivot",
+      "contraction": "不含信号日的连续三段各10交易日，range=max(high)/min(low)-1；从早到晚range1 > range2 > range3且range3 < 0.10；最后10日均量 < 之前20日均量",
+      "ranking": "信号日close/pivot从小到大，再按证券代码升序；不做基本面或主观摆点筛选",
+      "candidate_retry": "信号只在下一交易日有效，不留待日后追单；卖出失败则风险条件仍成立时逐日重试"
+    },
+    "portfolio": {
+      "initial_cash": 1000000,
+      "maximum_positions": 10,
+      "maximum_gross_exposure_on_entry": 0.95,
+      "risk_budget_per_entry": 0.005,
+      "fixed_stop_fraction": 0.05,
+      "maximum_weight_per_entry": 0.1,
+      "sizing": "前收净值乘min(0.005/0.05,0.10)，结合执行日开盘剩余95%敞口和现金；100股整数手；现有持仓不追加",
+      "exit": "前收连续复权close低于入场复权成交价95%或前收MA50，或自入场已满60交易日，于次日开盘卖出；同日已发卖单的证券不重新买入",
+      "stop_limitations": "5%固定止损仅为本次机械代理，视频实际强调形态支撑；跳空、T+1、跌停和停牌可能使真实亏损远超5%；无盘中止损模拟",
+      "forced_end_liquidation": false,
+      "dividend_tax": 0.2,
+      "delisting_cash_settlement": 0.0,
+      "leverage": 1.0
+    },
+    "execution": {
+      "engine": "quant_research.backtest.DailyBacktester；研究内仅做数组读取适配和过户费扩展，不修改共享引擎",
+      "commission_per_side": 0.0003,
+      "minimum_commission": 5.0,
+      "slippage_per_side": 0.001,
+      "maximum_daily_volume_participation": 0.01,
+      "lot_size": 100,
+      "t_plus_one": true,
+      "stamp_tax": "使用共享引擎历史生效日和费率",
+      "transfer_fee": "2022-04-29起双向十万分之一，此前双向十万分之二；早期及交易所差异采用保守简化",
+      "tradability": "停牌、ST买入、开盘涨停买入、开盘跌停卖出、未知状态均阻止成交；卖出失败不释放现金；公司行动显式入账",
+      "volume_limit_caveat": "当日总成交量1%为事后容量上限，无法保证开盘即可获得该成交量"
+    },
+    "scenarios": [
+      {
+        "id": "breakout",
+        "require_contraction": false,
+        "cost_multiplier": 1.0
+      },
+      {
+        "id": "vcp",
+        "require_contraction": true,
+        "cost_multiplier": 1.0
+      },
+      {
+        "id": "vcp-double-cost",
+        "require_contraction": true,
+        "cost_multiplier": 2.0
+      }
+    ]
+  },
+  "code": [
+    "studies/jlaw-vcp-a-share/run_study.py",
+    "src/quant_research/backtest.py"
+  ],
+  "inputs": [
+    {
+      "dataset": "price_liquidity_panel",
+      "provider": "local-public-source-assembly",
+      "date_range": {
+        "start": "2014-01-02",
+        "end": "2026-10-23"
+      },
+      "row_count": 8838604,
+      "quality_grade": "C"
+    },
+    {
+      "dataset": "corporate_actions",
+      "provider": "eastmoney/sharebonus",
+      "date_range": {
+        "start": "2015-01-09",
+        "end": "2026-11-02"
+      },
+      "row_count": 45506,
+      "quality_grade": "B"
+    },
+    {
+      "dataset": "security_master",
+      "provider": "qlib-community-cn",
+      "date_range": {
+        "start": "2000-01-04",
+        "end": "2026-10-23"
+      },
+      "row_count": 6172,
+      "quality_grade": "B"
+    },
+    {
+      "dataset": "benchmark_total_return",
+      "provider": "csindex/CSI500-total-return",
+      "date_range": {
+        "start": "2014-01-02",
+        "end": "2026-10-23"
+      },
+      "row_count": 3112,
+      "quality_grade": "B"
+    }
+  ],
+  "sources": {
+    "video": "https://www.douyin.com/video/7707119060776946944"
+  },
+  "input_rows": 8834929,
+  "historical_symbols": 3406,
+  "metrics_file": "metrics.json",
+  "metrics": {
+    "breakout": {
+      "total_return": -0.9016203364984987,
+      "annualized_return": -0.18439543935575053,
+      "maximum_drawdown": 0.9608624612476682,
+      "sharpe": -0.6135906380615727,
+      "annualized_two_way_turnover": 19.081128959590753,
+      "longest_underwater_trading_days": 2759,
+      "average_cash_ratio": 0.13259292108509832,
+      "closed_trades": 1466,
+      "win_rate": 0.21077762619372442,
+      "average_win": 0.22201687232953257,
+      "average_loss": -0.07743636436027583,
+      "filled_orders": 2942,
+      "open_positions_at_end": 10,
+      "fees_total": 100619.990974506
+    },
+    "vcp": {
+      "total_return": 0.27522993300050724,
+      "annualized_return": 0.021600005240948628,
+      "maximum_drawdown": 0.43180068578324193,
+      "sharpe": 0.21867462836613955,
+      "annualized_two_way_turnover": 9.921487105457574,
+      "longest_underwater_trading_days": 2169,
+      "average_cash_ratio": 0.5237458295600314,
+      "closed_trades": 603,
+      "win_rate": 0.24543946932006633,
+      "average_win": 0.21723293057328327,
+      "average_loss": -0.062036106291981155,
+      "filled_orders": 1210,
+      "open_positions_at_end": 2,
+      "fees_total": 103124.6374555
+    },
+    "vcp-double-cost": {
+      "total_return": 0.16862529270428062,
+      "annualized_return": 0.013791014703788074,
+      "maximum_drawdown": 0.4604211983111067,
+      "sharpe": 0.16657750015143283,
+      "annualized_two_way_turnover": 9.882622110228649,
+      "longest_underwater_trading_days": 2169,
+      "average_cash_ratio": 0.5248716320888237,
+      "closed_trades": 603,
+      "win_rate": 0.24378109452736318,
+      "average_win": 0.2206483154515996,
+      "average_loss": -0.06431272021446331,
+      "filled_orders": 1209,
+      "open_positions_at_end": 2,
+      "fees_total": 139530.5348157208
+    }
+  },
+  "event_diagnostics": {
+    "breakout": {
+      "signals": 29362,
+      "mean_20d_return": -0.00031442948569543534,
+      "mean_60d_return": 0.0020043327083020053,
+      "mean_20d_excess": -0.00601494003614896,
+      "mean_60d_excess": -0.010350601632186483
+    },
+    "vcp": {
+      "signals": 1052,
+      "mean_20d_return": 0.01564763995257882,
+      "mean_60d_return": 0.04235834211637506,
+      "mean_20d_excess": 0.007756569247278744,
+      "mean_60d_excess": 0.015184068661663282
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "study_id": "jlaw-vcp-a-share",
+  "source_video": "https://www.douyin.com/video/7707119060776946944",
+  "purpose": "检验固定强势股突破规则加入量价收缩条件后的A股账户表现。",
+  "universe": {
+    "market": "历史主板A股，代码SH60与SZ00，保留退市及换码历史证券",
+    "start": "2015-01-01",
+    "end": "2026-10-23",
+    "warmup_start": "2014-01-02",
+    "minimum_history": 253,
+    "eligible_on_signal_day": "非停牌、非ST、状态A/B、正价和正成交额；历史证券生命周期由输入面板限定"
+  },
+  "signal": {
+    "observation": "信号日收盘后；执行日为下一交易日开盘",
+    "prices": "连续复权close及以adj_close/raw_close还原的高低价，用于MA、突破、收缩、风险退出；原始价格用于真实账户撮合",
+    "volume": "原始股数除以当日复权因子，保持跨拆股连续相对单位",
+    "trend": "close > MA50 > MA200；MA200 > 20交易日前MA200；close >= 0.85 * 252日最高high；252日close收益在当日历史主板非停牌非ST且状态A/B、有253日历史及正价格证券横截面中百分位>=0.89（收益相同时按平均秩）",
+    "liquidity": "截至信号日的20交易日平均原始成交额 >= 20000000元",
+    "breakout": "pivot=前20交易日high最大值（不含信号日）；close > pivot且close <= 1.05 * pivot",
+    "contraction": "不含信号日的连续三段各10交易日，range=max(high)/min(low)-1；从早到晚range1 > range2 > range3且range3 < 0.10；最后10日均量 < 之前20日均量",
+    "ranking": "信号日close/pivot从小到大，再按证券代码升序；不做基本面或主观摆点筛选",
+    "candidate_retry": "信号只在下一交易日有效，不留待日后追单；卖出失败则风险条件仍成立时逐日重试"
+  },
+  "portfolio": {
+    "initial_cash": 1000000,
+    "maximum_positions": 10,
+    "maximum_gross_exposure_on_entry": 0.95,
+    "risk_budget_per_entry": 0.005,
+    "fixed_stop_fraction": 0.05,
+    "maximum_weight_per_entry": 0.1,
+    "sizing": "前收净值乘min(0.005/0.05,0.10)，结合执行日开盘剩余95%敞口和现金；100股整数手；现有持仓不追加",
+    "exit": "前收连续复权close低于入场复权成交价95%或前收MA50，或自入场已满60交易日，于次日开盘卖出；同日已发卖单的证券不重新买入",
+    "stop_limitations": "5%固定止损仅为本次机械代理，视频实际强调形态支撑；跳空、T+1、跌停和停牌可能使真实亏损远超5%；无盘中止损模拟",
+    "forced_end_liquidation": false,
+    "dividend_tax": 0.2,
+    "delisting_cash_settlement": 0.0,
+    "leverage": 1.0
+  },
+  "execution": {
+    "engine": "quant_research.backtest.DailyBacktester；研究内仅做数组读取适配和过户费扩展，不修改共享引擎",
+    "commission_per_side": 0.0003,
+    "minimum_commission": 5.0,
+    "slippage_per_side": 0.001,
+    "maximum_daily_volume_participation": 0.01,
+    "lot_size": 100,
+    "t_plus_one": true,
+    "stamp_tax": "使用共享引擎历史生效日和费率",
+    "transfer_fee": "2022-04-29起双向十万分之一，此前双向十万分之二；早期及交易所差异采用保守简化",
+    "tradability": "停牌、ST买入、开盘涨停买入、开盘跌停卖出、未知状态均阻止成交；卖出失败不释放现金；公司行动显式入账",
+    "volume_limit_caveat": "当日总成交量1%为事后容量上限，无法保证开盘即可获得该成交量"
+  },
+  "scenarios": [
+    {
+      "id": "breakout",
+      "require_contraction": false,
+      "cost_multiplier": 1.0
+    },
+    {
+      "id": "vcp",
+      "require_contraction": true,
+      "cost_multiplier": 1.0
+    },
+    {
+      "id": "vcp-double-cost",
+      "require_contraction": true,
+      "cost_multiplier": 2.0
+    }
+  ],
+  "analysis": {
+    "segments": [
+      [
+        "2015-01-01",
+        "2018-12-31"
+      ],
+      [
+        "2019-01-01",
+        "2022-12-31"
+      ],
+      [
+        "2023-01-01",
+        "2026-10-23"
+      ]
+    ],
+    "benchmark": "官方中证500全收益H00905；用于背景比较，不是严格风险匹配基准",
+    "diagnostics": "先输出20/60日信号事件收益（下一开盘入场，重叠事件不作独立样本显著性推断），再回放三个账户场景",
+    "metrics": [
+      "累计收益",
+      "年化收益",
+      "最大回撤",
+      "Sharpe_零无风险",
+      "双向总换手及年化换手",
+      "最长水下交易日",
+      "逐年和分段表现",
+      "闭合交易净胜率与平均盈利亏损",
+      "拒单",
+      "平均现金"
+    ],
+    "success": "固定协议下VCP相对基础突破须改善净年化及Sharpe、最大回撤不恶化，且三个时间分段至少两个改善净收益；只作证据评价，不据结果修改规则",
+    "sample_status": "历史区间诊断，未包含视频发布后的前瞻观察。",
+    "optimization": "仅三个固定场景，无参数搜索。"
+  },
+  "limitations": [
+    "只检验公开量价原则的机械代理，未含财务质量、主观摆点、精确JLaw选股/入场/退出和美股卖空融资制度。",
+    "供应商复权与历史状态可能修订，非严格vintage；状态整体清单C级，但仅A/B可识别行能下单。",
+    "公司行动现金到账日及税率简化；退市以零回收保守结算；期末未平仓交易不计入闭合交易胜率。",
+    "连续复权价格只使用相对比值；未来统一复权缩放不改变规则，但供应商事后修订仍可能影响输入。"
+  ],
+  "input_normalization": {
+    "rule": "依据security_master的code_migrated与canonical_symbol把换码前后规范为同一经济证券。有效旧码区间优先旧码原始OHLC与状态，新码为后续和缺失回补；有效重叠close须一致至0.011元内，连续复权使用canonical尺度。换码不做零回收退市。"
+  }
+}

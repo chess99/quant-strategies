@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "hypothesis_id": "H2",
+  "status": "frozen-before-new-account-results",
+  "frozen_on": "2026-11-13",
+  "question": "Does fixed trend selection add a maintenance-worthy net return over the same ETF pool, and does EPO add value beyond equal weights among the same selected assets?",
+  "selection_history": "The 13-ETF pool and 34-session signal were already selected and studied before this experiment. No historical window in this experiment is a strict independent OOS sample.",
+  "pool": ["SH518880", "SZ159985", "SH513100", "SH510300", "SZ159915", "SZ159992", "SH515700", "SH510150", "SH515790", "SH515880", "SH512720", "SH512660", "SZ159740"],
+  "extra_benchmark_symbol": "SH511010",
+  "period": {"start": "2014-01-02", "end": "2026-11-12"},
+  "input_warmup_start": "2012-01-01",
+  "account": {
+    "initial_cash_cny": 1000000,
+    "maximum_investment_budget": 0.995,
+    "cash_interest_annual": 0,
+    "commission_each_side": 0.0003,
+    "minimum_commission_cny": 5,
+    "stamp_tax": 0,
+    "slippage_each_side": 0.001,
+    "maximum_fill_participation": 0.005,
+    "participation_denominator": "median raw traded shares over the previous 20 available sessions; missing history blocks new buys",
+    "lot_size": 100,
+    "schedule": "first China trading session monthly; previous-session information; next open execution",
+    "retry_sessions": 2,
+    "corporate_actions": "raw prices and shares; ex-date dividend receivable belongs to pre-ex-date shares; cash available on payment date; documented share changes only"
+  },
+  "common_eligibility": {
+    "minimum_history_sessions": 64,
+    "latest_observation_required": true,
+    "listing_date_required": true,
+    "prelisting_proxy": "forbidden",
+    "unexplained_price_or_factor_jump": "blocks confirmation results"
+  },
+  "signal": {
+    "total_return_index": "built only from raw closes and verified cash/share actions known by each observation date; qfq is a cross-check, never an execution price",
+    "momentum_sessions": 34,
+    "score": "(exp(250 * OLS log-price slope) - 1) * R-squared",
+    "positive_score_required": true,
+    "top_k": 3,
+    "epo_correlation_shrinkage": 0.2,
+    "epo_maximum_return_history_sessions": 1200,
+    "epo_minimum_common_returns": 60,
+    "epo_all_nonpositive_fallback": "equal weights among the same already-selected assets; all other data errors stop"
+  },
+  "methods": [
+    {"id": "equal_pool", "weights": "equal among currently eligible fixed-pool ETFs"},
+    {"id": "trend_equal", "weights": "equal among up to three positive-score selected ETFs"},
+    {"id": "trend_epo", "weights": "frozen EPO among the same selected ETFs"},
+    {"id": "core_40_40_20", "weights": {"SH510300": 0.4, "SH511010": 0.4, "SH518880": 0.2}, "role": "monthly rebalanced reference; differs from the earlier weekly-band deployment implementation"}
+  ],
+  "common_risk_budget": {
+    "annual_volatility_target": 0.10,
+    "covariance_lookback_sessions": 63,
+    "rule": "scale risky weights down by min(1, 0.10 / lagged portfolio forecast volatility), then multiply by 0.995; no leverage",
+    "missing_covariance": "cash until sufficient common history",
+    "realized_volatility_matching": "attribution-only diagnostic, never an investable backtest"
+  },
+  "primary_economic_hurdle": {
+    "annualized_net_return_increment": 0.02,
+    "interpretation": "research decision hurdle, not a predicted return; 2 percentage points at 1m is 20000 CNY per year before fixed data and maintenance expense",
+    "comparison": "trend_equal versus equal_pool; EPO separately versus trend_equal",
+    "tail_risk": "any increase in drawdown, worst rolling three years or joint core drawdown must be justified, not hidden by the annual return hurdle",
+    "statistics": "report paired time-block interval and effect size; no single p-value or rare-regime sample-count veto"
+  },
+  "planned_diagnostics": {
+    "fixed_calendar_stages": [["2014-01-02", "2019-12-31"], ["2020-01-01", "2023-12-31"], ["2024-01-01", "2026-07-24"], ["2026-07-27", "2026-11-12"]],
+    "cost_stress": "commission 0.0006, minimum 10 CNY, one-side slippage 0.002",
+    "execution_delays_sessions": [1, 3],
+    "capital_cny": [200000, 1000000, 2000000],
+    "momentum_neighbors": [27, 34, 41],
+    "top_k_neighbors": [2, 3, 4],
+    "neighbor_use": "diagnostic only, no best-neighbor selection or replacement of primary specification",
+    "paired_bootstrap": {"block_sessions": 63, "replications": 2000, "seed": 20261113},
+    "concentration": "report contributions by asset class, asset and year, and top contributors",
+    "qdii": "actual local ETF prices already contain premium effects; missing historical NAV limits attribution and production readiness, not silently zero premium"
+  },
+  "stop_rules": [
+    "required raw price, share unit or corporate action contract fails",
+    "net increment does not justify maintenance under the fixed hurdle",
+    "complex EPO weights add no economic increment over simple trend equal weights",
+    "proposed advantage needs retrospective exceptions or parameter replacement"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "study_id": "personal-active-quant",
+  "created_at": "2026-11-13",
+  "status": "data-feasibility-before-specification-freeze",
+  "primary_capital_cny": 1000000,
+  "maximum_primary_hypotheses": 2,
+  "hypotheses": [
+    {
+      "id": "H1",
+      "mechanism": "medium-horizon response to first incremental earnings disclosures outside extreme microcaps",
+      "required_data": [
+        "historical universe, industry, size and trading state",
+        "dated previews, preliminary earnings and regular reports with original values and corrections",
+        "raw prices, corporate actions and executable liquidity"
+      ],
+      "status": "input-audit",
+      "confirmation_results_allowed": false
+    },
+    {
+      "id": "H2",
+      "mechanism": "fixed cross-asset trend selection and incremental EPO weighting",
+      "required_data": [
+        "fixed historical ETF mapping and listing dates",
+        "raw OHLCV, cash dividends and documented share changes",
+        "cross-market availability and QDII price-versus-NAV limitations"
+      ],
+      "status": "input-audit",
+      "confirmation_results_allowed": false
+    }
+  ],
+  "scope": {
+    "new_parameter_search": false,
+    "amihud_role": "existing-evidence-control-only",
+    "deployment": "excluded"
+  },
+  "historical_evidence": {
+    "already_observed_history": "All earlier strategy research and market history discussed before this study remains observed evidence.",
+    "downloaded_old_history": "Not independent out-of-sample evidence.",
+    "walk_forward": "Training-period-excluded retrospective diagnostics, not independent of prior hypothesis selection.",
+    "forward_start": "Only after strategy specification and executable implementation are frozen."
+  },
+  "decision_layers": [
+    "input-and-execution-validity",
+    "net-economic-increment",
+    "statistical-and-regime-uncertainty",
+    "risk-budget-and-execution-readiness"
+  ],
+  "hard_stops": [
+    "unresolved future information or historical value backfill",
+    "adjusted prices used as executable raw prices or incorrect share units",
+    "required information or trading path cannot be reconstructed",
+    "costs or actual sell constraints omitted"
+  ],
+  "search_stops": [
+    "net increment fails the pre-frozen maintenance hurdle",
+    "complexity has no material increment over its simple control",
+    "reasonable execution delays or costs remove the proposed mechanism",
+    "continuation requires retrospective exception rules"
+  ],
+  "statistical_diagnostics": {
+    "single_p_value_veto": false,
+    "rare_regime_count_veto": false,
+    "report_effect_size_and_time_block_intervals": true,
+    "record_all_investment_trials": true
+  }
+}

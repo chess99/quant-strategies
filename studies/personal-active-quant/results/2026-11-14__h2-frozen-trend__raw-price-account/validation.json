@@ -1,0 +1,85 @@
+{
+  "scope": "independent numeric reconciliation from exported raw cash/holdings/receivables/trades/equity; no runner or account execution function used",
+  "all_passed": true,
+  "checks": [
+    {
+      "case": "base__core_40_40_20",
+      "equity_sessions": 3126,
+      "filled_orders": 417,
+      "max_account_identity_error_cny": 9.313225746154785e-10,
+      "cash_nonnegative": true,
+      "raw_open_plus_configured_slippage_verified": true,
+      "commission_schedule_verified": true,
+      "round_lots_verified": true,
+      "duplicate_trade_keys": 0,
+      "annualized_return_recomputed": 0.06444456312438218,
+      "maximum_drawdown_recomputed": 0.14918817755160796,
+      "longest_underwater_sessions_recomputed": 878
+    },
+    {
+      "case": "base__equal_pool",
+      "equity_sessions": 3126,
+      "filled_orders": 1499,
+      "max_account_identity_error_cny": 1.862645149230957e-09,
+      "cash_nonnegative": true,
+      "raw_open_plus_configured_slippage_verified": true,
+      "commission_schedule_verified": true,
+      "round_lots_verified": true,
+      "duplicate_trade_keys": 0,
+      "annualized_return_recomputed": 0.04913254870302475,
+      "maximum_drawdown_recomputed": 0.25660710514814244,
+      "longest_underwater_sessions_recomputed": 1123
+    },
+    {
+      "case": "base__trend_epo",
+      "equity_sessions": 3126,
+      "filled_orders": 540,
+      "max_account_identity_error_cny": 2.3283064365386963e-09,
+      "cash_nonnegative": true,
+      "raw_open_plus_configured_slippage_verified": true,
+      "commission_schedule_verified": true,
+      "round_lots_verified": true,
+      "duplicate_trade_keys": 0,
+      "annualized_return_recomputed": 0.08034368785945745,
+      "maximum_drawdown_recomputed": 0.1617325024894335,
+      "longest_underwater_sessions_recomputed": 1349
+    },
+    {
+      "case": "base__trend_equal",
+      "equity_sessions": 3126,
+      "filled_orders": 684,
+      "max_account_identity_error_cny": 3.259629011154175e-09,
+      "cash_nonnegative": true,
+      "raw_open_plus_configured_slippage_verified": true,
+      "commission_schedule_verified": true,
+      "round_lots_verified": true,
+      "duplicate_trade_keys": 0,
+      "annualized_return_recomputed": 0.07138555280208392,
+      "maximum_drawdown_recomputed": 0.17187508506454496,
+      "longest_underwater_sessions_recomputed": 1233
+    }
+  ],
+  "first_and_archived_36_case_summaries_exactly_equal": true,
+  "stock_account_extension_regression": [
+    {
+      "method": "equal_pool",
+      "max_original_column_error": 2.3283064365386963e-10,
+      "default_etf_financial_results_unchanged": true
+    },
+    {
+      "method": "trend_equal",
+      "max_original_column_error": 4.656612873077393e-10,
+      "default_etf_financial_results_unchanged": true
+    },
+    {
+      "method": "trend_epo",
+      "max_original_column_error": 4.656612873077393e-10,
+      "default_etf_financial_results_unchanged": true
+    },
+    {
+      "method": "core_40_40_20",
+      "max_original_column_error": 4.656612873077393e-10,
+      "default_etf_financial_results_unchanged": true
+    }
+  ]
+}

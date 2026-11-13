@@ -1,0 +1,145 @@
+{
+  "comparisons": [
+    {
+      "case": "preliminary-profit-backfill",
+      "symbol": "SZ002415",
+      "report_period": "2024-12-31",
+      "metric": "parent_net_profit",
+      "accounting_scope": "consolidated",
+      "unit": "CNY",
+      "initial_value_cny": "11958811147.26",
+      "provider_current_value_cny": "11977327023.54",
+      "final_report_value_cny": "11977327023.54",
+      "notice_date_unchanged": true,
+      "change_from_initial_cny": "18515876.28",
+      "matches_final_report": true,
+      "demonstrated_final_value_backfill": true,
+      "initial_original": {
+        "document_id": "1222606264",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-02-22/1222606264.PDF",
+        "page": 1,
+        "pdf_sha256": "68e75534f92e53e6c2e27897e462f1eab75ee38a7046c7a169930f60b0d6e792",
+        "context": "归属于上市公司股东的净利润 11,958,811,147.26 14,107,726,276.26 -15.23% 扣除非经常性损益后的归属于上市 公司股东的净利润 11,796,542,391.06 13,665,962,325.65 -13.68% 基本每股收益 1.295 1.520 -14.80% 加权平均净资产收益率 15.32% 19.64% -4.32% 项目 本报告期末 本报告期初 增减变动幅度 总资产 132,058,069,945.84 138,858,122,879.55 -4.90% 归属于上市公司股东的所有者权益 80,650,145,947.16 76,354,265,540.14 5.63% 股本[注 2] 9,233,198,326 9,330,600,931 -1.04% 归属于上市公司股东的每股净资产 8.735 8.183 6.75% 注 1：上述数据以公司合并报表数据填列（上年同"
+      },
+      "later_original": {
+        "document_id": "1223153152",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-19/1223153152.PDF",
+        "page": 9,
+        "pdf_sha256": "f1a8771d81d6ed723c4d1a7d552400cf408cca4752033f5bbd0f88ae2729757b",
+        "context": "归属于上市公司股东的净利润（元） 11,977,327,023.54 14,107,621,359.66 14,107,726,276.26 -15.10% 12,837,704,462.49 12,837,782,699.68 归属于上市公司股东的扣除非经常性损益的 净利润（元） 11,814,861,641.16 13,665,962,325.65 13,665,962,325.65 -13.55% 12,331,058,280.04 12,331,058,280.04 经营活动产生的现金流量净额（元） 13,264,092,022.73 16,623,254,305.92 16,622,209,721.05 -20.20% 10,164,135,382.38 10,165,498,912.07 基本每股收益（元/股） 1.297 1.520 1.520 -14.67% 1.370 1.370 稀释每股收益（元/股） 1.297 1."
+      }
+    },
+    {
+      "case": "associated-income-field-update",
+      "symbol": "SZ002415",
+      "report_period": "2024-12-31",
+      "provider_field": "TOTAL_OPERATE_INCOME",
+      "unit": "CNY",
+      "initial_value_cny": "92485545703.86",
+      "provider_current_value_cny": "92495525118.3",
+      "final_report_value_cny": "92495525118.30",
+      "notice_date_unchanged": true,
+      "change_from_initial_cny": "9979414.44",
+      "matches_final_report": true,
+      "demonstrated_final_value_backfill": false,
+      "initial_label": "营业总收入",
+      "final_label": "营业收入",
+      "label_caution": "Preserve both original labels. This row alone does not validate interchangeability of operating revenue and total operating income.",
+      "initial_original": {
+        "document_id": "1222606264",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-02-22/1222606264.PDF",
+        "page": 1,
+        "pdf_sha256": "68e75534f92e53e6c2e27897e462f1eab75ee38a7046c7a169930f60b0d6e792",
+        "context": "营业总收入 92,485,545,703.86 89,341,177,610.40 3.52% 营业利润 14,284,639,363.55 16,039,575,528.98 -10.94% 利润总额 14,316,515,409.43 16,099,215,632.11 -11.07% 归属于上市公司股东的净利润 11,958,811,147.26 14,107,726,276.26 -15.23% 扣除非经常性损益后的归属于上市 公司股东的净利润 11,796,542,391.06 13,665,962,325.65 -13.68% 基本每股收益 1.295 1.520 -14.80% 加权平均净资产收益率 15.32% 19.64% -4.32% 项目 本报告期末 本报告期初 增减变动幅度 总资产 132,058,069,945.84 138,858,122,879.55 -4.90% 归属于上市公司股东的所有者权益"
+      },
+      "later_original": {
+        "document_id": "1223153152",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-19/1223153152.PDF",
+        "page": 9,
+        "pdf_sha256": "f1a8771d81d6ed723c4d1a7d552400cf408cca4752033f5bbd0f88ae2729757b",
+        "context": "营业收入（元） 92,495,525,118.30 89,339,856,855.68 89,341,177,610.40 3.53% 83,166,321,681.14 83,167,244,665.69 归属于上市公司股东的净利润（元） 11,977,327,023.54 14,107,621,359.66 14,107,726,276.26 -15.10% 12,837,704,462.49 12,837,782,699.68 归属于上市公司股东的扣除非经常性损益的 净利润（元） 11,814,861,641.16 13,665,962,325.65 13,665,962,325.65 -13.55% 12,331,058,280.04 12,331,058,280.04 经营活动产生的现金流量净额（元） 13,264,092,022.73 16,623,254,305.92 16,622,209,721.05 -20.20% 10,"
+      }
+    },
+    {
+      "case": "operating-update-precedes-annual-report",
+      "symbol": "SH600519",
+      "report_period": "2024-12-31",
+      "metric": "parent_net_profit",
+      "unit": "CNY",
+      "initial_value_cny": "85700000000",
+      "initial_value_form": "approximate-point",
+      "later_value_cny": "86228146421.62",
+      "initial_notice": "2025-01-03T00:00:00+08:00",
+      "later_notice": "2025-04-03T00:00:00+08:00",
+      "initial_original": {
+        "document_id": "1222206660",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-01-03/1222206660.PDF",
+        "page": 1,
+        "pdf_sha256": "7a4017e48e759b2d2ec37dfaae2b22136f2cd0f2d5c81949018ee9837712b589",
+        "context": "归属于上市公司股东的净利润 约 857 亿元，同比增长约 14.67%。 二、说明事项 （一）上述生产经营数据仅为初步核算数据，未经会计师事务所审计， 存在不确定性因素，敬请投资者予以关注。 （ 二 ） 《 中 国 证 券 报 》 《 上 海 证 券 报 》 以 及 上 海 证 券 交 易 所 网 站 （http://www.sse.com.cn）为公司指定的信息披露报刊和网站，公司发布的 信息以在上述指定报刊和网站刊登的公告为准。 敬请广大投资者理性投资， 注意风险。 特此公告。 贵州茅台酒股份有限公司董事会 2025 年 1 月 3 日"
+      },
+      "later_original": {
+        "document_id": "1222993920",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+        "page": 5,
+        "pdf_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+        "context": "归属于上市公司股东的净 利润 86,228,146,421.62 74,734,071,550.75 15.38 62,717,467,870.12 归属于上市公司股东的扣 除非经常性损益的净利润 86,240,905,977.42 74,752,564,425.52 15.37 62,792,896,829.57 经营活动产生的现金流量 净额 92,463,692,168.43 66,593,247,721.09 38.85 36,698,595,830.03 2024年末 2023年末 本期末 比上年 同期末 增减（ %） 2022年末 归属于上市公司股东的净 资产 233,105,984,399.47 215,668,571,607.43 8.09 197,480,041,239.46 总资产 298,944,579,918.70 272,699,660,092.25 9.62 254,500,826,096.02 股本 1"
+      }
+    },
+    {
+      "case": "annual-report-restates-prior-quarter",
+      "symbol": "SZ002415",
+      "report_period": "2024-03-31",
+      "metric": "parent_net_profit",
+      "unit": "CNY",
+      "initial_value_cny": "1915903199.88",
+      "later_restated_value_cny": "1915795733.79",
+      "initial_notice": "2024-04-20T00:00:00+08:00",
+      "restatement_notice": "2025-04-19T00:00:00+08:00",
+      "initial_original": {
+        "document_id": "1219703079",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-04-20/1219703079.PDF",
+        "page": 1,
+        "pdf_sha256": "7efc1a31585ec771d40d154ed8d0fbd92346ef1ed88f0fdec46061011e391b58",
+        "context": "归属于上市公司股东的净利润（元） 1,915,903,199.88 1,811,255,388.03 5.78% 归属于上市公司股东的扣除非经常性损益的 净利润（元） 1,760,276,683.16 1,554,094,332.67 13.27% 经营活动产生的现金流量净额（元） -3,966,935,241.66 -3,285,523,507.64 -20.74% 基本每股收益（元/股） 0.208 0.196 6.12% 稀释每股收益（元/股） 0.208 0.196 6.12% 加权平均净资产收益率 2.47% 2.61% -0.14%"
+      },
+      "later_original": {
+        "document_id": "1223153152",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-19/1223153152.PDF",
+        "page": 10,
+        "pdf_sha256": "f1a8771d81d6ed723c4d1a7d552400cf408cca4752033f5bbd0f88ae2729757b",
+        "context": "归属于上市公司股东的净利润 1,915,795,733.79 3,148,323,123.50 3,043,629,637.17 3,869,578,529.08 归属于上市公司股东的扣除非经常性损 益的净利润 1,760,276,683.16 3,482,729,220.56 2,908,130,076.06 3,663,725,661.38 经营活动产生的现金流量净额 -3,965,909,130.83 3,776,273,089.93 2,793,361,115.70 10,660,366,947.93 注：本年发生同一控制下企业合并，按照企业会计准则对季度数据进行追溯调整。 上述财务指标或其加总数是否与公司已披露季度报告、半年度报告相关财务指标存在重大差异 □ 是 √ 否 九、非经常性损益项目及金额 √ 适用 □ 不适用 单位：元 项目 2024 年金额 2023 年金额 (已重述) 2022 年金额"
+      },
+      "restatement_reason": "Annual report explicitly restates quarterly data following a same-control combination."
+    }
+  ],
+  "provider_capture": {
+    "captured_at": "2026-11-13T16:04:22.740643+00:00",
+    "source_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_FCI_PERFORMANCEE&columns=ALL&filter=(SECURITY_CODE%3D%22002415%22)(REPORT_DATE%3D%272024-12-31%27)&pageSize=3&pageNumber=1",
+    "fields": {
+      "SECURITY_CODE": "002415",
+      "REPORT_DATE": "2024-12-31 00:00:00",
+      "NOTICE_DATE": "2025-02-22 00:00:00",
+      "UPDATE_DATE": "2026-01-21 00:00:00",
+      "EITIME": "2026-01-20 16:24:18",
+      "PARENT_NETPROFIT": 11977327023.54,
+      "TOTAL_OPERATE_INCOME": 92495525118.3
+    }
+  },
+  "metadata_counts": [
+    {
+      "symbol": "SH600519",
+      "reported_total": 115,
+      "received_total": 115,
+      "all_pages_received": true,
+      "classification_complete": false
+    },
+    {
+      "symbol": "SZ002415",
+      "reported_total": 180,
+      "received_total": 180,
+      "all_pages_received": true,
+      "classification_complete": false
+    }
+  ]
+}

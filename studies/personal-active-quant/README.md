@@ -31,6 +31,15 @@ Amihud仅引用现有研究作对照，不在本轮继续扩展增强链。静�
 
 ## 当前阶段
 
-数据可行性审计。[H2主实验](h2-protocol.json)已在新账户收益计算前冻结；H1先恢复原始披露与版本链，不用供应商最终值倒填首次事件。具体发现见[输入审计](data-audit.md)。同一问题修错与重跑更新原结果。
+[H2主实验](h2-protocol.json)已在收益计算前冻结并完成36组固定实验。趋势等权/EPO年化7.14%/8.03%；与简单核心比较的成本、回撤、水下期及容量代价见[本轮判断](assessment.md)，不把历史较高收益直接升级为主要资金配置。
+
+H1已完成[原件输入审计](results/2026-11-14__h1-input-audit__original-disclosure/report.md)，确认原有结构化快报有历史回填。新增Tushare兼容通道通过已知回填案例和固定原件样本初核，正在采集完整历史池并验收版本覆盖及公司行动；尚未检验投资收益。原始数据合同与已知限制见[输入审计](data-audit.md)。同一问题修错与重跑更新原结果。
+
+## 结果与复验
+
+- [H2完整结果](results/2026-11-14__h2-frozen-trend__raw-price-account/report.md)：主比较、成本、延迟、容量、邻域、分阶段与年度、完整基准账本及不确定性。
+- [H1原件对照](results/2026-11-14__h1-input-audit__original-disclosure/report.md)：回填案例与披露合同；不含收益曲线。
+- [免费输入获取与执行](inputs/README.md)：固定来源事实、日历与运行命令。
+- 专项验证：`.venv/bin/python -m pytest studies/personal-active-quant/tests -q`。
 
 研究范围与通用规则见[研究协议](protocol.json)。

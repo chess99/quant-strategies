@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "study_id": "personal-active-quant",
+  "hypothesis": "H1",
+  "experiment": "original-disclosure-input-audit",
+  "archived_at": "2026-11-14",
+  "status": "input-not-ready",
+  "h1_returns_tested": false,
+  "period": {
+    "report_start": "2024-03-31",
+    "report_end": "2024-12-31",
+    "announcement_search_start": "2024-01-01",
+    "announcement_search_end": "2025-06-30"
+  },
+  "metrics": {
+    "metadata_rows": 295,
+    "original_documents_reviewed": 10,
+    "transcribed_events": 11,
+    "numeric_comparison_cases": 4,
+    "profit_backfill_confirmed": true
+  },
+  "limitations": [
+    "Fixed feasibility examples are not an investment universe or an estimate of market-wide automatic extraction accuracy.",
+    "Announcement classification, additional metrics and comparative-period originals remain incomplete.",
+    "Workload scenarios are capacity estimates, not a census of historical documents.",
+    "The exporter reads explicitly supplied, manually prepared original-check evidence; it does not independently verify PDF semantics or perform network downloads."
+  ],
+  "inputs": [
+    {
+      "dataset": "fixed-company-cninfo-announcement-directory",
+      "provider": "CNINFO public historical announcement search",
+      "date_range": {
+        "start": "2024-01-01",
+        "end": "2025-06-30"
+      },
+      "row_count": 295,
+      "symbol_count": 2,
+      "source_url": "https://www.cninfo.com.cn/new/hisAnnouncement/query"
+    },
+    {
+      "dataset": "fixed-original-disclosure-pilot",
+      "provider": "CNINFO original company PDFs",
+      "row_count": 10,
+      "symbol_count": 2,
+      "source_url": "https://www.cninfo.com.cn/"
+    },
+    {
+      "dataset": "eastmoney-preliminary-current-capture",
+      "provider": "Eastmoney public data center",
+      "date_range": {
+        "start": "2024-12-31",
+        "end": "2024-12-31"
+      },
+      "row_count": 1,
+      "symbol_count": 1,
+      "source_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_FCI_PERFORMANCEE&columns=ALL&filter=(SECURITY_CODE%3D%22002415%22)(REPORT_DATE%3D%272024-12-31%27)&pageSize=3&pageNumber=1"
+    }
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/personal-active-quant/h1_input_audit_export.py",
+      "studies/personal-active-quant/h1_data.py",
+      "src/quant_research/data/financial_statements.py",
+      "src/quant_research/data/index_membership.py"
+    ]
+  }
+}

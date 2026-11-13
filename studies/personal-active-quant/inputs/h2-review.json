@@ -1,0 +1,876 @@
+{
+  "SH518880": {
+    "listing_date": "2013-07-29",
+    "listing_verified": true,
+    "volume_unit_verified": true,
+    "coverage_start": "2012-01-01",
+    "coverage_end": "2026-11-12",
+    "nontrading_dates": [],
+    "evidence_grade": "B-two-provider-cash-tables",
+    "cash_actions_complete": true,
+    "share_actions_complete": true,
+    "source_urls": [
+      "https://fundf10.eastmoney.com/fhsp_518880.html",
+      "https://finance.sina.com.cn/realstock/company/sh518880/hfq.js"
+    ],
+    "events": [],
+    "listing_source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/2013-07-23/518880_20130724_1.pdf",
+    "listing_evidence": "Fund overview identifies secondary trading code 518880 and listing date 2013-07-29.",
+    "volume_source_url": "https://finance.sina.com.cn/realstock/company/sh518880/hisdata_klc2/klc_kl.js",
+    "volume_evidence": "Three completed sessions independently cross-checked: Tencent lots times 100 versus Sina fund shares."
+  },
+  "SZ159985": {
+    "listing_date": "2019-12-05",
+    "listing_verified": true,
+    "volume_unit_verified": true,
+    "coverage_start": "2012-01-01",
+    "coverage_end": "2026-11-12",
+    "nontrading_dates": [],
+    "evidence_grade": "B-two-provider-cash-tables",
+    "cash_actions_complete": true,
+    "share_actions_complete": true,
+    "source_urls": [
+      "https://fundf10.eastmoney.com/fhsp_159985.html",
+      "https://finance.sina.com.cn/realstock/company/sz159985/hfq.js"
+    ],
+    "events": [],
+    "listing_source_url": "https://pdf.dfcfw.com/pdf/H2_AN201912021371305209_1.pdf",
+    "listing_evidence": "Listing section identifies secondary trading code 159985 and listing date 2019-12-05.",
+    "volume_source_url": "https://finance.sina.com.cn/realstock/company/sz159985/hisdata_klc2/klc_kl.js",
+    "volume_evidence": "Three completed sessions independently cross-checked: Tencent lots times 100 versus Sina fund shares."
+  },
+  "SH513100": {
+    "listing_date": "2013-05-15",
+    "listing_verified": true,
+    "volume_unit_verified": true,
+    "coverage_start": "2012-01-01",
+    "coverage_end": "2026-11-12",
+    "nontrading_dates": [
+      {
+        "date": "2022-01-13",
+        "verified": true,
+        "evidence_grade": "A",
+        "classification": "official-split-suspension",
+        "source_url": "https://epaper.cs.com.cn/zgzqb/html/2022-01/04/nw.D110000zgzqb_20220104_7-B009.htm",
+        "order_policy": "reject",
+        "valuation_policy": "apply-documented-share-change-to-mark"
+      }
+    ],
+    "evidence_grade": "B-two-provider-cash-tables",
+    "cash_actions_complete": true,
+    "share_actions_complete": true,
+    "source_urls": [
+      "https://fundf10.eastmoney.com/fhsp_513100.html",
+      "https://finance.sina.com.cn/realstock/company/sh513100/hfq.js"
+    ],
+    "events": [
+      {
+        "action_type": "split",
+        "action_date": "2022-01-13",
+        "record_date": "2022-01-12",
+        "tradable_date": "2022-01-14",
+        "share_multiplier": 5.0,
+        "source_url": "https://epaper.cs.com.cn/zgzqb/html/2022-01/04/nw.D110000zgzqb_20220104_7-B009.htm",
+        "verified": true,
+        "evidence_grade": "A-public-disclosure-full-text-read"
+      }
+    ],
+    "listing_source_url": "https://www.gtfund.com/contents/2013/5/14-1ee92bc6e3b147699a40d612256a4873.html",
+    "listing_evidence": "Manager lists code 513100 and trading date 2013-05-15, linking the full original announcement published 2013-05-10.",
+    "volume_source_url": "https://finance.sina.com.cn/realstock/company/sh513100/hisdata_klc2/klc_kl.js",
+    "volume_evidence": "Three completed sessions independently cross-checked: Tencent lots times 100 versus Sina fund shares."
+  },
+  "SH510300": {
+    "listing_date": "2012-05-28",
+    "listing_verified": true,
+    "volume_unit_verified": true,
+    "coverage_start": "2012-01-01",
+    "coverage_end": "2026-11-12",
+    "nontrading_dates": [],
+    "evidence_grade": "B-two-provider-cash-tables",
+    "cash_actions_complete": true,
+    "share_actions_complete": true,
+    "source_urls": [
+      "https://fundf10.eastmoney.com/fhsp_510300.html",
+      "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+    ],
+    "events": [
+      {
+        "symbol": "SH510300",
+        "action_type": "cash_dividend",
+        "action_date": "2012-12-18",
+        "record_date": "2012-12-17",
+        "pay_date": "2012-12-24",
+        "cash_per_share": 0.033,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_510300.html",
+          "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_510300.html"
+      },
+      {
+        "symbol": "SH510300",
+        "action_type": "cash_dividend",
+        "action_date": "2014-01-21",
+        "record_date": "2014-01-20",
+        "pay_date": "2014-01-27",
+        "cash_per_share": 0.048,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_510300.html",
+          "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_510300.html"
+      },
+      {
+        "symbol": "SH510300",
+        "action_type": "cash_dividend",
+        "action_date": "2015-01-20",
+        "record_date": "2015-01-19",
+        "pay_date": "2015-01-23",
+        "cash_per_share": 0.034999999999999996,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_510300.html",
+          "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_510300.html"
+      },
+      {
+        "symbol": "SH510300",
+        "action_type": "cash_dividend",
+        "action_date": "2016-01-20",
+        "record_date": "2016-01-19",
+        "pay_date": "2016-01-25",
+        "cash_per_share": 0.051000000000000004,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_510300.html",
+          "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_510300.html"
+      },
+      {
+        "symbol": "SH510300",
+        "action_type": "cash_dividend",
+        "action_date": "2017-01-23",
+        "record_date": "2017-01-20",
+        "pay_date": "2017-01-26",
+        "cash_per_share": 0.05500000000000001,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_510300.html",
+          "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_510300.html"
+      },
+      {
+        "symbol": "SH510300",
+        "action_type": "cash_dividend",
+        "action_date": "2018-01-23",
+        "record_date": "2018-01-22",
+        "pay_date": "2018-01-26",
+        "cash_per_share": 0.046,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_510300.html",
+          "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_510300.html"
+      },
+      {
+        "symbol": "SH510300",
+        "action_type": "cash_dividend",
+        "action_date": "2019-01-16",
+        "record_date": "2019-01-15",
+        "pay_date": "2019-01-21",
+        "cash_per_share": 0.059,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_510300.html",
+          "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_510300.html"
+      },
+      {
+        "symbol": "SH510300",
+        "action_type": "cash_dividend",
+        "action_date": "2019-12-11",
+        "record_date": "2019-12-10",
+        "pay_date": "2019-12-16",
+        "cash_per_share": 0.062,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_510300.html",
+          "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_510300.html"
+      },
+      {
+        "symbol": "SH510300",
+        "action_type": "cash_dividend",
+        "action_date": "2021-01-18",
+        "record_date": "2021-01-15",
+        "pay_date": "2021-01-21",
+        "cash_per_share": 0.072,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_510300.html",
+          "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_510300.html"
+      },
+      {
+        "symbol": "SH510300",
+        "action_type": "cash_dividend",
+        "action_date": "2022-01-19",
+        "record_date": "2022-01-18",
+        "pay_date": "2022-01-24",
+        "cash_per_share": 0.075,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_510300.html",
+          "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_510300.html"
+      },
+      {
+        "symbol": "SH510300",
+        "action_type": "cash_dividend",
+        "action_date": "2023-01-16",
+        "record_date": "2023-01-13",
+        "pay_date": "2023-01-19",
+        "cash_per_share": 0.064,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_510300.html",
+          "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_510300.html"
+      },
+      {
+        "symbol": "SH510300",
+        "action_type": "cash_dividend",
+        "action_date": "2024-01-18",
+        "record_date": "2024-01-17",
+        "pay_date": "2024-01-23",
+        "cash_per_share": 0.06899999999999999,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_510300.html",
+          "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_510300.html"
+      },
+      {
+        "symbol": "SH510300",
+        "action_type": "cash_dividend",
+        "action_date": "2025-06-18",
+        "record_date": "2025-06-17",
+        "pay_date": "2025-06-27",
+        "cash_per_share": 0.088,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_510300.html",
+          "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_510300.html"
+      },
+      {
+        "symbol": "SH510300",
+        "action_type": "cash_dividend",
+        "action_date": "2026-01-19",
+        "record_date": "2026-01-16",
+        "pay_date": "2026-01-27",
+        "cash_per_share": 0.123,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_510300.html",
+          "https://finance.sina.com.cn/realstock/company/sh510300/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_510300.html"
+      }
+    ],
+    "listing_source_url": "https://pdf.dfcfw.com/pdf/H2_AN201205230005255414_1.pdf",
+    "listing_evidence": "Fund overview identifies secondary trading code 510300 and listing date 2012-05-28.",
+    "volume_source_url": "https://finance.sina.com.cn/realstock/company/sh510300/hisdata_klc2/klc_kl.js",
+    "volume_evidence": "Three completed sessions independently cross-checked: Tencent lots times 100 versus Sina fund shares."
+  },
+  "SZ159915": {
+    "listing_date": "2011-12-09",
+    "listing_verified": true,
+    "volume_unit_verified": true,
+    "coverage_start": "2012-01-01",
+    "coverage_end": "2026-11-12",
+    "nontrading_dates": [
+      {
+        "date": "2021-02-08",
+        "verified": true,
+        "evidence_grade": "C",
+        "classification": "two-provider-no-quote-not-official-suspension",
+        "source_url": "https://finance.sina.com.cn/realstock/company/sz159915/hisdata_klc2/klc_kl.js",
+        "source_urls": [
+          "https://finance.sina.com.cn/realstock/company/sz159915/hisdata_klc2/klc_kl.js",
+          "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz159915,day,2021-01-01,2021-12-31,640,"
+        ],
+        "order_policy": "reject",
+        "valuation_policy": "carry-mark-unless-documented-action"
+      }
+    ],
+    "evidence_grade": "B-two-provider-cash-tables",
+    "cash_actions_complete": true,
+    "share_actions_complete": true,
+    "source_urls": [
+      "https://fundf10.eastmoney.com/fhsp_159915.html",
+      "https://finance.sina.com.cn/realstock/company/sz159915/hfq.js"
+    ],
+    "events": [],
+    "listing_source_url": "https://basic.10jqka.com.cn/api/pdf/cb0d7595a7457e30.pdf",
+    "listing_evidence": "Fund overview identifies secondary trading code 159915 and listing date 2011-12-09.",
+    "volume_source_url": "https://finance.sina.com.cn/realstock/company/sz159915/hisdata_klc2/klc_kl.js",
+    "volume_evidence": "Three completed sessions independently cross-checked: Tencent lots times 100 versus Sina fund shares."
+  },
+  "SZ159992": {
+    "listing_date": "2020-04-10",
+    "listing_verified": true,
+    "volume_unit_verified": true,
+    "coverage_start": "2012-01-01",
+    "coverage_end": "2026-11-12",
+    "nontrading_dates": [],
+    "evidence_grade": "B-two-provider-cash-tables",
+    "cash_actions_complete": true,
+    "share_actions_complete": true,
+    "source_urls": [
+      "https://fundf10.eastmoney.com/fhsp_159992.html",
+      "https://finance.sina.com.cn/realstock/company/sz159992/hfq.js"
+    ],
+    "events": [],
+    "listing_source_url": "https://static.cninfo.com.cn/finalpage/2020-04-07/1207457542.PDF",
+    "listing_evidence": "Listing section identifies trading code 159992 and listing date 2020-04-10.",
+    "volume_source_url": "https://finance.sina.com.cn/realstock/company/sz159992/hisdata_klc2/klc_kl.js",
+    "volume_evidence": "Three completed sessions independently cross-checked: Tencent lots times 100 versus Sina fund shares."
+  },
+  "SH515700": {
+    "listing_date": "2020-02-10",
+    "listing_verified": true,
+    "volume_unit_verified": true,
+    "coverage_start": "2012-01-01",
+    "coverage_end": "2026-11-12",
+    "nontrading_dates": [],
+    "evidence_grade": "B-two-provider-cash-tables",
+    "cash_actions_complete": true,
+    "share_actions_complete": true,
+    "source_urls": [
+      "https://fundf10.eastmoney.com/fhsp_515700.html",
+      "https://finance.sina.com.cn/realstock/company/sh515700/hfq.js"
+    ],
+    "events": [],
+    "listing_source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/2020-02-05/515700_20200205_1.pdf",
+    "listing_evidence": "Secondary trading code 515700; item 10 explicitly states listing date 2020-02-10.",
+    "volume_source_url": "https://finance.sina.com.cn/realstock/company/sh515700/hisdata_klc2/klc_kl.js",
+    "volume_evidence": "Three completed sessions independently cross-checked: Tencent lots times 100 versus Sina fund shares."
+  },
+  "SH510150": {
+    "listing_date": "2011-02-25",
+    "listing_verified": true,
+    "volume_unit_verified": true,
+    "coverage_start": "2012-01-01",
+    "coverage_end": "2026-11-12",
+    "nontrading_dates": [
+      {
+        "date": "2013-12-23",
+        "verified": true,
+        "evidence_grade": "C",
+        "classification": "two-provider-no-quote-not-official-suspension",
+        "source_url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510150&klt=101&fqt=0&beg=20131220&end=20131224&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",
+        "source_urls": [
+          "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510150&klt=101&fqt=0&beg=20131220&end=20131224&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",
+          "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js"
+        ],
+        "order_policy": "reject",
+        "valuation_policy": "carry-mark-unless-documented-action"
+      },
+      {
+        "date": "2014-05-09",
+        "verified": true,
+        "evidence_grade": "C",
+        "classification": "two-provider-no-quote-not-official-suspension",
+        "source_url": "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+        "source_urls": [
+          "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+          "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510150,day,2014-01-02,2014-12-31,640,"
+        ],
+        "order_policy": "reject",
+        "valuation_policy": "carry-mark-unless-documented-action"
+      },
+      {
+        "date": "2014-05-13",
+        "verified": true,
+        "evidence_grade": "C",
+        "classification": "two-provider-no-quote-not-official-suspension",
+        "source_url": "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+        "source_urls": [
+          "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+          "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510150,day,2014-01-02,2014-12-31,640,"
+        ],
+        "order_policy": "reject",
+        "valuation_policy": "carry-mark-unless-documented-action"
+      },
+      {
+        "date": "2014-05-23",
+        "verified": true,
+        "evidence_grade": "C",
+        "classification": "two-provider-no-quote-not-official-suspension",
+        "source_url": "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+        "source_urls": [
+          "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+          "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510150,day,2014-01-02,2014-12-31,640,"
+        ],
+        "order_policy": "reject",
+        "valuation_policy": "carry-mark-unless-documented-action"
+      },
+      {
+        "date": "2016-04-08",
+        "verified": true,
+        "evidence_grade": "C",
+        "classification": "two-provider-no-quote-not-official-suspension",
+        "source_url": "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+        "source_urls": [
+          "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+          "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510150,day,2016-01-01,2016-12-31,640,"
+        ],
+        "order_policy": "reject",
+        "valuation_policy": "carry-mark-unless-documented-action"
+      },
+      {
+        "date": "2016-05-25",
+        "verified": true,
+        "evidence_grade": "C",
+        "classification": "two-provider-no-quote-not-official-suspension",
+        "source_url": "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+        "source_urls": [
+          "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+          "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510150,day,2016-01-01,2016-12-31,640,"
+        ],
+        "order_policy": "reject",
+        "valuation_policy": "carry-mark-unless-documented-action"
+      },
+      {
+        "date": "2016-06-14",
+        "verified": true,
+        "evidence_grade": "C",
+        "classification": "two-provider-no-quote-not-official-suspension",
+        "source_url": "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+        "source_urls": [
+          "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+          "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510150,day,2016-01-01,2016-12-31,640,"
+        ],
+        "order_policy": "reject",
+        "valuation_policy": "carry-mark-unless-documented-action"
+      },
+      {
+        "date": "2017-02-03",
+        "verified": true,
+        "evidence_grade": "C",
+        "classification": "two-provider-no-quote-not-official-suspension",
+        "source_url": "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+        "source_urls": [
+          "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+          "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510150,day,2017-01-01,2017-12-31,640,"
+        ],
+        "order_policy": "reject",
+        "valuation_policy": "carry-mark-unless-documented-action"
+      },
+      {
+        "date": "2017-05-05",
+        "verified": true,
+        "evidence_grade": "C",
+        "classification": "two-provider-no-quote-not-official-suspension",
+        "source_url": "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+        "source_urls": [
+          "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+          "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510150,day,2017-01-01,2017-12-31,640,"
+        ],
+        "order_policy": "reject",
+        "valuation_policy": "carry-mark-unless-documented-action"
+      },
+      {
+        "date": "2017-05-11",
+        "verified": true,
+        "evidence_grade": "C",
+        "classification": "two-provider-no-quote-not-official-suspension",
+        "source_url": "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+        "source_urls": [
+          "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+          "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510150,day,2017-01-01,2017-12-31,640,"
+        ],
+        "order_policy": "reject",
+        "valuation_policy": "carry-mark-unless-documented-action"
+      },
+      {
+        "date": "2017-07-03",
+        "verified": true,
+        "evidence_grade": "C",
+        "classification": "two-provider-no-quote-not-official-suspension",
+        "source_url": "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+        "source_urls": [
+          "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+          "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510150,day,2017-01-01,2017-12-31,640,"
+        ],
+        "order_policy": "reject",
+        "valuation_policy": "carry-mark-unless-documented-action"
+      },
+      {
+        "date": "2017-09-01",
+        "verified": true,
+        "evidence_grade": "C",
+        "classification": "two-provider-no-quote-not-official-suspension",
+        "source_url": "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+        "source_urls": [
+          "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+          "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510150,day,2017-01-01,2017-12-31,640,"
+        ],
+        "order_policy": "reject",
+        "valuation_policy": "carry-mark-unless-documented-action"
+      },
+      {
+        "date": "2017-09-22",
+        "verified": true,
+        "evidence_grade": "C",
+        "classification": "two-provider-no-quote-not-official-suspension",
+        "source_url": "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+        "source_urls": [
+          "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+          "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510150,day,2017-01-01,2017-12-31,640,"
+        ],
+        "order_policy": "reject",
+        "valuation_policy": "carry-mark-unless-documented-action"
+      },
+      {
+        "date": "2021-05-28",
+        "verified": true,
+        "evidence_grade": "A",
+        "classification": "official-split-suspension",
+        "source_url": "https://epaper.cs.com.cn/zgzqb/html/2021-05/27/nw.D110000zgzqb_20210527_5-B040.htm",
+        "order_policy": "reject",
+        "valuation_policy": "apply-documented-share-change-to-mark"
+      }
+    ],
+    "evidence_grade": "B-two-provider-cash-tables",
+    "cash_actions_complete": true,
+    "share_actions_complete": true,
+    "source_urls": [
+      "https://fundf10.eastmoney.com/fhsp_510150.html",
+      "https://finance.sina.com.cn/realstock/company/sh510150/hfq.js"
+    ],
+    "events": [
+      {
+        "action_type": "split",
+        "action_date": "2021-05-28",
+        "record_date": "2021-05-27",
+        "tradable_date": "2021-05-31",
+        "share_multiplier": 12.0,
+        "source_url": "https://epaper.cs.com.cn/zgzqb/html/2021-05/27/nw.D110000zgzqb_20210527_5-B040.htm",
+        "verified": true,
+        "evidence_grade": "A-public-disclosure-full-text-read"
+      }
+    ],
+    "listing_source_url": "https://epaper.stcn.com/paper/zqsb/page/1/2011-02-22/D022/55351298309457054.pdf",
+    "listing_evidence": "Original listing announcement identifies secondary trading code 510150 and listing date 2011-02-25.",
+    "volume_source_url": "https://finance.sina.com.cn/realstock/company/sh510150/hisdata_klc2/klc_kl.js",
+    "volume_evidence": "Three completed sessions independently cross-checked: Tencent lots times 100 versus Sina fund shares."
+  },
+  "SH515790": {
+    "listing_date": "2020-12-18",
+    "listing_verified": true,
+    "volume_unit_verified": true,
+    "coverage_start": "2012-01-01",
+    "coverage_end": "2026-11-12",
+    "nontrading_dates": [],
+    "evidence_grade": "B-two-provider-cash-tables",
+    "cash_actions_complete": true,
+    "share_actions_complete": true,
+    "source_urls": [
+      "https://fundf10.eastmoney.com/fhsp_515790.html",
+      "https://finance.sina.com.cn/realstock/company/sh515790/hfq.js"
+    ],
+    "events": [],
+    "listing_source_url": "https://static.cninfo.com.cn/finalpage/2020-12-15/1208905281.PDF",
+    "listing_evidence": "Listing section identifies secondary trading code 515790 and listing date 2020-12-18.",
+    "volume_source_url": "https://finance.sina.com.cn/realstock/company/sh515790/hisdata_klc2/klc_kl.js",
+    "volume_evidence": "Three completed sessions independently cross-checked: Tencent lots times 100 versus Sina fund shares."
+  },
+  "SH515880": {
+    "listing_date": "2019-09-06",
+    "listing_verified": true,
+    "volume_unit_verified": true,
+    "coverage_start": "2012-01-01",
+    "coverage_end": "2026-11-12",
+    "nontrading_dates": [],
+    "evidence_grade": "B-two-provider-cash-tables",
+    "cash_actions_complete": true,
+    "share_actions_complete": true,
+    "source_urls": [
+      "https://fundf10.eastmoney.com/fhsp_515880.html",
+      "https://finance.sina.com.cn/realstock/company/sh515880/hfq.js"
+    ],
+    "events": [
+      {
+        "action_type": "split",
+        "action_date": "2026-02-03",
+        "record_date": "2026-02-02",
+        "tradable_date": "2026-02-03",
+        "share_multiplier": 3.0,
+        "source_url": "https://vip.stock.finance.sina.com.cn/fund/go.php/vAkFundInfo_JJGKXX/q/5041049.phtml",
+        "verified": true,
+        "evidence_grade": "A-public-disclosure-full-text-read"
+      },
+      {
+        "action_type": "split",
+        "action_date": "2026-07-06",
+        "record_date": "2026-07-03",
+        "tradable_date": "2026-07-06",
+        "share_multiplier": 2.0,
+        "source_url": "https://vip.stock.finance.sina.com.cn/fund/go.php/vAkFundInfo_JJGKXX/q/5328301.phtml",
+        "verified": true,
+        "evidence_grade": "A-public-disclosure-full-text-read"
+      }
+    ],
+    "listing_source_url": "https://static.cninfo.com.cn/finalpage/2020-03-28/1207425340.PDF",
+    "listing_evidence": "Basic information table identifies code 515880 and listing date 2019-09-06; establishment 2019-08-16 is separate.",
+    "volume_source_url": "https://finance.sina.com.cn/realstock/company/sh515880/hisdata_klc2/klc_kl.js",
+    "volume_evidence": "Three completed sessions independently cross-checked: Tencent lots times 100 versus Sina fund shares."
+  },
+  "SH512720": {
+    "listing_date": "2019-08-16",
+    "listing_verified": true,
+    "volume_unit_verified": true,
+    "coverage_start": "2012-01-01",
+    "coverage_end": "2026-11-12",
+    "nontrading_dates": [],
+    "evidence_grade": "B-two-provider-cash-tables",
+    "cash_actions_complete": true,
+    "share_actions_complete": true,
+    "source_urls": [
+      "https://fundf10.eastmoney.com/fhsp_512720.html",
+      "https://finance.sina.com.cn/realstock/company/sh512720/hfq.js"
+    ],
+    "events": [
+      {
+        "symbol": "SH512720",
+        "action_type": "cash_dividend",
+        "action_date": "2023-09-25",
+        "record_date": "2023-09-22",
+        "pay_date": "2023-09-28",
+        "cash_per_share": 0.048,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_512720.html",
+          "https://finance.sina.com.cn/realstock/company/sh512720/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_512720.html"
+      },
+      {
+        "symbol": "SH512720",
+        "action_type": "cash_dividend",
+        "action_date": "2023-12-25",
+        "record_date": "2023-12-22",
+        "pay_date": "2023-12-28",
+        "cash_per_share": 0.048,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_512720.html",
+          "https://finance.sina.com.cn/realstock/company/sh512720/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_512720.html"
+      }
+    ],
+    "listing_source_url": "https://static.cninfo.com.cn/finalpage/2025-03-21/1222859022.PDF",
+    "listing_evidence": "512720: listed on Shanghai Stock Exchange, 2019-08-16; establishment 2019-07-11 appears separately.",
+    "volume_source_url": "https://finance.sina.com.cn/realstock/company/sh512720/hisdata_klc2/klc_kl.js",
+    "volume_evidence": "Three completed sessions independently cross-checked: Tencent lots times 100 versus Sina fund shares."
+  },
+  "SH512660": {
+    "listing_date": "2016-08-08",
+    "listing_verified": true,
+    "volume_unit_verified": true,
+    "coverage_start": "2012-01-01",
+    "coverage_end": "2026-11-12",
+    "nontrading_dates": [],
+    "evidence_grade": "B-two-provider-cash-tables",
+    "cash_actions_complete": true,
+    "share_actions_complete": true,
+    "source_urls": [
+      "https://fundf10.eastmoney.com/fhsp_512660.html",
+      "https://finance.sina.com.cn/realstock/company/sh512660/hfq.js"
+    ],
+    "events": [],
+    "listing_source_url": "https://basic.10jqka.com.cn/api/pdf/3132fce1c8ad7a19.pdf",
+    "listing_evidence": "Fund overview identifies secondary trading code 512660 and listing date 2016-08-08.",
+    "volume_source_url": "https://finance.sina.com.cn/realstock/company/sh512660/hisdata_klc2/klc_kl.js",
+    "volume_evidence": "Three completed sessions independently cross-checked: Tencent lots times 100 versus Sina fund shares."
+  },
+  "SZ159740": {
+    "listing_date": "2021-05-27",
+    "listing_verified": true,
+    "volume_unit_verified": true,
+    "coverage_start": "2012-01-01",
+    "coverage_end": "2026-11-12",
+    "nontrading_dates": [],
+    "evidence_grade": "B-two-provider-cash-tables",
+    "cash_actions_complete": true,
+    "share_actions_complete": true,
+    "source_urls": [
+      "https://fundf10.eastmoney.com/fhsp_159740.html",
+      "https://finance.sina.com.cn/realstock/company/sz159740/hfq.js"
+    ],
+    "events": [],
+    "listing_source_url": "https://static.cninfo.com.cn/finalpage/2021-05-24/1210045908.PDF",
+    "listing_evidence": "Fund overview identifies code 159740 and listing date 2021-05-27.",
+    "volume_source_url": "https://finance.sina.com.cn/realstock/company/sz159740/hisdata_klc2/klc_kl.js",
+    "volume_evidence": "Three completed sessions independently cross-checked: Tencent lots times 100 versus Sina fund shares."
+  },
+  "SH511010": {
+    "listing_date": "2013-03-25",
+    "listing_verified": true,
+    "volume_unit_verified": true,
+    "coverage_start": "2012-01-01",
+    "coverage_end": "2026-11-12",
+    "nontrading_dates": [],
+    "evidence_grade": "B-two-provider-cash-tables",
+    "cash_actions_complete": true,
+    "share_actions_complete": true,
+    "source_urls": [
+      "https://fundf10.eastmoney.com/fhsp_511010.html",
+      "https://finance.sina.com.cn/realstock/company/sh511010/hfq.js"
+    ],
+    "events": [
+      {
+        "symbol": "SH511010",
+        "action_type": "cash_dividend",
+        "action_date": "2013-06-03",
+        "record_date": "2013-05-31",
+        "pay_date": "2013-06-07",
+        "cash_per_share": 0.27999999999999997,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_511010.html",
+          "https://finance.sina.com.cn/realstock/company/sh511010/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_511010.html"
+      },
+      {
+        "symbol": "SH511010",
+        "action_type": "cash_dividend",
+        "action_date": "2015-10-09",
+        "record_date": "2015-10-08",
+        "pay_date": "2015-10-14",
+        "cash_per_share": 1.0,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_511010.html",
+          "https://finance.sina.com.cn/realstock/company/sh511010/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_511010.html"
+      },
+      {
+        "symbol": "SH511010",
+        "action_type": "cash_dividend",
+        "action_date": "2025-09-23",
+        "record_date": "2025-09-22",
+        "pay_date": "2025-09-26",
+        "cash_per_share": 1.45,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_511010.html",
+          "https://finance.sina.com.cn/realstock/company/sh511010/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_511010.html"
+      },
+      {
+        "symbol": "SH511010",
+        "action_type": "cash_dividend",
+        "action_date": "2025-12-26",
+        "record_date": "2025-12-25",
+        "pay_date": "2025-12-31",
+        "cash_per_share": 0.6542,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_511010.html",
+          "https://finance.sina.com.cn/realstock/company/sh511010/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_511010.html"
+      },
+      {
+        "symbol": "SH511010",
+        "action_type": "cash_dividend",
+        "action_date": "2026-03-25",
+        "record_date": "2026-03-24",
+        "pay_date": "2026-03-30",
+        "cash_per_share": 0.5715,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_511010.html",
+          "https://finance.sina.com.cn/realstock/company/sh511010/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_511010.html"
+      },
+      {
+        "symbol": "SH511010",
+        "action_type": "cash_dividend",
+        "action_date": "2026-06-25",
+        "record_date": "2026-06-24",
+        "pay_date": "2026-06-30",
+        "cash_per_share": 0.8144,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_511010.html",
+          "https://finance.sina.com.cn/realstock/company/sh511010/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_511010.html"
+      },
+      {
+        "symbol": "SH511010",
+        "action_type": "cash_dividend",
+        "action_date": "2026-09-18",
+        "record_date": "2026-09-17",
+        "pay_date": "2026-09-23",
+        "cash_per_share": 0.6204,
+        "verified": false,
+        "crosschecked": true,
+        "source_urls": [
+          "https://fundf10.eastmoney.com/fhsp_511010.html",
+          "https://finance.sina.com.cn/realstock/company/sh511010/hfq.js"
+        ],
+        "source_url": "https://fundf10.eastmoney.com/fhsp_511010.html"
+      }
+    ],
+    "listing_source_url": "https://basic.10jqka.com.cn/api/pdf/b5fd5aefcb265f71.pdf",
+    "listing_evidence": "Fund overview identifies secondary trading code 511010 and listing date 2013-03-25.",
+    "volume_source_url": "https://finance.sina.com.cn/realstock/company/sh511010/hisdata_klc2/klc_kl.js",
+    "volume_evidence": "Three completed sessions independently cross-checked: Tencent lots times 100 versus Sina fund shares."
+  }
+}

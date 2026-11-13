@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "study_id": "personal-active-quant-h2",
+  "platform": "local",
+  "period": {
+    "start": "2014-01-02",
+    "end": "2026-11-12"
+  },
+  "initial_cash": 1000000,
+  "status": "completed-retrospective",
+  "protocol_sha256": "0799a9edd58e385358177cc4b257cd80bc06e0aed4316345aeba284da58bd4b5",
+  "cases": 36,
+  "comparisons": {
+    "trend_selection": {
+      "annualized_difference": 0.02225300409905937,
+      "ci95": [
+        -0.030647086118945056,
+        0.07152844484498229
+      ],
+      "block_sessions": 63,
+      "replications": 2000,
+      "seed": 20261113,
+      "interpretation": "paired circular time-block retrospective uncertainty; not independent OOS",
+      "sample_warning": null,
+      "point_estimate_meets_hurdle": true
+    },
+    "epo_increment": {
+      "annualized_difference": 0.00895813505737314,
+      "ci95": [
+        -0.017849471250492865,
+        0.034220522001269245
+      ],
+      "block_sessions": 63,
+      "replications": 2000,
+      "seed": 20261113,
+      "interpretation": "paired circular time-block retrospective uncertainty; not independent OOS",
+      "sample_warning": null,
+      "point_estimate_meets_hurdle": false
+    }
+  },
+  "artifacts": [
+    {
+      "path": "case-summary.csv"
+    },
+    {
+      "path": "registry.json"
+    },
+    {
+      "path": "analysis.json"
+    },
+    {
+      "path": "raw/base__equal_pool/equity.csv"
+    },
+    {
+      "path": "raw/base__equal_pool/orders.csv"
+    },
+    {
+      "path": "raw/base__equal_pool/trades.csv"
+    },
+    {
+      "path": "raw/base__equal_pool/cash.csv"
+    },
+    {
+      "path": "raw/base__equal_pool/holdings.csv"
+    },
+    {
+      "path": "raw/base__equal_pool/actions.csv"
+    },
+    {
+      "path": "raw/base__equal_pool/plans.csv"
+    },
+    {
+      "path": "raw/base__equal_pool/receivables.csv"
+    },
+    {
+      "path": "raw/base__equal_pool/schedule.json"
+    },
+    {
+      "path": "raw/base__trend_equal/equity.csv"
+    },
+    {
+      "path": "raw/base__trend_equal/orders.csv"
+    },
+    {
+      "path": "raw/base__trend_equal/trades.csv"
+    },
+    {
+      "path": "raw/base__trend_equal/cash.csv"
+    },
+    {
+      "path": "raw/base__trend_equal/holdings.csv"
+    },
+    {
+      "path": "raw/base__trend_equal/actions.csv"
+    },
+    {
+      "path": "raw/base__trend_equal/plans.csv"
+    },
+    {
+      "path": "raw/base__trend_equal/receivables.csv"
+    },
+    {
+      "path": "raw/base__trend_equal/schedule.json"
+    },
+    {
+      "path": "raw/base__trend_epo/equity.csv"
+    },
+    {
+      "path": "raw/base__trend_epo/orders.csv"
+    },
+    {
+      "path": "raw/base__trend_epo/trades.csv"
+    },
+    {
+      "path": "raw/base__trend_epo/cash.csv"
+    },
+    {
+      "path": "raw/base__trend_epo/holdings.csv"
+    },
+    {
+      "path": "raw/base__trend_epo/actions.csv"
+    },
+    {
+      "path": "raw/base__trend_epo/plans.csv"
+    },
+    {
+      "path": "raw/base__trend_epo/receivables.csv"
+    },
+    {
+      "path": "raw/base__trend_epo/schedule.json"
+    },
+    {
+      "path": "raw/base__core_40_40_20/equity.csv"
+    },
+    {
+      "path": "raw/base__core_40_40_20/orders.csv"
+    },
+    {
+      "path": "raw/base__core_40_40_20/trades.csv"
+    },
+    {
+      "path": "raw/base__core_40_40_20/cash.csv"
+    },
+    {
+      "path": "raw/base__core_40_40_20/holdings.csv"
+    },
+    {
+      "path": "raw/base__core_40_40_20/actions.csv"
+    },
+    {
+      "path": "raw/base__core_40_40_20/plans.csv"
+    },
+    {
+      "path": "raw/base__core_40_40_20/receivables.csv"
+    },
+    {
+      "path": "raw/base__core_40_40_20/schedule.json"
+    },
+    {
+      "path": "report.md"
+    },
+    {
+      "path": "input-audit.json"
+    },
+    {
+      "path": "validation.json"
+    }
+  ],
+  "inputs": [
+    {
+      "dataset": "h2-raw-etf-and-verified-actions",
+      "provider": "Tencent raw prices + Sina raw warmup/share checks + Eastmoney raw gap fills + cross-checked public corporate actions",
+      "version": "2026-11-13T16:24:30.149917+00:00",
+      "date_range": {
+        "start": "2012-01-04",
+        "end": "2026-11-12"
+      },
+      "row_count": 34195,
+      "symbol_count": 14,
+      "quality_grade": "B market data / C execution proxy"
+    }
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/personal-active-quant/h2_run.py",
+      "studies/personal-active-quant/h2_research.py",
+      "studies/personal-active-quant/account.py",
+      "studies/personal-active-quant/h2-protocol.json",
+      "studies/personal-active-quant/h2_data.py",
+      "strategies/joinquant/multi-asset-etf-momentum-epo/baseline.py",
+      "src/quant_research/backtest.py"
+    ]
+  },
+  "limitations": [
+    "Preselected ETF pool and earlier historical research induce selection bias; no period is claimed as strict independent OOS.",
+    "Same ex-ante risk budget does not imply identical realized risk, exposure or factor loadings.",
+    "C-grade no-quote and open-gap execution proxies are not full historical exchange-state reconstruction.",
+    "Pre-2014 warmup has fewer independent price checks; QDII historical NAV and subscription data are not verified.",
+    "Cash earns zero in all accounts; fixed data and research expenses are outside the reported trading-cost-net returns."
+  ],
+  "validation": {
+    "scope": "independent numeric reconciliation from exported raw cash/holdings/receivables/trades/equity; no runner or account execution function used",
+    "all_passed": true,
+    "checks": [
+      {
+        "case": "base__core_40_40_20",
+        "equity_sessions": 3126,
+        "filled_orders": 417,
+        "max_account_identity_error_cny": 9.313225746154785e-10,
+        "cash_nonnegative": true,
+        "raw_open_plus_configured_slippage_verified": true,
+        "commission_schedule_verified": true,
+        "round_lots_verified": true,
+        "duplicate_trade_keys": 0,
+        "annualized_return_recomputed": 0.06444456312438218,
+        "maximum_drawdown_recomputed": 0.14918817755160796,
+        "longest_underwater_sessions_recomputed": 878
+      },
+      {
+        "case": "base__equal_pool",
+        "equity_sessions": 3126,
+        "filled_orders": 1499,
+        "max_account_identity_error_cny": 1.862645149230957e-09,
+        "cash_nonnegative": true,
+        "raw_open_plus_configured_slippage_verified": true,
+        "commission_schedule_verified": true,
+        "round_lots_verified": true,
+        "duplicate_trade_keys": 0,
+        "annualized_return_recomputed": 0.04913254870302475,
+        "maximum_drawdown_recomputed": 0.25660710514814244,
+        "longest_underwater_sessions_recomputed": 1123
+      },
+      {
+        "case": "base__trend_epo",
+        "equity_sessions": 3126,
+        "filled_orders": 540,
+        "max_account_identity_error_cny": 2.3283064365386963e-09,
+        "cash_nonnegative": true,
+        "raw_open_plus_configured_slippage_verified": true,
+        "commission_schedule_verified": true,
+        "round_lots_verified": true,
+        "duplicate_trade_keys": 0,
+        "annualized_return_recomputed": 0.08034368785945745,
+        "maximum_drawdown_recomputed": 0.1617325024894335,
+        "longest_underwater_sessions_recomputed": 1349
+      },
+      {
+        "case": "base__trend_equal",
+        "equity_sessions": 3126,
+        "filled_orders": 684,
+        "max_account_identity_error_cny": 3.259629011154175e-09,
+        "cash_nonnegative": true,
+        "raw_open_plus_configured_slippage_verified": true,
+        "commission_schedule_verified": true,
+        "round_lots_verified": true,
+        "duplicate_trade_keys": 0,
+        "annualized_return_recomputed": 0.07138555280208392,
+        "maximum_drawdown_recomputed": 0.17187508506454496,
+        "longest_underwater_sessions_recomputed": 1233
+      }
+    ],
+    "first_and_archived_36_case_summaries_exactly_equal": true
+  }
+}

@@ -1,0 +1,5426 @@
+{
+  "base": {
+    "equal_pool": {
+      "stages": [
+        {
+          "period": "2014",
+          "start": "2014-01-01",
+          "end": "2014-12-31",
+          "total_return": 0.11750982886582007,
+          "annualized_return": 0.12004655099218153,
+          "maximum_drawdown": 0.05135047750423005,
+          "sharpe": 1.526189945764243,
+          "annualized_volatility": 0.07619245084897695,
+          "turnover": 1.9439771442772142,
+          "average_cash_ratio": 0.5066912929052673,
+          "maximum_cash_ratio": 0.9048401502616861,
+          "longest_underwater_trading_days": 189,
+          "yearly_returns": {
+            "2014": 0.1175098288658214
+          },
+          "annualized_half_side_turnover": 1.0016440024592965,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2015",
+          "start": "2015-01-01",
+          "end": "2015-12-31",
+          "total_return": 0.1292471857359232,
+          "annualized_return": 0.13262751426499064,
+          "maximum_drawdown": 0.11847083340602049,
+          "sharpe": 1.2650464786036781,
+          "annualized_volatility": 0.10262198590928207,
+          "turnover": 0.9653387809286273,
+          "average_cash_ratio": 0.5949602354768974,
+          "maximum_cash_ratio": 0.7855473645476688,
+          "longest_underwater_trading_days": 136,
+          "yearly_returns": {
+            "2015": 0.12924718573592275
+          },
+          "annualized_half_side_turnover": 0.5036011058024189,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2016",
+          "start": "2016-01-01",
+          "end": "2016-12-31",
+          "total_return": -0.046169385168042476,
+          "annualized_return": -0.04727743255608552,
+          "maximum_drawdown": 0.06945890625164852,
+          "sharpe": -0.7002599747422573,
+          "annualized_volatility": 0.06604276573392588,
+          "turnover": 1.6135775253086904,
+          "average_cash_ratio": 0.547859012763633,
+          "maximum_cash_ratio": 0.897411294179344,
+          "longest_underwater_trading_days": 244,
+          "yearly_returns": {
+            "2016": -0.04616938516804203
+          },
+          "annualized_half_side_turnover": 0.8216468323149821,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2017",
+          "start": "2017-01-01",
+          "end": "2017-12-31",
+          "total_return": 0.017384077483441285,
+          "annualized_return": 0.017815340481240227,
+          "maximum_drawdown": 0.05716035132722719,
+          "sharpe": 0.3755372375546126,
+          "annualized_volatility": 0.05039030135218799,
+          "turnover": 2.2893214318006017,
+          "average_cash_ratio": 0.5510219074595755,
+          "maximum_cash_ratio": 0.9470923859683092,
+          "longest_underwater_trading_days": 180,
+          "yearly_returns": {
+            "2017": 0.017384077483442173
+          },
+          "annualized_half_side_turnover": 1.1817401911973133,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2018",
+          "start": "2018-01-01",
+          "end": "2018-12-31",
+          "total_return": -0.11285948283054048,
+          "annualized_return": -0.11591452841796235,
+          "maximum_drawdown": 0.13662260926639092,
+          "sharpe": -1.049066687690292,
+          "annualized_volatility": 0.11148700853514318,
+          "turnover": 1.7251207529170904,
+          "average_cash_ratio": 0.37255054683905287,
+          "maximum_cash_ratio": 0.5379104902839978,
+          "longest_underwater_trading_days": 226,
+          "yearly_returns": {
+            "2018": -0.1128594828305407
+          },
+          "annualized_half_side_turnover": 0.8660449599135738,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2019",
+          "start": "2019-01-01",
+          "end": "2019-12-31",
+          "total_return": 0.2040135413886659,
+          "annualized_return": 0.20952294103904934,
+          "maximum_drawdown": 0.05499315845433883,
+          "sharpe": 2.122881204343554,
+          "annualized_volatility": 0.09160639616620923,
+          "turnover": 0.9444470236027659,
+          "average_cash_ratio": 0.37068895346675756,
+          "maximum_cash_ratio": 0.5275325981648393,
+          "longest_underwater_trading_days": 91,
+          "yearly_returns": {
+            "2019": 0.2040135413886679
+          },
+          "annualized_half_side_turnover": 0.4861368549809913,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2020",
+          "start": "2020-01-01",
+          "end": "2020-12-31",
+          "total_return": 0.23343222050062828,
+          "annualized_return": 0.24090921434499246,
+          "maximum_drawdown": 0.09101404547212255,
+          "sharpe": 1.6046192700329525,
+          "annualized_volatility": 0.1407865657519205,
+          "turnover": 1.5548102300155853,
+          "average_cash_ratio": 0.48798016093660035,
+          "maximum_cash_ratio": 0.6778057614332913,
+          "longest_underwater_trading_days": 87,
+          "yearly_returns": {
+            "2020": 0.23343222050062584
+          },
+          "annualized_half_side_turnover": 0.8184414249877171,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2021",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "total_return": 0.03442429390233959,
+          "annualized_return": 0.035433307832721805,
+          "maximum_drawdown": 0.08260539881628903,
+          "sharpe": 0.4023343032539817,
+          "annualized_volatility": 0.09858704921297,
+          "turnover": 1.0418979036133194,
+          "average_cash_ratio": 0.41991828875745263,
+          "maximum_cash_ratio": 0.5713231084178471,
+          "longest_underwater_trading_days": 109,
+          "yearly_returns": {
+            "2021": 0.03442429390233981
+          },
+          "annualized_half_side_turnover": 0.5322651561088744,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2022",
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "total_return": -0.11819341428441421,
+          "annualized_return": -0.1218524420412227,
+          "maximum_drawdown": 0.15385430597102823,
+          "sharpe": -1.1134242042236357,
+          "annualized_volatility": 0.11114655830005474,
+          "turnover": 0.9417595083724605,
+          "average_cash_ratio": 0.4544367410580998,
+          "maximum_cash_ratio": 0.633817872035013,
+          "longest_underwater_trading_days": 242,
+          "yearly_returns": {
+            "2022": -0.11819341428441443
+          },
+          "annualized_half_side_turnover": 0.48391230396853174,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2023",
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "total_return": -0.03792820937153074,
+          "annualized_return": -0.039157164749379914,
+          "maximum_drawdown": 0.10600437429670784,
+          "sharpe": -0.35269896609621626,
+          "annualized_volatility": 0.0993244224159719,
+          "turnover": 0.80459589276136,
+          "average_cash_ratio": 0.25494471036095134,
+          "maximum_cash_ratio": 0.4533928915329621,
+          "longest_underwater_trading_days": 179,
+          "yearly_returns": {
+            "2023": -0.03792820937153196
+          },
+          "annualized_half_side_turnover": 0.41056295048266395,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2024",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "total_return": 0.09921769248113632,
+          "annualized_return": 0.1026605806863985,
+          "maximum_drawdown": 0.10505121682055785,
+          "sharpe": 0.7649670243713023,
+          "annualized_volatility": 0.1404027236468867,
+          "turnover": 1.0671029895900879,
+          "average_cash_ratio": 0.4938954747547581,
+          "maximum_cash_ratio": 0.721143710548076,
+          "longest_underwater_trading_days": 179,
+          "yearly_returns": {
+            "2024": 0.09921769248113588
+          },
+          "annualized_half_side_turnover": 0.5325787964857839,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2025",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "total_return": 0.22861876902102218,
+          "annualized_return": 0.23592736475836107,
+          "maximum_drawdown": 0.07497561367562988,
+          "sharpe": 1.9932048388341606,
+          "annualized_volatility": 0.1093145708693622,
+          "turnover": 1.269209038096487,
+          "average_cash_ratio": 0.4487971627534789,
+          "maximum_cash_ratio": 0.7172729874936157,
+          "longest_underwater_trading_days": 98,
+          "yearly_returns": {
+            "2025": 0.22861876902102485
+          },
+          "annualized_half_side_turnover": 0.6525683251962493,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2026",
+          "start": "2026-01-01",
+          "end": "2026-12-31",
+          "total_return": -0.04732052249548857,
+          "annualized_return": -0.05686591241424599,
+          "maximum_drawdown": 0.11238767723240972,
+          "sharpe": -0.49451621770944226,
+          "annualized_volatility": 0.10687238076938822,
+          "turnover": 0.6161838603569363,
+          "average_cash_ratio": 0.5028504457842954,
+          "maximum_cash_ratio": 0.6187165417725062,
+          "longest_underwater_trading_days": 124,
+          "yearly_returns": {
+            "2026": -0.04732052249548857
+          },
+          "annualized_half_side_turnover": 0.37415870770375803,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_1",
+          "start": "2014-01-02",
+          "end": "2019-12-31",
+          "total_return": 0.308037963274431,
+          "annualized_return": 0.04692284584164508,
+          "maximum_drawdown": 0.2108236692940041,
+          "sharpe": 0.5774766366907063,
+          "annualized_volatility": 0.08578995293870198,
+          "turnover": 9.401760135615772,
+          "average_cash_ratio": 0.49072028434453213,
+          "maximum_cash_ratio": 0.9470923859683092,
+          "longest_underwater_trading_days": 1111,
+          "yearly_returns": {
+            "2014": 0.1175098288658214,
+            "2015": 0.12924718573592275,
+            "2016": -0.04616938516804203,
+            "2017": 0.017384077483442173,
+            "2018": -0.1128594828305407,
+            "2019": 0.2040135413886679
+          },
+          "annualized_half_side_turnover": 0.8102282800749168,
+          "worst_750_session_return": -0.1567760643124042,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_2",
+          "start": "2020-01-01",
+          "end": "2023-12-31",
+          "total_return": 0.0824175356705159,
+          "annualized_return": 0.02062133882274675,
+          "maximum_drawdown": 0.18907592276090335,
+          "sharpe": 0.23634239224309445,
+          "annualized_volatility": 0.11388547789081485,
+          "turnover": 4.331694349791149,
+          "average_cash_ratio": 0.40442230362790227,
+          "maximum_cash_ratio": 0.6778057614332913,
+          "longest_underwater_trading_days": 513,
+          "yearly_returns": {
+            "2020": 0.23343222050062584,
+            "2021": 0.03442429390233981,
+            "2022": -0.11819341428441443,
+            "2023": -0.03792820937153196
+          },
+          "annualized_half_side_turnover": 0.5615306296738773,
+          "worst_750_session_return": -0.108810878690486,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_3",
+          "start": "2024-01-01",
+          "end": "2026-07-24",
+          "total_return": 0.34511511950140084,
+          "annualized_return": 0.12720527019636374,
+          "maximum_drawdown": 0.10505121682055785,
+          "sharpe": 1.033479866774433,
+          "annualized_volatility": 0.12316961914047936,
+          "turnover": 2.6946223094296444,
+          "average_cash_ratio": 0.46950607060874433,
+          "maximum_cash_ratio": 0.721143710548076,
+          "longest_underwater_trading_days": 179,
+          "yearly_returns": {
+            "2024": 0.09921769248113588,
+            "2025": 0.22861876902102485,
+            "2026": -0.004001696212481365
+          },
+          "annualized_half_side_turnover": 0.5433306960712643,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_4",
+          "start": "2026-07-27",
+          "end": "2026-11-12",
+          "total_return": -0.04349287154232806,
+          "annualized_return": -0.14125595926800139,
+          "maximum_drawdown": 0.08217417466052412,
+          "sharpe": -1.5772189243325907,
+          "annualized_volatility": 0.09377115431503516,
+          "turnover": 0.22622771990021248,
+          "average_cash_ratio": 0.5759753426066191,
+          "maximum_cash_ratio": 0.6187165417725062,
+          "longest_underwater_trading_days": 57,
+          "yearly_returns": {
+            "2026": -0.043492871542328615
+          },
+          "annualized_half_side_turnover": 0.39160716984676236,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        }
+      ],
+      "contributions": {
+        "by_asset": [
+          {
+            "symbol": "SH510150",
+            "pnl": 27741.34646930007,
+            "positive_contribution_share": 0.030711734436901166
+          },
+          {
+            "symbol": "SH510300",
+            "pnl": 123812.49127411013,
+            "positive_contribution_share": 0.13706963921847273
+          },
+          {
+            "symbol": "SH512660",
+            "pnl": -7377.8165699698875,
+            "positive_contribution_share": 0.0
+          },
+          {
+            "symbol": "SH512720",
+            "pnl": 23401.29588516004,
+            "positive_contribution_share": 0.025906975550005314
+          },
+          {
+            "symbol": "SH513100",
+            "pnl": 231626.18038457015,
+            "positive_contribution_share": 0.256427414165963
+          },
+          {
+            "symbol": "SH515700",
+            "pnl": 59968.61563229006,
+            "positive_contribution_share": 0.0663897190385352
+          },
+          {
+            "symbol": "SH515790",
+            "pnl": -2435.236240959948,
+            "positive_contribution_share": 0.0
+          },
+          {
+            "symbol": "SH515880",
+            "pnl": 128365.57407421003,
+            "positive_contribution_share": 0.1421102406175662
+          },
+          {
+            "symbol": "SH518880",
+            "pnl": 101307.62307606023,
+            "positive_contribution_share": 0.11215507581035387
+          },
+          {
+            "symbol": "SZ159740",
+            "pnl": -28299.51330370996,
+            "positive_contribution_share": 0.0
+          },
+          {
+            "symbol": "SZ159915",
+            "pnl": 139909.95298944018,
+            "positive_contribution_share": 0.15489072695321937
+          },
+          {
+            "symbol": "SZ159985",
+            "pnl": 67148.58039905003,
+            "positive_contribution_share": 0.07433847420898324
+          },
+          {
+            "symbol": "SZ159992",
+            "pnl": -43527.92208007995,
+            "positive_contribution_share": 0.0
+          }
+        ],
+        "by_year": [
+          {
+            "year": 2014,
+            "pnl": 117509.82886582006
+          },
+          {
+            "year": 2015,
+            "pnl": 144435.00041314008
+          },
+          {
+            "year": 2016,
+            "pnl": -58263.21688379986
+          },
+          {
+            "year": 2017,
+            "pnl": 20924.894415270093
+          },
+          {
+            "year": 2018,
+            "pnl": -138208.45702953983
+          },
+          {
+            "year": 2019,
+            "pnl": 221639.91349354008
+          },
+          {
+            "year": 2020,
+            "pnl": 305338.20626627
+          },
+          {
+            "year": 2021,
+            "pnl": 55539.335435300156
+          },
+          {
+            "year": 2022,
+            "pnl": -197254.82168530993
+          },
+          {
+            "year": 2023,
+            "pnl": -55817.45451969991
+          },
+          {
+            "year": 2024,
+            "pnl": 140476.6980737
+          },
+          {
+            "year": 2025,
+            "pnl": 355803.94587812014
+          },
+          {
+            "year": 2026,
+            "pnl": -90482.70073333994
+          }
+        ],
+        "by_asset_class": [
+          {
+            "asset_class": "commodity-futures-etf",
+            "pnl": 67148.58039905003
+          },
+          {
+            "asset_class": "domestic-equity",
+            "pnl": 449858.3014335007
+          },
+          {
+            "asset_class": "gold",
+            "pnl": 101307.62307606023
+          },
+          {
+            "asset_class": "overseas-hk-equity",
+            "pnl": -28299.51330370996
+          },
+          {
+            "asset_class": "overseas-us-equity",
+            "pnl": 231626.18038457015
+          }
+        ],
+        "by_asset_year": [
+          {
+            "year": 2014,
+            "symbol": "SH510150",
+            "pnl": 1154.2290000000003
+          },
+          {
+            "year": 2014,
+            "symbol": "SH510300",
+            "pnl": 79808.04538638
+          },
+          {
+            "year": 2014,
+            "symbol": "SH512660",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH513100",
+            "pnl": 20911.875600000014
+          },
+          {
+            "year": 2014,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH518880",
+            "pnl": 8186.135357260019
+          },
+          {
+            "year": 2014,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SZ159915",
+            "pnl": 7449.543522180025
+          },
+          {
+            "year": 2014,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH510150",
+            "pnl": -824.5199471599965
+          },
+          {
+            "year": 2015,
+            "symbol": "SH510300",
+            "pnl": 28004.09104532003
+          },
+          {
+            "year": 2015,
+            "symbol": "SH512660",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH513100",
+            "pnl": 13432.959700259997
+          },
+          {
+            "year": 2015,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH518880",
+            "pnl": -6950.036211479982
+          },
+          {
+            "year": 2015,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SZ159915",
+            "pnl": 110772.50582620002
+          },
+          {
+            "year": 2015,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH510150",
+            "pnl": -6271.940099999993
+          },
+          {
+            "year": 2016,
+            "symbol": "SH510300",
+            "pnl": -17683.534381329962
+          },
+          {
+            "year": 2016,
+            "symbol": "SH512660",
+            "pnl": -6821.463024069999
+          },
+          {
+            "year": 2016,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH513100",
+            "pnl": 16063.965169980027
+          },
+          {
+            "year": 2016,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH518880",
+            "pnl": 546.1296565900739
+          },
+          {
+            "year": 2016,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SZ159915",
+            "pnl": -44096.37420497001
+          },
+          {
+            "year": 2016,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH510150",
+            "pnl": 18934.332300000005
+          },
+          {
+            "year": 2017,
+            "symbol": "SH510300",
+            "pnl": 14182.608053860004
+          },
+          {
+            "year": 2017,
+            "symbol": "SH512660",
+            "pnl": -24710.476235909988
+          },
+          {
+            "year": 2017,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH513100",
+            "pnl": 26773.080529500014
+          },
+          {
+            "year": 2017,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH518880",
+            "pnl": 5529.395528560044
+          },
+          {
+            "year": 2017,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SZ159915",
+            "pnl": -19784.045760739984
+          },
+          {
+            "year": 2017,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH510150",
+            "pnl": -34735.535351720006
+          },
+          {
+            "year": 2018,
+            "symbol": "SH510300",
+            "pnl": -34456.69446073998
+          },
+          {
+            "year": 2018,
+            "symbol": "SH512660",
+            "pnl": -39940.24108652996
+          },
+          {
+            "year": 2018,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH513100",
+            "pnl": 5813.749461050026
+          },
+          {
+            "year": 2018,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH518880",
+            "pnl": 1824.4567178400362
+          },
+          {
+            "year": 2018,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SZ159915",
+            "pnl": -36714.19230943993
+          },
+          {
+            "year": 2018,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH510150",
+            "pnl": 39981.020861480014
+          },
+          {
+            "year": 2019,
+            "symbol": "SH510300",
+            "pnl": 40211.911044640015
+          },
+          {
+            "year": 2019,
+            "symbol": "SH512660",
+            "pnl": 23076.132631170018
+          },
+          {
+            "year": 2019,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH513100",
+            "pnl": 46239.75485992003
+          },
+          {
+            "year": 2019,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH518880",
+            "pnl": 18004.19573841001
+          },
+          {
+            "year": 2019,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SZ159915",
+            "pnl": 54126.89835792
+          },
+          {
+            "year": 2019,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2020,
+            "symbol": "SH510150",
+            "pnl": 45525.33394112
+          },
+          {
+            "year": 2020,
+            "symbol": "SH510300",
+            "pnl": 17228.29650220998
+          },
+          {
+            "year": 2020,
+            "symbol": "SH512660",
+            "pnl": 53003.873518659995
+          },
+          {
+            "year": 2020,
+            "symbol": "SH512720",
+            "pnl": 27959.56102975
+          },
+          {
+            "year": 2020,
+            "symbol": "SH513100",
+            "pnl": 27934.44440948
+          },
+          {
+            "year": 2020,
+            "symbol": "SH515700",
+            "pnl": 52110.12073996001
+          },
+          {
+            "year": 2020,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2020,
+            "symbol": "SH515880",
+            "pnl": 10021.42236581
+          },
+          {
+            "year": 2020,
+            "symbol": "SH518880",
+            "pnl": 12442.424609289996
+          },
+          {
+            "year": 2020,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2020,
+            "symbol": "SZ159915",
+            "pnl": 47825.131556490014
+          },
+          {
+            "year": 2020,
+            "symbol": "SZ159985",
+            "pnl": 17382.702245040004
+          },
+          {
+            "year": 2020,
+            "symbol": "SZ159992",
+            "pnl": -6095.104651539993
+          },
+          {
+            "year": 2021,
+            "symbol": "SH510150",
+            "pnl": -9167.709114739988
+          },
+          {
+            "year": 2021,
+            "symbol": "SH510300",
+            "pnl": -4041.2929693299902
+          },
+          {
+            "year": 2021,
+            "symbol": "SH512660",
+            "pnl": 11804.176266880007
+          },
+          {
+            "year": 2021,
+            "symbol": "SH512720",
+            "pnl": -2609.0583549999847
+          },
+          {
+            "year": 2021,
+            "symbol": "SH513100",
+            "pnl": 15711.587019950002
+          },
+          {
+            "year": 2021,
+            "symbol": "SH515700",
+            "pnl": 25607.630863590013
+          },
+          {
+            "year": 2021,
+            "symbol": "SH515790",
+            "pnl": 40726.74342895002
+          },
+          {
+            "year": 2021,
+            "symbol": "SH515880",
+            "pnl": 6538.334542110008
+          },
+          {
+            "year": 2021,
+            "symbol": "SH518880",
+            "pnl": -4200.875172299994
+          },
+          {
+            "year": 2021,
+            "symbol": "SZ159740",
+            "pnl": -14395.192759059992
+          },
+          {
+            "year": 2021,
+            "symbol": "SZ159915",
+            "pnl": 4013.0191260500146
+          },
+          {
+            "year": 2021,
+            "symbol": "SZ159985",
+            "pnl": -1173.442191149969
+          },
+          {
+            "year": 2021,
+            "symbol": "SZ159992",
+            "pnl": -13274.585250649994
+          },
+          {
+            "year": 2022,
+            "symbol": "SH510150",
+            "pnl": -19302.376000000004
+          },
+          {
+            "year": 2022,
+            "symbol": "SH510300",
+            "pnl": -18665.48999999999
+          },
+          {
+            "year": 2022,
+            "symbol": "SH512660",
+            "pnl": -25603.054946
+          },
+          {
+            "year": 2022,
+            "symbol": "SH512720",
+            "pnl": -20926.122261139993
+          },
+          {
+            "year": 2022,
+            "symbol": "SH513100",
+            "pnl": -19885.025672249987
+          },
+          {
+            "year": 2022,
+            "symbol": "SH515700",
+            "pnl": -27130.7437
+          },
+          {
+            "year": 2022,
+            "symbol": "SH515790",
+            "pnl": -21904.07188226999
+          },
+          {
+            "year": 2022,
+            "symbol": "SH515880",
+            "pnl": -24011.660100000005
+          },
+          {
+            "year": 2022,
+            "symbol": "SH518880",
+            "pnl": 7216.684411400012
+          },
+          {
+            "year": 2022,
+            "symbol": "SZ159740",
+            "pnl": -17920.729945779975
+          },
+          {
+            "year": 2022,
+            "symbol": "SZ159915",
+            "pnl": -28390.4333
+          },
+          {
+            "year": 2022,
+            "symbol": "SZ159985",
+            "pnl": 41026.03908027998
+          },
+          {
+            "year": 2022,
+            "symbol": "SZ159992",
+            "pnl": -21757.83736954999
+          },
+          {
+            "year": 2023,
+            "symbol": "SH510150",
+            "pnl": -16244.968380299988
+          },
+          {
+            "year": 2023,
+            "symbol": "SH510300",
+            "pnl": -9427.384928539985
+          },
+          {
+            "year": 2023,
+            "symbol": "SH512660",
+            "pnl": -11080.88763329999
+          },
+          {
+            "year": 2023,
+            "symbol": "SH512720",
+            "pnl": -1659.0336907199917
+          },
+          {
+            "year": 2023,
+            "symbol": "SH513100",
+            "pnl": 37622.12318600001
+          },
+          {
+            "year": 2023,
+            "symbol": "SH515700",
+            "pnl": -29035.19035153998
+          },
+          {
+            "year": 2023,
+            "symbol": "SH515790",
+            "pnl": -38464.925343999996
+          },
+          {
+            "year": 2023,
+            "symbol": "SH515880",
+            "pnl": 23029.260393580014
+          },
+          {
+            "year": 2023,
+            "symbol": "SH518880",
+            "pnl": 13910.935874759994
+          },
+          {
+            "year": 2023,
+            "symbol": "SZ159740",
+            "pnl": -3622.0162222300078
+          },
+          {
+            "year": 2023,
+            "symbol": "SZ159915",
+            "pnl": -19370.105438439998
+          },
+          {
+            "year": 2023,
+            "symbol": "SZ159985",
+            "pnl": 11727.300611909995
+          },
+          {
+            "year": 2023,
+            "symbol": "SZ159992",
+            "pnl": -13202.562596879994
+          },
+          {
+            "year": 2024,
+            "symbol": "SH510150",
+            "pnl": 9833.953505670002
+          },
+          {
+            "year": 2024,
+            "symbol": "SH510300",
+            "pnl": 16796.022447039984
+          },
+          {
+            "year": 2024,
+            "symbol": "SH512660",
+            "pnl": 8436.56993500001
+          },
+          {
+            "year": 2024,
+            "symbol": "SH512720",
+            "pnl": 13454.391858560002
+          },
+          {
+            "year": 2024,
+            "symbol": "SH513100",
+            "pnl": 13896.187860599995
+          },
+          {
+            "year": 2024,
+            "symbol": "SH515700",
+            "pnl": 7532.470007339994
+          },
+          {
+            "year": 2024,
+            "symbol": "SH515790",
+            "pnl": 471.3198053200015
+          },
+          {
+            "year": 2024,
+            "symbol": "SH515880",
+            "pnl": 22667.13836486
+          },
+          {
+            "year": 2024,
+            "symbol": "SH518880",
+            "pnl": 13212.859109540015
+          },
+          {
+            "year": 2024,
+            "symbol": "SZ159740",
+            "pnl": 20633.665226360004
+          },
+          {
+            "year": 2024,
+            "symbol": "SZ159915",
+            "pnl": 27193.271249249996
+          },
+          {
+            "year": 2024,
+            "symbol": "SZ159985",
+            "pnl": -12426.472174239987
+          },
+          {
+            "year": 2024,
+            "symbol": "SZ159992",
+            "pnl": -1224.6791216000042
+          },
+          {
+            "year": 2025,
+            "symbol": "SH510150",
+            "pnl": 7495.067632800021
+          },
+          {
+            "year": 2025,
+            "symbol": "SH510300",
+            "pnl": 18543.86143460001
+          },
+          {
+            "year": 2025,
+            "symbol": "SH512660",
+            "pnl": 21670.57420540001
+          },
+          {
+            "year": 2025,
+            "symbol": "SH512720",
+            "pnl": 16000.199603709996
+          },
+          {
+            "year": 2025,
+            "symbol": "SH513100",
+            "pnl": 15725.96662142002
+          },
+          {
+            "year": 2025,
+            "symbol": "SH515700",
+            "pnl": 50558.46737960002
+          },
+          {
+            "year": 2025,
+            "symbol": "SH515790",
+            "pnl": 32181.20145104001
+          },
+          {
+            "year": 2025,
+            "symbol": "SH515880",
+            "pnl": 82629.59165506001
+          },
+          {
+            "year": 2025,
+            "symbol": "SH518880",
+            "pnl": 37823.82423643001
+          },
+          {
+            "year": 2025,
+            "symbol": "SZ159740",
+            "pnl": 15249.970391080013
+          },
+          {
+            "year": 2025,
+            "symbol": "SZ159915",
+            "pnl": 44346.61650498001
+          },
+          {
+            "year": 2025,
+            "symbol": "SZ159985",
+            "pnl": 1461.0560980500068
+          },
+          {
+            "year": 2025,
+            "symbol": "SZ159992",
+            "pnl": 12117.548663950012
+          },
+          {
+            "year": 2026,
+            "symbol": "SH510150",
+            "pnl": -8635.541877849997
+          },
+          {
+            "year": 2026,
+            "symbol": "SH510300",
+            "pnl": -6687.947899999999
+          },
+          {
+            "year": 2026,
+            "symbol": "SH512660",
+            "pnl": -17213.02020126999
+          },
+          {
+            "year": 2026,
+            "symbol": "SH512720",
+            "pnl": -8818.642299999985
+          },
+          {
+            "year": 2026,
+            "symbol": "SH513100",
+            "pnl": 11385.511638660002
+          },
+          {
+            "year": 2026,
+            "symbol": "SH515700",
+            "pnl": -19674.139306660003
+          },
+          {
+            "year": 2026,
+            "symbol": "SH515790",
+            "pnl": -15445.503699999994
+          },
+          {
+            "year": 2026,
+            "symbol": "SH515880",
+            "pnl": 7491.486852790011
+          },
+          {
+            "year": 2026,
+            "symbol": "SH518880",
+            "pnl": -6238.506780239998
+          },
+          {
+            "year": 2026,
+            "symbol": "SZ159740",
+            "pnl": -28245.20999408
+          },
+          {
+            "year": 2026,
+            "symbol": "SZ159915",
+            "pnl": -7461.882140039991
+          },
+          {
+            "year": 2026,
+            "symbol": "SZ159985",
+            "pnl": 9151.396729159991
+          },
+          {
+            "year": 2026,
+            "symbol": "SZ159992",
+            "pnl": -90.7017538099908
+          }
+        ],
+        "by_stage": [
+          {
+            "period": "stage_1",
+            "start": "2014-01-02",
+            "end": "2019-12-31",
+            "by_asset": [
+              {
+                "symbol": "SH510150",
+                "pnl": 18237.586762600025
+              },
+              {
+                "symbol": "SH510300",
+                "pnl": 110066.42668813012
+              },
+              {
+                "symbol": "SH512660",
+                "pnl": -48396.04771533993
+              },
+              {
+                "symbol": "SH512720",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH513100",
+                "pnl": 129235.3853207101
+              },
+              {
+                "symbol": "SH515700",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH515790",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH515880",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": 27140.2767871802
+              },
+              {
+                "symbol": "SZ159740",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SZ159915",
+                "pnl": 71754.33543115013
+              },
+              {
+                "symbol": "SZ159985",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SZ159992",
+                "pnl": 0.0
+              }
+            ]
+          },
+          {
+            "period": "stage_2",
+            "start": "2020-01-01",
+            "end": "2023-12-31",
+            "by_asset": [
+              {
+                "symbol": "SH510150",
+                "pnl": 810.2804460800185
+              },
+              {
+                "symbol": "SH510300",
+                "pnl": -14905.871395659982
+              },
+              {
+                "symbol": "SH512660",
+                "pnl": 28124.107206240016
+              },
+              {
+                "symbol": "SH512720",
+                "pnl": 2765.346722890029
+              },
+              {
+                "symbol": "SH513100",
+                "pnl": 61383.128943180025
+              },
+              {
+                "symbol": "SH515700",
+                "pnl": 21551.81755201004
+              },
+              {
+                "symbol": "SH515790",
+                "pnl": -19642.253797319965
+              },
+              {
+                "symbol": "SH515880",
+                "pnl": 15577.35720150002
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": 29369.16972315001
+              },
+              {
+                "symbol": "SZ159740",
+                "pnl": -35937.938927069976
+              },
+              {
+                "symbol": "SZ159915",
+                "pnl": 4077.6119441000283
+              },
+              {
+                "symbol": "SZ159985",
+                "pnl": 68962.59974608001
+              },
+              {
+                "symbol": "SZ159992",
+                "pnl": -54330.08986861997
+              }
+            ]
+          },
+          {
+            "period": "stage_3",
+            "start": "2024-01-01",
+            "end": "2026-07-24",
+            "by_asset": [
+              {
+                "symbol": "SH510150",
+                "pnl": 6176.182138470018
+              },
+              {
+                "symbol": "SH510300",
+                "pnl": 36735.30068163999
+              },
+              {
+                "symbol": "SH512660",
+                "pnl": 15769.941239130023
+              },
+              {
+                "symbol": "SH512720",
+                "pnl": 29611.780362270016
+              },
+              {
+                "symbol": "SH513100",
+                "pnl": 37949.85042068003
+              },
+              {
+                "symbol": "SH515700",
+                "pnl": 47767.351380280015
+              },
+              {
+                "symbol": "SH515790",
+                "pnl": 23463.996956360017
+              },
+              {
+                "symbol": "SH515880",
+                "pnl": 131097.30001016002
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": 46602.98936573003
+              },
+              {
+                "symbol": "SZ159740",
+                "pnl": 16618.74541744002
+              },
+              {
+                "symbol": "SZ159915",
+                "pnl": 82329.88055423001
+              },
+              {
+                "symbol": "SZ159985",
+                "pnl": 2731.6506238100214
+              },
+              {
+                "symbol": "SZ159992",
+                "pnl": 11773.935942350017
+              }
+            ]
+          },
+          {
+            "period": "stage_4",
+            "start": "2026-07-27",
+            "end": "2026-11-12",
+            "by_asset": [
+              {
+                "symbol": "SH510150",
+                "pnl": 2517.297122150008
+              },
+              {
+                "symbol": "SH510300",
+                "pnl": -8083.364699999993
+              },
+              {
+                "symbol": "SH512660",
+                "pnl": -2875.8172999999892
+              },
+              {
+                "symbol": "SH512720",
+                "pnl": -8975.831200000004
+              },
+              {
+                "symbol": "SH513100",
+                "pnl": 3057.81569999999
+              },
+              {
+                "symbol": "SH515700",
+                "pnl": -9350.5533
+              },
+              {
+                "symbol": "SH515790",
+                "pnl": -6256.979400000001
+              },
+              {
+                "symbol": "SH515880",
+                "pnl": -18309.08313744999
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": -1804.8127999999988
+              },
+              {
+                "symbol": "SZ159740",
+                "pnl": -8980.319794080006
+              },
+              {
+                "symbol": "SZ159915",
+                "pnl": -18251.87494003999
+              },
+              {
+                "symbol": "SZ159985",
+                "pnl": -4545.669970840011
+              },
+              {
+                "symbol": "SZ159992",
+                "pnl": -971.7681538099996
+              }
+            ]
+          }
+        ],
+        "cash_interest_pnl": 0.0,
+        "reconciliation_max_abs_error": 5.566107574850321e-10,
+        "unallocated_pnl": -1.82626536116004e-09,
+        "interpretation": "holding P&L including fees/receivables; not signal or factor alpha attribution"
+      }
+    },
+    "trend_equal": {
+      "stages": [
+        {
+          "period": "2014",
+          "start": "2014-01-01",
+          "end": "2014-12-31",
+          "total_return": 0.09395016464047101,
+          "annualized_return": 0.09595672547530842,
+          "maximum_drawdown": 0.055294136580005704,
+          "sharpe": 1.3838323212360912,
+          "annualized_volatility": 0.06788290358351394,
+          "turnover": 3.2164245861234235,
+          "average_cash_ratio": 0.7049355081949551,
+          "maximum_cash_ratio": 0.9949732928716266,
+          "longest_underwater_trading_days": 193,
+          "yearly_returns": {
+            "2014": 0.09395016464047012
+          },
+          "annualized_half_side_turnover": 1.6480144643764703,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2015",
+          "start": "2015-01-01",
+          "end": "2015-12-31",
+          "total_return": 0.09018511477977076,
+          "annualized_return": 0.09250236349515806,
+          "maximum_drawdown": 0.09839997461078565,
+          "sharpe": 1.0033851605001116,
+          "annualized_volatility": 0.09243416337487585,
+          "turnover": 1.9453570121357118,
+          "average_cash_ratio": 0.7670116924254851,
+          "maximum_cash_ratio": 0.9160349365377121,
+          "longest_underwater_trading_days": 136,
+          "yearly_returns": {
+            "2015": 0.09018511477977342
+          },
+          "annualized_half_side_turnover": 1.0267360798319336,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2016",
+          "start": "2016-01-01",
+          "end": "2016-12-31",
+          "total_return": -0.014868353649414412,
+          "annualized_return": -0.015231170454825249,
+          "maximum_drawdown": 0.032984942556300245,
+          "sharpe": -0.3595891524499191,
+          "annualized_volatility": 0.04041796819838539,
+          "turnover": 1.5346255361543295,
+          "average_cash_ratio": 0.7743002559087171,
+          "maximum_cash_ratio": 0.9073552695385441,
+          "longest_underwater_trading_days": 216,
+          "yearly_returns": {
+            "2016": -0.014868353649414412
+          },
+          "annualized_half_side_turnover": 0.785013935898379,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2017",
+          "start": "2017-01-01",
+          "end": "2017-12-31",
+          "total_return": 0.04721107916071787,
+          "annualized_return": 0.04839966432311105,
+          "maximum_drawdown": 0.013528270276019105,
+          "sharpe": 1.4048272463225242,
+          "annualized_volatility": 0.03405876991860041,
+          "turnover": 1.2364653498446374,
+          "average_cash_ratio": 0.7645316422571123,
+          "maximum_cash_ratio": 0.8806000866092669,
+          "longest_underwater_trading_days": 66,
+          "yearly_returns": {
+            "2017": 0.04721107916071676
+          },
+          "annualized_half_side_turnover": 0.639277370621585,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2018",
+          "start": "2018-01-01",
+          "end": "2018-12-31",
+          "total_return": -0.11186320828750151,
+          "annualized_return": -0.11489306779430442,
+          "maximum_drawdown": 0.11755745020975339,
+          "sharpe": -2.2846336934347633,
+          "annualized_volatility": 0.05279918792848181,
+          "turnover": 4.954491040192484,
+          "average_cash_ratio": 0.6838178748116857,
+          "maximum_cash_ratio": 0.9993122344624937,
+          "longest_underwater_trading_days": 230,
+          "yearly_returns": {
+            "2018": -0.11186320828750096
+          },
+          "annualized_half_side_turnover": 2.553814386560087,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2019",
+          "start": "2019-01-01",
+          "end": "2019-12-31",
+          "total_return": 0.08051911253546251,
+          "annualized_return": 0.08257870688685975,
+          "maximum_drawdown": 0.06408090949984069,
+          "sharpe": 1.0998299874964288,
+          "annualized_volatility": 0.07467505536792575,
+          "turnover": 7.5488047015302095,
+          "average_cash_ratio": 0.5627769593627057,
+          "maximum_cash_ratio": 0.9596901383952574,
+          "longest_underwater_trading_days": 182,
+          "yearly_returns": {
+            "2019": 0.08051911253546251
+          },
+          "annualized_half_side_turnover": 3.9135599274587993,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2020",
+          "start": "2020-01-01",
+          "end": "2020-12-31",
+          "total_return": 0.20563540033260153,
+          "annualized_return": 0.21214771383803877,
+          "maximum_drawdown": 0.07363922584789961,
+          "sharpe": 1.5441083733429282,
+          "annualized_volatility": 0.13013768708717835,
+          "turnover": 4.549416896623237,
+          "average_cash_ratio": 0.5796013963365684,
+          "maximum_cash_ratio": 0.9995490753200312,
+          "longest_underwater_trading_days": 96,
+          "yearly_returns": {
+            "2020": 0.2056354003326022
+          },
+          "annualized_half_side_turnover": 2.3465311809270903,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2021",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "total_return": 0.07517211856466499,
+          "annualized_return": 0.07741934046477672,
+          "maximum_drawdown": 0.09824087709454887,
+          "sharpe": 0.7884852202999764,
+          "annualized_volatility": 0.10102549195657538,
+          "turnover": 6.061850180351843,
+          "average_cash_ratio": 0.636309920200954,
+          "maximum_cash_ratio": 1.0,
+          "longest_underwater_trading_days": 112,
+          "yearly_returns": {
+            "2021": 0.07517211856466544
+          },
+          "annualized_half_side_turnover": 3.1189288877628933,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2022",
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "total_return": 0.014112355779897001,
+          "annualized_return": 0.014582265275748352,
+          "maximum_drawdown": 0.06615188317222653,
+          "sharpe": 0.19359431704463767,
+          "annualized_volatility": 0.10103746140453333,
+          "turnover": 8.552761978576546,
+          "average_cash_ratio": 0.43860559616178857,
+          "maximum_cash_ratio": 0.8295987675354904,
+          "longest_underwater_trading_days": 200,
+          "yearly_returns": {
+            "2022": 0.014112355779897001
+          },
+          "annualized_half_side_turnover": 4.45649999065939,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2023",
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "total_return": 0.1473903311835203,
+          "annualized_return": 0.15261723522830617,
+          "maximum_drawdown": 0.05070526586794588,
+          "sharpe": 1.3962311120815853,
+          "annualized_volatility": 0.1057383582531763,
+          "turnover": 8.972526141003321,
+          "average_cash_ratio": 0.32993355469413016,
+          "maximum_cash_ratio": 0.9714195514506616,
+          "longest_underwater_trading_days": 71,
+          "yearly_returns": {
+            "2023": 0.14739033118351963
+          },
+          "annualized_half_side_turnover": 4.63396381226139,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2024",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "total_return": 0.04190818024718679,
+          "annualized_return": 0.04332316703521877,
+          "maximum_drawdown": 0.0868840819584843,
+          "sharpe": 0.5195806542852329,
+          "annualized_volatility": 0.08926917789239602,
+          "turnover": 9.84352387840706,
+          "average_cash_ratio": 0.44399930073134547,
+          "maximum_cash_ratio": 0.8698170243695638,
+          "longest_underwater_trading_days": 153,
+          "yearly_returns": {
+            "2024": 0.04190818024719056
+          },
+          "annualized_half_side_turnover": 5.091823491965594,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2025",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "total_return": 0.25273108350877505,
+          "annualized_return": 0.2608888492842103,
+          "maximum_drawdown": 0.0886652822537134,
+          "sharpe": 1.8292571112658496,
+          "annualized_volatility": 0.1315201592725429,
+          "turnover": 8.76458450472014,
+          "average_cash_ratio": 0.4600240459682768,
+          "maximum_cash_ratio": 0.7881617187002734,
+          "longest_underwater_trading_days": 94,
+          "yearly_returns": {
+            "2025": 0.2527310835087735
+          },
+          "annualized_half_side_turnover": 4.594277338868442,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2026",
+          "start": "2026-01-01",
+          "end": "2026-12-31",
+          "total_return": 0.01888451004613345,
+          "annualized_return": 0.02285189323026149,
+          "maximum_drawdown": 0.11876454971315564,
+          "sharpe": 0.24751041630408732,
+          "annualized_volatility": 0.12046775642815127,
+          "turnover": 6.509739209584576,
+          "average_cash_ratio": 0.5791528287364037,
+          "maximum_cash_ratio": 0.9852573287144841,
+          "longest_underwater_trading_days": 94,
+          "yearly_returns": {
+            "2026": 0.018884510046132563
+          },
+          "annualized_half_side_turnover": 3.9976750204711546,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_1",
+          "start": "2014-01-02",
+          "end": "2019-12-31",
+          "total_return": 0.18069737954393306,
+          "annualized_return": 0.028771086354832942,
+          "maximum_drawdown": 0.17187508506454496,
+          "sharpe": 0.4768848963775284,
+          "annualized_volatility": 0.06374035538401357,
+          "turnover": 20.25464604020762,
+          "average_cash_ratio": 0.7095767467730769,
+          "maximum_cash_ratio": 0.9993122344624937,
+          "longest_underwater_trading_days": 1111,
+          "yearly_returns": {
+            "2014": 0.09395016464047012,
+            "2015": 0.09018511477977342,
+            "2016": -0.014868353649414412,
+            "2017": 0.04721107916071676,
+            "2018": -0.11186320828750096,
+            "2019": 0.08051911253546251
+          },
+          "annualized_half_side_turnover": 1.7604506449973678,
+          "worst_750_session_return": -0.12282548076712252,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_2",
+          "start": "2020-01-01",
+          "end": "2023-12-31",
+          "total_return": 0.5083122042942934,
+          "annualized_return": 0.11173914633496662,
+          "maximum_drawdown": 0.09824087709454887,
+          "sharpe": 1.0175433253501076,
+          "annualized_volatility": 0.1100771544386187,
+          "turnover": 28.83886242953941,
+          "average_cash_ratio": 0.4963432210574745,
+          "maximum_cash_ratio": 1.0,
+          "longest_underwater_trading_days": 248,
+          "yearly_returns": {
+            "2020": 0.2056354003326022,
+            "2021": 0.07517211856466544,
+            "2022": 0.014112355779897001,
+            "2023": 0.14739033118351963
+          },
+          "annualized_half_side_turnover": 3.637112409276799,
+          "worst_750_session_return": 0.21593941305808406,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_3",
+          "start": "2024-01-01",
+          "end": "2026-07-24",
+          "total_return": 0.3994080459738596,
+          "annualized_return": 0.14536420198025612,
+          "maximum_drawdown": 0.11219641966388316,
+          "sharpe": 1.2246904273830368,
+          "annualized_volatility": 0.11638727689782981,
+          "turnover": 21.926016865843383,
+          "average_cash_ratio": 0.4820511844779521,
+          "maximum_cash_ratio": 0.9852573287144841,
+          "longest_underwater_trading_days": 287,
+          "yearly_returns": {
+            "2024": 0.04190818024719056,
+            "2025": 0.2527310835087735,
+            "2026": 0.07215374096718485
+          },
+          "annualized_half_side_turnover": 4.55000839617247,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_4",
+          "start": "2026-07-27",
+          "end": "2026-11-12",
+          "total_return": -0.049684321273736565,
+          "annualized_return": -0.16014344117479495,
+          "maximum_drawdown": 0.07712807975447566,
+          "sharpe": -1.6889497183496893,
+          "annualized_volatility": 0.10035096050913388,
+          "turnover": 2.869392523546139,
+          "average_cash_ratio": 0.5579263877241103,
+          "maximum_cash_ratio": 0.9827271014510468,
+          "longest_underwater_trading_days": 54,
+          "yearly_returns": {
+            "2026": -0.04968432127373701
+          },
+          "annualized_half_side_turnover": 4.927317950787329,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        }
+      ],
+      "contributions": {
+        "by_asset": [
+          {
+            "symbol": "SH510150",
+            "pnl": 52708.83890642018,
+            "positive_contribution_share": 0.03477539467229505
+          },
+          {
+            "symbol": "SH510300",
+            "pnl": 69488.27035292058,
+            "positive_contribution_share": 0.045845859570312286
+          },
+          {
+            "symbol": "SH512660",
+            "pnl": -115979.40317254949,
+            "positive_contribution_share": 0.0
+          },
+          {
+            "symbol": "SH512720",
+            "pnl": 21265.69218236005,
+            "positive_contribution_share": 0.014030338249986243
+          },
+          {
+            "symbol": "SH513100",
+            "pnl": 167500.85987255114,
+            "positive_contribution_share": 0.11051103820287822
+          },
+          {
+            "symbol": "SH515700",
+            "pnl": 120325.01444678016,
+            "positive_contribution_share": 0.07938611347074676
+          },
+          {
+            "symbol": "SH515790",
+            "pnl": 172618.5572063602,
+            "positive_contribution_share": 0.1138875106938115
+          },
+          {
+            "symbol": "SH515880",
+            "pnl": 437082.5815735004,
+            "positive_contribution_share": 0.28837135467145864
+          },
+          {
+            "symbol": "SH518880",
+            "pnl": 154678.50006837156,
+            "positive_contribution_share": 0.10205130674090887
+          },
+          {
+            "symbol": "SZ159740",
+            "pnl": -31384.678957709795,
+            "positive_contribution_share": 0.0
+          },
+          {
+            "symbol": "SZ159915",
+            "pnl": 147073.46846829055,
+            "positive_contribution_share": 0.09703378063190785
+          },
+          {
+            "symbol": "SZ159985",
+            "pnl": 167460.2097385608,
+            "positive_contribution_share": 0.11048421870766024
+          },
+          {
+            "symbol": "SZ159992",
+            "pnl": 5491.485377890363,
+            "positive_contribution_share": 0.0036230843880344678
+          }
+        ],
+        "by_year": [
+          {
+            "year": 2014,
+            "pnl": 93950.1646404702
+          },
+          {
+            "year": 2015,
+            "pnl": 98658.02116145017
+          },
+          {
+            "year": 2016,
+            "pnl": -17732.120271689746
+          },
+          {
+            "year": 2017,
+            "pnl": 55467.16693378009
+          },
+          {
+            "year": 2018,
+            "pnl": -137630.14127823975
+          },
+          {
+            "year": 2019,
+            "pnl": 87984.2883581607
+          },
+          {
+            "year": 2020,
+            "pnl": 242793.1783141704
+          },
+          {
+            "year": 2021,
+            "pnl": 107006.80099099044
+          },
+          {
+            "year": 2022,
+            "pnl": 21598.923248270585
+          },
+          {
+            "year": 2023,
+            "pnl": 228763.9850470412
+          },
+          {
+            "year": 2024,
+            "pnl": 74632.61307054062
+          },
+          {
+            "year": 2025,
+            "pnl": 468940.7260595408
+          },
+          {
+            "year": 2026,
+            "pnl": 43895.78978926093
+          }
+        ],
+        "by_asset_class": [
+          {
+            "asset_class": "commodity-futures-etf",
+            "pnl": 167460.2097385608
+          },
+          {
+            "asset_class": "domestic-equity",
+            "pnl": 910074.5053419729
+          },
+          {
+            "asset_class": "gold",
+            "pnl": 154678.50006837156
+          },
+          {
+            "asset_class": "overseas-hk-equity",
+            "pnl": -31384.678957709795
+          },
+          {
+            "asset_class": "overseas-us-equity",
+            "pnl": 167500.85987255114
+          }
+        ],
+        "by_asset_year": [
+          {
+            "year": 2014,
+            "symbol": "SH510150",
+            "pnl": 152.69780000000026
+          },
+          {
+            "year": 2014,
+            "symbol": "SH510300",
+            "pnl": 122993.83143953001
+          },
+          {
+            "year": 2014,
+            "symbol": "SH512660",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH513100",
+            "pnl": 6926.027600000015
+          },
+          {
+            "year": 2014,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH518880",
+            "pnl": 2676.8173660800494
+          },
+          {
+            "year": 2014,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SZ159915",
+            "pnl": -38799.209565139885
+          },
+          {
+            "year": 2014,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH510150",
+            "pnl": -25633.584214009985
+          },
+          {
+            "year": 2015,
+            "symbol": "SH510300",
+            "pnl": 21182.765501320086
+          },
+          {
+            "year": 2015,
+            "symbol": "SH512660",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH513100",
+            "pnl": -5836.484542409969
+          },
+          {
+            "year": 2015,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH518880",
+            "pnl": 5046.773654520002
+          },
+          {
+            "year": 2015,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SZ159915",
+            "pnl": 103898.55076203003
+          },
+          {
+            "year": 2015,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH510150",
+            "pnl": -14782.740099999988
+          },
+          {
+            "year": 2016,
+            "symbol": "SH510300",
+            "pnl": -11629.72986689982
+          },
+          {
+            "year": 2016,
+            "symbol": "SH512660",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH513100",
+            "pnl": 6791.324050730016
+          },
+          {
+            "year": 2016,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH518880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SZ159915",
+            "pnl": 1889.025644480047
+          },
+          {
+            "year": 2016,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH510150",
+            "pnl": 42791.53230000002
+          },
+          {
+            "year": 2017,
+            "symbol": "SH510300",
+            "pnl": -39.10277012002189
+          },
+          {
+            "year": 2017,
+            "symbol": "SH512660",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH513100",
+            "pnl": 14460.229747950008
+          },
+          {
+            "year": 2017,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH518880",
+            "pnl": -1745.4923440499115
+          },
+          {
+            "year": 2017,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SZ159915",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH510150",
+            "pnl": -16357.572910580013
+          },
+          {
+            "year": 2018,
+            "symbol": "SH510300",
+            "pnl": -56037.829762659836
+          },
+          {
+            "year": 2018,
+            "symbol": "SH512660",
+            "pnl": -32026.922970179963
+          },
+          {
+            "year": 2018,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH513100",
+            "pnl": 2522.8937921200013
+          },
+          {
+            "year": 2018,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH518880",
+            "pnl": -14528.01756367
+          },
+          {
+            "year": 2018,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SZ159915",
+            "pnl": -21202.691863269938
+          },
+          {
+            "year": 2018,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH510150",
+            "pnl": 15709.432381690041
+          },
+          {
+            "year": 2019,
+            "symbol": "SH510300",
+            "pnl": 29848.685438850058
+          },
+          {
+            "year": 2019,
+            "symbol": "SH512660",
+            "pnl": 20932.56304717006
+          },
+          {
+            "year": 2019,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH513100",
+            "pnl": -6430.617467389951
+          },
+          {
+            "year": 2019,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH518880",
+            "pnl": -7860.595650569565
+          },
+          {
+            "year": 2019,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SZ159915",
+            "pnl": 35784.82060841005
+          },
+          {
+            "year": 2019,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2020,
+            "symbol": "SH510150",
+            "pnl": 64774.81611283
+          },
+          {
+            "year": 2020,
+            "symbol": "SH510300",
+            "pnl": 12014.164776060003
+          },
+          {
+            "year": 2020,
+            "symbol": "SH512660",
+            "pnl": 1570.9202186000557
+          },
+          {
+            "year": 2020,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2020,
+            "symbol": "SH513100",
+            "pnl": -28191.674380589935
+          },
+          {
+            "year": 2020,
+            "symbol": "SH515700",
+            "pnl": 129290.16236487005
+          },
+          {
+            "year": 2020,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2020,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2020,
+            "symbol": "SH518880",
+            "pnl": 5536.3051590599935
+          },
+          {
+            "year": 2020,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2020,
+            "symbol": "SZ159915",
+            "pnl": 54237.04179069014
+          },
+          {
+            "year": 2020,
+            "symbol": "SZ159985",
+            "pnl": 16056.867294730055
+          },
+          {
+            "year": 2020,
+            "symbol": "SZ159992",
+            "pnl": -12495.425022079959
+          },
+          {
+            "year": 2021,
+            "symbol": "SH510150",
+            "pnl": -10254.070379539975
+          },
+          {
+            "year": 2021,
+            "symbol": "SH510300",
+            "pnl": -19023.27714189992
+          },
+          {
+            "year": 2021,
+            "symbol": "SH512660",
+            "pnl": -21970.353561509895
+          },
+          {
+            "year": 2021,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2021,
+            "symbol": "SH513100",
+            "pnl": 16726.203206239992
+          },
+          {
+            "year": 2021,
+            "symbol": "SH515700",
+            "pnl": 53752.59160817003
+          },
+          {
+            "year": 2021,
+            "symbol": "SH515790",
+            "pnl": 72181.03519985006
+          },
+          {
+            "year": 2021,
+            "symbol": "SH515880",
+            "pnl": 8464.141810620116
+          },
+          {
+            "year": 2021,
+            "symbol": "SH518880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2021,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2021,
+            "symbol": "SZ159915",
+            "pnl": 20037.075334380017
+          },
+          {
+            "year": 2021,
+            "symbol": "SZ159985",
+            "pnl": -6052.760125350027
+          },
+          {
+            "year": 2021,
+            "symbol": "SZ159992",
+            "pnl": -6853.784959969962
+          },
+          {
+            "year": 2022,
+            "symbol": "SH510150",
+            "pnl": 0.0
+          },
+          {
+            "year": 2022,
+            "symbol": "SH510300",
+            "pnl": -32573.104080000077
+          },
+          {
+            "year": 2022,
+            "symbol": "SH512660",
+            "pnl": -13084.731850719952
+          },
+          {
+            "year": 2022,
+            "symbol": "SH512720",
+            "pnl": -6581.651404579985
+          },
+          {
+            "year": 2022,
+            "symbol": "SH513100",
+            "pnl": -37434.26113159995
+          },
+          {
+            "year": 2022,
+            "symbol": "SH515700",
+            "pnl": 32267.61438368002
+          },
+          {
+            "year": 2022,
+            "symbol": "SH515790",
+            "pnl": 19484.11872186001
+          },
+          {
+            "year": 2022,
+            "symbol": "SH515880",
+            "pnl": -46911.05374938005
+          },
+          {
+            "year": 2022,
+            "symbol": "SH518880",
+            "pnl": 46557.483626830406
+          },
+          {
+            "year": 2022,
+            "symbol": "SZ159740",
+            "pnl": 2568.492334009992
+          },
+          {
+            "year": 2022,
+            "symbol": "SZ159915",
+            "pnl": -5257.002457979994
+          },
+          {
+            "year": 2022,
+            "symbol": "SZ159985",
+            "pnl": 109020.39580070013
+          },
+          {
+            "year": 2022,
+            "symbol": "SZ159992",
+            "pnl": -46457.376944549964
+          },
+          {
+            "year": 2023,
+            "symbol": "SH510150",
+            "pnl": 9143.316676130045
+          },
+          {
+            "year": 2023,
+            "symbol": "SH510300",
+            "pnl": 0.0
+          },
+          {
+            "year": 2023,
+            "symbol": "SH512660",
+            "pnl": -6826.472383839951
+          },
+          {
+            "year": 2023,
+            "symbol": "SH512720",
+            "pnl": 35247.76781389995
+          },
+          {
+            "year": 2023,
+            "symbol": "SH513100",
+            "pnl": 166913.94143014037
+          },
+          {
+            "year": 2023,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2023,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2023,
+            "symbol": "SH515880",
+            "pnl": 23243.19352674014
+          },
+          {
+            "year": 2023,
+            "symbol": "SH518880",
+            "pnl": 22392.422467720244
+          },
+          {
+            "year": 2023,
+            "symbol": "SZ159740",
+            "pnl": -36678.70337352996
+          },
+          {
+            "year": 2023,
+            "symbol": "SZ159915",
+            "pnl": -20718.53502965998
+          },
+          {
+            "year": 2023,
+            "symbol": "SZ159985",
+            "pnl": 15962.577957110232
+          },
+          {
+            "year": 2023,
+            "symbol": "SZ159992",
+            "pnl": 20084.475962330136
+          },
+          {
+            "year": 2024,
+            "symbol": "SH510150",
+            "pnl": 0.0
+          },
+          {
+            "year": 2024,
+            "symbol": "SH510300",
+            "pnl": 2751.866818740091
+          },
+          {
+            "year": 2024,
+            "symbol": "SH512660",
+            "pnl": -57861.021153449896
+          },
+          {
+            "year": 2024,
+            "symbol": "SH512720",
+            "pnl": -965.5110429200213
+          },
+          {
+            "year": 2024,
+            "symbol": "SH513100",
+            "pnl": 97859.08044439016
+          },
+          {
+            "year": 2024,
+            "symbol": "SH515700",
+            "pnl": -39869.32461624002
+          },
+          {
+            "year": 2024,
+            "symbol": "SH515790",
+            "pnl": 56219.879407120054
+          },
+          {
+            "year": 2024,
+            "symbol": "SH515880",
+            "pnl": 11322.60105158
+          },
+          {
+            "year": 2024,
+            "symbol": "SH518880",
+            "pnl": 51049.05657098
+          },
+          {
+            "year": 2024,
+            "symbol": "SZ159740",
+            "pnl": -36635.73473370995
+          },
+          {
+            "year": 2024,
+            "symbol": "SZ159915",
+            "pnl": 3459.243610160018
+          },
+          {
+            "year": 2024,
+            "symbol": "SZ159985",
+            "pnl": -12697.52328610982
+          },
+          {
+            "year": 2024,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2025,
+            "symbol": "SH510150",
+            "pnl": -6410.076802219963
+          },
+          {
+            "year": 2025,
+            "symbol": "SH510300",
+            "pnl": 0.0
+          },
+          {
+            "year": 2025,
+            "symbol": "SH512660",
+            "pnl": 0.0
+          },
+          {
+            "year": 2025,
+            "symbol": "SH512720",
+            "pnl": -8262.15846116997
+          },
+          {
+            "year": 2025,
+            "symbol": "SH513100",
+            "pnl": -39603.58268872981
+          },
+          {
+            "year": 2025,
+            "symbol": "SH515700",
+            "pnl": -25815.733986659965
+          },
+          {
+            "year": 2025,
+            "symbol": "SH515790",
+            "pnl": 60466.72924383002
+          },
+          {
+            "year": 2025,
+            "symbol": "SH515880",
+            "pnl": 283191.7490155
+          },
+          {
+            "year": 2025,
+            "symbol": "SH518880",
+            "pnl": 87439.36315251017
+          },
+          {
+            "year": 2025,
+            "symbol": "SZ159740",
+            "pnl": 39361.266815520125
+          },
+          {
+            "year": 2025,
+            "symbol": "SZ159915",
+            "pnl": 30751.92462186003
+          },
+          {
+            "year": 2025,
+            "symbol": "SZ159985",
+            "pnl": -2592.5398607398965
+          },
+          {
+            "year": 2025,
+            "symbol": "SZ159992",
+            "pnl": 50413.785009840074
+          },
+          {
+            "year": 2026,
+            "symbol": "SH510150",
+            "pnl": -6424.911957880002
+          },
+          {
+            "year": 2026,
+            "symbol": "SH510300",
+            "pnl": 0.0
+          },
+          {
+            "year": 2026,
+            "symbol": "SH512660",
+            "pnl": -6713.384518619947
+          },
+          {
+            "year": 2026,
+            "symbol": "SH512720",
+            "pnl": 1827.245277130074
+          },
+          {
+            "year": 2026,
+            "symbol": "SH513100",
+            "pnl": -27202.220188299798
+          },
+          {
+            "year": 2026,
+            "symbol": "SH515700",
+            "pnl": -29300.295307039945
+          },
+          {
+            "year": 2026,
+            "symbol": "SH515790",
+            "pnl": -35733.20536629997
+          },
+          {
+            "year": 2026,
+            "symbol": "SH515880",
+            "pnl": 157771.9499184402
+          },
+          {
+            "year": 2026,
+            "symbol": "SH518880",
+            "pnl": -41885.616371039825
+          },
+          {
+            "year": 2026,
+            "symbol": "SZ159740",
+            "pnl": 0.0
+          },
+          {
+            "year": 2026,
+            "symbol": "SZ159915",
+            "pnl": -17006.774987670007
+          },
+          {
+            "year": 2026,
+            "symbol": "SZ159985",
+            "pnl": 47763.19195822012
+          },
+          {
+            "year": 2026,
+            "symbol": "SZ159992",
+            "pnl": 799.8113323200378
+          }
+        ],
+        "by_stage": [
+          {
+            "period": "stage_1",
+            "start": "2014-01-02",
+            "end": "2019-12-31",
+            "by_asset": [
+              {
+                "symbol": "SH510150",
+                "pnl": 1879.7652571000708
+              },
+              {
+                "symbol": "SH510300",
+                "pnl": 106318.61998002048
+              },
+              {
+                "symbol": "SH512660",
+                "pnl": -11094.359923009903
+              },
+              {
+                "symbol": "SH512720",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH513100",
+                "pnl": 18433.37318100012
+              },
+              {
+                "symbol": "SH515700",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH515790",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH515880",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": -16410.514537689425
+              },
+              {
+                "symbol": "SZ159740",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SZ159915",
+                "pnl": 81570.49558651031
+              },
+              {
+                "symbol": "SZ159985",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SZ159992",
+                "pnl": 0.0
+              }
+            ]
+          },
+          {
+            "period": "stage_2",
+            "start": "2020-01-01",
+            "end": "2023-12-31",
+            "by_asset": [
+              {
+                "symbol": "SH510150",
+                "pnl": 63664.06240942007
+              },
+              {
+                "symbol": "SH510300",
+                "pnl": -39582.21644583999
+              },
+              {
+                "symbol": "SH512660",
+                "pnl": -40310.637577469744
+              },
+              {
+                "symbol": "SH512720",
+                "pnl": 28666.116409319966
+              },
+              {
+                "symbol": "SH513100",
+                "pnl": 118014.20912419047
+              },
+              {
+                "symbol": "SH515700",
+                "pnl": 215310.36835672008
+              },
+              {
+                "symbol": "SH515790",
+                "pnl": 91665.15392171007
+              },
+              {
+                "symbol": "SH515880",
+                "pnl": -15203.718412019796
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": 74486.21125361064
+              },
+              {
+                "symbol": "SZ159740",
+                "pnl": -34110.21103951997
+              },
+              {
+                "symbol": "SZ159915",
+                "pnl": 48298.579637430186
+              },
+              {
+                "symbol": "SZ159985",
+                "pnl": 134987.0809271904
+              },
+              {
+                "symbol": "SZ159992",
+                "pnl": -45722.11096426975
+              }
+            ]
+          },
+          {
+            "period": "stage_3",
+            "start": "2024-01-01",
+            "end": "2026-07-24",
+            "by_asset": [
+              {
+                "symbol": "SH510150",
+                "pnl": -6410.076802219963
+              },
+              {
+                "symbol": "SH510300",
+                "pnl": 2751.866818740091
+              },
+              {
+                "symbol": "SH512660",
+                "pnl": -16198.327778159786
+              },
+              {
+                "symbol": "SH512720",
+                "pnl": -7400.424226959918
+              },
+              {
+                "symbol": "SH513100",
+                "pnl": 37596.664512150404
+              },
+              {
+                "symbol": "SH515700",
+                "pnl": -94985.35390993993
+              },
+              {
+                "symbol": "SH515790",
+                "pnl": 100603.18770905012
+              },
+              {
+                "symbol": "SH515880",
+                "pnl": 474387.6587375202
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": 119699.88492014023
+              },
+              {
+                "symbol": "SZ159740",
+                "pnl": 2725.5320818101754
+              },
+              {
+                "symbol": "SZ159915",
+                "pnl": 28412.072307870058
+              },
+              {
+                "symbol": "SZ159985",
+                "pnl": 19693.45007279038
+              },
+              {
+                "symbol": "SZ159992",
+                "pnl": 50413.785009840074
+              }
+            ]
+          },
+          {
+            "period": "stage_4",
+            "start": "2026-07-27",
+            "end": "2026-11-12",
+            "by_asset": [
+              {
+                "symbol": "SH510150",
+                "pnl": -6424.911957880002
+              },
+              {
+                "symbol": "SH510300",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH512660",
+                "pnl": -48376.07789391006
+              },
+              {
+                "symbol": "SH512720",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH513100",
+                "pnl": -6543.386944789847
+              },
+              {
+                "symbol": "SH515700",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH515790",
+                "pnl": -19649.784424400015
+              },
+              {
+                "symbol": "SH515880",
+                "pnl": -22101.358752
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": -23097.081567689893
+              },
+              {
+                "symbol": "SZ159740",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SZ159915",
+                "pnl": -11207.679063520016
+              },
+              {
+                "symbol": "SZ159985",
+                "pnl": 12779.678738580027
+              },
+              {
+                "symbol": "SZ159992",
+                "pnl": 799.8113323200378
+              }
+            ]
+          }
+        ],
+        "cash_interest_pnl": 0.0,
+        "reconciliation_max_abs_error": 5.820766091346741e-10,
+        "unallocated_pnl": 2.081719685520511e-09,
+        "interpretation": "holding P&L including fees/receivables; not signal or factor alpha attribution"
+      }
+    },
+    "trend_epo": {
+      "stages": [
+        {
+          "period": "2014",
+          "start": "2014-01-01",
+          "end": "2014-12-31",
+          "total_return": 0.02358788440826065,
+          "annualized_return": 0.024075018994573538,
+          "maximum_drawdown": 0.05113113838665184,
+          "sharpe": 0.5682974707944681,
+          "annualized_volatility": 0.04352704647105022,
+          "turnover": 2.3324456809008924,
+          "average_cash_ratio": 0.8389346103384001,
+          "maximum_cash_ratio": 0.9949732928716266,
+          "longest_underwater_trading_days": 199,
+          "yearly_returns": {
+            "2014": 0.023587884408257764
+          },
+          "annualized_half_side_turnover": 1.1886242918689296,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2015",
+          "start": "2015-01-01",
+          "end": "2015-12-31",
+          "total_return": 0.07115087632912265,
+          "annualized_return": 0.07296283623281452,
+          "maximum_drawdown": 0.11204379502550543,
+          "sharpe": 0.7126856524075469,
+          "annualized_volatility": 0.10682363599342368,
+          "turnover": 1.744146761619216,
+          "average_cash_ratio": 0.7781353107756894,
+          "maximum_cash_ratio": 0.9087575762008778,
+          "longest_underwater_trading_days": 136,
+          "yearly_returns": {
+            "2015": 0.07115087632912243
+          },
+          "annualized_half_side_turnover": 0.9133358335644322,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2016",
+          "start": "2016-01-01",
+          "end": "2016-12-31",
+          "total_return": -0.011839079504796568,
+          "annualized_return": -0.012128431871572531,
+          "maximum_drawdown": 0.030196333335608116,
+          "sharpe": -0.41126590157618687,
+          "annualized_volatility": 0.028674141821344607,
+          "turnover": 0.2259432731321709,
+          "average_cash_ratio": 0.8730614048908599,
+          "maximum_cash_ratio": 0.9096368277686171,
+          "longest_underwater_trading_days": 244,
+          "yearly_returns": {
+            "2016": -0.011839079504797456
+          },
+          "annualized_half_side_turnover": 0.11535170312254042,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2017",
+          "start": "2017-01-01",
+          "end": "2017-12-31",
+          "total_return": 0.03659907782583405,
+          "annualized_return": 0.037515732053887696,
+          "maximum_drawdown": 0.01763757291824264,
+          "sharpe": 1.1469701646686288,
+          "annualized_volatility": 0.0325729740374659,
+          "turnover": 1.1734467023660704,
+          "average_cash_ratio": 0.8248624627174769,
+          "maximum_cash_ratio": 0.8859917827998713,
+          "longest_underwater_trading_days": 52,
+          "yearly_returns": {
+            "2017": 0.03659907782583316
+          },
+          "annualized_half_side_turnover": 0.6059265728603601,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2018",
+          "start": "2018-01-01",
+          "end": "2018-12-31",
+          "total_return": -0.08673418372129105,
+          "annualized_return": -0.08911795350666263,
+          "maximum_drawdown": 0.09261905010143812,
+          "sharpe": -1.2422438946523193,
+          "annualized_volatility": 0.07297675664208556,
+          "turnover": 5.134081881239863,
+          "average_cash_ratio": 0.6420846426064748,
+          "maximum_cash_ratio": 0.9544224912390061,
+          "longest_underwater_trading_days": 230,
+          "yearly_returns": {
+            "2018": -0.08673418372129105
+          },
+          "annualized_half_side_turnover": 2.6632177429721815,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2019",
+          "start": "2019-01-01",
+          "end": "2019-12-31",
+          "total_return": 0.050235421924745616,
+          "annualized_return": 0.05150200326234988,
+          "maximum_drawdown": 0.06030036561008856,
+          "sharpe": 0.7186529482747112,
+          "annualized_volatility": 0.07363484082836037,
+          "turnover": 8.47597419204883,
+          "average_cash_ratio": 0.5523642162899846,
+          "maximum_cash_ratio": 0.9538940650729837,
+          "longest_underwater_trading_days": 179,
+          "yearly_returns": {
+            "2019": 0.05023542192474517
+          },
+          "annualized_half_side_turnover": 4.38918551287249,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2020",
+          "start": "2020-01-01",
+          "end": "2020-12-31",
+          "total_return": 0.15630116261176985,
+          "annualized_return": 0.16114864925314598,
+          "maximum_drawdown": 0.12928764404604853,
+          "sharpe": 1.2171760580571163,
+          "annualized_volatility": 0.12969586839338038,
+          "turnover": 5.073259953449358,
+          "average_cash_ratio": 0.5820184848289944,
+          "maximum_cash_ratio": 0.9875316700466296,
+          "longest_underwater_trading_days": 213,
+          "yearly_returns": {
+            "2020": 0.15630116261176985
+          },
+          "annualized_half_side_turnover": 2.63198608141058,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2021",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "total_return": 0.0630326569342965,
+          "annualized_return": 0.06490612152162867,
+          "maximum_drawdown": 0.07682157885889118,
+          "sharpe": 0.7187480876432328,
+          "annualized_volatility": 0.09356689728581745,
+          "turnover": 5.886071755303198,
+          "average_cash_ratio": 0.6489918943351465,
+          "maximum_cash_ratio": 1.0,
+          "longest_underwater_trading_days": 114,
+          "yearly_returns": {
+            "2021": 0.0630326569342965
+          },
+          "annualized_half_side_turnover": 3.019442734310588,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2022",
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "total_return": 0.0480623435461256,
+          "annualized_return": 0.04969002819701429,
+          "maximum_drawdown": 0.06766690875806625,
+          "sharpe": 0.5547257350848631,
+          "annualized_volatility": 0.09563303166808367,
+          "turnover": 7.134910330133975,
+          "average_cash_ratio": 0.5135115944876466,
+          "maximum_cash_ratio": 0.8173426695154244,
+          "longest_underwater_trading_days": 191,
+          "yearly_returns": {
+            "2022": 0.048062343546125375
+          },
+          "annualized_half_side_turnover": 3.7285825986202723,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2023",
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "total_return": 0.20365359783700465,
+          "annualized_return": 0.2110518168310247,
+          "maximum_drawdown": 0.04580702179510676,
+          "sharpe": 2.14415994220847,
+          "annualized_volatility": 0.09127611217158037,
+          "turnover": 9.148172995131711,
+          "average_cash_ratio": 0.2425331009885019,
+          "maximum_cash_ratio": 0.8385797892024588,
+          "longest_underwater_trading_days": 42,
+          "yearly_returns": {
+            "2023": 0.2036535978370051
+          },
+          "annualized_half_side_turnover": 4.7815793032950555,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2024",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "total_return": 0.09754291205859822,
+          "annualized_return": 0.10092506031895465,
+          "maximum_drawdown": 0.06641728192804108,
+          "sharpe": 1.0885810112968202,
+          "annualized_volatility": 0.09224006419617192,
+          "turnover": 9.30862843986848,
+          "average_cash_ratio": 0.3402812909264707,
+          "maximum_cash_ratio": 0.8249142548619565,
+          "longest_underwater_trading_days": 118,
+          "yearly_returns": {
+            "2024": 0.09754291205859777
+          },
+          "annualized_half_side_turnover": 4.828639262878806,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2025",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "total_return": 0.32133768912833194,
+          "annualized_return": 0.33198648302329437,
+          "maximum_drawdown": 0.07460376643580224,
+          "sharpe": 2.1366611045443062,
+          "annualized_volatility": 0.138736130575024,
+          "turnover": 8.305717539238753,
+          "average_cash_ratio": 0.46471257139783734,
+          "maximum_cash_ratio": 0.9330062125627215,
+          "longest_underwater_trading_days": 74,
+          "yearly_returns": {
+            "2025": 0.3213376891283337
+          },
+          "annualized_half_side_turnover": 4.376637941879505,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2026",
+          "start": "2026-01-01",
+          "end": "2026-12-31",
+          "total_return": 0.08497268695202509,
+          "annualized_return": 0.10351015741737868,
+          "maximum_drawdown": 0.08684182634978088,
+          "sharpe": 0.8389271932539981,
+          "annualized_volatility": 0.12703621039898327,
+          "turnover": 6.764499824099557,
+          "average_cash_ratio": 0.5917852242966686,
+          "maximum_cash_ratio": 0.7665535689488289,
+          "longest_underwater_trading_days": 97,
+          "yearly_returns": {
+            "2026": 0.08497268695202553
+          },
+          "annualized_half_side_turnover": 4.162877400405337,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_1",
+          "start": "2014-01-02",
+          "end": "2019-12-31",
+          "total_return": 0.07720445540679255,
+          "annualized_return": 0.012780644709895483,
+          "maximum_drawdown": 0.16173250248943338,
+          "sharpe": 0.2261840205691741,
+          "annualized_volatility": 0.06570711427980598,
+          "turnover": 19.04732545076522,
+          "average_cash_ratio": 0.7517082349636203,
+          "maximum_cash_ratio": 0.9949732928716266,
+          "longest_underwater_trading_days": 1111,
+          "yearly_returns": {
+            "2014": 0.023587884408257764,
+            "2015": 0.07115087632912243,
+            "2016": -0.011839079504797456,
+            "2017": 0.03659907782583316,
+            "2018": -0.08673418372129105,
+            "2019": 0.05023542192474517
+          },
+          "annualized_half_side_turnover": 1.6449330402462874,
+          "worst_750_session_return": -0.10481721329347216,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_2",
+          "start": "2020-01-01",
+          "end": "2023-12-31",
+          "total_return": 0.5506229389331134,
+          "annualized_return": 0.11969448007050554,
+          "maximum_drawdown": 0.12928764404604853,
+          "sharpe": 1.1425760839054366,
+          "annualized_volatility": 0.10367486060405777,
+          "turnover": 27.883284203372156,
+          "average_cash_ratio": 0.49700859633207645,
+          "maximum_cash_ratio": 1.0,
+          "longest_underwater_trading_days": 249,
+          "yearly_returns": {
+            "2020": 0.15630116261176985,
+            "2021": 0.0630326569342965,
+            "2022": 0.048062343546125375,
+            "2023": 0.2036535978370051
+          },
+          "annualized_half_side_turnover": 3.5389241056533542,
+          "worst_750_session_return": 0.11759344955204787,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_3",
+          "start": "2024-01-01",
+          "end": "2026-07-24",
+          "total_return": 0.6015031668895503,
+          "annualized_return": 0.20949511954691835,
+          "maximum_drawdown": 0.07460376643580224,
+          "sharpe": 1.6072855212440451,
+          "annualized_volatility": 0.12309881921499391,
+          "turnover": 21.335802454039296,
+          "average_cash_ratio": 0.44944420746498975,
+          "maximum_cash_ratio": 0.9330062125627215,
+          "longest_underwater_trading_days": 136,
+          "yearly_returns": {
+            "2024": 0.09754291205859777,
+            "2025": 0.3213376891283337,
+            "2026": 0.10431372444581699
+          },
+          "annualized_half_side_turnover": 4.44689032060993,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_4",
+          "start": "2026-07-27",
+          "end": "2026-11-12",
+          "total_return": -0.017514078713000925,
+          "annualized_return": -0.05871675542610444,
+          "maximum_drawdown": 0.06301636877680905,
+          "sharpe": -0.5771358698407878,
+          "annualized_volatility": 0.09681632151131497,
+          "turnover": 2.7382613246544873,
+          "average_cash_ratio": 0.5420110172940017,
+          "maximum_cash_ratio": 0.7665535689488289,
+          "longest_underwater_trading_days": 43,
+          "yearly_returns": {
+            "2026": -0.017514078713001924
+          },
+          "annualized_half_side_turnover": 4.673208697530797,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        }
+      ],
+      "contributions": {
+        "by_asset": [
+          {
+            "symbol": "SH510150",
+            "pnl": 78338.90072816025,
+            "positive_contribution_share": 0.04650468699478871
+          },
+          {
+            "symbol": "SH510300",
+            "pnl": -19293.822153819616,
+            "positive_contribution_share": 0.0
+          },
+          {
+            "symbol": "SH512660",
+            "pnl": 52673.01861306014,
+            "positive_contribution_share": 0.031268529694730735
+          },
+          {
+            "symbol": "SH512720",
+            "pnl": -16870.126330199797,
+            "positive_contribution_share": 0.0
+          },
+          {
+            "symbol": "SH513100",
+            "pnl": 219068.71596257127,
+            "positive_contribution_share": 0.13004678354552784
+          },
+          {
+            "symbol": "SH515700",
+            "pnl": 64562.57198646022,
+            "positive_contribution_share": 0.038326580714063564
+          },
+          {
+            "symbol": "SH515790",
+            "pnl": 48974.14221486003,
+            "positive_contribution_share": 0.029072748447715176
+          },
+          {
+            "symbol": "SH515880",
+            "pnl": 568896.8949873303,
+            "positive_contribution_share": 0.33771691698225204
+          },
+          {
+            "symbol": "SH518880",
+            "pnl": 295311.06198296277,
+            "positive_contribution_share": 0.17530688299127034
+          },
+          {
+            "symbol": "SZ159915",
+            "pnl": 91877.28178786031,
+            "positive_contribution_share": 0.05454153928331217
+          },
+          {
+            "symbol": "SZ159985",
+            "pnl": 264835.16030687053,
+            "positive_contribution_share": 0.15721533134633944
+          },
+          {
+            "symbol": "SZ159992",
+            "pnl": -20173.364344639987,
+            "positive_contribution_share": 0.0
+          }
+        ],
+        "by_year": [
+          {
+            "year": 2014,
+            "pnl": 23587.884408260266
+          },
+          {
+            "year": 2015,
+            "pnl": 72829.1749755201
+          },
+          {
+            "year": 2016,
+            "pnl": -12980.56873645998
+          },
+          {
+            "year": 2017,
+            "pnl": 39652.77644055015
+          },
+          {
+            "year": 2018,
+            "pnl": -97410.23082700965
+          },
+          {
+            "year": 2019,
+            "pnl": 51525.41914593065
+          },
+          {
+            "year": 2020,
+            "pnl": 168368.3087506603
+          },
+          {
+            "year": 2021,
+            "pnl": 78511.76072984027
+          },
+          {
+            "year": 2022,
+            "pnl": 63638.605319240734
+          },
+          {
+            "year": 2023,
+            "pnl": 282614.8082681911
+          },
+          {
+            "year": 2024,
+            "pnl": 162929.62664078057
+          },
+          {
+            "year": 2025,
+            "pnl": 589097.9629281412
+          },
+          {
+            "year": 2026,
+            "pnl": 205834.90769783058
+          }
+        ],
+        "by_asset_class": [
+          {
+            "asset_class": "commodity-futures-etf",
+            "pnl": 264835.16030687053
+          },
+          {
+            "asset_class": "domestic-equity",
+            "pnl": 848985.4974890718
+          },
+          {
+            "asset_class": "gold",
+            "pnl": 295311.06198296277
+          },
+          {
+            "asset_class": "overseas-us-equity",
+            "pnl": 219068.71596257127
+          }
+        ],
+        "by_asset_year": [
+          {
+            "year": 2014,
+            "symbol": "SH510150",
+            "pnl": 127.08720000000011
+          },
+          {
+            "year": 2014,
+            "symbol": "SH510300",
+            "pnl": 29020.323645840006
+          },
+          {
+            "year": 2014,
+            "symbol": "SH512660",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH513100",
+            "pnl": 7269.415500000017
+          },
+          {
+            "year": 2014,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SH518880",
+            "pnl": -2717.14970326997
+          },
+          {
+            "year": 2014,
+            "symbol": "SZ159915",
+            "pnl": -10111.792234309789
+          },
+          {
+            "year": 2014,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2014,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH510150",
+            "pnl": -24378.903973409975
+          },
+          {
+            "year": 2015,
+            "symbol": "SH510300",
+            "pnl": 4450.5760603100225
+          },
+          {
+            "year": 2015,
+            "symbol": "SH512660",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH513100",
+            "pnl": -5836.484542409969
+          },
+          {
+            "year": 2015,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SH518880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SZ159915",
+            "pnl": 98593.98743103002
+          },
+          {
+            "year": 2015,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2015,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH510150",
+            "pnl": -13305.740099999988
+          },
+          {
+            "year": 2016,
+            "symbol": "SH510300",
+            "pnl": -2031.5115364599937
+          },
+          {
+            "year": 2016,
+            "symbol": "SH512660",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH513100",
+            "pnl": 2356.6829000000025
+          },
+          {
+            "year": 2016,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SH518880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SZ159915",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2016,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH510150",
+            "pnl": 38350.03230000002
+          },
+          {
+            "year": 2017,
+            "symbol": "SH510300",
+            "pnl": -6.135217240000202
+          },
+          {
+            "year": 2017,
+            "symbol": "SH512660",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH513100",
+            "pnl": 5195.760131020008
+          },
+          {
+            "year": 2017,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SH518880",
+            "pnl": -3886.8807732298737
+          },
+          {
+            "year": 2017,
+            "symbol": "SZ159915",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2017,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH510150",
+            "pnl": 2158.2624726399763
+          },
+          {
+            "year": 2018,
+            "symbol": "SH510300",
+            "pnl": -65345.157409009815
+          },
+          {
+            "year": 2018,
+            "symbol": "SH512660",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH513100",
+            "pnl": -23305.757265699925
+          },
+          {
+            "year": 2018,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SH518880",
+            "pnl": -10917.57862493988
+          },
+          {
+            "year": 2018,
+            "symbol": "SZ159915",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2018,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH510150",
+            "pnl": 11966.067413690042
+          },
+          {
+            "year": 2019,
+            "symbol": "SH510300",
+            "pnl": 73963.31928731006
+          },
+          {
+            "year": 2019,
+            "symbol": "SH512660",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH513100",
+            "pnl": -34206.716936449884
+          },
+          {
+            "year": 2019,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SH518880",
+            "pnl": -303.46411861956585
+          },
+          {
+            "year": 2019,
+            "symbol": "SZ159915",
+            "pnl": 106.21349999999984
+          },
+          {
+            "year": 2019,
+            "symbol": "SZ159985",
+            "pnl": 0.0
+          },
+          {
+            "year": 2019,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2020,
+            "symbol": "SH510150",
+            "pnl": 88555.6861952
+          },
+          {
+            "year": 2020,
+            "symbol": "SH510300",
+            "pnl": 9226.067465160013
+          },
+          {
+            "year": 2020,
+            "symbol": "SH512660",
+            "pnl": 4494.026406999983
+          },
+          {
+            "year": 2020,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2020,
+            "symbol": "SH513100",
+            "pnl": -28122.616144159823
+          },
+          {
+            "year": 2020,
+            "symbol": "SH515700",
+            "pnl": 39470.10726341
+          },
+          {
+            "year": 2020,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2020,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2020,
+            "symbol": "SH518880",
+            "pnl": 6780.934565080039
+          },
+          {
+            "year": 2020,
+            "symbol": "SZ159915",
+            "pnl": 24473.769872760022
+          },
+          {
+            "year": 2020,
+            "symbol": "SZ159985",
+            "pnl": 32763.375814210056
+          },
+          {
+            "year": 2020,
+            "symbol": "SZ159992",
+            "pnl": -9273.042687999987
+          },
+          {
+            "year": 2021,
+            "symbol": "SH510150",
+            "pnl": -18453.924239659893
+          },
+          {
+            "year": 2021,
+            "symbol": "SH510300",
+            "pnl": -24994.229457729904
+          },
+          {
+            "year": 2021,
+            "symbol": "SH512660",
+            "pnl": -1329.4725000000035
+          },
+          {
+            "year": 2021,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2021,
+            "symbol": "SH513100",
+            "pnl": 23497.17177805002
+          },
+          {
+            "year": 2021,
+            "symbol": "SH515700",
+            "pnl": 35630.747858810064
+          },
+          {
+            "year": 2021,
+            "symbol": "SH515790",
+            "pnl": 57300.25372000002
+          },
+          {
+            "year": 2021,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2021,
+            "symbol": "SH518880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2021,
+            "symbol": "SZ159915",
+            "pnl": 13942.096430210004
+          },
+          {
+            "year": 2021,
+            "symbol": "SZ159985",
+            "pnl": -8700.157879410042
+          },
+          {
+            "year": 2021,
+            "symbol": "SZ159992",
+            "pnl": 1619.2750195700064
+          },
+          {
+            "year": 2022,
+            "symbol": "SH510150",
+            "pnl": 0.0
+          },
+          {
+            "year": 2022,
+            "symbol": "SH510300",
+            "pnl": -43577.07499200001
+          },
+          {
+            "year": 2022,
+            "symbol": "SH512660",
+            "pnl": -643.5508119999431
+          },
+          {
+            "year": 2022,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2022,
+            "symbol": "SH513100",
+            "pnl": -19224.245106659917
+          },
+          {
+            "year": 2022,
+            "symbol": "SH515700",
+            "pnl": 6463.706082990015
+          },
+          {
+            "year": 2022,
+            "symbol": "SH515790",
+            "pnl": -5301.338159649997
+          },
+          {
+            "year": 2022,
+            "symbol": "SH515880",
+            "pnl": 0.0
+          },
+          {
+            "year": 2022,
+            "symbol": "SH518880",
+            "pnl": 28322.57829999042
+          },
+          {
+            "year": 2022,
+            "symbol": "SZ159915",
+            "pnl": 0.0
+          },
+          {
+            "year": 2022,
+            "symbol": "SZ159985",
+            "pnl": 110110.00688278017
+          },
+          {
+            "year": 2022,
+            "symbol": "SZ159992",
+            "pnl": -12511.476876210007
+          },
+          {
+            "year": 2023,
+            "symbol": "SH510150",
+            "pnl": 0.0
+          },
+          {
+            "year": 2023,
+            "symbol": "SH510300",
+            "pnl": 0.0
+          },
+          {
+            "year": 2023,
+            "symbol": "SH512660",
+            "pnl": -1125.9448505599867
+          },
+          {
+            "year": 2023,
+            "symbol": "SH512720",
+            "pnl": 11752.895977940047
+          },
+          {
+            "year": 2023,
+            "symbol": "SH513100",
+            "pnl": 202904.5554362802
+          },
+          {
+            "year": 2023,
+            "symbol": "SH515700",
+            "pnl": 0.0
+          },
+          {
+            "year": 2023,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2023,
+            "symbol": "SH515880",
+            "pnl": -11004.644949479974
+          },
+          {
+            "year": 2023,
+            "symbol": "SH518880",
+            "pnl": 69045.27043176055
+          },
+          {
+            "year": 2023,
+            "symbol": "SZ159915",
+            "pnl": -43218.42700266
+          },
+          {
+            "year": 2023,
+            "symbol": "SZ159985",
+            "pnl": 54269.22302491029
+          },
+          {
+            "year": 2023,
+            "symbol": "SZ159992",
+            "pnl": -8.119799999999486
+          },
+          {
+            "year": 2024,
+            "symbol": "SH510150",
+            "pnl": 0.0
+          },
+          {
+            "year": 2024,
+            "symbol": "SH510300",
+            "pnl": 0.0
+          },
+          {
+            "year": 2024,
+            "symbol": "SH512660",
+            "pnl": -13719.18349553996
+          },
+          {
+            "year": 2024,
+            "symbol": "SH512720",
+            "pnl": 0.0
+          },
+          {
+            "year": 2024,
+            "symbol": "SH513100",
+            "pnl": 151806.59809851027
+          },
+          {
+            "year": 2024,
+            "symbol": "SH515700",
+            "pnl": -17707.841788079983
+          },
+          {
+            "year": 2024,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2024,
+            "symbol": "SH515880",
+            "pnl": 2914.032082260055
+          },
+          {
+            "year": 2024,
+            "symbol": "SH518880",
+            "pnl": 52285.89536222015
+          },
+          {
+            "year": 2024,
+            "symbol": "SZ159915",
+            "pnl": 3846.379176640039
+          },
+          {
+            "year": 2024,
+            "symbol": "SZ159985",
+            "pnl": -16496.25279523
+          },
+          {
+            "year": 2024,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2025,
+            "symbol": "SH510150",
+            "pnl": -6679.666540299921
+          },
+          {
+            "year": 2025,
+            "symbol": "SH510300",
+            "pnl": 0.0
+          },
+          {
+            "year": 2025,
+            "symbol": "SH512660",
+            "pnl": 0.0
+          },
+          {
+            "year": 2025,
+            "symbol": "SH512720",
+            "pnl": -29932.391378759872
+          },
+          {
+            "year": 2025,
+            "symbol": "SH513100",
+            "pnl": -9643.159760869872
+          },
+          {
+            "year": 2025,
+            "symbol": "SH515700",
+            "pnl": 8886.879531810118
+          },
+          {
+            "year": 2025,
+            "symbol": "SH515790",
+            "pnl": 0.0
+          },
+          {
+            "year": 2025,
+            "symbol": "SH515880",
+            "pnl": 422863.4483355101
+          },
+          {
+            "year": 2025,
+            "symbol": "SH518880",
+            "pnl": 227099.65558800058
+          },
+          {
+            "year": 2025,
+            "symbol": "SZ159915",
+            "pnl": 4245.054614190012
+          },
+          {
+            "year": 2025,
+            "symbol": "SZ159985",
+            "pnl": -27741.857461439853
+          },
+          {
+            "year": 2025,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          },
+          {
+            "year": 2026,
+            "symbol": "SH510150",
+            "pnl": 0.0
+          },
+          {
+            "year": 2026,
+            "symbol": "SH510300",
+            "pnl": 0.0
+          },
+          {
+            "year": 2026,
+            "symbol": "SH512660",
+            "pnl": 64997.143864160054
+          },
+          {
+            "year": 2026,
+            "symbol": "SH512720",
+            "pnl": 1309.3690706200287
+          },
+          {
+            "year": 2026,
+            "symbol": "SH513100",
+            "pnl": -53622.48812503983
+          },
+          {
+            "year": 2026,
+            "symbol": "SH515700",
+            "pnl": -8181.0269624799985
+          },
+          {
+            "year": 2026,
+            "symbol": "SH515790",
+            "pnl": -3024.7733454899935
+          },
+          {
+            "year": 2026,
+            "symbol": "SH515880",
+            "pnl": 154124.0595190401
+          },
+          {
+            "year": 2026,
+            "symbol": "SH518880",
+            "pnl": -70398.1990440297
+          },
+          {
+            "year": 2026,
+            "symbol": "SZ159915",
+            "pnl": 0.0
+          },
+          {
+            "year": 2026,
+            "symbol": "SZ159985",
+            "pnl": 120630.82272104992
+          },
+          {
+            "year": 2026,
+            "symbol": "SZ159992",
+            "pnl": 0.0
+          }
+        ],
+        "by_stage": [
+          {
+            "period": "stage_1",
+            "start": "2014-01-02",
+            "end": "2019-12-31",
+            "by_asset": [
+              {
+                "symbol": "SH510150",
+                "pnl": 14916.805312920069
+              },
+              {
+                "symbol": "SH510300",
+                "pnl": 40051.414830750284
+              },
+              {
+                "symbol": "SH512660",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH512720",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH513100",
+                "pnl": -48527.10021353975
+              },
+              {
+                "symbol": "SH515700",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH515790",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH515880",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": -17825.07322005929
+              },
+              {
+                "symbol": "SZ159915",
+                "pnl": 88588.40869672023
+              },
+              {
+                "symbol": "SZ159985",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SZ159992",
+                "pnl": 0.0
+              }
+            ]
+          },
+          {
+            "period": "stage_2",
+            "start": "2020-01-01",
+            "end": "2023-12-31",
+            "by_asset": [
+              {
+                "symbol": "SH510150",
+                "pnl": 70101.7619555401
+              },
+              {
+                "symbol": "SH510300",
+                "pnl": -59345.2369845699
+              },
+              {
+                "symbol": "SH512660",
+                "pnl": 1395.0582444400497
+              },
+              {
+                "symbol": "SH512720",
+                "pnl": 11752.895977940047
+              },
+              {
+                "symbol": "SH513100",
+                "pnl": 179054.86596351047
+              },
+              {
+                "symbol": "SH515700",
+                "pnl": 81564.56120521008
+              },
+              {
+                "symbol": "SH515790",
+                "pnl": 51998.915560350026
+              },
+              {
+                "symbol": "SH515880",
+                "pnl": -11004.644949479974
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": 104148.78329683101
+              },
+              {
+                "symbol": "SZ159915",
+                "pnl": -4802.560699689973
+              },
+              {
+                "symbol": "SZ159985",
+                "pnl": 188442.44784249048
+              },
+              {
+                "symbol": "SZ159992",
+                "pnl": -20173.364344639987
+              }
+            ]
+          },
+          {
+            "period": "stage_3",
+            "start": "2024-01-01",
+            "end": "2026-07-24",
+            "by_asset": [
+              {
+                "symbol": "SH510150",
+                "pnl": -6679.666540299921
+              },
+              {
+                "symbol": "SH510300",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH512660",
+                "pnl": 52193.02156862009
+              },
+              {
+                "symbol": "SH512720",
+                "pnl": -28623.022308139844
+              },
+              {
+                "symbol": "SH513100",
+                "pnl": 109593.57086319043
+              },
+              {
+                "symbol": "SH515700",
+                "pnl": -17001.989218749863
+              },
+              {
+                "symbol": "SH515790",
+                "pnl": -3024.7733454899935
+              },
+              {
+                "symbol": "SH515880",
+                "pnl": 614910.7061266103
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": 271554.2906498509
+              },
+              {
+                "symbol": "SZ159915",
+                "pnl": 8091.433790830051
+              },
+              {
+                "symbol": "SZ159985",
+                "pnl": 3699.988181889974
+              },
+              {
+                "symbol": "SZ159992",
+                "pnl": 0.0
+              }
+            ]
+          },
+          {
+            "period": "stage_4",
+            "start": "2026-07-27",
+            "end": "2026-11-12",
+            "by_asset": [
+              {
+                "symbol": "SH510150",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH510300",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH512660",
+                "pnl": -915.0611999999992
+              },
+              {
+                "symbol": "SH512720",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH513100",
+                "pnl": -21052.620650589874
+              },
+              {
+                "symbol": "SH515700",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH515790",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SH515880",
+                "pnl": -35009.16618980002
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": -62566.93874365988
+              },
+              {
+                "symbol": "SZ159915",
+                "pnl": 0.0
+              },
+              {
+                "symbol": "SZ159985",
+                "pnl": 72692.72428249009
+              },
+              {
+                "symbol": "SZ159992",
+                "pnl": 0.0
+              }
+            ]
+          }
+        ],
+        "cash_interest_pnl": 0.0,
+        "reconciliation_max_abs_error": 5.820766091346741e-10,
+        "unallocated_pnl": -1.5543264453299344e-09,
+        "interpretation": "holding P&L including fees/receivables; not signal or factor alpha attribution"
+      }
+    },
+    "core_40_40_20": {
+      "stages": [
+        {
+          "period": "2014",
+          "start": "2014-01-01",
+          "end": "2014-12-31",
+          "total_return": 0.23330143746085996,
+          "annualized_return": 0.23859063950298176,
+          "maximum_drawdown": 0.03548500054939685,
+          "sharpe": 2.398658219311479,
+          "annualized_volatility": 0.09095510427286346,
+          "turnover": 1.1898073524429562,
+          "average_cash_ratio": 0.010323246126807255,
+          "maximum_cash_ratio": 0.14330668103790792,
+          "longest_underwater_trading_days": 69,
+          "yearly_returns": {
+            "2014": 0.23330143746085996
+          },
+          "annualized_half_side_turnover": 0.6247148032011846,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2015",
+          "start": "2015-01-01",
+          "end": "2015-12-31",
+          "total_return": 0.04048980602284025,
+          "annualized_return": 0.041505842932760606,
+          "maximum_drawdown": 0.12248273403033627,
+          "sharpe": 0.41526570922692485,
+          "annualized_volatility": 0.1134161735224446,
+          "turnover": 1.6169705388529436,
+          "average_cash_ratio": 0.3835095672705828,
+          "maximum_cash_ratio": 0.6548995247114137,
+          "longest_underwater_trading_days": 140,
+          "yearly_returns": {
+            "2015": 0.04048980602284025
+          },
+          "annualized_half_side_turnover": 0.8248600922966145,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2016",
+          "start": "2016-01-01",
+          "end": "2016-12-31",
+          "total_return": 0.005882708270600556,
+          "annualized_return": 0.006027800149484008,
+          "maximum_drawdown": 0.06727173089226002,
+          "sharpe": 0.11936925380996904,
+          "annualized_volatility": 0.07206240421462293,
+          "turnover": 0.7621722017280469,
+          "average_cash_ratio": 0.09500014751591883,
+          "maximum_cash_ratio": 0.2933844518321238,
+          "longest_underwater_trading_days": 121,
+          "yearly_returns": {
+            "2016": 0.005882708270598336
+          },
+          "annualized_half_side_turnover": 0.3969913787262955,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2017",
+          "start": "2017-01-01",
+          "end": "2017-12-31",
+          "total_return": 0.08863719188599495,
+          "annualized_return": 0.09091303358048286,
+          "maximum_drawdown": 0.03651623981522567,
+          "sharpe": 1.8051065494185163,
+          "annualized_volatility": 0.048872106352138574,
+          "turnover": 0.14635577569799296,
+          "average_cash_ratio": 0.009529028508874195,
+          "maximum_cash_ratio": 0.014842528368591928,
+          "longest_underwater_trading_days": 46,
+          "yearly_returns": {
+            "2017": 0.08863719188599539
+          },
+          "annualized_half_side_turnover": 0.07549592514623964,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2018",
+          "start": "2018-01-01",
+          "end": "2018-12-31",
+          "total_return": -0.06963489036563186,
+          "annualized_return": -0.07156730218891383,
+          "maximum_drawdown": 0.11503720263329653,
+          "sharpe": -0.8321507823034142,
+          "annualized_volatility": 0.08490631442950863,
+          "turnover": 0.302020053635995,
+          "average_cash_ratio": 0.026373032043160233,
+          "maximum_cash_ratio": 0.11982148025077824,
+          "longest_underwater_trading_days": 226,
+          "yearly_returns": {
+            "2018": -0.06963489036563242
+          },
+          "annualized_half_side_turnover": 0.15695749948956028,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2019",
+          "start": "2019-01-01",
+          "end": "2019-12-31",
+          "total_return": 0.19720684344118378,
+          "annualized_return": 0.2025174407376371,
+          "maximum_drawdown": 0.04729082514703564,
+          "sharpe": 2.417740904928503,
+          "annualized_volatility": 0.07754022413388113,
+          "turnover": 0.3424288256088508,
+          "average_cash_ratio": 0.014410729400242489,
+          "maximum_cash_ratio": 0.06571298672573497,
+          "longest_underwater_trading_days": 73,
+          "yearly_returns": {
+            "2019": 0.1972068434411831
+          },
+          "annualized_half_side_turnover": 0.1794102561210375,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2020",
+          "start": "2020-01-01",
+          "end": "2020-12-31",
+          "total_return": 0.1388741526683852,
+          "annualized_return": 0.1431483915000431,
+          "maximum_drawdown": 0.07991308275199716,
+          "sharpe": 1.4154162767986398,
+          "annualized_volatility": 0.0979214424591157,
+          "turnover": 0.9038838696471116,
+          "average_cash_ratio": 0.07413609654185746,
+          "maximum_cash_ratio": 0.21306008021747053,
+          "longest_underwater_trading_days": 74,
+          "yearly_returns": {
+            "2020": 0.138874152668385
+          },
+          "annualized_half_side_turnover": 0.46809260976010747,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2021",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "total_return": -0.01053310208175251,
+          "annualized_return": -0.010834875116469078,
+          "maximum_drawdown": 0.07070911809600922,
+          "sharpe": -0.09952978600051626,
+          "annualized_volatility": 0.07855090320716017,
+          "turnover": 0.33814298389095815,
+          "average_cash_ratio": 0.021573797666562342,
+          "maximum_cash_ratio": 0.11295044058390803,
+          "longest_underwater_trading_days": 215,
+          "yearly_returns": {
+            "2021": -0.010533102081752621
+          },
+          "annualized_half_side_turnover": 0.17383421636340124,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2022",
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "total_return": -0.05929025933581089,
+          "annualized_return": -0.06118906062258067,
+          "maximum_drawdown": 0.10353064706255743,
+          "sharpe": -0.7569350207546687,
+          "annualized_volatility": 0.07926824784015513,
+          "turnover": 0.48411127438068663,
+          "average_cash_ratio": 0.025576641075565117,
+          "maximum_cash_ratio": 0.11010468228338614,
+          "longest_underwater_trading_days": 242,
+          "yearly_returns": {
+            "2022": -0.059290259335811335
+          },
+          "annualized_half_side_turnover": 0.24974774838241395,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2023",
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "total_return": 0.004847385640137203,
+          "annualized_return": 0.005008030389857421,
+          "maximum_drawdown": 0.0633723730982203,
+          "sharpe": 0.11888211691889865,
+          "annualized_volatility": 0.05442123084789183,
+          "turnover": 0.17746925427445587,
+          "average_cash_ratio": 0.00980451903223094,
+          "maximum_cash_ratio": 0.012855882633844809,
+          "longest_underwater_trading_days": 99,
+          "yearly_returns": {
+            "2023": 0.004847385640138091
+          },
+          "annualized_half_side_turnover": 0.09128683064079253,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2024",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "total_return": 0.16729807876662095,
+          "annualized_return": 0.17328266931855896,
+          "maximum_drawdown": 0.04206619292342906,
+          "sharpe": 1.8369001301193535,
+          "annualized_volatility": 0.08916973653227465,
+          "turnover": 0.5871491885402442,
+          "average_cash_ratio": 0.07358286097031166,
+          "maximum_cash_ratio": 0.34391621142123713,
+          "longest_underwater_trading_days": 89,
+          "yearly_returns": {
+            "2024": 0.16729807876662028
+          },
+          "annualized_half_side_turnover": 0.28982035850013305,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2025",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "total_return": 0.18516875861556104,
+          "annualized_return": 0.19098296654090974,
+          "maximum_drawdown": 0.03431747538056262,
+          "sharpe": 2.3930215274283624,
+          "annualized_volatility": 0.07421235429186307,
+          "turnover": 0.5293892314163493,
+          "average_cash_ratio": 0.03057363326943699,
+          "maximum_cash_ratio": 0.31095468206971494,
+          "longest_underwater_trading_days": 32,
+          "yearly_returns": {
+            "2025": 0.18516875861556237
+          },
+          "annualized_half_side_turnover": 0.28328406346773033,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "2026",
+          "start": "2026-01-01",
+          "end": "2026-12-31",
+          "total_return": -0.053345093341715,
+          "annualized_return": -0.06406432251601268,
+          "maximum_drawdown": 0.11954223958194166,
+          "sharpe": -0.5773083911204693,
+          "annualized_volatility": 0.10511351640137132,
+          "turnover": 0.9212684036135593,
+          "average_cash_ratio": 0.1240057518220783,
+          "maximum_cash_ratio": 0.3342150307331903,
+          "longest_underwater_trading_days": 188,
+          "yearly_returns": {
+            "2026": -0.05334509334171611
+          },
+          "annualized_half_side_turnover": 0.5550856353281463,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_1",
+          "start": "2014-01-02",
+          "end": "2019-12-31",
+          "total_return": 0.5651651992850104,
+          "annualized_return": 0.07950355023606992,
+          "maximum_drawdown": 0.14918817755160796,
+          "sharpe": 0.9559241956586089,
+          "annualized_volatility": 0.08370441889615125,
+          "turnover": 4.162170906669563,
+          "average_cash_ratio": 0.08984666217574218,
+          "maximum_cash_ratio": 0.6548995247114137,
+          "longest_underwater_trading_days": 589,
+          "yearly_returns": {
+            "2014": 0.23330143746085996,
+            "2015": 0.04048980602284025,
+            "2016": 0.005882708270598336,
+            "2017": 0.08863719188599539,
+            "2018": -0.06963489036563242,
+            "2019": 0.1972068434411831
+          },
+          "annualized_half_side_turnover": 0.3767244988518163,
+          "worst_750_session_return": -0.056048746496235036,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_2",
+          "start": "2020-01-01",
+          "end": "2023-12-31",
+          "total_return": 0.06520391544895099,
+          "annualized_return": 0.016413202173100272,
+          "maximum_drawdown": 0.14717942429714603,
+          "sharpe": 0.24536164023128143,
+          "annualized_volatility": 0.07909780969928396,
+          "turnover": 1.886831019614895,
+          "average_cash_ratio": 0.032803860864672844,
+          "maximum_cash_ratio": 0.21306008021747053,
+          "longest_underwater_trading_days": 699,
+          "yearly_returns": {
+            "2020": 0.138874152668385,
+            "2021": -0.010533102081752621,
+            "2022": -0.059290259335811335,
+            "2023": 0.004847385640138091
+          },
+          "annualized_half_side_turnover": 0.24589545038312224,
+          "worst_750_session_return": -0.061050274761979995,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_3",
+          "start": "2024-01-01",
+          "end": "2026-07-24",
+          "total_return": 0.3803307851122879,
+          "annualized_return": 0.13903223611909765,
+          "maximum_drawdown": 0.07556971098837661,
+          "sharpe": 1.4879318013370622,
+          "annualized_volatility": 0.09024674143801391,
+          "turnover": 1.8306971922839277,
+          "average_cash_ratio": 0.07275285438505685,
+          "maximum_cash_ratio": 0.34391621142123713,
+          "longest_underwater_trading_days": 115,
+          "yearly_returns": {
+            "2024": 0.16729807876662028,
+            "2025": 0.18516875861556237,
+            "2026": -0.002251212986413953
+          },
+          "annualized_half_side_turnover": 0.3576321962119724,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "period": "stage_4",
+          "start": "2026-07-27",
+          "end": "2026-11-12",
+          "total_return": -0.051209163088269616,
+          "annualized_return": -0.16474954976231815,
+          "maximum_drawdown": 0.0785596300750826,
+          "sharpe": -2.1233099059161913,
+          "annualized_volatility": 0.08314683445670146,
+          "turnover": 0.2574934327503936,
+          "average_cash_ratio": 0.08043313701518663,
+          "maximum_cash_ratio": 0.14157366464248236,
+          "longest_underwater_trading_days": 57,
+          "yearly_returns": {
+            "2026": -0.05120916308827006
+          },
+          "annualized_half_side_turnover": 0.4452459073617264,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        }
+      ],
+      "contributions": {
+        "by_asset": [
+          {
+            "symbol": "SH510300",
+            "pnl": 517235.62594406016,
+            "positive_contribution_share": 0.4370512341986564
+          },
+          {
+            "symbol": "SH511010",
+            "pnl": 221677.6210077304,
+            "positive_contribution_share": 0.18731207402586916
+          },
+          {
+            "symbol": "SH518880",
+            "pnl": 444553.5538969102,
+            "positive_contribution_share": 0.37563669177547443
+          }
+        ],
+        "by_year": [
+          {
+            "year": 2014,
+            "pnl": 233301.43746086003
+          },
+          {
+            "year": 2015,
+            "pnl": 49936.135970480216
+          },
+          {
+            "year": 2016,
+            "pnl": 7548.912286370046
+          },
+          {
+            "year": 2017,
+            "pnl": 114411.68941841
+          },
+          {
+            "year": 2018,
+            "pnl": -97850.8208675899
+          },
+          {
+            "year": 2019,
+            "pnl": 257817.84501648005
+          },
+          {
+            "year": 2020,
+            "pnl": 217360.99083674996
+          },
+          {
+            "year": 2021,
+            "pnl": -18775.53032394992
+          },
+          {
+            "year": 2022,
+            "pnl": -104573.23402311983
+          },
+          {
+            "year": 2023,
+            "pnl": 8042.67282813985
+          },
+          {
+            "year": 2024,
+            "pnl": 278922.7193773502
+          },
+          {
+            "year": 2025,
+            "pnl": 360364.84969398
+          },
+          {
+            "year": 2026,
+            "pnl": -123040.8668254599
+          }
+        ],
+        "by_asset_class": [
+          {
+            "asset_class": "domestic-equity",
+            "pnl": 517235.62594406016
+          },
+          {
+            "asset_class": "gold",
+            "pnl": 444553.5538969102
+          },
+          {
+            "asset_class": "government-bond",
+            "pnl": 221677.6210077304
+          }
+        ],
+        "by_asset_year": [
+          {
+            "year": 2014,
+            "symbol": "SH510300",
+            "pnl": 203871.07213567995
+          },
+          {
+            "year": 2014,
+            "symbol": "SH511010",
+            "pnl": 28573.65946801006
+          },
+          {
+            "year": 2014,
+            "symbol": "SH518880",
+            "pnl": 856.7058571700436
+          },
+          {
+            "year": 2015,
+            "symbol": "SH510300",
+            "pnl": 41769.94455159007
+          },
+          {
+            "year": 2015,
+            "symbol": "SH511010",
+            "pnl": 18770.4277777901
+          },
+          {
+            "year": 2015,
+            "symbol": "SH518880",
+            "pnl": -10604.236358899961
+          },
+          {
+            "year": 2016,
+            "symbol": "SH510300",
+            "pnl": -27432.84561315996
+          },
+          {
+            "year": 2016,
+            "symbol": "SH511010",
+            "pnl": 1706.6377239600006
+          },
+          {
+            "year": 2016,
+            "symbol": "SH518880",
+            "pnl": 33275.12017557
+          },
+          {
+            "year": 2017,
+            "symbol": "SH510300",
+            "pnl": 113874.62821840997
+          },
+          {
+            "year": 2017,
+            "symbol": "SH511010",
+            "pnl": -6452.005300000004
+          },
+          {
+            "year": 2017,
+            "symbol": "SH518880",
+            "pnl": 6989.066500000023
+          },
+          {
+            "year": 2018,
+            "symbol": "SH510300",
+            "pnl": -141579.15515122993
+          },
+          {
+            "year": 2018,
+            "symbol": "SH511010",
+            "pnl": 33427.31938626006
+          },
+          {
+            "year": 2018,
+            "symbol": "SH518880",
+            "pnl": 10301.014897379993
+          },
+          {
+            "year": 2019,
+            "symbol": "SH510300",
+            "pnl": 186925.33213925007
+          },
+          {
+            "year": 2019,
+            "symbol": "SH511010",
+            "pnl": 16012.079023529981
+          },
+          {
+            "year": 2019,
+            "symbol": "SH518880",
+            "pnl": 54880.43385369999
+          },
+          {
+            "year": 2020,
+            "symbol": "SH510300",
+            "pnl": 171943.93410723994
+          },
+          {
+            "year": 2020,
+            "symbol": "SH511010",
+            "pnl": 7431.912599789988
+          },
+          {
+            "year": 2020,
+            "symbol": "SH518880",
+            "pnl": 37985.144129720036
+          },
+          {
+            "year": 2021,
+            "symbol": "SH510300",
+            "pnl": -26912.976369059954
+          },
+          {
+            "year": 2021,
+            "symbol": "SH511010",
+            "pnl": 28328.426534270064
+          },
+          {
+            "year": 2021,
+            "symbol": "SH518880",
+            "pnl": -20190.98048916003
+          },
+          {
+            "year": 2022,
+            "symbol": "SH510300",
+            "pnl": -149667.54556884992
+          },
+          {
+            "year": 2022,
+            "symbol": "SH511010",
+            "pnl": 13552.160634530033
+          },
+          {
+            "year": 2022,
+            "symbol": "SH518880",
+            "pnl": 31542.15091120005
+          },
+          {
+            "year": 2023,
+            "symbol": "SH510300",
+            "pnl": -66565.75767186009
+          },
+          {
+            "year": 2023,
+            "symbol": "SH511010",
+            "pnl": 21772.90689999998
+          },
+          {
+            "year": 2023,
+            "symbol": "SH518880",
+            "pnl": 52835.52359999996
+          },
+          {
+            "year": 2024,
+            "symbol": "SH510300",
+            "pnl": 155447.07265291008
+          },
+          {
+            "year": 2024,
+            "symbol": "SH511010",
+            "pnl": 35615.16984404005
+          },
+          {
+            "year": 2024,
+            "symbol": "SH518880",
+            "pnl": 87860.47688040005
+          },
+          {
+            "year": 2025,
+            "symbol": "SH510300",
+            "pnl": 168895.13067659998
+          },
+          {
+            "year": 2025,
+            "symbol": "SH511010",
+            "pnl": 5428.232372390016
+          },
+          {
+            "year": 2025,
+            "symbol": "SH518880",
+            "pnl": 186041.48664499001
+          },
+          {
+            "year": 2026,
+            "symbol": "SH510300",
+            "pnl": -113333.20816346005
+          },
+          {
+            "year": 2026,
+            "symbol": "SH511010",
+            "pnl": 17510.694043160056
+          },
+          {
+            "year": 2026,
+            "symbol": "SH518880",
+            "pnl": -27218.35270515992
+          }
+        ],
+        "by_stage": [
+          {
+            "period": "stage_1",
+            "start": "2014-01-02",
+            "end": "2019-12-31",
+            "by_asset": [
+              {
+                "symbol": "SH510300",
+                "pnl": 377428.97628054017
+              },
+              {
+                "symbol": "SH511010",
+                "pnl": 92038.1180795502
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": 95698.1049249201
+              }
+            ]
+          },
+          {
+            "period": "stage_2",
+            "start": "2020-01-01",
+            "end": "2023-12-31",
+            "by_asset": [
+              {
+                "symbol": "SH510300",
+                "pnl": -71202.34550253002
+              },
+              {
+                "symbol": "SH511010",
+                "pnl": 71085.40666859006
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": 102171.83815176
+              }
+            ]
+          },
+          {
+            "period": "stage_3",
+            "start": "2024-01-01",
+            "end": "2026-07-24",
+            "by_asset": [
+              {
+                "symbol": "SH510300",
+                "pnl": 321737.80954247003
+              },
+              {
+                "symbol": "SH511010",
+                "pnl": 52093.57190610005
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": 260263.74760803007
+              }
+            ]
+          },
+          {
+            "period": "stage_4",
+            "start": "2026-07-27",
+            "end": "2026-11-12",
+            "by_asset": [
+              {
+                "symbol": "SH510300",
+                "pnl": -110728.81437641999
+              },
+              {
+                "symbol": "SH511010",
+                "pnl": 6460.52435349007
+              },
+              {
+                "symbol": "SH518880",
+                "pnl": -13580.136787799936
+              }
+            ]
+          }
+        ],
+        "cash_interest_pnl": 0.0,
+        "reconciliation_max_abs_error": 4.656612873077393e-10,
+        "unallocated_pnl": 2.7324631446390413e-10,
+        "interpretation": "holding P&L including fees/receivables; not signal or factor alpha attribution"
+      }
+    }
+  },
+  "comparisons": {
+    "trend_selection": {
+      "annualized_difference": 0.02225300409905937,
+      "ci95": [
+        -0.030647086118945056,
+        0.07152844484498229
+      ],
+      "block_sessions": 63,
+      "replications": 2000,
+      "seed": 20261113,
+      "interpretation": "paired circular time-block retrospective uncertainty; not independent OOS",
+      "sample_warning": null,
+      "point_estimate_meets_hurdle": true
+    },
+    "epo_increment": {
+      "annualized_difference": 0.00895813505737314,
+      "ci95": [
+        -0.017849471250492865,
+        0.034220522001269245
+      ],
+      "block_sessions": 63,
+      "replications": 2000,
+      "seed": 20261113,
+      "interpretation": "paired circular time-block retrospective uncertainty; not independent OOS",
+      "sample_warning": null,
+      "point_estimate_meets_hurdle": false
+    }
+  }
+}

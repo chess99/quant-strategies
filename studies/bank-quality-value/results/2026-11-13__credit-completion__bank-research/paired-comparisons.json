@@ -1,0 +1,44 @@
+{
+  "complete_credit__none_minus_reported_credit_proxy__none": {
+    "period": [
+      "2022-01-04",
+      "2026-10-23"
+    ],
+    "cagr_difference": -0.022460519701013898,
+    "interval_95": [
+      -0.06466480113398429,
+      0.022584390513220746
+    ],
+    "block": 63,
+    "resamples": 2000,
+    "interpretation": "配对回溯诊断，不是未来胜率或独立前瞻样本"
+  },
+  "complete_credit__none_minus_SH512890__none": {
+    "period": [
+      "2022-01-04",
+      "2026-10-23"
+    ],
+    "cagr_difference": 0.04008617983363956,
+    "interval_95": [
+      -0.05845886151971905,
+      0.13734110098978605
+    ],
+    "block": 63,
+    "resamples": 2000,
+    "interpretation": "配对回溯诊断，不是未来胜率或独立前瞻样本"
+  },
+  "complete_credit__contrarian120_minus_SH512890__contrarian120": {
+    "period": [
+      "2022-01-04",
+      "2026-10-23"
+    ],
+    "cagr_difference": -0.006651501881332622,
+    "interval_95": [
+      -0.08341952082128987,
+      0.063687196506778
+    ],
+    "block": 63,
+    "resamples": 2000,
+    "interpretation": "配对回溯诊断，不是未来胜率或独立前瞻样本"
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "corrected_at": "2026-11-13",
+  "reason": "供应商历史PB分母提前反映财报；改用已披露BPS和完整财报保守可见日，保留原50组投资规则",
+  "additional_repairs": [
+    "完整财报保守可见日",
+    "BPS送转与配股单位桥"
+  ],
+  "impact": {
+    "bank_equal": {
+      "old_annualized_return": 0.0429482707819977,
+      "corrected_annualized_return": 0.0429482707819977,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.2744169992252543,
+      "corrected_maximum_drawdown": 0.2744169992252543
+    },
+    "quality_equal": {
+      "old_annualized_return": 0.05655736773724884,
+      "corrected_annualized_return": 0.060511528706265416,
+      "annualized_return_difference": 0.0039541609690165735,
+      "old_maximum_drawdown": 0.2818720395941625,
+      "corrected_maximum_drawdown": 0.2818720395941625
+    },
+    "quality_value_8": {
+      "old_annualized_return": 0.06148882271445655,
+      "corrected_annualized_return": 0.05766333475329111,
+      "annualized_return_difference": -0.0038254879611654413,
+      "old_maximum_drawdown": 0.27082608603277303,
+      "corrected_maximum_drawdown": 0.2959841883724098
+    },
+    "dividend_8": {
+      "old_annualized_return": 0.07549377730301243,
+      "corrected_annualized_return": 0.07549377730301243,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.2776996567175587,
+      "corrected_maximum_drawdown": 0.2776996567175587
+    },
+    "low_pb_8": {
+      "old_annualized_return": 0.048611433690184835,
+      "corrected_annualized_return": 0.047839324440790865,
+      "annualized_return_difference": -0.0007721092493939707,
+      "old_maximum_drawdown": 0.2661421741953087,
+      "corrected_maximum_drawdown": 0.2741411533537266
+    },
+    "small_quality_value_8": {
+      "old_annualized_return": 0.05883512311864991,
+      "corrected_annualized_return": 0.07367551731686173,
+      "annualized_return_difference": 0.014840394198211815,
+      "old_maximum_drawdown": 0.2908653369277153,
+      "corrected_maximum_drawdown": 0.28203720603782445
+    },
+    "bank_quality_equal": {
+      "old_annualized_return": 0.06012432596946571,
+      "corrected_annualized_return": 0.06808965795018596,
+      "annualized_return_difference": 0.007965331980720247,
+      "old_maximum_drawdown": 0.2659663278318888,
+      "corrected_maximum_drawdown": 0.26922815488707885
+    },
+    "bank_quality_value_8": {
+      "old_annualized_return": 0.07587831915353505,
+      "corrected_annualized_return": 0.08333020263325008,
+      "annualized_return_difference": 0.007451883479715038,
+      "old_maximum_drawdown": 0.2659663278318888,
+      "corrected_maximum_drawdown": 0.26922815488707885
+    },
+    "small_bank_quality_value_8": {
+      "old_annualized_return": 0.029619799737375496,
+      "corrected_annualized_return": 0.04399319448872352,
+      "annualized_return_difference": 0.014373394751348023,
+      "old_maximum_drawdown": 0.2891848778225712,
+      "corrected_maximum_drawdown": 0.1776515556688002
+    },
+    "quality_value_6": {
+      "old_annualized_return": 0.06678875220597491,
+      "corrected_annualized_return": 0.06505767245877192,
+      "annualized_return_difference": -0.0017310797472029904,
+      "old_maximum_drawdown": 0.2699871019135922,
+      "corrected_maximum_drawdown": 0.2661903677089764
+    },
+    "quality_value_10": {
+      "old_annualized_return": 0.06261124531617179,
+      "corrected_annualized_return": 0.06947857396238488,
+      "annualized_return_difference": 0.006867328646213089,
+      "old_maximum_drawdown": 0.26634626419817686,
+      "corrected_maximum_drawdown": 0.2789958689612029
+    },
+    "quality_value_annual": {
+      "old_annualized_return": 0.059690272742803696,
+      "corrected_annualized_return": 0.05778559320002885,
+      "annualized_return_difference": -0.0019046795427748453,
+      "old_maximum_drawdown": 0.26773842886674126,
+      "corrected_maximum_drawdown": 0.26773842886674126
+    },
+    "quality_value_delay5": {
+      "old_annualized_return": 0.05787225445245481,
+      "corrected_annualized_return": 0.0548601053473623,
+      "annualized_return_difference": -0.0030121491050925098,
+      "old_maximum_drawdown": 0.2709937019301628,
+      "corrected_maximum_drawdown": 0.30312120862981595
+    },
+    "quality_value_cost2": {
+      "old_annualized_return": 0.06010437405580027,
+      "corrected_annualized_return": 0.05640556289823628,
+      "annualized_return_difference": -0.003698811157563986,
+      "old_maximum_drawdown": 0.274208453770047,
+      "corrected_maximum_drawdown": 0.2991803900568929
+    },
+    "quality_value_tax0": {
+      "old_annualized_return": 0.062040588996347346,
+      "corrected_annualized_return": 0.058171311597222664,
+      "annualized_return_difference": -0.003869277399124682,
+      "old_maximum_drawdown": 0.2705539173067113,
+      "corrected_maximum_drawdown": 0.29569966059580355
+    },
+    "quality_value_tax20": {
+      "old_annualized_return": 0.052901472067838906,
+      "corrected_annualized_return": 0.049083760204577054,
+      "annualized_return_difference": -0.0038177118632618523,
+      "old_maximum_drawdown": 0.29941742282390604,
+      "corrected_maximum_drawdown": 0.3227957750494648
+    },
+    "quality_value_pay0": {
+      "old_annualized_return": 0.06135660641485785,
+      "corrected_annualized_return": 0.05764644410408182,
+      "annualized_return_difference": -0.003710162310776033,
+      "old_maximum_drawdown": 0.27082608603277303,
+      "corrected_maximum_drawdown": 0.2959841883724097
+    },
+    "quality_value_pay20": {
+      "old_annualized_return": 0.061181971206288654,
+      "corrected_annualized_return": 0.05740999835206084,
+      "annualized_return_difference": -0.003771972854227812,
+      "old_maximum_drawdown": 0.2709109859619313,
+      "corrected_maximum_drawdown": 0.2959841883724097
+    },
+    "bank_quality_value_6": {
+      "old_annualized_return": 0.07181434013495691,
+      "corrected_annualized_return": 0.08292290349685083,
+      "annualized_return_difference": 0.01110856336189392,
+      "old_maximum_drawdown": 0.2659663278318888,
+      "corrected_maximum_drawdown": 0.26922815488707885
+    },
+    "bank_quality_value_10": {
+      "old_annualized_return": 0.07427096634222052,
+      "corrected_annualized_return": 0.08221711145091537,
+      "annualized_return_difference": 0.007946145108694846,
+      "old_maximum_drawdown": 0.2659663278318888,
+      "corrected_maximum_drawdown": 0.26922815488707885
+    },
+    "bank_quality_value_annual": {
+      "old_annualized_return": 0.07068001894792308,
+      "corrected_annualized_return": 0.07010971365213337,
+      "annualized_return_difference": -0.0005703052957897192,
+      "old_maximum_drawdown": 0.27701657404123126,
+      "corrected_maximum_drawdown": 0.27701657404123126
+    },
+    "bank_quality_value_delay5": {
+      "old_annualized_return": 0.07556206233016405,
+      "corrected_annualized_return": 0.08246638602604128,
+      "annualized_return_difference": 0.006904323695877235,
+      "old_maximum_drawdown": 0.25163217054869313,
+      "corrected_maximum_drawdown": 0.2771105201924786
+    },
+    "bank_quality_value_cost2": {
+      "old_annualized_return": 0.07439990463550528,
+      "corrected_annualized_return": 0.08196117573862827,
+      "annualized_return_difference": 0.007561271103122991,
+      "old_maximum_drawdown": 0.2670929457519684,
+      "corrected_maximum_drawdown": 0.27008029864525507
+    },
+    "bank_quality_value_tax0": {
+      "old_annualized_return": 0.07684531424116892,
+      "corrected_annualized_return": 0.0839423021825807,
+      "annualized_return_difference": 0.007096987941411781,
+      "old_maximum_drawdown": 0.26411665301361087,
+      "corrected_maximum_drawdown": 0.26922815488707885
+    },
+    "bank_quality_value_tax20": {
+      "old_annualized_return": 0.06705864595993916,
+      "corrected_annualized_return": 0.07496605620827257,
+      "annualized_return_difference": 0.007907410248333413,
+      "old_maximum_drawdown": 0.26777052237775534,
+      "corrected_maximum_drawdown": 0.26922815488707885
+    },
+    "bank_quality_value_pay0": {
+      "old_annualized_return": 0.07591485320311309,
+      "corrected_annualized_return": 0.08333838259601278,
+      "annualized_return_difference": 0.007423529392899697,
+      "old_maximum_drawdown": 0.2659663278318888,
+      "corrected_maximum_drawdown": 0.26922815488707885
+    },
+    "bank_quality_value_pay20": {
+      "old_annualized_return": 0.0757346335078426,
+      "corrected_annualized_return": 0.08311507198868062,
+      "annualized_return_difference": 0.007380438480838025,
+      "old_maximum_drawdown": 0.2659663278318888,
+      "corrected_maximum_drawdown": 0.26922815488707885
+    },
+    "random8_00": {
+      "old_annualized_return": 0.030996430160516564,
+      "corrected_annualized_return": 0.030996430160516564,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.2780255467030869,
+      "corrected_maximum_drawdown": 0.2780255467030869
+    },
+    "random8_01": {
+      "old_annualized_return": 0.047418932093374444,
+      "corrected_annualized_return": 0.047418932093374444,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.2781916007464891,
+      "corrected_maximum_drawdown": 0.2781916007464891
+    },
+    "random8_02": {
+      "old_annualized_return": 0.06136893407982735,
+      "corrected_annualized_return": 0.06136893407982735,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.2726672512956707,
+      "corrected_maximum_drawdown": 0.2726672512956707
+    },
+    "random8_03": {
+      "old_annualized_return": 0.0564277254607195,
+      "corrected_annualized_return": 0.0564277254607195,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.2934236707370723,
+      "corrected_maximum_drawdown": 0.2934236707370723
+    },
+    "random8_04": {
+      "old_annualized_return": 0.058694170035132665,
+      "corrected_annualized_return": 0.058694170035132665,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.30313430455218526,
+      "corrected_maximum_drawdown": 0.30313430455218526
+    },
+    "random8_05": {
+      "old_annualized_return": 0.04722923663246603,
+      "corrected_annualized_return": 0.04722923663246603,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.26626150261529524,
+      "corrected_maximum_drawdown": 0.26626150261529524
+    },
+    "random8_06": {
+      "old_annualized_return": 0.05046451457687984,
+      "corrected_annualized_return": 0.05046451457687984,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.26492205908568656,
+      "corrected_maximum_drawdown": 0.26492205908568656
+    },
+    "random8_07": {
+      "old_annualized_return": 0.0645173251465807,
+      "corrected_annualized_return": 0.0645173251465807,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.2626203636034471,
+      "corrected_maximum_drawdown": 0.2626203636034471
+    },
+    "random8_08": {
+      "old_annualized_return": 0.04892883682582139,
+      "corrected_annualized_return": 0.04892883682582139,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.2589831448575699,
+      "corrected_maximum_drawdown": 0.2589831448575699
+    },
+    "random8_09": {
+      "old_annualized_return": 0.06748825742338771,
+      "corrected_annualized_return": 0.06748825742338771,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.30263032971171655,
+      "corrected_maximum_drawdown": 0.30263032971171655
+    },
+    "random8_10": {
+      "old_annualized_return": 0.04467844430422607,
+      "corrected_annualized_return": 0.04467844430422607,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.28848017067319287,
+      "corrected_maximum_drawdown": 0.28848017067319287
+    },
+    "random8_11": {
+      "old_annualized_return": 0.07105200767194453,
+      "corrected_annualized_return": 0.07105200767194453,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.2722369580453099,
+      "corrected_maximum_drawdown": 0.2722369580453099
+    },
+    "random8_12": {
+      "old_annualized_return": 0.04213350088138812,
+      "corrected_annualized_return": 0.04213350088138812,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.27522922270115346,
+      "corrected_maximum_drawdown": 0.27522922270115346
+    },
+    "random8_13": {
+      "old_annualized_return": 0.011071688964341186,
+      "corrected_annualized_return": 0.011071688964341186,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.31794237745507126,
+      "corrected_maximum_drawdown": 0.31794237745507126
+    },
+    "random8_14": {
+      "old_annualized_return": 0.04652248138101167,
+      "corrected_annualized_return": 0.04652248138101167,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.2890805580877368,
+      "corrected_maximum_drawdown": 0.2890805580877368
+    },
+    "random8_15": {
+      "old_annualized_return": 0.05457033526659805,
+      "corrected_annualized_return": 0.05457033526659805,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.3168984361165498,
+      "corrected_maximum_drawdown": 0.3168984361165498
+    },
+    "random8_16": {
+      "old_annualized_return": 0.050945671843512175,
+      "corrected_annualized_return": 0.050945671843512175,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.28741022077828204,
+      "corrected_maximum_drawdown": 0.28741022077828204
+    },
+    "random8_17": {
+      "old_annualized_return": 0.053853336842270005,
+      "corrected_annualized_return": 0.053853336842270005,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.27299955791317476,
+      "corrected_maximum_drawdown": 0.27299955791317476
+    },
+    "random8_18": {
+      "old_annualized_return": 0.060547891955553323,
+      "corrected_annualized_return": 0.060547891955553323,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.27286962411454085,
+      "corrected_maximum_drawdown": 0.27286962411454085
+    },
+    "random8_19": {
+      "old_annualized_return": 0.08365883758861203,
+      "corrected_annualized_return": 0.08365883758861203,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.23067723908696003,
+      "corrected_maximum_drawdown": 0.23067723908696003
+    },
+    "bank_quality_value_cap20": {
+      "old_annualized_return": 0.07569981447464502,
+      "corrected_annualized_return": 0.0824546002234432,
+      "annualized_return_difference": 0.0067547857487981755,
+      "old_maximum_drawdown": 0.1877892856947132,
+      "corrected_maximum_drawdown": 0.17173304737664707
+    },
+    "etf_SH512800": {
+      "old_annualized_return": 0.054348251824228644,
+      "corrected_annualized_return": 0.054348251824228644,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.27386467849215645,
+      "corrected_maximum_drawdown": 0.27386467849215645
+    },
+    "etf_SH512890": {
+      "old_annualized_return": 0.10864455048291921,
+      "corrected_annualized_return": 0.10864455048291921,
+      "annualized_return_difference": 0.0,
+      "old_maximum_drawdown": 0.16324994774002566,
+      "corrected_maximum_drawdown": 0.16324994774002566
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "credit_dividend__none": {
+    "initial_cash": 1000000.0,
+    "terminal_value": 2332310.98630851,
+    "account_profit": 1332310.98630851,
+    "bank_profit": 1332310.9863085097,
+    "other_cash_profit": 0.0,
+    "terminal_tax": 966.2577,
+    "reconciliation_residual": 2.3283064365386963e-10,
+    "top1_share_of_profit": 0.14650982413211933,
+    "top3_share_of_profit": 0.41405113448138414,
+    "positive_banks": 19,
+    "negative_banks": 9,
+    "years": {
+      "years": {
+        "2019": {
+          "total_return": 0.17804281508174985,
+          "log_growth": 0.1638544301391568,
+          "share_of_log_growth": 0.1934847607698912
+        },
+        "2020": {
+          "total_return": -0.00843226632859949,
+          "log_growth": -0.008468019012286152,
+          "share_of_log_growth": -0.009999318488951464
+        },
+        "2021": {
+          "total_return": 0.07359769495468463,
+          "log_growth": 0.07101534020865038,
+          "share_of_log_growth": 0.08385727562931224
+        },
+        "2022": {
+          "total_return": 0.046903758963173815,
+          "log_growth": 0.045837006902371205,
+          "share_of_log_growth": 0.054125862250908714
+        },
+        "2023": {
+          "total_return": 0.041829695271170385,
+          "log_growth": 0.04097848973456384,
+          "share_of_log_growth": 0.04838876358893625
+        },
+        "2024": {
+          "total_return": 0.4606682217182708,
+          "log_growth": 0.37889401712231,
+          "share_of_log_growth": 0.44741065711676514
+        },
+        "2025": {
+          "total_return": 0.11624761416501618,
+          "log_growth": 0.10997271584012067,
+          "share_of_log_growth": 0.1298594404647476
+        },
+        "2026": {
+          "total_return": 0.04579319389331037,
+          "log_growth": 0.044775634712190635,
+          "share_of_log_growth": 0.05287255866839039
+        }
+      },
+      "total_log_growth": 0.8468596156470773,
+      "largest_positive_year": "2024",
+      "largest_year_share": 0.44741065711676514,
+      "top3_year_share": 0.7707548583514039,
+      "interpretation": "对数累计收益归因，非把年度百分比相加；存在负年份时正年份份额可以超过100%"
+    }
+  },
+  "credit_dividend__contrarian120": {
+    "initial_cash": 1000000.0,
+    "terminal_value": 1987455.262936502,
+    "account_profit": 987455.262936502,
+    "bank_profit": 987455.262936502,
+    "other_cash_profit": 0.0,
+    "terminal_tax": 561.8948,
+    "reconciliation_residual": 0.0,
+    "top1_share_of_profit": 0.13120580102035606,
+    "top3_share_of_profit": 0.38015410018796897,
+    "positive_banks": 21,
+    "negative_banks": 7,
+    "years": {
+      "years": {
+        "2019": {
+          "total_return": 0.08629991304149946,
+          "log_growth": 0.08277734640739415,
+          "share_of_log_growth": 0.12051646913534472
+        },
+        "2020": {
+          "total_return": 0.08267422718600678,
+          "log_growth": 0.07943411684524589,
+          "share_of_log_growth": 0.11564902363454256
+        },
+        "2021": {
+          "total_return": 0.028622138977251577,
+          "log_growth": 0.028220177534842374,
+          "share_of_log_growth": 0.041086073696220624
+        },
+        "2022": {
+          "total_return": 0.07353176549708133,
+          "log_growth": 0.07095392848771005,
+          "share_of_log_growth": 0.10330262207894031
+        },
+        "2023": {
+          "total_return": 0.031548177095249215,
+          "log_growth": 0.031060758299123796,
+          "share_of_log_growth": 0.04522170716192926
+        },
+        "2024": {
+          "total_return": 0.32679166840026863,
+          "log_growth": 0.2827637486018468,
+          "share_of_log_growth": 0.41167892013901075
+        },
+        "2025": {
+          "total_return": 0.0746163741406368,
+          "log_growth": 0.07196373662496834,
+          "share_of_log_growth": 0.10477281309723609
+        },
+        "2026": {
+          "total_return": 0.04047906371288132,
+          "log_growth": 0.03968124527754446,
+          "share_of_log_growth": 0.05777237105677566
+        }
+      },
+      "total_log_growth": 0.6868550580786759,
+      "largest_positive_year": "2024",
+      "largest_year_share": 0.41167892013901075,
+      "top3_year_share": 0.6478444129088979,
+      "interpretation": "对数累计收益归因，非把年度百分比相加；存在负年份时正年份份额可以超过100%"
+    }
+  }
+}

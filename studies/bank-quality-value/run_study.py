@@ -6,7 +6,6 @@ import argparse
 import hashlib
 import json
 import math
-import shutil
 import sys
 from pathlib import Path
 
@@ -116,6 +115,8 @@ def metrics(equity, trades):
 
 
 class Market:
+    """账户基础市场；调用者须先审计估值分母的可得日，日期索引本身不保证点时语义。"""
+
     def __init__(self, inputs, start, end, frozen=None):
         self.inputs = inputs
         if frozen is not None:
@@ -367,69 +368,13 @@ def paired_inference(output, results):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--only", default="all")
-    parser.add_argument("--inputs", type=Path)
+    parser.add_argument("--output", type=Path,
+                        default=ROOT/"data/quant-research/experiments/bank-initial-correction")
     args = parser.parse_args()
-    if args.output.exists():
-        raise FileExistsError(args.output)
-    from data_inputs import BankInputs, load_bank_inputs
-    protocol = json.loads((HERE/"protocol.json").read_text())
-    if args.inputs:
-        for filename,digest in json.loads((args.inputs.parent/"input-sha256.json").read_text()).items():
-            if sha(args.inputs/filename)!=digest:
-                raise ValueError("frozen input checksum mismatch: "+filename)
-        inputs = BankInputs(**{name:pd.read_parquet(args.inputs/(name+".parquet")) for name in
-            ["industry","master","financials","valuation","corporate_actions","bank_special"]},
-            audit=json.loads((args.inputs/"audit.json").read_text()))
-    else:
-        inputs = load_bank_inputs(bank_special_path=data_path("quant-research/experiments/bank-quality-value/bank-special-2026-11-12/bank_special.parquet"))
-    market = Market(inputs, protocol["start"], protocol["end"],args.inputs)
-    args.output.mkdir(parents=True)
-    write_json(args.output/"input-audit.json",inputs.audit)
-    shutil.copy2(HERE/"protocol.json",args.output/"protocol.json")
-    frozen = args.output/"inputs"
-    frozen.mkdir()
-    for name in ["industry","master","financials","valuation","corporate_actions","bank_special"]:
-        getattr(inputs,name).to_parquet(frozen/(name+".parquet"),index=False)
-    market.bars.to_parquet(frozen/"bars.parquet",index=False)
-    market.state.to_parquet(frozen/"state.parquet",index=False)
-    pd.DataFrame({"trade_date":market.calendar}).to_parquet(frozen/"calendar.parquet",index=False)
-    write_json(frozen/"audit.json",inputs.audit)
-    results = {}
-    for scenario in scenario_matrix():
-        if args.only!="all" and scenario["id"] not in args.only.split(","):
-            continue
-        print("running",scenario["id"],flush=True)
-        results[scenario["id"]] = simulate(market, scenario, args.output/scenario["id"])
-        print(scenario["id"],results[scenario["id"]]["annualized_return"],flush=True)
-    if args.only=="all":
-        from benchmarks import BenchmarkInput, load_benchmark_details
-        if args.inputs:
-            details = {symbol:BenchmarkInput(symbol,
-                pd.read_parquet(args.inputs/("etf_"+symbol+"_bars.parquet")),
-                pd.read_parquet(args.inputs/("etf_"+symbol+"_actions.parquet")),
-                json.loads((args.inputs/("etf_"+symbol+"_metadata.json")).read_text()))
-                for symbol in ["SH512800","SH512890"]}
-        else:
-            details = load_benchmark_details(protocol["start"],protocol["end"])
-        for symbol,item in details.items():
-            name = "etf_"+symbol
-            print("running",name,flush=True)
-            results[name] = simulate_benchmark(item, market.calendar,args.output/name)
-            item.bars.to_parquet(frozen/(name+"_bars.parquet"),index=False)
-            item.actions.to_parquet(frozen/(name+"_actions.parquet"),index=False)
-            write_json(frozen/(name+"_metadata.json"),item.metadata)
-        paired_inference(args.output,results)
-    write_json(args.output/"metrics.json",results)
-    source = args.output/"source"
-    source.mkdir()
-    for path in [HERE/"run_study.py",HERE/"account.py",HERE/"data_inputs.py",HERE/"benchmarks.py",
-                 ROOT/"src/quant_research/backtest.py",ROOT/"src/quant_research/data/research_panel.py"]:
-        shutil.copy2(path, source/path.name)
-    write_json(args.output/"source-sha256.json",{p.name:sha(p) for p in source.iterdir()})
-    write_json(args.output/"input-sha256.json",{p.name:sha(p) for p in frozen.iterdir()})
-    print("completed",args.output,flush=True)
+    # 历史供应商PB存在已确认的前视分母，统一走修正估值与完整披露门禁。
+    sys.path.insert(0, str(HERE/"extended"))
+    from repair_initial import run
+    run(args.output)
 
 
 if __name__=="__main__":

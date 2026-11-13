@@ -1,0 +1,37 @@
+{
+  "2022": {
+    "rule": "credit_dividend__contrarian120",
+    "training_start": "2019-02-22",
+    "training_end": "2021-12-31",
+    "training_sharpe": 0.6112199713635257,
+    "history_months": 35
+  },
+  "2023": {
+    "rule": "credit_dividend__contrarian120",
+    "training_start": "2020-01-02",
+    "training_end": "2022-12-30",
+    "training_sharpe": 0.5023034229401987,
+    "history_months": 36
+  },
+  "2024": {
+    "rule": "value_momentum__none",
+    "training_start": "2021-01-04",
+    "training_end": "2023-12-29",
+    "training_sharpe": 0.6221045552684192,
+    "history_months": 36
+  },
+  "2025": {
+    "rule": "value_momentum__none",
+    "training_start": "2022-01-04",
+    "training_end": "2024-12-31",
+    "training_sharpe": 1.459565963955916,
+    "history_months": 36
+  },
+  "2026": {
+    "rule": "dividend__none",
+    "training_start": "2023-01-03",
+    "training_end": "2025-12-31",
+    "training_sharpe": 1.4325459584766045,
+    "history_months": 36
+  }
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
 import pandas as pd
@@ -10,11 +11,17 @@ import pandas as pd
 from quant_research.backtest import DailyBacktester
 
 
+@lru_cache(maxsize=4096)
+def _holding_period_limits(acquired):
+    return acquired+pd.DateOffset(years=1),acquired+pd.DateOffset(months=1)
+
+
 def dividend_tax_rate(acquired, sold):
     acquired, sold = pd.Timestamp(acquired), pd.Timestamp(sold)
-    if sold > acquired + pd.DateOffset(years=1):
+    year,month=_holding_period_limits(acquired)
+    if sold > year:
         return 0.0
-    return .2 if sold <= acquired + pd.DateOffset(months=1) else .1
+    return .2 if sold <= month else .1
 
 
 @dataclass

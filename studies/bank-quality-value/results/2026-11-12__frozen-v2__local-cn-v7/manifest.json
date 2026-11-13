@@ -1,16 +1,82 @@
 {
   "schema_version": 1,
   "study_id": "bank-quality-value",
+  "experiment": "initial-bank-selection",
   "platform": "local-cn",
-  "variant": "frozen-v2-with-cap-diagnostic",
-  "archived_at": "2026-11-12",
+  "created_at": "2026-11-12",
+  "corrected_at": "2026-11-13",
   "period": {
     "start": "2018-01-02",
     "end": "2026-10-23"
   },
-  "benchmark": "SH512800; common window SH512890",
-  "source_file": "source/run_study.py",
-  "source_sha256": "ff16c72252d0142d589e23cac968d41a2502f6081d9b779e8b1220ae82e7e8d2",
+  "benchmark": [
+    "SH512800",
+    "SH512890"
+  ],
+  "scenario_count": 50,
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/bank-quality-value/extended/repair_initial.py",
+      "studies/bank-quality-value/extended/export_initial.py",
+      "studies/bank-quality-value/extended/run_extended.py",
+      "studies/bank-quality-value/extended/pit_valuation.py",
+      "studies/bank-quality-value/extended/features.py",
+      "studies/bank-quality-value/extended/macro.py",
+      "studies/bank-quality-value/account.py",
+      "studies/bank-quality-value/run_study.py",
+      "studies/bank-quality-value/data_inputs.py",
+      "src/quant_research/backtest.py"
+    ]
+  },
+  "inputs": [
+    {
+      "dataset": "bank_daily_market_and_actions",
+      "provider": "Qlib community; public action records; historical market state",
+      "version": "local-cn-2026-10-23",
+      "date_range": {
+        "start": "2018-01-02",
+        "end": "2026-10-23"
+      },
+      "symbol_count": 42,
+      "quality_grade": "B/C"
+    },
+    {
+      "dataset": "bank_financials_and_pit_bps",
+      "provider": "Eastmoney RPT_F10_FINANCE_MAINFINADATA ALL; existing annual financials",
+      "version": "public-history-2026-11-12; deadline availability; notice share basis",
+      "date_range": {
+        "start": "2014-01-01",
+        "end": "2026-10-23"
+      },
+      "symbol_count": 42,
+      "quality_grade": "B",
+      "source_url": "https://datacenter.eastmoney.com/securities/api/data/get"
+    },
+    {
+      "dataset": "historical_bank_universe",
+      "provider": "Shenwan historical classifications",
+      "version": "sw_l1 480000 effective intervals",
+      "date_range": {
+        "start": "2018-01-02",
+        "end": "2026-10-23"
+      },
+      "symbol_count": 42,
+      "quality_grade": "B"
+    },
+    {
+      "dataset": "etf_execution_prices_and_splits",
+      "provider": "Tencent; fund announcements",
+      "version": "frozen execution bars through 2026-10-23",
+      "date_range": {
+        "start": "2018-01-02",
+        "end": "2026-10-23"
+      },
+      "symbol_count": 2,
+      "quality_grade": "B",
+      "source_url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"
+    }
+  ],
   "protocol": {
     "version": "bank-quality-value-v2",
     "freeze_history": "v1在代理版预检前固定；v2发现银行专用公开源后增加质量过滤，阈值在该组回测前固定；保留v1及全部代理结果，不做参数择优",
@@ -61,7 +127,10 @@
       "配对区块bootstrap"
     ],
     "interpretation": "本轮全部历史均为回溯研究；不回测今天的AI终值或IRR，不将盈利代理冒称银行资产质量；全部主规则及失败结果保留",
-    "posthoc_investability": "首轮发现2018年至2019年初银行质量筛选仅1—3只合格，原规则可能单股98%；增加cap20诊断，每股最多20%，剩余现金，不替换原规则"
+    "posthoc_investability": "首轮发现2018年至2019年初银行质量筛选仅1—3只合格，原规则可能单股98%；增加cap20诊断，每股最多20%，剩余现金，不替换原规则",
+    "corrected_at": "2026-11-13",
+    "valuation": "已披露BPS重建PB；完整财报保守可见日；公告股数单位桥；不机械在除息日减BPS",
+    "availability_policy": "deadline"
   },
   "metrics": {
     "bank_equal": {
@@ -113,98 +182,98 @@
       }
     },
     "quality_equal": {
-      "total_return": 0.6232181022659027,
-      "annualized_return": 0.05655736773724884,
+      "total_return": 0.6774949090585356,
+      "annualized_return": 0.060511528706265416,
       "maximum_drawdown": 0.2818720395941625,
-      "sharpe": 0.4167348077868475,
-      "annualized_volatility": 0.17307645728891405,
-      "turnover": 4.844048018093619,
-      "average_cash_ratio": 0.0364273377566371,
+      "sharpe": 0.43874337201435815,
+      "annualized_volatility": 0.17335313470789335,
+      "turnover": 4.845426393931285,
+      "average_cash_ratio": 0.03571072937756956,
       "maximum_cash_ratio": 1.0,
-      "longest_underwater_trading_days": 1514,
+      "longest_underwater_trading_days": 751,
       "yearly_returns": {
         "2018": -0.12462095433444942,
-        "2019": 0.22239849671770862,
-        "2020": -0.025067071505873506,
-        "2021": -0.02027263212986352,
-        "2022": 0.003144049852431108,
-        "2023": -0.012446445085073643,
-        "2024": 0.36666439536700257,
-        "2025": 0.10609462632714073,
-        "2026": 0.06049792722445235
+        "2019": 0.25240656787661964,
+        "2020": -0.024396159690560748,
+        "2021": -0.023632395037224807,
+        "2022": 0.0068311625545565136,
+        "2023": -0.008567753360475105,
+        "2024": 0.3716729043029203,
+        "2025": 0.1065538565059565,
+        "2026": 0.06020551735128299
       },
-      "annualized_two_sided_turnover": 0.5501519087713601,
-      "worst_3y_total_return": -0.116930244886431,
+      "annualized_two_sided_turnover": 0.5503084547212069,
+      "worst_3y_total_return": -0.11584300956303528,
       "stages": {
         "2018-2021": {
-          "total_return": 0.022089513518702475,
-          "annualized_return": 0.005484742756867611,
+          "total_return": 0.04430737639841564,
+          "annualized_return": 0.010912435364193174,
           "maximum_drawdown": 0.2818720395941625
         },
         "2022-2026": {
-          "total_return": 0.588136930079364,
-          "annualized_return": 0.10117522058431216,
-          "maximum_drawdown": 0.15520434401672423
+          "total_return": 0.6063229533471683,
+          "annualized_return": 0.10379072216270169,
+          "maximum_drawdown": 0.15299684327941665
         }
       },
       "scenario": {
         "id": "quality_equal",
         "selection": "quality_equal"
       },
-      "gross_dividends": 432886.56600000046,
-      "dividend_tax_paid": 547.3256456876456,
-      "terminal_dividend_tax_liability": 705.7888,
-      "minimum_cash": 19530.199885562437,
+      "gross_dividends": 444747.886,
+      "dividend_tax_paid": 476.54761538461526,
+      "terminal_dividend_tax_liability": 705.2263,
+      "minimum_cash": 15929.708186715432,
       "rejections": {
-        "below_lot": 529
+        "below_lot": 316
       }
     },
     "quality_value_8": {
-      "total_return": 0.6911551749119109,
-      "annualized_return": 0.06148882271445655,
-      "maximum_drawdown": 0.27082608603277303,
-      "sharpe": 0.4676503269818131,
-      "annualized_volatility": 0.15989430424135795,
-      "turnover": 12.899801236165667,
-      "average_cash_ratio": 0.026538859027357743,
+      "total_return": 0.6382400570061104,
+      "annualized_return": 0.05766333475329111,
+      "maximum_drawdown": 0.2959841883724098,
+      "sharpe": 0.44229226092297463,
+      "annualized_volatility": 0.16095928011347424,
+      "turnover": 12.550265505262285,
+      "average_cash_ratio": 0.026665403322575987,
       "maximum_cash_ratio": 1.0,
-      "longest_underwater_trading_days": 1515,
+      "longest_underwater_trading_days": 1518,
       "yearly_returns": {
         "2018": -0.07987231276725026,
         "2019": 0.16059522996571007,
-        "2020": -0.1025950156730403,
-        "2021": -0.022080616967953604,
-        "2022": -0.008791397650118049,
-        "2023": 0.08783617150037748,
-        "2024": 0.5057757772050817,
-        "2025": 0.057062651493331895,
-        "2026": 0.051413270166112746
+        "2020": -0.10315163353870571,
+        "2021": -0.05523969778480786,
+        "2022": -0.008822513014756894,
+        "2023": 0.11417825920990188,
+        "2024": 0.4838193388963703,
+        "2025": 0.07723393520887112,
+        "2026": 0.025677527498484176
       },
-      "annualized_two_sided_turnover": 1.4650660452454942,
-      "worst_3y_total_return": -0.17803045057155875,
+      "annualized_two_sided_turnover": 1.4253683071508236,
+      "worst_3y_total_return": -0.20640618975281033,
       "stages": {
         "2018-2021": {
-          "total_return": -0.06282561052298963,
-          "annualized_return": -0.016112493638156478,
+          "total_return": -0.0951646936935896,
+          "annualized_return": -0.024724081127411424,
           "maximum_drawdown": 0.2687274209209779
         },
         "2022-2026": {
-          "total_return": 0.8045255972644099,
-          "annualized_return": 0.13087619317714738,
-          "maximum_drawdown": 0.21086253478696804
+          "total_return": 0.8105394933067986,
+          "annualized_return": 0.13166042435412284,
+          "maximum_drawdown": 0.21014098600376352
         }
       },
       "scenario": {
         "id": "quality_value_8",
         "selection": "quality_value_8"
       },
-      "gross_dividends": 435402.9630000001,
-      "dividend_tax_paid": 4738.171390909089,
-      "terminal_dividend_tax_liability": 2227.9809090909093,
-      "minimum_cash": 95.930300460318,
+      "gross_dividends": 430641.508,
+      "dividend_tax_paid": 4759.086890909091,
+      "terminal_dividend_tax_liability": 1716.7609090909093,
+      "minimum_cash": 37.207004010379706,
       "rejections": {
         "below_lot": 10,
-        "insufficient_cash": 8
+        "insufficient_cash": 5
       }
     },
     "dividend_8": {
@@ -255,275 +324,276 @@
       }
     },
     "low_pb_8": {
-      "total_return": 0.5188328190052502,
-      "annualized_return": 0.048611433690184835,
-      "maximum_drawdown": 0.2661421741953087,
-      "sharpe": 0.38459919392959846,
-      "annualized_volatility": 0.16255346549726568,
-      "turnover": 4.529865486783795,
-      "average_cash_ratio": 0.02781176060257367,
+      "total_return": 0.5090141566806001,
+      "annualized_return": 0.047839324440790865,
+      "maximum_drawdown": 0.2741411533537266,
+      "sharpe": 0.382625414546146,
+      "annualized_volatility": 0.160524614837142,
+      "turnover": 4.500157399239,
+      "average_cash_ratio": 0.027710723017257872,
       "maximum_cash_ratio": 1.0,
       "longest_underwater_trading_days": 1270,
       "yearly_returns": {
         "2018": -0.07102768360909995,
         "2019": 0.17413028693681087,
-        "2020": -0.08885063557694739,
-        "2021": -0.055908360512355926,
-        "2022": 0.027421161726895127,
-        "2023": 0.1363615355232204,
-        "2024": 0.4506692719568932,
-        "2025": 0.015417368394526232,
-        "2026": -0.058740981289581606
+        "2020": -0.11385087990123854,
+        "2021": -0.05011752369468425,
+        "2022": 0.026573997707839636,
+        "2023": 0.13642688339072695,
+        "2024": 0.45047008308359215,
+        "2025": 0.024508314438084877,
+        "2026": -0.051927513754297494
       },
-      "annualized_two_sided_turnover": 0.5144693311715737,
-      "worst_3y_total_return": -0.18073679853726254,
+      "annualized_two_sided_turnover": 0.5110953016393174,
+      "worst_3y_total_return": -0.19895772244007925,
       "stages": {
         "2018-2021": {
-          "total_return": -0.06174088695650004,
-          "annualized_return": -0.01582752916894825,
+          "total_return": -0.08188781909155007,
+          "annualized_return": -0.021161096860464523,
           "maximum_drawdown": 0.2392395360406584
         },
         "2022-2026": {
-          "total_return": 0.6187775827495037,
-          "annualized_return": 0.10556844580792357,
-          "maximum_drawdown": 0.2661421741953087
+          "total_return": 0.6436054199689047,
+          "annualized_return": 0.10908020808552776,
+          "maximum_drawdown": 0.2741411533537266
         }
       },
       "scenario": {
         "id": "low_pb_8",
         "selection": "low_pb_8"
       },
-      "gross_dividends": 481050.89,
-      "dividend_tax_paid": 565.289,
-      "terminal_dividend_tax_liability": 183.17,
-      "minimum_cash": 18.93961345010206,
+      "gross_dividends": 480143.36000000004,
+      "dividend_tax_paid": 428.721,
+      "terminal_dividend_tax_liability": 179.05,
+      "minimum_cash": 10.17879384999651,
       "rejections": {
-        "insufficient_cash": 3,
+        "insufficient_cash": 4,
         "up_limit": 1
       }
     },
     "small_quality_value_8": {
-      "total_return": 0.6542903676266012,
-      "annualized_return": 0.05883512311864991,
-      "maximum_drawdown": 0.2908653369277153,
-      "sharpe": 0.40342614715628083,
-      "annualized_volatility": 0.19364609009146663,
-      "turnover": 10.695802943150538,
-      "average_cash_ratio": 0.026087805696888684,
+      "total_return": 0.8699715006304369,
+      "annualized_return": 0.07367551731686173,
+      "maximum_drawdown": 0.28203720603782445,
+      "sharpe": 0.4755786728377858,
+      "annualized_volatility": 0.19540637319903512,
+      "turnover": 10.356710926998376,
+      "average_cash_ratio": 0.025767242558271147,
       "maximum_cash_ratio": 1.0,
-      "longest_underwater_trading_days": 971,
+      "longest_underwater_trading_days": 585,
       "yearly_returns": {
         "2018": -0.14610109248219927,
-        "2019": 0.17238697414463022,
-        "2020": 0.023002547268603735,
-        "2021": 0.010849324861085252,
-        "2022": 0.05812560961426749,
-        "2023": -0.0053991687972926306,
-        "2024": 0.3403181378227367,
-        "2025": 0.11425998405527071,
-        "2026": 0.016694995182840344
+        "2019": 0.304278428470216,
+        "2020": 0.016233908886765347,
+        "2021": 0.012504307778756996,
+        "2022": 0.06237257775128868,
+        "2023": -0.006801936308932333,
+        "2024": 0.34149253561823456,
+        "2025": 0.12740391794707207,
+        "2026": 0.022556091353375773
       },
-      "annualized_two_sided_turnover": 1.2147518734408376,
-      "worst_3y_total_return": -0.12126826160742876,
+      "annualized_two_sided_turnover": 1.176240256867586,
+      "worst_3y_total_return": -0.028828220476142086,
       "stages": {
         "2018-2021": {
-          "total_return": 0.035238900739022805,
-          "annualized_return": 0.008707616635191595,
-          "maximum_drawdown": 0.2908653369277153
+          "total_return": 0.14595438579855013,
+          "annualized_return": 0.03469442584679605,
+          "maximum_drawdown": 0.28203720603782445
         },
         "2022-2026": {
-          "total_return": 0.5979793325440705,
-          "annualized_return": 0.10259367433293454,
-          "maximum_drawdown": 0.18512224461761995
+          "total_return": 0.6318027347374393,
+          "annualized_return": 0.10741605793089914,
+          "maximum_drawdown": 0.176120176256364
         }
       },
       "scenario": {
         "id": "small_quality_value_8",
         "selection": "small_quality_value_8"
       },
-      "gross_dividends": 420443.6470000001,
-      "dividend_tax_paid": 5524.095090909091,
-      "terminal_dividend_tax_liability": 732.4,
-      "minimum_cash": 2268.288768122833,
+      "gross_dividends": 458448.42300000007,
+      "dividend_tax_paid": 5356.089636363637,
+      "terminal_dividend_tax_liability": 1582.3,
+      "minimum_cash": 3876.9021015503467,
       "rejections": {
-        "below_lot": 50
+        "below_lot": 6
       }
     },
     "bank_quality_equal": {
-      "total_return": 0.6721098393687635,
-      "annualized_return": 0.06012432596946571,
-      "maximum_drawdown": 0.2659663278318888,
-      "sharpe": 0.41940132974143096,
-      "annualized_volatility": 0.1857798176350848,
-      "turnover": 11.070341881137097,
-      "average_cash_ratio": 0.031355722563640234,
+      "total_return": 0.7860303305486085,
+      "annualized_return": 0.06808965795018596,
+      "maximum_drawdown": 0.26922815488707885,
+      "sharpe": 0.45771239269127295,
+      "annualized_volatility": 0.18823266378274434,
+      "turnover": 9.691756062520813,
+      "average_cash_ratio": 0.03040004072736391,
       "maximum_cash_ratio": 1.0,
-      "longest_underwater_trading_days": 762,
+      "longest_underwater_trading_days": 761,
       "yearly_returns": {
-        "2018": -0.10597613170889997,
-        "2019": 0.2148052293701963,
-        "2020": 0.0019684574565037583,
-        "2021": -0.012320264910480772,
-        "2022": 0.0005147917790004897,
-        "2023": -0.018934896787794586,
-        "2024": 0.3530710072088694,
-        "2025": 0.11273861035531407,
-        "2026": 0.052697897052335296
+        "2018": -0.10955426879325025,
+        "2019": 0.29600517356481393,
+        "2020": 0.001196925840488472,
+        "2021": -0.011937291915175119,
+        "2022": 0.004970564547905676,
+        "2023": -0.0193631134564356,
+        "2024": 0.358089492511138,
+        "2025": 0.11306733557685633,
+        "2026": 0.05016908398830022
       },
-      "annualized_two_sided_turnover": 1.2572892948026506,
-      "worst_3y_total_return": -0.08798953242218921,
+      "annualized_two_sided_turnover": 1.1007194968394673,
+      "worst_3y_total_return": -0.08413350022778643,
       "stages": {
         "2018-2021": {
-          "total_return": 0.07479579680562942,
-          "annualized_return": 0.018221411447798097,
-          "maximum_drawdown": 0.2659663278318888
+          "total_return": 0.14161116400540807,
+          "annualized_return": 0.03371129886997504,
+          "maximum_drawdown": 0.26922815488707885
         },
         "2022-2026": {
-          "total_return": 0.5557465374710193,
-          "annualized_return": 0.09645754685253571,
-          "maximum_drawdown": 0.17250498059492447
+          "total_return": 0.5644821869840682,
+          "annualized_return": 0.09773749800138032,
+          "maximum_drawdown": 0.17278584760056326
         }
       },
       "scenario": {
         "id": "bank_quality_equal",
         "selection": "bank_quality_equal"
       },
-      "gross_dividends": 437246.58799999993,
-      "dividend_tax_paid": 5570.127162237763,
-      "terminal_dividend_tax_liability": 1211.1019000000001,
-      "minimum_cash": 14714.617161043152,
+      "gross_dividends": 447038.35499999986,
+      "dividend_tax_paid": 4490.826707692305,
+      "terminal_dividend_tax_liability": 1304.605,
+      "minimum_cash": 2506.294990050388,
       "rejections": {
-        "below_lot": 234,
+        "below_lot": 106,
         "up_limit": 1
       }
     },
     "bank_quality_value_8": {
-      "total_return": 0.9040234991085858,
-      "annualized_return": 0.07587831915353505,
-      "maximum_drawdown": 0.2659663278318888,
-      "sharpe": 0.5167552495860307,
-      "annualized_volatility": 0.1775744974086551,
-      "turnover": 13.983915223635544,
-      "average_cash_ratio": 0.02682965819917952,
+      "total_return": 1.0233303527837103,
+      "annualized_return": 0.08333020263325008,
+      "maximum_drawdown": 0.26922815488707885,
+      "sharpe": 0.5482509699057608,
+      "annualized_volatility": 0.18186241621638477,
+      "turnover": 12.276545685191127,
+      "average_cash_ratio": 0.026457147762047058,
       "maximum_cash_ratio": 1.0,
-      "longest_underwater_trading_days": 1269,
+      "longest_underwater_trading_days": 518,
       "yearly_returns": {
-        "2018": -0.10597613170889997,
-        "2019": 0.1858165447526492,
-        "2020": -0.01977923852555985,
-        "2021": -0.017940954140062804,
-        "2022": 0.01010093658802158,
-        "2023": 0.13340261649450702,
-        "2024": 0.44460288648302915,
-        "2025": 0.131882734040768,
-        "2026": -0.0033439903929720627
+        "2018": -0.10955426879325025,
+        "2019": 0.29629287438561813,
+        "2020": 0.006699230946362267,
+        "2021": -0.03463465049142378,
+        "2022": 0.011155485108333973,
+        "2023": 0.08683948615389281,
+        "2024": 0.4589180946042124,
+        "2025": 0.12892805480403213,
+        "2026": -0.003484091188461269
       },
-      "annualized_two_sided_turnover": 1.588191864251518,
-      "worst_3y_total_return": -0.08927694546328191,
+      "annualized_two_sided_turnover": 1.3942811913918094,
+      "worst_3y_total_return": -0.08112115501382822,
       "stages": {
         "2018-2021": {
-          "total_return": 0.02053549904308527,
-          "annualized_return": 0.005101808518357398,
-          "maximum_drawdown": 0.2659663278318888
+          "total_return": 0.12176538137747972,
+          "annualized_return": 0.02918301376227106,
+          "maximum_drawdown": 0.26922815488707885
         },
         "2022-2026": {
-          "total_return": 0.8657102088990649,
-          "annualized_return": 0.138760278925683,
-          "maximum_drawdown": 0.17397981745580138
+          "total_return": 0.8037019027090564,
+          "annualized_return": 0.13076861975129006,
+          "maximum_drawdown": 0.17150504761839502
         }
       },
       "scenario": {
         "id": "bank_quality_value_8",
         "selection": "bank_quality_value_8"
       },
-      "gross_dividends": 493359.773,
-      "dividend_tax_paid": 7725.027693706293,
-      "terminal_dividend_tax_liability": 2529.619090909091,
-      "minimum_cash": 232.5261867453646,
+      "gross_dividends": 512463.3469999999,
+      "dividend_tax_paid": 6267.277087412588,
+      "terminal_dividend_tax_liability": 2684.408181818182,
+      "minimum_cash": 121.3811185297991,
       "rejections": {
-        "below_lot": 50
+        "below_lot": 22,
+        "insufficient_cash": 1
       }
     },
     "small_bank_quality_value_8": {
-      "total_return": 0.2930611572019213,
-      "annualized_return": 0.029619799737375496,
-      "maximum_drawdown": 0.2891848778225712,
-      "sharpe": 0.25768248124429216,
-      "annualized_volatility": 0.1818574099919629,
-      "turnover": 8.209253587081463,
-      "average_cash_ratio": 0.16189769572805657,
+      "total_return": 0.4609374420955503,
+      "annualized_return": 0.04399319448872352,
+      "maximum_drawdown": 0.1776515556688002,
+      "sharpe": 0.3395139106531886,
+      "annualized_volatility": 0.17887964279295032,
+      "turnover": 6.928773076015757,
+      "average_cash_ratio": 0.18885038588940903,
       "maximum_cash_ratio": 1.0,
-      "longest_underwater_trading_days": 1332,
+      "longest_underwater_trading_days": 421,
       "yearly_returns": {
         "2018": 0.0,
-        "2019": -0.10472573979224975,
-        "2020": -0.03565313056270725,
-        "2021": -0.024527330901936373,
-        "2022": 0.03639019614189576,
-        "2023": -0.014406865113275491,
-        "2024": 0.30766033636418144,
-        "2025": 0.13122644274397688,
-        "2026": 0.016129644470702642
+        "2019": 0.03850706795195036,
+        "2020": -0.03811149706029726,
+        "2021": -0.023193692599348004,
+        "2022": 0.014911562303273618,
+        "2023": -0.005849447464691848,
+        "2024": 0.2965916147653682,
+        "2025": 0.13436603451712625,
+        "2026": 0.008909456340319144
       },
-      "annualized_two_sided_turnover": 0.9323475972268358,
-      "worst_3y_total_return": -0.18674062866771812,
+      "annualized_two_sided_turnover": 0.7869198899299611,
+      "worst_3y_total_return": -0.09490051800451949,
       "stages": {
         "2018-2021": {
-          "total_return": -0.15782086193771816,
-          "annualized_return": -0.04208812780098847,
-          "maximum_drawdown": 0.2891848778225712
+          "total_return": -0.024240820282349973,
+          "annualized_return": -0.006124444625317471,
+          "maximum_drawdown": 0.1776515556688002
         },
         "2022-2026": {
-          "total_return": 0.5353754311428873,
-          "annualized_return": 0.09345051050026032,
-          "maximum_drawdown": 0.17025574096762786
+          "total_return": 0.49723156334362484,
+          "annualized_return": 0.08773399719479635,
+          "maximum_drawdown": 0.17517685139319783
         }
       },
       "scenario": {
         "id": "small_bank_quality_value_8",
         "selection": "small_bank_quality_value_8"
       },
-      "gross_dividends": 320236.39,
-      "dividend_tax_paid": 3078.196090909092,
-      "terminal_dividend_tax_liability": 939.852,
-      "minimum_cash": 2735.196752991015,
+      "gross_dividends": 325174.63999999996,
+      "dividend_tax_paid": 1891.0739999999998,
+      "terminal_dividend_tax_liability": 788.702,
+      "minimum_cash": 2543.778058750191,
       "rejections": {
-        "below_lot": 82
+        "below_lot": 47
       }
     },
     "bank_quality_value_cap20": {
-      "total_return": 0.9012437641664706,
-      "annualized_return": 0.07569981447464502,
-      "maximum_drawdown": 0.1877892856947132,
-      "sharpe": 0.5623948407186824,
-      "annualized_volatility": 0.1566324679560817,
-      "turnover": 11.642514831328981,
-      "average_cash_ratio": 0.10709276960027639,
+      "total_return": 1.008976475725262,
+      "annualized_return": 0.0824546002234432,
+      "maximum_drawdown": 0.17173304737664707,
+      "sharpe": 0.6047106421398796,
+      "annualized_volatility": 0.15635871463881948,
+      "turnover": 10.209918320921796,
+      "average_cash_ratio": 0.12887007917341253,
       "maximum_cash_ratio": 1.0,
-      "longest_underwater_trading_days": 516,
+      "longest_underwater_trading_days": 518,
       "yearly_returns": {
-        "2018": -0.014214031648099534,
-        "2019": 0.07318656979006088,
-        "2020": -0.019698797988766947,
-        "2021": -0.017862496859327726,
-        "2022": 0.010283292143858924,
-        "2023": 0.13359907461056686,
-        "2024": 0.44496440264821113,
-        "2025": 0.13166340463772297,
-        "2026": -0.003284900583603312
+        "2018": 0.001940049088752005,
+        "2019": 0.14489484316475343,
+        "2020": 0.005465352882820573,
+        "2021": -0.03441820122411676,
+        "2022": 0.011185867557921503,
+        "2023": 0.08702202250959834,
+        "2024": 0.45876914650612277,
+        "2025": 0.12890505695926513,
+        "2026": -0.0034524783833629336
       },
-      "annualized_two_sided_turnover": 1.322272556636477,
-      "worst_3y_total_return": -0.08893604933174903,
+      "annualized_two_sided_turnover": 1.1595686152726012,
+      "worst_3y_total_return": -0.0819185869455088,
       "stages": {
         "2018-2021": {
-          "total_return": 0.01856721062918476,
-          "annualized_return": 0.00461616252570618,
-          "maximum_drawdown": 0.1877892856947132
+          "total_return": 0.11368793866402127,
+          "annualized_return": 0.027322748329486002,
+          "maximum_drawdown": 0.16321597950922795
         },
         "2022-2026": {
-          "total_return": 0.8665864602023099,
-          "annualized_return": 0.13887169411089495,
-          "maximum_drawdown": 0.17402479586203545
+          "total_return": 0.8038953336741959,
+          "annualized_return": 0.13079388507444034,
+          "maximum_drawdown": 0.17158291104930823
         }
       },
       "scenario": {
@@ -531,12 +601,13 @@
         "selection": "bank_quality_value_8",
         "weight_cap": 0.2
       },
-      "gross_dividends": 476620.16300000006,
-      "dividend_tax_paid": 5672.285593706295,
-      "terminal_dividend_tax_liability": 2517.819090909091,
-      "minimum_cash": 664.1619591899507,
+      "gross_dividends": 491654.4030000001,
+      "dividend_tax_paid": 4803.786448951049,
+      "terminal_dividend_tax_liability": 2661.618181818182,
+      "minimum_cash": 195.62379482127199,
       "rejections": {
-        "below_lot": 52
+        "below_lot": 25,
+        "insufficient_cash": 2
       }
     },
     "etf_SH512800": {
@@ -575,2502 +646,17 @@
         }
       },
       "metadata": {
-        "display_name": "华宝中证银行ETF",
-        "price_source": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
-        "split_source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-07-01/512800_20250701_6LD2.pdf",
-        "cash_dividend_source": "https://fundf10.eastmoney.com/fhsp_512800.html",
-        "qfq_rebased_maximum_relative_difference": 0.0010010010010077508,
-        "inputs": [
-          {
-            "file": "data/bank-quality-value/benchmark-inputs/sources.json",
-            "sha256": "06c07cfe407a03ddb4e9555a23f18596ea328ddde6d5ea98670b2de86cf64394"
-          },
-          {
-            "file": "data/bank-quality-value/benchmark-inputs/tencent-sh512800-2017-raw.json",
-            "sha256": "8bdbf33f0c5260a55c1db59eb2236016ad5fc2e1eda437f680392cece7fa1063"
-          },
-          {
-            "file": "data/bank-quality-value/benchmark-inputs/tencent-sh512800-2019-raw.json",
-            "sha256": "29629ecab6ee755162125ebbca136031ffaf943c6c728c3cde1c08c947d68492"
-          },
-          {
-            "file": "data/bank-quality-value/benchmark-inputs/tencent-sh512800-2021-raw.json",
-            "sha256": "44204e420bc015d7576afa084a81ee6a1b8542b093534176fd65da2c943cab6b"
-          },
-          {
-            "file": "data/bank-quality-value/benchmark-inputs/tencent-sh512800-2023-raw.json",
-            "sha256": "67d8ab5d88edf668cea01671c47e502245b7c2c2686faba4aab337d4c292919f"
-          },
-          {
-            "file": "data/bank-quality-value/benchmark-inputs/tencent-sh512800-2025-raw.json",
-            "sha256": "855ac3a7267aa32e011bd82bc35ae6bcdf265ab097ca893f5845121d17446763"
-          },
-          {
-            "file": "data/bank-quality-value/benchmark-inputs/tencent-sh512800-2017-qfq.json",
-            "sha256": "41174a3797470c5d7080816d8884581eb0125d3a1f0f357b00805fb5a97915a8"
-          },
-          {
-            "file": "data/bank-quality-value/benchmark-inputs/tencent-sh512800-2019-qfq.json",
-            "sha256": "dc873827f7f490f663b77544b1306e085c953bfd695c23b0d00e73819b8ff0fa"
-          },
-          {
-            "file": "data/bank-quality-value/benchmark-inputs/tencent-sh512800-2021-qfq.json",
-            "sha256": "686610ff982c33622af93e4e5be023d5b715e67db5809b42f77f2dbf84c3493b"
-          },
-          {
-            "file": "data/bank-quality-value/benchmark-inputs/tencent-sh512800-2023-qfq.json",
-            "sha256": "2cf663d8c9b47909bfca2a8bd189b76125784e222ea4892df23130068a331c4f"
-          },
-          {
-            "file": "data/bank-quality-value/benchmark-inputs/tencent-sh512800-2025-qfq.json",
-            "sha256": "62f3149324f6574061fe5875767a7549ba08b3e6d6460cb68d14a5904bec17b0"
-          },
-          {
-            "file": "data/bank-quality-value/benchmark-inputs/eastmoney-sh512800-fhsp.html",
-            "sha256": "5e293d5304bfb7167f6d2c4cb906d90aa2ce3c134072bd06b45ef8ea21fc11b6"
-          },
-          {
-            "file": "data/bank-quality-value/benchmark-inputs/512800-split-20250701.pdf",
-            "sha256": "444eb6ae2ad948af3d8aeb65631c195dcf8405d4d2c5f20187f9498f214dca7c"
-          }
-        ],
-        "source_end": "2026-10-23",
-        "available_start": "2018-01-02",
-        "available_end": "2026-10-23",
-        "return_costs": "价格总收益未扣投资者交易费用；基金管理托管等费用已体现在净值和价格中",
-        "dividend_treatment": "研究截止前无基金层面现金分红；底层股票股息保留在基金净值，不重复计入",
-        "execution": "bars为原始价；actions另行调整持有份额，split_multiplier仅作核对，不能重复调整"
+        "construction": "buy-and-hold",
+        "initial_target": 0.98,
+        "transaction_costs": "commission3bp/slippage5bp/lagged_ADV1pct",
+        "source": "前轮银行ETF与红利低波ETF原始行情和份额变化，数据口径未改变"
       },
       "entry_start": "2018-01-03",
       "entry_end": "2018-01-19"
     }
   },
-  "run_id": "local-cn-v2-final-v7",
-  "scenario_count": 50,
-  "source_links": [
-    "https://datacenter.eastmoney.com/securities/api/data/get",
-    "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"
-  ],
-  "files": [
-    {
-      "path": "assets/equity-comparison.png",
-      "bytes": 340453,
-      "sha256": "ff4dbc6bc3668fb6dd0efadb5aff6db87417f45fa927fb25f1b20c7835128afb"
-    },
-    {
-      "path": "audit/bank-factor-action-audit.json",
-      "bytes": 827,
-      "sha256": "f22e159ff4b1801b15931049ca847330e736eb9e91491e94012f78b5ef3e7917"
-    },
-    {
-      "path": "audit/bank-profit-bonus-shares-audit.json",
-      "bytes": 872,
-      "sha256": "704fe1654079e078b9496d9b49fa221a38295aba1aff5abe3eef6603f801aec0"
-    },
-    {
-      "path": "audit/bank-rights-2018-2026.json",
-      "bytes": 1892,
-      "sha256": "eba413c90fa7fd6e636ca3be9078cdf6ef049c59d9d75ec10cb4bd4f86cfe00e"
-    },
-    {
-      "path": "audit/bank-rights-crosscheck.json",
-      "bytes": 2122,
-      "sha256": "46bb072285b57ff6faf6affdad26aeae4e40f50d78914b011971ff88f9e9aa40"
-    },
-    {
-      "path": "audit/bank-rights-price-audit.json",
-      "bytes": 2937,
-      "sha256": "4bd902c60ba832cd8ad02ee149731a8b08e929210816be57b045ddc2808a705d"
-    },
-    {
-      "path": "audit/sh600919-tx-raw.json",
-      "bytes": 4633,
-      "sha256": "565ac63fba03a9a4ce0597333da718b6f6401d2d0879f0c79407571e0829d346"
-    },
-    {
-      "path": "audit/sh601916-tx-raw.json",
-      "bytes": 4727,
-      "sha256": "502c65d58450afe59173e609d47c70e777ceb99fbe0671bccd21580d5b932c47"
-    },
-    {
-      "path": "audit/sz002142-tx-raw.json",
-      "bytes": 4731,
-      "sha256": "1f36cc487015a2a520e451f81c1a599aa8caa590d6e8e742889acc75d6de8b12"
-    },
-    {
-      "path": "audit/sz002948-tx-raw.json",
-      "bytes": 4536,
-      "sha256": "ec3d508c7ab4b47d3e313a6a9ca4aaaa40a91bfeec62924a50d7d431f0edaa61"
-    },
-    {
-      "path": "bank_equal/cash.parquet",
-      "bytes": 58377,
-      "sha256": "eb7ba3dd290a5bdcded9b5044a4df143b96a1e2dfcaca23f57dc5631fd8939dd"
-    },
-    {
-      "path": "bank_equal/corporate_actions.parquet",
-      "bytes": 16462,
-      "sha256": "547902a4e73858ae4d90dba3e51dd980019f768da0cec85bfbb039f0931c35e9"
-    },
-    {
-      "path": "bank_equal/equity.parquet",
-      "bytes": 111811,
-      "sha256": "d8b840ad5a0b6a04a222612d49455afc5100bcb8c993a66b396f3d40ec40fa7a"
-    },
-    {
-      "path": "bank_equal/holdings.parquet",
-      "bytes": 457646,
-      "sha256": "97369f77ffb3410715c1e32e5dbc2f5505ffe030ccd61246d28df25335619f58"
-    },
-    {
-      "path": "bank_equal/metrics.json",
-      "bytes": 1457,
-      "sha256": "72e04cb616ed3ec0ad534f88f1bf55b5a7226e062531c9e175e57c8cbf94f211"
-    },
-    {
-      "path": "bank_equal/orders.parquet",
-      "bytes": 78574,
-      "sha256": "c22e6c0024813caaa153533b1f777fe9aa7f37b74d83b78570846012e0d8a67b"
-    },
-    {
-      "path": "bank_equal/rebalances.parquet",
-      "bytes": 5150,
-      "sha256": "cfc438abe6da9f0ff7eb0be44b85437a2a09111b0c27bd7f326e671e6edfdd28"
-    },
-    {
-      "path": "bank_equal/signals.parquet",
-      "bytes": 259423,
-      "sha256": "d16ead73a17b9c04677dee7672491c8fb03124b41c43a3aae390961c60401de4"
-    },
-    {
-      "path": "bank_equal/trades.parquet",
-      "bytes": 67364,
-      "sha256": "ca2a3f3d93ea1fcd460505159a1c69c9331d715c9db1794c9e8ea63d3e123ac2"
-    },
-    {
-      "path": "bank_quality_equal/cash.parquet",
-      "bytes": 43652,
-      "sha256": "48f9d7fc27e4fc811953c3de1178c13cb7c766165d630be73bb99a2bfd6738b5"
-    },
-    {
-      "path": "bank_quality_equal/corporate_actions.parquet",
-      "bytes": 13022,
-      "sha256": "7de1dc63c24e50bb65cbc95592b73414a73e8aa65237a67a4ed91210d2031a3d"
-    },
-    {
-      "path": "bank_quality_equal/equity.parquet",
-      "bytes": 105310,
-      "sha256": "4182c1f032b90e2abed2c7556e092cc60aa5da35239b22d1f5f7c053a2457ce0"
-    },
-    {
-      "path": "bank_quality_equal/holdings.parquet",
-      "bytes": 280292,
-      "sha256": "e315e706f8b9a137f5bebf2d23a902d23809c558c51fd1208935ae9a32ff67bd"
-    },
-    {
-      "path": "bank_quality_equal/metrics.json",
-      "bytes": 1468,
-      "sha256": "1b17c7000d0e3ee3baf0ef57fa8a7227aa4ae08441e293a94365716ca44805cf"
-    },
-    {
-      "path": "bank_quality_equal/orders.parquet",
-      "bytes": 60917,
-      "sha256": "5a7b953b800281c9970dd357b8be9f7eb290b4ef963d8bff03d2faf347c6325d"
-    },
-    {
-      "path": "bank_quality_equal/rebalances.parquet",
-      "bytes": 5205,
-      "sha256": "98399186165f8eef17bd98835f18f3a03da8b6214a70a025c98ceba57fdd9ad4"
-    },
-    {
-      "path": "bank_quality_equal/signals.parquet",
-      "bytes": 259577,
-      "sha256": "b1ba4e8e3d26cda56b0166245063e7193c00946e56023ea9b05ee6003b5b6c6f"
-    },
-    {
-      "path": "bank_quality_equal/trades.parquet",
-      "bytes": 56315,
-      "sha256": "7b15f71030c4d1db1546c103065c181bf7059aae96dc32b5c7f611058ba3d082"
-    },
-    {
-      "path": "bank_quality_value_10/cash.parquet",
-      "bytes": 20718,
-      "sha256": "8c74920410f69651fce31d46ef741dceba18e0a9d386229e88c04effdd91cbf2"
-    },
-    {
-      "path": "bank_quality_value_10/corporate_actions.parquet",
-      "bytes": 10023,
-      "sha256": "83697c2ac269e94e97ac4d3f4330c63c80eda649950539d78d5d52355840547b"
-    },
-    {
-      "path": "bank_quality_value_10/equity.parquet",
-      "bytes": 98803,
-      "sha256": "4cebd18a96896f1ad89a19d653fe89871111c1c3230049f97760c03dd78b6b47"
-    },
-    {
-      "path": "bank_quality_value_10/holdings.parquet",
-      "bytes": 165794,
-      "sha256": "dded87ee393af3bcf5bf2f86fee476430aaadb076cf00ae52ede19972c280ad3"
-    },
-    {
-      "path": "bank_quality_value_10/metrics.json",
-      "bytes": 1463,
-      "sha256": "5f9e5c836512c1e688b2fa3255b7ebc486ded6dad07bed30c9a74703e9381345"
-    },
-    {
-      "path": "bank_quality_value_10/orders.parquet",
-      "bytes": 31051,
-      "sha256": "e71a0311fafc00a368387f390acdec6aa8cbcfded27fa4646d03dd07081faf6c"
-    },
-    {
-      "path": "bank_quality_value_10/rebalances.parquet",
-      "bytes": 5112,
-      "sha256": "7ed612dd4374d55f3e5df5911c68714e9b1bbac54bf8f09c93663797d2d1f3fb"
-    },
-    {
-      "path": "bank_quality_value_10/signals.parquet",
-      "bytes": 259567,
-      "sha256": "075db6deaceec62e2a6808952db2da60f34b92d7cb37b5a1c8645ddbd7c63576"
-    },
-    {
-      "path": "bank_quality_value_10/trades.parquet",
-      "bytes": 30041,
-      "sha256": "bd384410608e0e2031cd0060389e927b63c617f56684e76718f469f7b2d7a15d"
-    },
-    {
-      "path": "bank_quality_value_6/cash.parquet",
-      "bytes": 11010,
-      "sha256": "ccb0db69560cdfbbcb9f737bfc478311524c11a55b764890d58f796625b4e27f"
-    },
-    {
-      "path": "bank_quality_value_6/corporate_actions.parquet",
-      "bytes": 8682,
-      "sha256": "90b47dd7e05ac30c2eb793dea39c3d4618d30a103ac33a6710c6ed030f438251"
-    },
-    {
-      "path": "bank_quality_value_6/equity.parquet",
-      "bytes": 95770,
-      "sha256": "4bbf401996eaaf88db538c9d888703459478a4d13f834006ca5003f4bb4078b6"
-    },
-    {
-      "path": "bank_quality_value_6/holdings.parquet",
-      "bytes": 119262,
-      "sha256": "10f00f29c56bcf33ed1b9dd6dbdab7f2374402e8aa2351d36d64af224f0f96da"
-    },
-    {
-      "path": "bank_quality_value_6/metrics.json",
-      "bytes": 1469,
-      "sha256": "4206d0e2f108be36d6cc19e577d70b64af082f00131c684a13acfadbbbc5bd5b"
-    },
-    {
-      "path": "bank_quality_value_6/orders.parquet",
-      "bytes": 18254,
-      "sha256": "09316fecf23e291d6dc88b76bd2488d2f04fda8e4dda5940b2d8eb8f456daca4"
-    },
-    {
-      "path": "bank_quality_value_6/rebalances.parquet",
-      "bytes": 5112,
-      "sha256": "b3203429a383cda170801684ce917f612bbc08ebe27cf957f82732ea35641023"
-    },
-    {
-      "path": "bank_quality_value_6/signals.parquet",
-      "bytes": 259570,
-      "sha256": "ed13fc3dd82d4dcdf612a53c570f3854ecdc3e2f748404c0c932c6ec5f03d203"
-    },
-    {
-      "path": "bank_quality_value_6/trades.parquet",
-      "bytes": 18162,
-      "sha256": "4c900a675bfc9de1f8a3f907e74f6808a101a649b67adbebd60f971b60c16aad"
-    },
-    {
-      "path": "bank_quality_value_8/cash.parquet",
-      "bytes": 17121,
-      "sha256": "9cf25de78c8f447a7ee7c5e177645b6f825966a09bda3ab2e87fe3e1ae39246d"
-    },
-    {
-      "path": "bank_quality_value_8/corporate_actions.parquet",
-      "bytes": 9435,
-      "sha256": "a3627e4da81dd9031afc6aac9b6c7a6a484cc3a2ca8dd7bdcc03f3d35798fe9d"
-    },
-    {
-      "path": "bank_quality_value_8/equity.parquet",
-      "bytes": 97953,
-      "sha256": "316ce2b44fc6a9b94f468789405bc1c539f705bb7bd626b84ec43fbdb9f9638e"
-    },
-    {
-      "path": "bank_quality_value_8/holdings.parquet",
-      "bytes": 153912,
-      "sha256": "da0dd59dfbad7ef69516546b09ce25151924d42a024c290bf82edfd7d06f8d3d"
-    },
-    {
-      "path": "bank_quality_value_8/metrics.json",
-      "bytes": 1434,
-      "sha256": "9775196475e7e6c422171d4d630f3e503fa2667b7fc8102316996799c4687d58"
-    },
-    {
-      "path": "bank_quality_value_8/orders.parquet",
-      "bytes": 26816,
-      "sha256": "acd53106ec8c7c86f7a17fdfe05a8a3009f78842ea7dab6530fd778c2d27748a"
-    },
-    {
-      "path": "bank_quality_value_8/rebalances.parquet",
-      "bytes": 5112,
-      "sha256": "7a40b634b327078a06b36a81abae81b57fa27409382e74346e9de1b454ff1b3a"
-    },
-    {
-      "path": "bank_quality_value_8/signals.parquet",
-      "bytes": 259573,
-      "sha256": "93dcb209e6001ebb36b231a61237a6f3cb31e60e690111b158b6f685adb31321"
-    },
-    {
-      "path": "bank_quality_value_8/trades.parquet",
-      "bytes": 25504,
-      "sha256": "b609df25b463bb911af2e5508a8e43adac950454525643dcb6044ba347ed1159"
-    },
-    {
-      "path": "bank_quality_value_annual/cash.parquet",
-      "bytes": 6744,
-      "sha256": "c0a9e2d2182e7b776c4577037af36ada0ecb9fef702ee8f4bfdd7c4412f0e3b6"
-    },
-    {
-      "path": "bank_quality_value_annual/corporate_actions.parquet",
-      "bytes": 9144,
-      "sha256": "45149d634c10a74917bbf1156c4d36bf3f0c551e900fdeeec1ad3ec58f5a30b3"
-    },
-    {
-      "path": "bank_quality_value_annual/equity.parquet",
-      "bytes": 94354,
-      "sha256": "7e86f0c0065b42046da2836395d56e1a707159076e1d5211e081eaf9f1faa536"
-    },
-    {
-      "path": "bank_quality_value_annual/holdings.parquet",
-      "bytes": 124476,
-      "sha256": "31e6af3e43def94a1bab4c7550a8e944e590547faf6168ae344e4e4760352f1b"
-    },
-    {
-      "path": "bank_quality_value_annual/metrics.json",
-      "bytes": 1441,
-      "sha256": "83075c0ad27b625179b72624b692341780d83de655240f82b086e5cfaa32ded7"
-    },
-    {
-      "path": "bank_quality_value_annual/orders.parquet",
-      "bytes": 10945,
-      "sha256": "f52a6b8ff2b6dd02a58b0646073bd86e52ae8d2a08421e5960a29fd5f81910a2"
-    },
-    {
-      "path": "bank_quality_value_annual/rebalances.parquet",
-      "bytes": 4494,
-      "sha256": "4005ef1a8325d6210f37c4e7f9bbff8ddc30a057a670d148776c873478795251"
-    },
-    {
-      "path": "bank_quality_value_annual/signals.parquet",
-      "bytes": 109714,
-      "sha256": "5e3787a83a0ad8f289e609999250f5e7cab3de0eeee2af32c33258d68395d1f3"
-    },
-    {
-      "path": "bank_quality_value_annual/trades.parquet",
-      "bytes": 10945,
-      "sha256": "f52a6b8ff2b6dd02a58b0646073bd86e52ae8d2a08421e5960a29fd5f81910a2"
-    },
-    {
-      "path": "bank_quality_value_cap20/cash.parquet",
-      "bytes": 17669,
-      "sha256": "2727075c4af48e38cd75718abc9799eb04dd7ce3fd5d43b60ba0ff2846cd1c57"
-    },
-    {
-      "path": "bank_quality_value_cap20/corporate_actions.parquet",
-      "bytes": 9442,
-      "sha256": "b133be1cbccaca86da60102e6d65d3fad6725d52865b87bc0fba22db51d0bc3a"
-    },
-    {
-      "path": "bank_quality_value_cap20/equity.parquet",
-      "bytes": 98171,
-      "sha256": "293b2d1b71149a4617f1bc6b2d90d53c463fdedb03d8f1f428e4f11cf5fc727a"
-    },
-    {
-      "path": "bank_quality_value_cap20/holdings.parquet",
-      "bytes": 154089,
-      "sha256": "b055d3a9865c682626d94f0943f1258c1df1112da8d873e800e56535c394a6ac"
-    },
-    {
-      "path": "bank_quality_value_cap20/metrics.json",
-      "bytes": 1474,
-      "sha256": "67457cf18259598603a4324fd719239a1b08371bbef691a5af924ed315710bd9"
-    },
-    {
-      "path": "bank_quality_value_cap20/orders.parquet",
-      "bytes": 27403,
-      "sha256": "7311fcee892b2238fb678e9133cc89d219925b3ffd0b166a20b4ce11c8afe32f"
-    },
-    {
-      "path": "bank_quality_value_cap20/rebalances.parquet",
-      "bytes": 5112,
-      "sha256": "7a40b634b327078a06b36a81abae81b57fa27409382e74346e9de1b454ff1b3a"
-    },
-    {
-      "path": "bank_quality_value_cap20/signals.parquet",
-      "bytes": 259573,
-      "sha256": "93dcb209e6001ebb36b231a61237a6f3cb31e60e690111b158b6f685adb31321"
-    },
-    {
-      "path": "bank_quality_value_cap20/trades.parquet",
-      "bytes": 26426,
-      "sha256": "78e35b2f5e9b99af96cbec77f4aa1773f11111886df681f550ac27ab59cea159"
-    },
-    {
-      "path": "bank_quality_value_cost2/cash.parquet",
-      "bytes": 17356,
-      "sha256": "7c091f6f20ebaf6d331fe05b8e0c7cb91df1e3993a2f4014b70b6d0b54937510"
-    },
-    {
-      "path": "bank_quality_value_cost2/corporate_actions.parquet",
-      "bytes": 9400,
-      "sha256": "25f361c4090f0b64861386e67bf06982d4464410958a9b070bd9b37783d4e724"
-    },
-    {
-      "path": "bank_quality_value_cost2/equity.parquet",
-      "bytes": 98217,
-      "sha256": "6c0712d82ab3bb1a4f68e64cbe162b091294df51cf3f11b01bdb1a151ab63b72"
-    },
-    {
-      "path": "bank_quality_value_cost2/holdings.parquet",
-      "bytes": 154941,
-      "sha256": "516bf88d8ff23647fa57e72acc5969e440168499b1b2f1dfca185bce83235b4c"
-    },
-    {
-      "path": "bank_quality_value_cost2/metrics.json",
-      "bytes": 1460,
-      "sha256": "d155b6a3505269b82f7d5a66c49440877367f0cfcdcda0d0badff9ad17446263"
-    },
-    {
-      "path": "bank_quality_value_cost2/orders.parquet",
-      "bytes": 26927,
-      "sha256": "625f8a8093f32ec93be5c45d8567fb94eeee214793ccc30d3f4780efb364723b"
-    },
-    {
-      "path": "bank_quality_value_cost2/rebalances.parquet",
-      "bytes": 5112,
-      "sha256": "7a40b634b327078a06b36a81abae81b57fa27409382e74346e9de1b454ff1b3a"
-    },
-    {
-      "path": "bank_quality_value_cost2/signals.parquet",
-      "bytes": 259573,
-      "sha256": "93dcb209e6001ebb36b231a61237a6f3cb31e60e690111b158b6f685adb31321"
-    },
-    {
-      "path": "bank_quality_value_cost2/trades.parquet",
-      "bytes": 26262,
-      "sha256": "dac165ba5e55ce3964608e2ddbe11f0e760bfedcc658727a7e651ab49342641b"
-    },
-    {
-      "path": "bank_quality_value_delay5/cash.parquet",
-      "bytes": 12787,
-      "sha256": "722df347f299ea54267e47ec4a0bd4f8adadc218082e9e038c7e999256920b8b"
-    },
-    {
-      "path": "bank_quality_value_delay5/corporate_actions.parquet",
-      "bytes": 9263,
-      "sha256": "b18c0ef36c3393dd9c9452d7b31583a069c53964fa55e759fdeffeb7cd185b88"
-    },
-    {
-      "path": "bank_quality_value_delay5/equity.parquet",
-      "bytes": 96045,
-      "sha256": "762137dc30ef77b75d1396c120e80ba040027ca24e850957148c6b6b050a8b58"
-    },
-    {
-      "path": "bank_quality_value_delay5/holdings.parquet",
-      "bytes": 146886,
-      "sha256": "7abe6d372f18cce0bea7cfc96adc72afae26b50e893c94a06d836fd839bd31ee"
-    },
-    {
-      "path": "bank_quality_value_delay5/metrics.json",
-      "bytes": 1469,
-      "sha256": "f9ec28491fb6cf6ce7bdb827bb23b9dfd6388ffacc15eff4820bf117158e9c53"
-    },
-    {
-      "path": "bank_quality_value_delay5/orders.parquet",
-      "bytes": 20267,
-      "sha256": "eff75c504d116dae64dc6996a1d028c221dd1337d0426ee72302776df288437e"
-    },
-    {
-      "path": "bank_quality_value_delay5/rebalances.parquet",
-      "bytes": 5112,
-      "sha256": "345ed151563b72476da3da28ae26db6785d076d838a437f5acb18e91317c39e3"
-    },
-    {
-      "path": "bank_quality_value_delay5/signals.parquet",
-      "bytes": 259573,
-      "sha256": "971b37d595a2c238c7067a539df99608dd3d340a1fb8f62c69c231e0a971a88b"
-    },
-    {
-      "path": "bank_quality_value_delay5/trades.parquet",
-      "bytes": 20186,
-      "sha256": "fb66f94da1fa5b18f71b7e75a4c7735b9a7d07826d915359c55f6a471545af8d"
-    },
-    {
-      "path": "bank_quality_value_pay0/cash.parquet",
-      "bytes": 16927,
-      "sha256": "cb88c63c19292c399f5d14a9811a6bed2517adbc1bd494e65c6974de5c06bc21"
-    },
-    {
-      "path": "bank_quality_value_pay0/corporate_actions.parquet",
-      "bytes": 9422,
-      "sha256": "ae579657750f35f2b8ee9d44cf22859e30a7a16836e81657acae44e5a932aa15"
-    },
-    {
-      "path": "bank_quality_value_pay0/equity.parquet",
-      "bytes": 96978,
-      "sha256": "3c575c226396cc1f0b304425a93f01c2ef6daf88cb392372f2b818c6d6ee2833"
-    },
-    {
-      "path": "bank_quality_value_pay0/holdings.parquet",
-      "bytes": 154003,
-      "sha256": "7823399629918f6fc66c48ebb163087cfeed5b29bb89e9d5b9cf1257c7f6e7f4"
-    },
-    {
-      "path": "bank_quality_value_pay0/metrics.json",
-      "bytes": 1469,
-      "sha256": "6bb11b2d23ed69ab261172a3ad37c7ecff8aa845c55e49c0bff70075aac5f0dd"
-    },
-    {
-      "path": "bank_quality_value_pay0/orders.parquet",
-      "bytes": 26652,
-      "sha256": "b361f1a8e875738c236a3eb7d51108b9f9de1906bae9abe82922f68177ac1c79"
-    },
-    {
-      "path": "bank_quality_value_pay0/rebalances.parquet",
-      "bytes": 5112,
-      "sha256": "7a40b634b327078a06b36a81abae81b57fa27409382e74346e9de1b454ff1b3a"
-    },
-    {
-      "path": "bank_quality_value_pay0/signals.parquet",
-      "bytes": 259573,
-      "sha256": "93dcb209e6001ebb36b231a61237a6f3cb31e60e690111b158b6f685adb31321"
-    },
-    {
-      "path": "bank_quality_value_pay0/trades.parquet",
-      "bytes": 25284,
-      "sha256": "c777500befcd1e92a90279c2f7a3d3e6257829218f4fbb2ec544b6e0b0363751"
-    },
-    {
-      "path": "bank_quality_value_pay20/cash.parquet",
-      "bytes": 17677,
-      "sha256": "ece466162389b6957e4aabaf41f4efe78cfd0015e003bd9593e0163c0f530e7d"
-    },
-    {
-      "path": "bank_quality_value_pay20/corporate_actions.parquet",
-      "bytes": 9407,
-      "sha256": "1dcd9cb03d48a9749ae0602cf5e9b71cc423465176eb5eb0858f9fbd0c5c93da"
-    },
-    {
-      "path": "bank_quality_value_pay20/equity.parquet",
-      "bytes": 98269,
-      "sha256": "5e9d928abca6e55dbfe4e36a50c2c2ced64c65fcc92d8734392e986120a3eff0"
-    },
-    {
-      "path": "bank_quality_value_pay20/holdings.parquet",
-      "bytes": 154443,
-      "sha256": "0c7e6150ec946dcba4ef0c793c1ee3ca63e7e51e929f56fce152b142e4a5c74a"
-    },
-    {
-      "path": "bank_quality_value_pay20/metrics.json",
-      "bytes": 1501,
-      "sha256": "f11790b895b5dc8adf209571f73331e1c16574125400f14502ad5b85b3a0f1c9"
-    },
-    {
-      "path": "bank_quality_value_pay20/orders.parquet",
-      "bytes": 28029,
-      "sha256": "457d6003deafe6ef0f245b3c80bb679e5204ad9c471cd691269a2f4142ebd6b0"
-    },
-    {
-      "path": "bank_quality_value_pay20/rebalances.parquet",
-      "bytes": 5112,
-      "sha256": "7a40b634b327078a06b36a81abae81b57fa27409382e74346e9de1b454ff1b3a"
-    },
-    {
-      "path": "bank_quality_value_pay20/signals.parquet",
-      "bytes": 259573,
-      "sha256": "93dcb209e6001ebb36b231a61237a6f3cb31e60e690111b158b6f685adb31321"
-    },
-    {
-      "path": "bank_quality_value_pay20/trades.parquet",
-      "bytes": 26392,
-      "sha256": "5eeb8686fdacd46cb7b2445b0d4fe8782eee25a5cbfc96917b486741ea0a1fc7"
-    },
-    {
-      "path": "bank_quality_value_tax0/cash.parquet",
-      "bytes": 16763,
-      "sha256": "e12908d546737cc06e04005165b476383575179668b71acdc866977e6fb7eb06"
-    },
-    {
-      "path": "bank_quality_value_tax0/corporate_actions.parquet",
-      "bytes": 9421,
-      "sha256": "762f070a901dc310a96fe94b73563ced02d16a9000c9f1ccf2b1ce4238d15c54"
-    },
-    {
-      "path": "bank_quality_value_tax0/equity.parquet",
-      "bytes": 96200,
-      "sha256": "ab3f1ced6854a358701ddb3e81c736fbb59b724e74a04a2c6ea9fbf2dd7d3e22"
-    },
-    {
-      "path": "bank_quality_value_tax0/holdings.parquet",
-      "bytes": 154999,
-      "sha256": "cae9381b563a1b86edd7b4b19b3bc7af1c312210c1913f2ebd3b5b7a9dbc9946"
-    },
-    {
-      "path": "bank_quality_value_tax0/metrics.json",
-      "bytes": 1476,
-      "sha256": "149d05d40c90ffe142dce4cbeef2ab4b616896670915233c2b402f9a8b551a2f"
-    },
-    {
-      "path": "bank_quality_value_tax0/orders.parquet",
-      "bytes": 27229,
-      "sha256": "df143296a7fd39b2d0402c0afb1c2895d095fb0d501845f6f7041a4b66180c58"
-    },
-    {
-      "path": "bank_quality_value_tax0/rebalances.parquet",
-      "bytes": 5112,
-      "sha256": "7a40b634b327078a06b36a81abae81b57fa27409382e74346e9de1b454ff1b3a"
-    },
-    {
-      "path": "bank_quality_value_tax0/signals.parquet",
-      "bytes": 259573,
-      "sha256": "93dcb209e6001ebb36b231a61237a6f3cb31e60e690111b158b6f685adb31321"
-    },
-    {
-      "path": "bank_quality_value_tax0/trades.parquet",
-      "bytes": 26364,
-      "sha256": "b1d020b56e3f036013b3b77b06451d44b5dc90d81dcf0d834098fda45583baa1"
-    },
-    {
-      "path": "bank_quality_value_tax20/cash.parquet",
-      "bytes": 16463,
-      "sha256": "83c8f98f0ef9579bbb8981c75070e3d6b084103511a32c670f3ea95d968f2666"
-    },
-    {
-      "path": "bank_quality_value_tax20/corporate_actions.parquet",
-      "bytes": 9400,
-      "sha256": "d9365cb937b44c4369738e91d9ad6df76d1e63cd14c5edb3a21b83f299448b86"
-    },
-    {
-      "path": "bank_quality_value_tax20/equity.parquet",
-      "bytes": 96375,
-      "sha256": "c7cb5aa2f76cbaf7530f5e20bf39429b79a4cb3bee6f51c31f25c9e53e912f5d"
-    },
-    {
-      "path": "bank_quality_value_tax20/holdings.parquet",
-      "bytes": 154507,
-      "sha256": "729105e64bb2652b810b0e379167acfef6e64debc49c6d2a25897d94cafa9425"
-    },
-    {
-      "path": "bank_quality_value_tax20/metrics.json",
-      "bytes": 1462,
-      "sha256": "0ef51d3bd229f075bb5c903c64eec5944f28034cc371102cdad705ec18f8e309"
-    },
-    {
-      "path": "bank_quality_value_tax20/orders.parquet",
-      "bytes": 26996,
-      "sha256": "c0cc980ea1145f102aea6bc1da8fe55a9569c608f597cdb36d4a764f8057efb4"
-    },
-    {
-      "path": "bank_quality_value_tax20/rebalances.parquet",
-      "bytes": 5112,
-      "sha256": "7a40b634b327078a06b36a81abae81b57fa27409382e74346e9de1b454ff1b3a"
-    },
-    {
-      "path": "bank_quality_value_tax20/signals.parquet",
-      "bytes": 259573,
-      "sha256": "93dcb209e6001ebb36b231a61237a6f3cb31e60e690111b158b6f685adb31321"
-    },
-    {
-      "path": "bank_quality_value_tax20/trades.parquet",
-      "bytes": 26424,
-      "sha256": "8038e0eff56b47d1ea15c2a435c02351c31f52539795a4dc1e7e0a573e78dd1a"
-    },
-    {
-      "path": "comparison.json",
-      "bytes": 62744,
-      "sha256": "461335bfb5b6ab895efc7842aec514e6a52392613437d0ed044bb259e5643509"
-    },
-    {
-      "path": "dividend_8/cash.parquet",
-      "bytes": 13508,
-      "sha256": "3ac3238e1c2d8bf02aa9e64bae7d7e28fbaa833a77e0f1a39a77c7fc803f8e3a"
-    },
-    {
-      "path": "dividend_8/corporate_actions.parquet",
-      "bytes": 9266,
-      "sha256": "55e567724ef8e78878a67db3251b4fe41f5e3b53807535ec5fed84d69946fb6c"
-    },
-    {
-      "path": "dividend_8/equity.parquet",
-      "bytes": 96136,
-      "sha256": "15348f337953b8baea0bf4f22cf125ce07444e207626e4f7179eb96ec7e4cd7d"
-    },
-    {
-      "path": "dividend_8/holdings.parquet",
-      "bytes": 132140,
-      "sha256": "736b77b079d14f1e0a170d39f4795c7c92fdeebf8d203a8fdbc4844233bc1c1f"
-    },
-    {
-      "path": "dividend_8/metrics.json",
-      "bytes": 1418,
-      "sha256": "4fe7f97594e2b639a7a4ccac7630ecc417eeb16f4b5120b25da84979163337b3"
-    },
-    {
-      "path": "dividend_8/orders.parquet",
-      "bytes": 21554,
-      "sha256": "c94282e24017faba7ac0b1bd36de1798b3a6c36732a3be097b6f6f74d8b71771"
-    },
-    {
-      "path": "dividend_8/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "dividend_8/signals.parquet",
-      "bytes": 259577,
-      "sha256": "af101251e9353ad50bce0781e2faa93706be0b28d5f49fa671afdb6d41afabf7"
-    },
-    {
-      "path": "dividend_8/trades.parquet",
-      "bytes": 21417,
-      "sha256": "02b0306afc4177993021689b66b6ab3d7efdd9a7c6c86f4c6d15ddd6efb36160"
-    },
-    {
-      "path": "etf_SH512800/corporate_actions.parquet",
-      "bytes": 5202,
-      "sha256": "0f11f42982f0dbc78ae9084e68c29d3412eb913ffbdc94998042f2e9b7bb0105"
-    },
-    {
-      "path": "etf_SH512800/equity.parquet",
-      "bytes": 63495,
-      "sha256": "1d84e4333e89dea94cc7d9d310b780575d5a533176f7d9767273f1bb0dbf46d6"
-    },
-    {
-      "path": "etf_SH512800/holdings.parquet",
-      "bytes": 35817,
-      "sha256": "f9a43c069450763630b851f444a7ea132b21d8f20ab8a229e3c8de1bfa3aa727"
-    },
-    {
-      "path": "etf_SH512800/metrics.json",
-      "bytes": 4583,
-      "sha256": "c685ba94fac94662f39b1352b0cf5428be116fd9506df32227b516c2bb251ca3"
-    },
-    {
-      "path": "etf_SH512800/trades.parquet",
-      "bytes": 8497,
-      "sha256": "3e866e7c3e9cc982adffc625f14ea2b2a42e1348d23580cb509744381bf19872"
-    },
-    {
-      "path": "etf_SH512890/corporate_actions.parquet",
-      "bytes": 5202,
-      "sha256": "0c72207ecb60b8ac4a6b65da69e6d38e5d26bb0bab053d1e1784b56405404000"
-    },
-    {
-      "path": "etf_SH512890/equity.parquet",
-      "bytes": 59792,
-      "sha256": "eb92312e4fe2eed4c9a0ba9a92923eb078bebdda66a2b2369e6ac8fd1ee58d09"
-    },
-    {
-      "path": "etf_SH512890/holdings.parquet",
-      "bytes": 33727,
-      "sha256": "3011390e3a9d31f302e08ebdbd09faa529076df689d3feee209a8cc8e6be3f55"
-    },
-    {
-      "path": "etf_SH512890/metrics.json",
-      "bytes": 2287,
-      "sha256": "86afbefb0e73b3e32cfc2f1a8ca50986cb81993d80cb283e240007b23833852b"
-    },
-    {
-      "path": "etf_SH512890/trades.parquet",
-      "bytes": 8032,
-      "sha256": "e913ba7576e07a343d1306a844420f30175eec262edfc628e9b85051d7c7f322"
-    },
-    {
-      "path": "input-audit.json",
-      "bytes": 49511,
-      "sha256": "454e13f67f4911e8166c9f9fd8a8278db9da197376de24941f805096dade0b0f"
-    },
-    {
-      "path": "input-sha256.json",
-      "bytes": 1506,
-      "sha256": "945b762a8d5091191eea0e68d5227a060a9dff9e97df3aceee3f8d1dfc35dd17"
-    },
-    {
-      "path": "inputs/audit.json",
-      "bytes": 49511,
-      "sha256": "454e13f67f4911e8166c9f9fd8a8278db9da197376de24941f805096dade0b0f"
-    },
-    {
-      "path": "inputs/bank_special.parquet",
-      "bytes": 150299,
-      "sha256": "68f0e226894dc73470e39bccf1b352be02d5bd4deaa103f03c5882873a898159"
-    },
-    {
-      "path": "inputs/bars.parquet",
-      "bytes": 2960554,
-      "sha256": "cd00e3211874e0e8a77b7982a9a609f064f9d1dc1aa25c35ceb22bfbfadcbe55"
-    },
-    {
-      "path": "inputs/calendar.parquet",
-      "bytes": 20146,
-      "sha256": "eecd0157aa68eccf6badb2f81a04f8579f48c28ff06c3540e0861b516fe00876"
-    },
-    {
-      "path": "inputs/corporate_actions.parquet",
-      "bytes": 10292,
-      "sha256": "eaaea17af0f9f0260fff9f25da74344c64143be954a03c7e33e6a4b6888090b2"
-    },
-    {
-      "path": "inputs/etf_SH512800_actions.parquet",
-      "bytes": 3797,
-      "sha256": "a9a1469f171a594e48ed64fd18ee9c44994b0072e8f77aeb3757959ab206fe0b"
-    },
-    {
-      "path": "inputs/etf_SH512800_bars.parquet",
-      "bytes": 79632,
-      "sha256": "d444f2b5ee1fc9365e654be0054baece2580f77a7fa3fee45d7ad3c7637144a4"
-    },
-    {
-      "path": "inputs/etf_SH512800_metadata.json",
-      "bytes": 3248,
-      "sha256": "126d934a4926cc458d68267176c350163c5a8556348c35e6f2369223eb138693"
-    },
-    {
-      "path": "inputs/etf_SH512890_actions.parquet",
-      "bytes": 3539,
-      "sha256": "c51a2b0687d7d279ace5881c0114d7eb4732eced32ebedfd766054e6c53bf6bf"
-    },
-    {
-      "path": "inputs/etf_SH512890_bars.parquet",
-      "bytes": 71174,
-      "sha256": "5e5147a62579a023e272ec785cebd6ac870531edcdb3e1138f2a876fd53762a9"
-    },
-    {
-      "path": "inputs/etf_SH512890_metadata.json",
-      "bytes": 1080,
-      "sha256": "708f30a499a67da6f2df5ce9465e018b0e659ebaf9b5f0db6f024037d72f4add"
-    },
-    {
-      "path": "inputs/financials.parquet",
-      "bytes": 58078,
-      "sha256": "fc5c28cbaa7b91a1776762676a96e986cc502d52c1ad85010bd99203fcaf7401"
-    },
-    {
-      "path": "inputs/industry.parquet",
-      "bytes": 6407,
-      "sha256": "70f9a891d0fda6df47b72e41c2654806c2999d32c9560fe4e25ad3dd88eee38b"
-    },
-    {
-      "path": "inputs/master.parquet",
-      "bytes": 11188,
-      "sha256": "a057bddc846218b668409feab3259d2f957d1a7b3eec61b5f878205f2ada4b39"
-    },
-    {
-      "path": "inputs/state.parquet",
-      "bytes": 1366121,
-      "sha256": "48f49f9f2770b1336ad915380944d2aecbf14aec09845bba5dc9c9a9cee36bc2"
-    },
-    {
-      "path": "inputs/valuation.parquet",
-      "bytes": 4889856,
-      "sha256": "854e1fe3d36437d353347ca7c003850b8cd03ab62d562a9e014376cc08b9e5a6"
-    },
-    {
-      "path": "low_pb_8/cash.parquet",
-      "bytes": 12373,
-      "sha256": "ea0c001bfd0dc51ab6df466e51a4caac35121cbeac5f94c005eedf420bd9a094"
-    },
-    {
-      "path": "low_pb_8/corporate_actions.parquet",
-      "bytes": 9632,
-      "sha256": "cdd96d328dd995c4b94a5e3c151f9e51a1b5f26ddd10b90a411b8fae2b46d309"
-    },
-    {
-      "path": "low_pb_8/equity.parquet",
-      "bytes": 96390,
-      "sha256": "8d3d72d7fd3e68c1b751bdab804bf7703f70036ab12ffc8601dae2e2b0d54c77"
-    },
-    {
-      "path": "low_pb_8/holdings.parquet",
-      "bytes": 128156,
-      "sha256": "9befb2e3080a825e7fc64ff4adff4febf4638d209eb93be20fcb92f401b4ecbc"
-    },
-    {
-      "path": "low_pb_8/metrics.json",
-      "bytes": 1421,
-      "sha256": "655cff9758357668d96d7878761aee0abe5a7da9166854cacfb70b018aef24df"
-    },
-    {
-      "path": "low_pb_8/orders.parquet",
-      "bytes": 18413,
-      "sha256": "51478ff0081fdfe0eb078e9859d6ff36c878f669d15e4acf7e1bebf5c8bf3def"
-    },
-    {
-      "path": "low_pb_8/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "low_pb_8/signals.parquet",
-      "bytes": 259562,
-      "sha256": "1d9c76fad1e8b1318eb1e83914edd31efcac0b38473a561411620baf98bba437"
-    },
-    {
-      "path": "low_pb_8/trades.parquet",
-      "bytes": 18309,
-      "sha256": "abf3d671ccbb6cb148671d3f7b7088cc62b73c0c7050f90b25f14721cc051dad"
-    },
-    {
-      "path": "metrics.json",
-      "bytes": 82487,
-      "sha256": "39945c861e8d6655136699e5fe8d46b2821a149868a0c73fe426a1449b669221"
-    },
-    {
-      "path": "protocol.json",
-      "bytes": 2916,
-      "sha256": "45b8360cc8294c089687ace45000aa75dc961c60b1d1883897f8e11e68e36ca2"
-    },
-    {
-      "path": "quality_equal/cash.parquet",
-      "bytes": 54799,
-      "sha256": "3c0697c55b572c4703402d9766d0bf2dafbbf5e238c2aabdb20e8862dec0bbcb"
-    },
-    {
-      "path": "quality_equal/corporate_actions.parquet",
-      "bytes": 15257,
-      "sha256": "9c0a762af7bf89bdbab3dd01e9e82820d08eec963b714d869c1610801e60c70f"
-    },
-    {
-      "path": "quality_equal/equity.parquet",
-      "bytes": 108201,
-      "sha256": "b83afde9745a5a9dd37375b54e5639e29c90a78dc1aab9a69106d4f5f2a1b9b0"
-    },
-    {
-      "path": "quality_equal/holdings.parquet",
-      "bytes": 401758,
-      "sha256": "11cd77b19d552b800cb1c91c0907f0c6ac678b6cbcbbbc0cee008510033fdb56"
-    },
-    {
-      "path": "quality_equal/metrics.json",
-      "bytes": 1424,
-      "sha256": "cfb6c1e17b2aa58a8abb41a13fabe2a9ae8d14219363613c17d5d503af410323"
-    },
-    {
-      "path": "quality_equal/orders.parquet",
-      "bytes": 72516,
-      "sha256": "fad846bec4bf0b564ef063d64cfc8685675836b4067a4dbf5a3f115efde9db7b"
-    },
-    {
-      "path": "quality_equal/rebalances.parquet",
-      "bytes": 5152,
-      "sha256": "f150e759422a83642395fb1993147609b24e8fcb5f82cdbe0e54f7d653d43c0a"
-    },
-    {
-      "path": "quality_equal/signals.parquet",
-      "bytes": 259577,
-      "sha256": "86ffaceb07382e178a6e57f59c39a9838edb0972ad8a59c071868b249d6f41dd"
-    },
-    {
-      "path": "quality_equal/trades.parquet",
-      "bytes": 64810,
-      "sha256": "f6f55f311075a23ff2eeeecf397801603d17c1fb318af6f180b65997accf4c01"
-    },
-    {
-      "path": "quality_value_10/cash.parquet",
-      "bytes": 20678,
-      "sha256": "3171207b2407bd81a719107bd530d0896db111ede0733b6145158bdfbf879105"
-    },
-    {
-      "path": "quality_value_10/corporate_actions.parquet",
-      "bytes": 10049,
-      "sha256": "d0ccf388415d0196e4d1d93608fb634e617daa168564d32b4180c371edbfd7ee"
-    },
-    {
-      "path": "quality_value_10/equity.parquet",
-      "bytes": 98504,
-      "sha256": "61602b455c108b3249d6c52d9f7100fbdaa8cfcc17448aa0a29b740339de9d9f"
-    },
-    {
-      "path": "quality_value_10/holdings.parquet",
-      "bytes": 161979,
-      "sha256": "14000b2de17b68ca0031744e9c38160b2abcccc45e41cd5e0bd6740588ae6af3"
-    },
-    {
-      "path": "quality_value_10/metrics.json",
-      "bytes": 1488,
-      "sha256": "3c91059804bcb9ed8ce53a933728fbe5a9e6159cd7fb4f9047305b8a7ad63920"
-    },
-    {
-      "path": "quality_value_10/orders.parquet",
-      "bytes": 29276,
-      "sha256": "d030c3a59f179aa2d6f953ebc6b5e1d874030081a61c47afe1a96f6fac380dc1"
-    },
-    {
-      "path": "quality_value_10/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "a459ba60be0744d96397f924b543848865e616ed7564e5ea88833b97e156a2ec"
-    },
-    {
-      "path": "quality_value_10/signals.parquet",
-      "bytes": 259574,
-      "sha256": "2047dc14f1a14baa9fbddb9a3075b547dd8f9e540e24d2b1fe60176837c64dcd"
-    },
-    {
-      "path": "quality_value_10/trades.parquet",
-      "bytes": 28585,
-      "sha256": "569e3dae2bc8e1d41515a124e3d5de7b7e66ff1d00ceded177a90d58dcd5a647"
-    },
-    {
-      "path": "quality_value_6/cash.parquet",
-      "bytes": 11494,
-      "sha256": "31a5a1e1e8181300904636bc85f13446b373a1fb247f2b0575251ccc4aa992cf"
-    },
-    {
-      "path": "quality_value_6/corporate_actions.parquet",
-      "bytes": 8722,
-      "sha256": "ccdd3e6994d9def5b4372d4d9376176671ecb7a016a02505ba5ec0111d78853c"
-    },
-    {
-      "path": "quality_value_6/equity.parquet",
-      "bytes": 95644,
-      "sha256": "04e99b9005d7939a987c2b6de721a82b12cb55bdfd06a4aa21119528fe1ac63c"
-    },
-    {
-      "path": "quality_value_6/holdings.parquet",
-      "bytes": 113180,
-      "sha256": "e31dddcc5271c49099313717c7dfa9f4a29f1356224e9e197702f985be32f84a"
-    },
-    {
-      "path": "quality_value_6/metrics.json",
-      "bytes": 1462,
-      "sha256": "8da7b7930c1bb69f14f5bb0315199fdbb9befc1a0c04402b34cdf533388ea10d"
-    },
-    {
-      "path": "quality_value_6/orders.parquet",
-      "bytes": 18835,
-      "sha256": "0cc81ffeface208db41a83dc4d1301f8ce8eaa8e75cd4d5698807f1356320892"
-    },
-    {
-      "path": "quality_value_6/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "73bbab49bfa59f93ac4953b5dd354e3f5ae99cbf197467160de121eaf9954860"
-    },
-    {
-      "path": "quality_value_6/signals.parquet",
-      "bytes": 259577,
-      "sha256": "689c7b40690ca93d24ce717cc9855a212cdb6185d35da4a96a712baae4c1f0a0"
-    },
-    {
-      "path": "quality_value_6/trades.parquet",
-      "bytes": 18558,
-      "sha256": "b224c1bbd1bfda9bfe06314aa1b01130288f13e81c674f945ac702be7eb9e2e6"
-    },
-    {
-      "path": "quality_value_8/cash.parquet",
-      "bytes": 15470,
-      "sha256": "976f4862441c5cd563347bcf6a7a73eec79549d6ccbd4ac008027575656edb5d"
-    },
-    {
-      "path": "quality_value_8/corporate_actions.parquet",
-      "bytes": 9412,
-      "sha256": "2661cd1d9679e815d1d219947f2b415611fd0dd64f7eae6c168fb910cb42d429"
-    },
-    {
-      "path": "quality_value_8/equity.parquet",
-      "bytes": 97072,
-      "sha256": "48bb8161a2aed3f0b413aef599e45e55348bb4c1a91c17918cc87cf44592c2ec"
-    },
-    {
-      "path": "quality_value_8/holdings.parquet",
-      "bytes": 133666,
-      "sha256": "c2e746278ac700f326ef6eb8fcb25949e1cfc5295fa84280dbaf11df96879f3c"
-    },
-    {
-      "path": "quality_value_8/metrics.json",
-      "bytes": 1468,
-      "sha256": "efcd247f6465166aaecbeaf422b90eca3ee6d8d8ee0a5d235c60e1839e4f5b69"
-    },
-    {
-      "path": "quality_value_8/orders.parquet",
-      "bytes": 23167,
-      "sha256": "708bae86b98fa66b6d68580554d26b37b56a826f2d752baba0ae3db69e05ad27"
-    },
-    {
-      "path": "quality_value_8/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "quality_value_8/signals.parquet",
-      "bytes": 259577,
-      "sha256": "c4a7421443718397bb9e3b7c185ae34465da7ad44e764f8e296d2f721bde6d85"
-    },
-    {
-      "path": "quality_value_8/trades.parquet",
-      "bytes": 22996,
-      "sha256": "9e8e551035f060b1d930f24249dcdc460cf78fac347ba10d9d3732dffed69fb6"
-    },
-    {
-      "path": "quality_value_annual/cash.parquet",
-      "bytes": 9494,
-      "sha256": "2f768aa297dfa84f20caa995068edba03dc9317afbcc303639250a8334d9720b"
-    },
-    {
-      "path": "quality_value_annual/corporate_actions.parquet",
-      "bytes": 9711,
-      "sha256": "5865a6bdf95ba90fb0483437ff82c6ebb808e8cb39a5590e977abe8ce6dfcacc"
-    },
-    {
-      "path": "quality_value_annual/equity.parquet",
-      "bytes": 96929,
-      "sha256": "370bdc29b2aa83b15db25b9b229fb0120b9cad47edc08f574ec50d4748b92d3a"
-    },
-    {
-      "path": "quality_value_annual/holdings.parquet",
-      "bytes": 120923,
-      "sha256": "2d0cf0114e1c2e34f737a6570842f5a88fd79dfa9de6c1412bfd9cb30fa3c1a5"
-    },
-    {
-      "path": "quality_value_annual/metrics.json",
-      "bytes": 1462,
-      "sha256": "97a7b42c6e4b92e23794a9fe74f812b6616d12312c8053015a861f7135546916"
-    },
-    {
-      "path": "quality_value_annual/orders.parquet",
-      "bytes": 14287,
-      "sha256": "5def1aa69d1749d996f5756060be6b2f514c1d012bc85f7951a05b67b7e406dc"
-    },
-    {
-      "path": "quality_value_annual/rebalances.parquet",
-      "bytes": 4478,
-      "sha256": "d74d00850e706af21e3c0ef70d46094ebe8f46c188d28721ccfb0912b8e53218"
-    },
-    {
-      "path": "quality_value_annual/signals.parquet",
-      "bytes": 109714,
-      "sha256": "6ac98d0e2b0afb34e54074b21107e1ba9041dc2c26e23d6d251c86040b32c7d8"
-    },
-    {
-      "path": "quality_value_annual/trades.parquet",
-      "bytes": 14062,
-      "sha256": "61440dd8df973f65d4ceebd2989726b407f05a7661acf2d5682dcbe1b608b9ed"
-    },
-    {
-      "path": "quality_value_cost2/cash.parquet",
-      "bytes": 15725,
-      "sha256": "44956d0e7c3bdfe3c6f5fd099b27070ea45a755f6a80efcb81e0ab17e6404906"
-    },
-    {
-      "path": "quality_value_cost2/corporate_actions.parquet",
-      "bytes": 9420,
-      "sha256": "fabe09e1ea579bd4d8ab9ffed873faaec8421860e6582fcd23b649450d996ad7"
-    },
-    {
-      "path": "quality_value_cost2/equity.parquet",
-      "bytes": 97078,
-      "sha256": "815e006f865c5794e7094d007c0ec7dc362f82b004c56d2b1a801a94df4dc495"
-    },
-    {
-      "path": "quality_value_cost2/holdings.parquet",
-      "bytes": 133848,
-      "sha256": "a8e5e3f15558f5fa523c0ada967c576116cabdf1376444b1a0f60059fbd38f19"
-    },
-    {
-      "path": "quality_value_cost2/metrics.json",
-      "bytes": 1485,
-      "sha256": "cee4aa7e5e86bfcdf55c9f519b0ef40963db97cc9b9c4e854dd398807ef3d124"
-    },
-    {
-      "path": "quality_value_cost2/orders.parquet",
-      "bytes": 23364,
-      "sha256": "aece56f37f8e593adc0cc05ea6407aab630aee58bdb10d0798d1f36ece4a2e23"
-    },
-    {
-      "path": "quality_value_cost2/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "quality_value_cost2/signals.parquet",
-      "bytes": 259577,
-      "sha256": "c4a7421443718397bb9e3b7c185ae34465da7ad44e764f8e296d2f721bde6d85"
-    },
-    {
-      "path": "quality_value_cost2/trades.parquet",
-      "bytes": 22996,
-      "sha256": "2f95284102694a94deb2623f409a77e181ce105faa65b82b664ecbc265350897"
-    },
-    {
-      "path": "quality_value_delay5/cash.parquet",
-      "bytes": 14057,
-      "sha256": "1b7449a09da42ec264d31faab7cdbc61bcf88b2ae69812fafa8a724b062ab636"
-    },
-    {
-      "path": "quality_value_delay5/corporate_actions.parquet",
-      "bytes": 9362,
-      "sha256": "d1d6e1562c7e9ab4bd57357d489066b41586a43c5e4492c885822fd3aac061de"
-    },
-    {
-      "path": "quality_value_delay5/equity.parquet",
-      "bytes": 96183,
-      "sha256": "101d5bc83df1c609ac9ea815202a33270e4d4608b519b6f9b7f0a7a7ae9dbca0"
-    },
-    {
-      "path": "quality_value_delay5/holdings.parquet",
-      "bytes": 132306,
-      "sha256": "81f18fe933c2fefc4560af91da1a01c972d50c214ee1bf69f82cec6006869b94"
-    },
-    {
-      "path": "quality_value_delay5/metrics.json",
-      "bytes": 1484,
-      "sha256": "a53e01d7820db62b8d82c00c1697acaeb7bd6d5b1b575c1acfc663f327ef8afe"
-    },
-    {
-      "path": "quality_value_delay5/orders.parquet",
-      "bytes": 21528,
-      "sha256": "2fdbcae26912253265eac76eb93eb5edbee627564ac90deb54abbbb1e54d1e6f"
-    },
-    {
-      "path": "quality_value_delay5/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "e95479510113ab3cce3f154ff8a2e87297632afed632bb6886625cf8516706ee"
-    },
-    {
-      "path": "quality_value_delay5/signals.parquet",
-      "bytes": 259577,
-      "sha256": "ddd84a6109ebde9ad18a6957857e5baea84bd99fc7ae550693ce3570b52a556b"
-    },
-    {
-      "path": "quality_value_delay5/trades.parquet",
-      "bytes": 21434,
-      "sha256": "0e56053d1ce9dfa01b7fa77e36f17e59981e56d26fccdf705e5229438d35ac9e"
-    },
-    {
-      "path": "quality_value_pay0/cash.parquet",
-      "bytes": 13982,
-      "sha256": "52791336221d49ff23447e4758343c0df12962b8318309f8715336b1545fa118"
-    },
-    {
-      "path": "quality_value_pay0/corporate_actions.parquet",
-      "bytes": 9425,
-      "sha256": "d35f8a33bdd1f57216bd0dbb54eab1b619ec593606d410e865238396a2f896e4"
-    },
-    {
-      "path": "quality_value_pay0/equity.parquet",
-      "bytes": 95654,
-      "sha256": "6710cabebfcfbfc4700f7e11ec913c1aae03b265e2f2abfe022041d72b925879"
-    },
-    {
-      "path": "quality_value_pay0/holdings.parquet",
-      "bytes": 133105,
-      "sha256": "854eec8508779483eb22c374d0e61fbee49a683f91d7b768510e2f77f3e0e4c0"
-    },
-    {
-      "path": "quality_value_pay0/metrics.json",
-      "bytes": 1443,
-      "sha256": "a55e7276a96eabaa3e33b3affc9a65c7b093486dfeeff5287b7a1df845d25054"
-    },
-    {
-      "path": "quality_value_pay0/orders.parquet",
-      "bytes": 21225,
-      "sha256": "f6ee45217a21e6c3591fd5a379a5c3c0388f8322f661f2434a2d751ed5a8cc9e"
-    },
-    {
-      "path": "quality_value_pay0/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "quality_value_pay0/signals.parquet",
-      "bytes": 259577,
-      "sha256": "c4a7421443718397bb9e3b7c185ae34465da7ad44e764f8e296d2f721bde6d85"
-    },
-    {
-      "path": "quality_value_pay0/trades.parquet",
-      "bytes": 21199,
-      "sha256": "11ab9bc090ddc8c6367a583672cb318d5afe39a1548215aa83cde5ff690f2e9d"
-    },
-    {
-      "path": "quality_value_pay20/cash.parquet",
-      "bytes": 15672,
-      "sha256": "78e26fdc69e452d0e5760d3b6e575d90dc7c328275e98caf14092ffc2cfcda87"
-    },
-    {
-      "path": "quality_value_pay20/corporate_actions.parquet",
-      "bytes": 9362,
-      "sha256": "0cba1d45a74b52a42712b764767074ed505199172a160e2357359e13fc5d9512"
-    },
-    {
-      "path": "quality_value_pay20/equity.parquet",
-      "bytes": 97308,
-      "sha256": "90d1d9a98dc83d1d4a1e3a1cc07dd0f3322d32915f0aa90834d04f47712a1f66"
-    },
-    {
-      "path": "quality_value_pay20/holdings.parquet",
-      "bytes": 133638,
-      "sha256": "8568ae0505d4d0e594785d521c19f8290e73575fd4e77865e556e05e64a1ebaf"
-    },
-    {
-      "path": "quality_value_pay20/metrics.json",
-      "bytes": 1495,
-      "sha256": "e1b76b8408ddc7eef2ab31409dcca84ff37dca6b4f35797e9678d91cd7aa9eb0"
-    },
-    {
-      "path": "quality_value_pay20/orders.parquet",
-      "bytes": 24032,
-      "sha256": "d0c62c708252b5e90f4ccf6ad1d39c8bd6768e354a590998027bd87746877ebe"
-    },
-    {
-      "path": "quality_value_pay20/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "quality_value_pay20/signals.parquet",
-      "bytes": 259577,
-      "sha256": "c4a7421443718397bb9e3b7c185ae34465da7ad44e764f8e296d2f721bde6d85"
-    },
-    {
-      "path": "quality_value_pay20/trades.parquet",
-      "bytes": 23691,
-      "sha256": "83a24509e54908f911e6398b00b816761c311b5dcebe120440930bc967f242f4"
-    },
-    {
-      "path": "quality_value_tax0/cash.parquet",
-      "bytes": 14485,
-      "sha256": "710471458c1a8ce06451c83a27ffdcfbdc09ca12c8adb399bd17ae6e20c8d856"
-    },
-    {
-      "path": "quality_value_tax0/corporate_actions.parquet",
-      "bytes": 9407,
-      "sha256": "7853f66d7663a83fd11597b57b59e177b5f5feb7ee248f4a235794d6b902a603"
-    },
-    {
-      "path": "quality_value_tax0/equity.parquet",
-      "bytes": 95365,
-      "sha256": "c151aafecc9f4f784352fa3a2cafa18e3945ac40cfe4726fcbe08c5b466adafa"
-    },
-    {
-      "path": "quality_value_tax0/holdings.parquet",
-      "bytes": 133716,
-      "sha256": "b8d6c9ca23331a737eee981e1a2cd4d0fb5fa548f3dc338e48dc574a58d0231b"
-    },
-    {
-      "path": "quality_value_tax0/metrics.json",
-      "bytes": 1469,
-      "sha256": "2f39391a3e421329bdd66336e4979fa66015c30f0785df472159f2f913c22f73"
-    },
-    {
-      "path": "quality_value_tax0/orders.parquet",
-      "bytes": 23384,
-      "sha256": "dab82030dc870a117d2732179cdbc221a49ab9a8fd3dfacea24a5ad0d13b13e6"
-    },
-    {
-      "path": "quality_value_tax0/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "quality_value_tax0/signals.parquet",
-      "bytes": 259577,
-      "sha256": "c4a7421443718397bb9e3b7c185ae34465da7ad44e764f8e296d2f721bde6d85"
-    },
-    {
-      "path": "quality_value_tax0/trades.parquet",
-      "bytes": 23310,
-      "sha256": "0cd0ace6e68073df853880a22720e6f644416b0c3a00b82f1dd8d20360947e1d"
-    },
-    {
-      "path": "quality_value_tax20/cash.parquet",
-      "bytes": 14225,
-      "sha256": "aeebbecf3084eeab871a2f8be24e5e64c9bc93b3041eca3d707e7042ed488b80"
-    },
-    {
-      "path": "quality_value_tax20/corporate_actions.parquet",
-      "bytes": 9465,
-      "sha256": "189a22167c49a9f5e1114863d94ab27f643c28860daa04e3416de8a057ca2f78"
-    },
-    {
-      "path": "quality_value_tax20/equity.parquet",
-      "bytes": 95539,
-      "sha256": "febe427f91f69b4eb617d2213345d95b9ddfedfc4b5f7acc725818cd0fe73483"
-    },
-    {
-      "path": "quality_value_tax20/holdings.parquet",
-      "bytes": 132600,
-      "sha256": "99e719b33437dbc94ec93b8aa12a96f46a592de8d763dc1e2e8b3ebc1185dc1e"
-    },
-    {
-      "path": "quality_value_tax20/metrics.json",
-      "bytes": 1450,
-      "sha256": "e5c166a2d9f60b918c8c7af9e053d83feac8e26f74d2e13470293f9288e7798d"
-    },
-    {
-      "path": "quality_value_tax20/orders.parquet",
-      "bytes": 22811,
-      "sha256": "70c23597075b39114b5446d4522565f90ffca728bb3f5339f292ee7bacc3906d"
-    },
-    {
-      "path": "quality_value_tax20/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "quality_value_tax20/signals.parquet",
-      "bytes": 259577,
-      "sha256": "c4a7421443718397bb9e3b7c185ae34465da7ad44e764f8e296d2f721bde6d85"
-    },
-    {
-      "path": "quality_value_tax20/trades.parquet",
-      "bytes": 22520,
-      "sha256": "79e32cedc45c637682c7c9d32527bee7bdbddfdc50c02b29712e27396260e826"
-    },
-    {
-      "path": "random8_00/cash.parquet",
-      "bytes": 25508,
-      "sha256": "323d974e0a9f14deee909924a3857124728c9989f57dd08ffbd7d6d7cea8eb07"
-    },
-    {
-      "path": "random8_00/corporate_actions.parquet",
-      "bytes": 9656,
-      "sha256": "1562aee9ec331182ba14f4513aad015507d71893f79d4013259b385e5c72934b"
-    },
-    {
-      "path": "random8_00/equity.parquet",
-      "bytes": 104914,
-      "sha256": "1fc5bca484c2d334cbaab63c31be5e5669779d140d8017c9b78264ec216d9302"
-    },
-    {
-      "path": "random8_00/holdings.parquet",
-      "bytes": 156537,
-      "sha256": "68fa1a05c2f819b8870a862e28a083159a1257439922d6cc27c06cf7edff5c18"
-    },
-    {
-      "path": "random8_00/metrics.json",
-      "bytes": 1454,
-      "sha256": "0d8354f8163a1b4a9e598b88d1663976772a4000c39084052cb6a5d73050b7af"
-    },
-    {
-      "path": "random8_00/orders.parquet",
-      "bytes": 38026,
-      "sha256": "9f406d3d304d5e004d5151650c99d9a39318e9c5a5f63e7ae5ad8cfc4205f8bf"
-    },
-    {
-      "path": "random8_00/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_00/signals.parquet",
-      "bytes": 259507,
-      "sha256": "e916bc73088da56d85f55a16699efedc96a655b4053a511c34a97b3ced93f488"
-    },
-    {
-      "path": "random8_00/trades.parquet",
-      "bytes": 36335,
-      "sha256": "6b8d3a6349b1d0bdeb2a2917c2d16472e3a6d8d9a85afb5276b883ecbe2f967e"
-    },
-    {
-      "path": "random8_01/cash.parquet",
-      "bytes": 26344,
-      "sha256": "89e452a27fde06fcb192bed9459114ced4b998b0ea9eec21749583fb9a9f9f17"
-    },
-    {
-      "path": "random8_01/corporate_actions.parquet",
-      "bytes": 9733,
-      "sha256": "59f4e6c70e67a5c6ffad8adec59d09bc8a7a74b0360b0a402ccbbf79ec115378"
-    },
-    {
-      "path": "random8_01/equity.parquet",
-      "bytes": 104551,
-      "sha256": "55bbcd263ac70f5bf9a6055e3a83a2fe32e7a5595c088b80c006f5ac0d75a3c1"
-    },
-    {
-      "path": "random8_01/holdings.parquet",
-      "bytes": 148359,
-      "sha256": "d8e6ca1f397c2e699ebba96492c680ff2b706f50d7957822babb0caf6f2e6e42"
-    },
-    {
-      "path": "random8_01/metrics.json",
-      "bytes": 1432,
-      "sha256": "5f69d9147e9abf2283a65679dc107fe6199898f71ef4b9cdb85abc8b49116fa2"
-    },
-    {
-      "path": "random8_01/orders.parquet",
-      "bytes": 39288,
-      "sha256": "71abc52f991daa135c9ac6a11eab80a7a488386ca256c8e8c58baf8ffba63e62"
-    },
-    {
-      "path": "random8_01/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_01/signals.parquet",
-      "bytes": 259506,
-      "sha256": "168664522d7cdb19b844e7bb547dd1ac44e19d1e3908f8c9e2c69e3833ee92ad"
-    },
-    {
-      "path": "random8_01/trades.parquet",
-      "bytes": 37303,
-      "sha256": "0a8178683929d61b9017be14a44e9313204abba0007807136e89219a1328adbd"
-    },
-    {
-      "path": "random8_02/cash.parquet",
-      "bytes": 25601,
-      "sha256": "e38edbc111e9e462412bc2f38b6fecbccf4639675ee76a5d123e77e364b86148"
-    },
-    {
-      "path": "random8_02/corporate_actions.parquet",
-      "bytes": 9885,
-      "sha256": "6791e24a6e523a53205a251e6d515d944147948028aaeff9df9861c7b319f807"
-    },
-    {
-      "path": "random8_02/equity.parquet",
-      "bytes": 105343,
-      "sha256": "34c98a17ea96ea3dbfa057f45595ca46272e6a1a38b9ac4b68319957f88c6280"
-    },
-    {
-      "path": "random8_02/holdings.parquet",
-      "bytes": 168767,
-      "sha256": "54f593e124bcf21811ef5375a052de08ca3c9860b236167c3355e00dc80524e9"
-    },
-    {
-      "path": "random8_02/metrics.json",
-      "bytes": 1444,
-      "sha256": "2c8d46a17669f234dcc9fa085ef52afa1196e29396d1c08eb8bacd4f16035335"
-    },
-    {
-      "path": "random8_02/orders.parquet",
-      "bytes": 39216,
-      "sha256": "15093f3991a08a6af560fade7477f590e245733c7876608848d993d8fa192c89"
-    },
-    {
-      "path": "random8_02/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_02/signals.parquet",
-      "bytes": 259507,
-      "sha256": "66e1bd0d3bd9c0e00075d996c720369f9a986df2ba12e5235afb8464b71db4d9"
-    },
-    {
-      "path": "random8_02/trades.parquet",
-      "bytes": 37363,
-      "sha256": "5628dd900425763b6c68b07901feb935fef3c35d01af4c2c1952c5d3f0ab214e"
-    },
-    {
-      "path": "random8_03/cash.parquet",
-      "bytes": 26458,
-      "sha256": "9bdc213b63430df3fc7785e517958e82ab2549c59efe0b2b4d33577f3d7e1b5c"
-    },
-    {
-      "path": "random8_03/corporate_actions.parquet",
-      "bytes": 9897,
-      "sha256": "3ae43388abee0275fc3eb3ac7fd6c61ee4a6a57752d6aa87830fc8bde664d5fa"
-    },
-    {
-      "path": "random8_03/equity.parquet",
-      "bytes": 105077,
-      "sha256": "f382eb1f64901346f640721b57e214665480684ef4404ac8894551a8c6be6d0d"
-    },
-    {
-      "path": "random8_03/holdings.parquet",
-      "bytes": 153911,
-      "sha256": "6d78b71456ccaf2796f81b00a97fdcdb67c62a77fb3e6881645e72a5ac43105b"
-    },
-    {
-      "path": "random8_03/metrics.json",
-      "bytes": 1426,
-      "sha256": "f3c05513688f51de33a26a430cf32b26946fca3f93b646bf8b87355cc831ef9e"
-    },
-    {
-      "path": "random8_03/orders.parquet",
-      "bytes": 40182,
-      "sha256": "c48570e33d4f017b4d000d4de6bbcd8aa71f1083ee1bb1cd0ce530c7f2c2da2e"
-    },
-    {
-      "path": "random8_03/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_03/signals.parquet",
-      "bytes": 259505,
-      "sha256": "ba3c2bb5fbd33725499494b4a7180f2f27125f7ddf0535e4d36f4231f0573008"
-    },
-    {
-      "path": "random8_03/trades.parquet",
-      "bytes": 37666,
-      "sha256": "ef70dab8dea7e494f321f33e17ab79f0eb8ece3051df24103781ee8545adb9e1"
-    },
-    {
-      "path": "random8_04/cash.parquet",
-      "bytes": 23117,
-      "sha256": "d6aa768112e0bfec4f7416a6761537efdb8d1857f709c16ee3796b75438223be"
-    },
-    {
-      "path": "random8_04/corporate_actions.parquet",
-      "bytes": 9796,
-      "sha256": "6ec9d37a57b224f54e5227c48614ac57391012c646be6b3e2315fb56018207a7"
-    },
-    {
-      "path": "random8_04/equity.parquet",
-      "bytes": 101966,
-      "sha256": "6bd4a74b1fc9dfef469f9cc46e3262b3680b5fd5dd04a4247557b6c91c4a16bf"
-    },
-    {
-      "path": "random8_04/holdings.parquet",
-      "bytes": 160960,
-      "sha256": "90e60eaaaeafc350286a069634e26660d619f6034e73047775cccc44279b7e0a"
-    },
-    {
-      "path": "random8_04/metrics.json",
-      "bytes": 1469,
-      "sha256": "28d674e56a2d1f6abbbb38480475885339368d997d847a5c7fb6bdcb3f0bd8d7"
-    },
-    {
-      "path": "random8_04/orders.parquet",
-      "bytes": 35768,
-      "sha256": "4e88c15dfe90bcdb00225a43a0382cbf1913cc7dcc1e43f7a2708530ad746442"
-    },
-    {
-      "path": "random8_04/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_04/signals.parquet",
-      "bytes": 259506,
-      "sha256": "0076a5756a744670f1e4d1bc0d2d549ea3cf07121ffd49b15cc73acb88dc5c90"
-    },
-    {
-      "path": "random8_04/trades.parquet",
-      "bytes": 34766,
-      "sha256": "77aa3ae7ad3a7f73eab52356d0e7702f67926df6530724e019aa5333b3712fce"
-    },
-    {
-      "path": "random8_05/cash.parquet",
-      "bytes": 25866,
-      "sha256": "2075106bbc232e0287b56e826c599e6da694b1738da09c8e538e2d2c9afa679a"
-    },
-    {
-      "path": "random8_05/corporate_actions.parquet",
-      "bytes": 9783,
-      "sha256": "04f4a0b98c389bd0f36cbbfc35d24e868445e781498380d6df6ac5b2c27e6124"
-    },
-    {
-      "path": "random8_05/equity.parquet",
-      "bytes": 105411,
-      "sha256": "e13ee44f056135945113288929d3aac02bc5ebc3e302b27047db14e3b4e0582e"
-    },
-    {
-      "path": "random8_05/holdings.parquet",
-      "bytes": 157524,
-      "sha256": "6daa26f503b83854ca6bcc37c714da0bab038b0d791539ac044ecacc7a0b166e"
-    },
-    {
-      "path": "random8_05/metrics.json",
-      "bytes": 1416,
-      "sha256": "b8a156fca96f2ca5e6d10d2291fea7c27f0f22ffb4c9d5a1cc52582402499e00"
-    },
-    {
-      "path": "random8_05/orders.parquet",
-      "bytes": 40733,
-      "sha256": "cf441600bcf29ecfa7dc11276d30e0b18484dfbac00adefc3373561c80182426"
-    },
-    {
-      "path": "random8_05/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_05/signals.parquet",
-      "bytes": 259505,
-      "sha256": "c3966e330f7cd741658a68438f37af2e50d07ab31ae635fc14f45b6c5f39842a"
-    },
-    {
-      "path": "random8_05/trades.parquet",
-      "bytes": 37082,
-      "sha256": "b80cfd079c60c2e45abb23818e79ee832a51cfc19c055245abd159182bcdfc59"
-    },
-    {
-      "path": "random8_06/cash.parquet",
-      "bytes": 25888,
-      "sha256": "c2d257e359b9e522761c0e632a61f9fdd992b919ac26999266c5b2c96ce3abb3"
-    },
-    {
-      "path": "random8_06/corporate_actions.parquet",
-      "bytes": 9732,
-      "sha256": "e6409d7e49f6fad5381ba029b80e70bdd98faa1743368e4c00fa5b839c489f61"
-    },
-    {
-      "path": "random8_06/equity.parquet",
-      "bytes": 102275,
-      "sha256": "7e818d131b5e46d0284fefdca8dcbdde951afebd2cb9985a4decbe26cba525bd"
-    },
-    {
-      "path": "random8_06/holdings.parquet",
-      "bytes": 153611,
-      "sha256": "a3a08d8a30149692c36d3076b830d674a9160dd718196a4bf9290db280569423"
-    },
-    {
-      "path": "random8_06/metrics.json",
-      "bytes": 1425,
-      "sha256": "93a0f890901ce0a2106adfdbd72be58c8fa58291f2c6906f4c9aa62c24130a8a"
-    },
-    {
-      "path": "random8_06/orders.parquet",
-      "bytes": 38454,
-      "sha256": "bf4154c54ed3679d584b3adb8b7ce4e0623e776a40a5009b69ec8a18c48be7d8"
-    },
-    {
-      "path": "random8_06/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_06/signals.parquet",
-      "bytes": 259507,
-      "sha256": "8a56ec64dd5ec5244cee5b86a902d6a113fe9d4898e80a9ea82d224894cd9b4a"
-    },
-    {
-      "path": "random8_06/trades.parquet",
-      "bytes": 36654,
-      "sha256": "a48094938ea75e445a18297817709f5562127006a945419a1befed3e29101f81"
-    },
-    {
-      "path": "random8_07/cash.parquet",
-      "bytes": 23957,
-      "sha256": "b5575ef6039daced8a042f9bf88be6c130f484a9c936ab1326bd6860fcf4e6d2"
-    },
-    {
-      "path": "random8_07/corporate_actions.parquet",
-      "bytes": 9702,
-      "sha256": "82cba3c68e9bbb562d664f53a6b690495b65055951113cf1bbc593d9b875e0c2"
-    },
-    {
-      "path": "random8_07/equity.parquet",
-      "bytes": 102601,
-      "sha256": "7b7348b61fa621eba6b1870d12ce7e598b8a96e4872ec8b0e07e644df86241e9"
-    },
-    {
-      "path": "random8_07/holdings.parquet",
-      "bytes": 153281,
-      "sha256": "62fc747c839ddcd359bf549228a86634151d9b70f1a833ed6d979a6b5c184fda"
-    },
-    {
-      "path": "random8_07/metrics.json",
-      "bytes": 1442,
-      "sha256": "ab7be013e44794501e73b5085c953834af7e575fc0f880c6af6ece67a68cae3e"
-    },
-    {
-      "path": "random8_07/orders.parquet",
-      "bytes": 37512,
-      "sha256": "8f8f5f955f63fada2219bd003421abf39dd7c4f7c746f2da7ef99e4637ad20e0"
-    },
-    {
-      "path": "random8_07/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_07/signals.parquet",
-      "bytes": 259506,
-      "sha256": "c15853b881ee4432b496c2480f25cf98b5a41f6662709b60d6f32a7c8b078b1b"
-    },
-    {
-      "path": "random8_07/trades.parquet",
-      "bytes": 36080,
-      "sha256": "b49ccb155bb4f7c21d5f17278709a721df6473bdd26a4218f65fe36a5ea00c10"
-    },
-    {
-      "path": "random8_08/cash.parquet",
-      "bytes": 26434,
-      "sha256": "896cb17dd97e96cf1344acc124b48148672013969be07eecf5b6341ca44c0911"
-    },
-    {
-      "path": "random8_08/corporate_actions.parquet",
-      "bytes": 9920,
-      "sha256": "4c5ac6570cc8a2010fae9a6c105b1d1749a4791efde2870fb095f5ce2d4667f9"
-    },
-    {
-      "path": "random8_08/equity.parquet",
-      "bytes": 102048,
-      "sha256": "090c25a40662ce67a1783437797b61946661e398b9cac74be93b4e905f1865f6"
-    },
-    {
-      "path": "random8_08/holdings.parquet",
-      "bytes": 161820,
-      "sha256": "1623ac4dd48ccc4cd045334fc5347bdd6778c6c79b0effcd5e853aa910b68ad5"
-    },
-    {
-      "path": "random8_08/metrics.json",
-      "bytes": 1419,
-      "sha256": "8a1913bd0adf36e7ae1a1b310eeef59076a6d4c93994d4a3f490b2d4ca6bcae7"
-    },
-    {
-      "path": "random8_08/orders.parquet",
-      "bytes": 40072,
-      "sha256": "699376251573678bb2e5e18ecad49b5f2fe53826b920dbdb5eef6996ccfbd948"
-    },
-    {
-      "path": "random8_08/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_08/signals.parquet",
-      "bytes": 259507,
-      "sha256": "587bece611e8b5dc8f98b2c0b6fb06562ff211cd07a540add4b02fa87f6fa385"
-    },
-    {
-      "path": "random8_08/trades.parquet",
-      "bytes": 38168,
-      "sha256": "a9b138b6de9be17ca8757edf0374182e7ef757b11015251dcc2b6fc79c268049"
-    },
-    {
-      "path": "random8_09/cash.parquet",
-      "bytes": 26457,
-      "sha256": "fa958e09966ed09e3a3d3b8e6453ae4c61ec6d02b4ccbe84a8b5361235f09687"
-    },
-    {
-      "path": "random8_09/corporate_actions.parquet",
-      "bytes": 9848,
-      "sha256": "0ddf1b53516eb174cd736ee6b55f2815fcdf1b89e00e07ee07e6172b0233630c"
-    },
-    {
-      "path": "random8_09/equity.parquet",
-      "bytes": 100991,
-      "sha256": "e8f03195cf5f24f080b58feda6b52457c32f2a41c2246d1be5d42930a34708ec"
-    },
-    {
-      "path": "random8_09/holdings.parquet",
-      "bytes": 163611,
-      "sha256": "5dc31dd13eaceae92e0ae9fbf25479b4e95ee4a36c8d37e7d3ec7d383935578f"
-    },
-    {
-      "path": "random8_09/metrics.json",
-      "bytes": 1416,
-      "sha256": "0aaac24f35ef057599c52e34eeee0cade4a727404d3f73fdb8e953df3549ac23"
-    },
-    {
-      "path": "random8_09/orders.parquet",
-      "bytes": 39246,
-      "sha256": "5b8191df89f5ef0312ad692f8d237a9e298a43159226ba2c3124a478172029a0"
-    },
-    {
-      "path": "random8_09/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_09/signals.parquet",
-      "bytes": 259508,
-      "sha256": "605a5c6fb5414d69f64cb2c233f66aa173a1cf576a280ff6780471cf6a5e4a61"
-    },
-    {
-      "path": "random8_09/trades.parquet",
-      "bytes": 37861,
-      "sha256": "1eb4cb1653c41562592aadf67b87fcb1519cbf5a761be3eb8735396ba0dc2acd"
-    },
-    {
-      "path": "random8_10/cash.parquet",
-      "bytes": 25362,
-      "sha256": "55f59216932695644e339b9c819f52351f0ef39fff77bbbd2b21aee00e30c707"
-    },
-    {
-      "path": "random8_10/corporate_actions.parquet",
-      "bytes": 9819,
-      "sha256": "abaaa7cc022bbb996fb8387e62c8de1062b5288b1229bd2034a5efda98a8ccb8"
-    },
-    {
-      "path": "random8_10/equity.parquet",
-      "bytes": 105294,
-      "sha256": "348e30a91c188015db6731e74f924ca39ae1257018b5b23b228bb714d6ca67bd"
-    },
-    {
-      "path": "random8_10/holdings.parquet",
-      "bytes": 163313,
-      "sha256": "a5c1d42a15856273486d9f5b73f567be61bb4a17fecbb1ecde74edf31ba516ae"
-    },
-    {
-      "path": "random8_10/metrics.json",
-      "bytes": 1441,
-      "sha256": "3a5488bbb2e91389acafa6f629c3216f3c134b85547698e33ef1593bd55df0c8"
-    },
-    {
-      "path": "random8_10/orders.parquet",
-      "bytes": 38764,
-      "sha256": "60970b05e9f80b1b454223d30baebfc16740c7de4ecfaa17a1cce0819e786afc"
-    },
-    {
-      "path": "random8_10/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_10/signals.parquet",
-      "bytes": 259506,
-      "sha256": "53737b0b41fc4a8ddd72a83e9f327d8d19533b2385bd443b6830b1a500edf386"
-    },
-    {
-      "path": "random8_10/trades.parquet",
-      "bytes": 36522,
-      "sha256": "513d54c778a9daf277aac1ed64e041a083213aff24702a18721d1078f41b7385"
-    },
-    {
-      "path": "random8_11/cash.parquet",
-      "bytes": 25337,
-      "sha256": "c3f9f90d09f6a40e063026815839e9692aed1f845bbcf4f37091553fb153ea20"
-    },
-    {
-      "path": "random8_11/corporate_actions.parquet",
-      "bytes": 9937,
-      "sha256": "8bdbe35ba27c7f42379d9b197588c4de5d378a2534c550d560be97df578560d6"
-    },
-    {
-      "path": "random8_11/equity.parquet",
-      "bytes": 105526,
-      "sha256": "26af553c83837fc89e342f2ae58cd5d8dcb3c4103447914fa4aa6744912a5f9b"
-    },
-    {
-      "path": "random8_11/holdings.parquet",
-      "bytes": 151833,
-      "sha256": "e95013c07ef3aa7c75d7fa1584e06dccb76e35338da67049692339d79ed81284"
-    },
-    {
-      "path": "random8_11/metrics.json",
-      "bytes": 1450,
-      "sha256": "a285ecd403128ced15cfd5634ed957da5b835a518b435d043fdfe11ff78f2b43"
-    },
-    {
-      "path": "random8_11/orders.parquet",
-      "bytes": 38077,
-      "sha256": "b7ac8fa6e68376a2f06bb31ff998054bd02699b49b83a45348de2710509eb6bd"
-    },
-    {
-      "path": "random8_11/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_11/signals.parquet",
-      "bytes": 259508,
-      "sha256": "b768de281bcf586a06ad6e88c749d2ecac4ea626aab831e14dc15affe7b77d90"
-    },
-    {
-      "path": "random8_11/trades.parquet",
-      "bytes": 35896,
-      "sha256": "94b306ddd7c1ee67b529163bf99105713c9efb03a2ec41f108be35ca2434c40f"
-    },
-    {
-      "path": "random8_12/cash.parquet",
-      "bytes": 24783,
-      "sha256": "1dcd78119c0daac2511ce68e29a6594ddefd746c37f2a0a24567b42bb334bebb"
-    },
-    {
-      "path": "random8_12/corporate_actions.parquet",
-      "bytes": 9753,
-      "sha256": "7dcb5d1784a666895b5fd6894ec053b54d08ab532ec97a3edb8ad5342ef06deb"
-    },
-    {
-      "path": "random8_12/equity.parquet",
-      "bytes": 102175,
-      "sha256": "04102c01a34a486e61bccbcd64450656c84f7d3c045eccb11b750625a20f8894"
-    },
-    {
-      "path": "random8_12/holdings.parquet",
-      "bytes": 157927,
-      "sha256": "2e422d64daf6db620d8fa71d51806c487a498657eef3e9b1daea481ed307a0e1"
-    },
-    {
-      "path": "random8_12/metrics.json",
-      "bytes": 1431,
-      "sha256": "c927c71716d032fb5b48fd24c72765af91de7b87e7b9da3b78004df83a03a59d"
-    },
-    {
-      "path": "random8_12/orders.parquet",
-      "bytes": 37303,
-      "sha256": "3f6df769b9499ae13ac74cad3435c6efcef675e104eb559258c607247d2fab04"
-    },
-    {
-      "path": "random8_12/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_12/signals.parquet",
-      "bytes": 259507,
-      "sha256": "3564c3a8f6ea254274653d8ce0a8321ee1fa6b7fe58f8088de783d00ae14c1be"
-    },
-    {
-      "path": "random8_12/trades.parquet",
-      "bytes": 36061,
-      "sha256": "7ccd5c440c018de1a890daa020ccbabe40d7c5ae636573aa42ea4e181001cd2f"
-    },
-    {
-      "path": "random8_13/cash.parquet",
-      "bytes": 25568,
-      "sha256": "abd5bf31d89803c2a10b3c5a3cfa88572b5237571a911643f001a81d2b0131bc"
-    },
-    {
-      "path": "random8_13/corporate_actions.parquet",
-      "bytes": 9543,
-      "sha256": "fd5056eb64e243c587e2339b2a408d3168a94a118305df3f58b12b835e397608"
-    },
-    {
-      "path": "random8_13/equity.parquet",
-      "bytes": 103370,
-      "sha256": "879ca72079afd73ba44836a1248ec7d9297d37858e7ebfe748e687a6806e770f"
-    },
-    {
-      "path": "random8_13/holdings.parquet",
-      "bytes": 149765,
-      "sha256": "d3e17902a938246a7e92d0bf18ca4d18aac7482cbc2e000f6621a9a79365266e"
-    },
-    {
-      "path": "random8_13/metrics.json",
-      "bytes": 1440,
-      "sha256": "f605d078be5dcbc1ee2b6f69a20529853aef72bfdd735efa1347079566bc4d29"
-    },
-    {
-      "path": "random8_13/orders.parquet",
-      "bytes": 38978,
-      "sha256": "31fae46a5e491133374cdb364e3808d64a42b32942287723a8208be6bfcd4b1f"
-    },
-    {
-      "path": "random8_13/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_13/signals.parquet",
-      "bytes": 259507,
-      "sha256": "c6a3b3674a51b4ffcf492cd370c2333fc0e4936466ecb4d3901576025276674c"
-    },
-    {
-      "path": "random8_13/trades.parquet",
-      "bytes": 38002,
-      "sha256": "ebba458c6a861a09a74b7669dfd3ce8e4618c0f3b32d634719852c5f287ff5c1"
-    },
-    {
-      "path": "random8_14/cash.parquet",
-      "bytes": 24377,
-      "sha256": "f0b7399b6e2e2927c384afa9f8ee908739b19b3d021b23eb3a720efddf4c3d78"
-    },
-    {
-      "path": "random8_14/corporate_actions.parquet",
-      "bytes": 9658,
-      "sha256": "d03578d4b7055a03b270b47cdf53d74e0035ba8efe3ee81377dd4f115178c216"
-    },
-    {
-      "path": "random8_14/equity.parquet",
-      "bytes": 100577,
-      "sha256": "812f08142ed47be577cd3c0161b73ed0d7d66ff6dc9ef7a2c637966b0a2bc549"
-    },
-    {
-      "path": "random8_14/holdings.parquet",
-      "bytes": 144916,
-      "sha256": "e105fca27ea55f7110d73969fb1194c027a24083cfb3f649e74adea4b6acd4b9"
-    },
-    {
-      "path": "random8_14/metrics.json",
-      "bytes": 1420,
-      "sha256": "fa724e11cda8f830cb259dafc6cf19527eda41af838c67366230d0c7f4e429b7"
-    },
-    {
-      "path": "random8_14/orders.parquet",
-      "bytes": 35818,
-      "sha256": "c07962436d727ea512d0246a0421763dd07793d4131435607d4083e05c9c26fa"
-    },
-    {
-      "path": "random8_14/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_14/signals.parquet",
-      "bytes": 259505,
-      "sha256": "69b098f60d5787b0d5a440d658824baa1330048beb083c2235f0485fe4901abc"
-    },
-    {
-      "path": "random8_14/trades.parquet",
-      "bytes": 34840,
-      "sha256": "e1a3786fbb53a687626198921b6e137bbf2a05cf550aead325d4c9f158294812"
-    },
-    {
-      "path": "random8_15/cash.parquet",
-      "bytes": 27450,
-      "sha256": "ea7ef10cc04f40f2daa380728bae95b4586566c738ae2bfc696bed8b234e4a1f"
-    },
-    {
-      "path": "random8_15/corporate_actions.parquet",
-      "bytes": 9910,
-      "sha256": "695f1f69aa6337a160d24e425d9e50ad7fba354eeb08affca44bfa9d920180e1"
-    },
-    {
-      "path": "random8_15/equity.parquet",
-      "bytes": 102508,
-      "sha256": "a9e2e2f334d05f4ce02e107b36fb537ece72317f6a985c6eae674a5f8dd8b371"
-    },
-    {
-      "path": "random8_15/holdings.parquet",
-      "bytes": 148514,
-      "sha256": "55d152421fb43cdfda7f521703aeeb20d18c45bb5b151cb723d7a45fddcf9749"
-    },
-    {
-      "path": "random8_15/metrics.json",
-      "bytes": 1452,
-      "sha256": "66c2eabf4d25412594dc400389fbb433a444ccfa193a06715e14801cdb1d393e"
-    },
-    {
-      "path": "random8_15/orders.parquet",
-      "bytes": 40442,
-      "sha256": "10c3ec4c77e4c0d70a853d23505396d8b2dc0cdd3ebebe311ad869c24c2fd7c7"
-    },
-    {
-      "path": "random8_15/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_15/signals.parquet",
-      "bytes": 259509,
-      "sha256": "fe02203095acc55e2137d25689aadeb844d7c3725983ee64776e53883d95a647"
-    },
-    {
-      "path": "random8_15/trades.parquet",
-      "bytes": 38538,
-      "sha256": "0820435ec9f1199911fb6f860f8506daa986a1a0b5a070ae14962e3039966406"
-    },
-    {
-      "path": "random8_16/cash.parquet",
-      "bytes": 25013,
-      "sha256": "442c63c027f29f84d129b01ae0162261817347fc9fb1f55877675e949adbfe63"
-    },
-    {
-      "path": "random8_16/corporate_actions.parquet",
-      "bytes": 9718,
-      "sha256": "d49af7eaa0cea1f9e46ec35376fd39ce297debe53edad1cfcad9fe65dc5de27a"
-    },
-    {
-      "path": "random8_16/equity.parquet",
-      "bytes": 101110,
-      "sha256": "79c08c6ed1f17b95c64e4699bbfe1194fdcb6399949b32dac1bfeed895e0d326"
-    },
-    {
-      "path": "random8_16/holdings.parquet",
-      "bytes": 143056,
-      "sha256": "7c2af55cc743d40c14f677a22d12261f5fca93b895232d32cec9fdcd37aa4fca"
-    },
-    {
-      "path": "random8_16/metrics.json",
-      "bytes": 1444,
-      "sha256": "39adb53907e39aff7bb2ef4fa22bc636d4676fe7126a2f53872d180438968989"
-    },
-    {
-      "path": "random8_16/orders.parquet",
-      "bytes": 36461,
-      "sha256": "51f085f3c38c24293a37af417ac58d4703d0fe20192ceecb0c12dcebe1a0f781"
-    },
-    {
-      "path": "random8_16/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_16/signals.parquet",
-      "bytes": 259508,
-      "sha256": "fa9f7a3aa79a75b4f70a7b5552ae05d9b0f5f47533777b8a3a2c9784a09823e1"
-    },
-    {
-      "path": "random8_16/trades.parquet",
-      "bytes": 35318,
-      "sha256": "2f449fb9a05804632d16dab98e5eb522c92e0b9325f47e58fe6df30380efb51d"
-    },
-    {
-      "path": "random8_17/cash.parquet",
-      "bytes": 25961,
-      "sha256": "9f6b20671d1c54b92c10c0030217dc7a59b7cfba8496bba2a4bb4e91360f0703"
-    },
-    {
-      "path": "random8_17/corporate_actions.parquet",
-      "bytes": 9793,
-      "sha256": "d958a11a411a7c1afcf5bb847618d30999f562d87c6f6633a49529873bbdc84e"
-    },
-    {
-      "path": "random8_17/equity.parquet",
-      "bytes": 101941,
-      "sha256": "fb671b2a9badb77c2cc1c3458e1772399df888c6798260d1da2853e7aaeee987"
-    },
-    {
-      "path": "random8_17/holdings.parquet",
-      "bytes": 160181,
-      "sha256": "bd25aaeae01854637a5faadf6c9ef838fd03c0530b2ce6a9b375de57319280d4"
-    },
-    {
-      "path": "random8_17/metrics.json",
-      "bytes": 1465,
-      "sha256": "115b8b45f2c54da91188505420985bad527f5857d38de42f2a32917a1b776ca0"
-    },
-    {
-      "path": "random8_17/orders.parquet",
-      "bytes": 39321,
-      "sha256": "7f6fca71a4de280bd760b7b4ead2946b406dbfa0f065e021e8fc5d4663c73f4d"
-    },
-    {
-      "path": "random8_17/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_17/signals.parquet",
-      "bytes": 259506,
-      "sha256": "941f100ed3dfb0fe70eda8a2274c9366ea3276fb7746a3bf061d2f254e78b48d"
-    },
-    {
-      "path": "random8_17/trades.parquet",
-      "bytes": 37314,
-      "sha256": "08120c0f05c6aa93857daffabcb117856e9a0d02ed5b15d11d7c6dd9dda5dbe2"
-    },
-    {
-      "path": "random8_18/cash.parquet",
-      "bytes": 24394,
-      "sha256": "1eb4407a35ba068d20adc23d3e5b50dcd2df254972464891ba38e878258f1f91"
-    },
-    {
-      "path": "random8_18/corporate_actions.parquet",
-      "bytes": 9792,
-      "sha256": "b8b1e6d92ef34b0f3bd279d9aeda9e984d41a82befc03b14cd18c86cd751e40f"
-    },
-    {
-      "path": "random8_18/equity.parquet",
-      "bytes": 102355,
-      "sha256": "af040e2be7197113fda6d19bdd2199a1603b05a19d788afe37ef984c2bc33bf7"
-    },
-    {
-      "path": "random8_18/holdings.parquet",
-      "bytes": 164816,
-      "sha256": "2a857e9f787ff6a55221cf9d03d8bc22107c7d2c39d2c370fb6367e32b561417"
-    },
-    {
-      "path": "random8_18/metrics.json",
-      "bytes": 1459,
-      "sha256": "3e7f66466d90bedd37f3f87beb2035130183d592c02098f78213f42c90bab828"
-    },
-    {
-      "path": "random8_18/orders.parquet",
-      "bytes": 37194,
-      "sha256": "5d18123128eeb4efdba8f0a559002c87834cb0905fd25c0b73e7e3b2100660d1"
-    },
-    {
-      "path": "random8_18/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_18/signals.parquet",
-      "bytes": 259506,
-      "sha256": "42aa225cac43c5c3fdcd596681e3cd8918413f9e65aa57484dded0e569eaa81d"
-    },
-    {
-      "path": "random8_18/trades.parquet",
-      "bytes": 36039,
-      "sha256": "5380ec2f71e10d449355a5ca4be7e44eda8cba3bc41f50c21f0f3fe947256feb"
-    },
-    {
-      "path": "random8_19/cash.parquet",
-      "bytes": 26178,
-      "sha256": "3722f69770be8efdd327a6a9d5e06dad14f58d57d38b13f9d4a4ef17b29da5ca"
-    },
-    {
-      "path": "random8_19/corporate_actions.parquet",
-      "bytes": 9905,
-      "sha256": "bdafe544a42517796c7de4a06f8380d383a570d5e92eee5d2b2778dda0b56463"
-    },
-    {
-      "path": "random8_19/equity.parquet",
-      "bytes": 105811,
-      "sha256": "3320ed8ef90bb020b8740faee74fe2c7ce59c83da236da5cbf9205cd25db5d05"
-    },
-    {
-      "path": "random8_19/holdings.parquet",
-      "bytes": 166695,
-      "sha256": "0b2b44a23daaff44ad90b6f6ed7e3c6eafc0036df4fa403b581acc8103c5875a"
-    },
-    {
-      "path": "random8_19/metrics.json",
-      "bytes": 1427,
-      "sha256": "5553d1302b9c3f624d54f71646e5f7abc6fd24dcccd188e8e7baaa67091b7d70"
-    },
-    {
-      "path": "random8_19/orders.parquet",
-      "bytes": 40473,
-      "sha256": "f9ef9ee02f062fb35c8fa243fcb0f937ae7ff0f9cbf95de2490a265f39aedbae"
-    },
-    {
-      "path": "random8_19/rebalances.parquet",
-      "bytes": 5086,
-      "sha256": "f3e51c4584c8e4a4a64d78a346b7403a867f29ab264f9bbfdde4dcc3362b4f56"
-    },
-    {
-      "path": "random8_19/signals.parquet",
-      "bytes": 259505,
-      "sha256": "618b7c212a930dde878af9a871f73a1e681e6bd1067397b0c4bfb750dd8dffac"
-    },
-    {
-      "path": "random8_19/trades.parquet",
-      "bytes": 38013,
-      "sha256": "3f5292d1102d8f12c4f307f55624c0cbcf3900bdc8725ee68995b64604723806"
-    },
-    {
-      "path": "report.md",
-      "bytes": 9079,
-      "sha256": "f2baa2e089daeaca42a66eaa64ad2b4ad179c0ec679d0156800f571775037145"
-    },
-    {
-      "path": "small_bank_quality_value_8/cash.parquet",
-      "bytes": 23549,
-      "sha256": "394ce981fab8f6f4c3be5f94a650249b3678f84bfc876718a6ea808085914ad2"
-    },
-    {
-      "path": "small_bank_quality_value_8/corporate_actions.parquet",
-      "bytes": 9223,
-      "sha256": "055756c1d2339286d217359aff63b6c31c7b361b6a0e7b86f318808378279591"
-    },
-    {
-      "path": "small_bank_quality_value_8/equity.parquet",
-      "bytes": 89484,
-      "sha256": "a7ddcf656fa90db60c4d43e58dbc91527d1dea741532e08546b25658ba07296c"
-    },
-    {
-      "path": "small_bank_quality_value_8/holdings.parquet",
-      "bytes": 121404,
-      "sha256": "dba734d496613328f10ad759f6b8232d97c6e111a86b57c724e8a1d5a398085e"
-    },
-    {
-      "path": "small_bank_quality_value_8/metrics.json",
-      "bytes": 1427,
-      "sha256": "73072873760bdb166d3b1ec7ab1d05bbe4552c52768e0ba59d756e95505b8ef9"
-    },
-    {
-      "path": "small_bank_quality_value_8/orders.parquet",
-      "bytes": 35169,
-      "sha256": "ff9ed18b29f61252680fbf3ac43a26edd57c5d40ec08a0901ad466cf03975cb0"
-    },
-    {
-      "path": "small_bank_quality_value_8/rebalances.parquet",
-      "bytes": 5124,
-      "sha256": "6e9cc226a5424eb899667c6eeead401023c629abd540341b164384265f5b05de"
-    },
-    {
-      "path": "small_bank_quality_value_8/signals.parquet",
-      "bytes": 259566,
-      "sha256": "49b656732175ba6c3e12e450886a5cee372352be45994e7d703e0e7fe890f6c6"
-    },
-    {
-      "path": "small_bank_quality_value_8/trades.parquet",
-      "bytes": 33749,
-      "sha256": "c037d54249a308897952bc1ab98e7a48a248b842859de43c8e3b591e3e6f6ea9"
-    },
-    {
-      "path": "small_quality_value_8/cash.parquet",
-      "bytes": 18567,
-      "sha256": "730b5ce156722b76a03a56b6afbe407dd985bed199cecf2fce8f0ed9bc298fdc"
-    },
-    {
-      "path": "small_quality_value_8/corporate_actions.parquet",
-      "bytes": 9529,
-      "sha256": "df7f14edba1d3f810d8e087236fcd4dc1f5df7e3a2794385d8a206ea16562698"
-    },
-    {
-      "path": "small_quality_value_8/equity.parquet",
-      "bytes": 98217,
-      "sha256": "aba77cc2ec92ffb181b6102f94c7eedbc65968aa66c07bace344f2752ff387f4"
-    },
-    {
-      "path": "small_quality_value_8/holdings.parquet",
-      "bytes": 139037,
-      "sha256": "4cdc7a1a2ee7c2850dbcd35f6370cc414d35bad3f1b2957cc9574918e0ca7921"
-    },
-    {
-      "path": "small_quality_value_8/metrics.json",
-      "bytes": 1439,
-      "sha256": "d6155eb5be20edf3dc6ccf5e24ff94fce0b09557b9fd7cc18387c81135b0ca8e"
-    },
-    {
-      "path": "small_quality_value_8/orders.parquet",
-      "bytes": 28075,
-      "sha256": "19b01654b7c3972873e29365918899f881e67987f9e45b84ccb107ca4ff73ded"
-    },
-    {
-      "path": "small_quality_value_8/rebalances.parquet",
-      "bytes": 5102,
-      "sha256": "f16df356efa378ccd54ac9220e41c46aa502a07b65aeb15f78c863376b2d33ca"
-    },
-    {
-      "path": "small_quality_value_8/signals.parquet",
-      "bytes": 259573,
-      "sha256": "13604b499069b3a117cff4e2898a75e90c66ef003471c90336b49fe56495f780"
-    },
-    {
-      "path": "small_quality_value_8/trades.parquet",
-      "bytes": 27455,
-      "sha256": "dd103e1e3908ad1da6785b6a2ec1633de4357ca83eababdc860e89c18b8bd228"
-    },
-    {
-      "path": "source/account.py",
-      "bytes": 7593,
-      "sha256": "9369a4e145c0d752c58f5d567e9954fd248d53b963e3d92454b58bec2114d71d"
-    },
-    {
-      "path": "source/archive_report.py",
-      "bytes": 14309,
-      "sha256": "e40dac5ea7d04347234cade73d20496e3c3c308d8bb9f330e06e4570bea8efff"
-    },
-    {
-      "path": "source/backtest.py",
-      "bytes": 39747,
-      "sha256": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007"
-    },
-    {
-      "path": "source/benchmarks.py",
-      "bytes": 9936,
-      "sha256": "a7ce3605ce9f7c055f777dc3cf3eb936fd29ebc41ea94cbce94109179eddd9f9"
-    },
-    {
-      "path": "source/data_inputs.py",
-      "bytes": 21142,
-      "sha256": "574c89bb5d5abe425bf02505df8c0838983d15123cfa9561709045272de98b4d"
-    },
-    {
-      "path": "source/research_panel.py",
-      "bytes": 10855,
-      "sha256": "8f762a7e448c36690b2f7ac8cebb8d054272e48aa1c73ad3b7a7fa81b72f783e"
-    },
-    {
-      "path": "source/run_study.py",
-      "bytes": 22755,
-      "sha256": "ff16c72252d0142d589e23cac968d41a2502f6081d9b779e8b1220ae82e7e8d2"
-    },
-    {
-      "path": "source-sha256.json",
-      "bytes": 615,
-      "sha256": "1b521dfa532923b3266ebc9a6e766e23a7f795f55aab097ee836b9f3111a9d24"
-    },
-    {
-      "path": "summary.csv",
-      "bytes": 13355,
-      "sha256": "77ec6667a9f77580eb5de197e63e1443bf5bd325541e29dd1b02362b09ebf1a2"
-    },
-    {
-      "path": "yearly-returns.csv",
-      "bytes": 10070,
-      "sha256": "f8f02a520c39e1521b1b56bbf38dd972feb196f194ae9ae2995736f3d009e8e0"
-    }
-  ]
+  "correction": {
+    "reason": "PB前视、完整财报可见日与BPS单位口径修正，原投资规则保持不变",
+    "impact_file": "correction.json"
+  }
 }

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "bank-credit-dividend-a-share"
+title = "银行信用缓冲与现金股息"
+platform = "joinquant"
+market = "CN-A"
+status = "research"
+baseline = "baseline.py"
+
+[execution]
+language = "python3"
+frequency = "daily"
+rebalance = "monthly"
+
+[research]
+primary_benchmark = "512800.XSHG"

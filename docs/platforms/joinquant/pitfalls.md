@@ -123,6 +123,22 @@ for batch in chunked(codes, 300):
 
 目标权重调整时先卖后买。卖出失败的持仓不能假定已经释放现金。
 
+## 银行年报与分红接口
+
+- `bank_indicator` 是年度专项表。`get_history_fundamentals` 必须显式传入
+  `watch_date=observation_date`、`interval="1y"`、`stat_by_year=True`；显式请求
+  `pubDate` 后再检查公告日、年报期和报告年龄。
+- 启用 `avoid_future_data=True` 时，官方回测拒绝
+  `get_fundamentals(..., statDate=...)`，即使查询另有公告日过滤也会报错。
+  不把它当成可用的年报后备入口，也不为此关闭未来数据保护。
+- 2026-11-13平台实测，观察日2025-05-30银行历史年报入口返回空表，普通财务表返回42行。
+  未确认这是永久停更；空表必须作为覆盖失败检查，不能默默沿用旧持仓至回测结束。
+  银行信用红利策略连续5个交易日信号数据不合格即终止运行。
+- `finance.STK_XR_XD` 本次平台核实的字段为 `bonus_ratio_rmb`（每10股现金）、
+  `dividend_ratio`（每10股送股）、`transfer_ratio`（每10股转增）和 `a_xr_date`（除权除息日）。
+  杭州银行2018-07-04的记录为“10转增4股派3元”，`transfer_ratio=4`、`bonus_ratio_rmb=3`。
+  股息率须把同日及后续送转折算到观察日每股口径，再除以未复权股价。
+
 ## 回测诊断
 
 不能只看累计收益。至少检查：

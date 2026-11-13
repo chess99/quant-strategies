@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "study_id": "bank-quality-value",
+  "variant": "platform-etf-hold-comparison",
+  "platform": "joinquant",
+  "archived_at": "2026-11-13",
+  "period": {
+    "start": "2019-02-22",
+    "end": "2026-10-23",
+    "trading_days": 1860
+  },
+  "initial_cash_cny": 1000000.0,
+  "frequency": "daily",
+  "run_id": "2026-11-13__platform-comparison__bank-versus-dividend",
+  "backtest_id": "fef41d71369a24a85f97fa01037e1cc9",
+  "source_url": "https://www.joinquant.com/algorithm/backtest/detail?backtestId=fef41d71369a24a85f97fa01037e1cc9",
+  "source": {
+    "kind": "platform-snapshot",
+    "file": "source.py",
+    "sha256": "a6687c4ba89fc56c9c12621670d34e5d10909b4cc3fe00ead75d2133dec7a202"
+  },
+  "bank_reference": {
+    "manifest": "strategies/joinquant/bank-credit-dividend-a-share/backtests/2026-11-13__baseline__annual-credit/manifest.json",
+    "source_url": "https://www.joinquant.com/algorithm/backtest/detail?backtestId=c3a2a06723049a559c67de03ac19ac3e"
+  },
+  "code_entry": "studies/bank-quality-value/extended/joinquant_etf_hold.py",
+  "cost": {
+    "commission_each_side": 0.0003,
+    "minimum_commission_cny": 5,
+    "slippage_each_side": 0.0005,
+    "etf_stamp_tax": 0
+  },
+  "inputs": [
+    {
+      "dataset": "joinquant-512890-official-backtest",
+      "provider": "JoinQuant",
+      "version": "2026-11-13",
+      "date_range": {
+        "start": "2019-02-22",
+        "end": "2026-10-23"
+      },
+      "session_count": 1860,
+      "symbol_count": 1,
+      "source_url": "https://www.joinquant.com/help/api/getContent?name=Stock"
+    }
+  ],
+  "metrics": {
+    "bank": {
+      "total_return": 1.4604239099999985,
+      "annualized_return": 0.12863911981727294,
+      "maximum_drawdown": 0.1894940572113556,
+      "sharpe": 0.5185995423309037,
+      "annualized_volatility": 0.17092016591236175,
+      "average_cash_ratio": 0.023775465923462157,
+      "maximum_cash_ratio": 0.0480054861052899,
+      "longest_underwater_trading_days": 414,
+      "yearly_returns": {
+        "2019": 0.20074390000000464,
+        "2020": -0.023296974483894672,
+        "2021": 0.003268858639150718,
+        "2022": 0.11354063936321879,
+        "2023": 0.04967579015286594,
+        "2024": 0.467580600970922,
+        "2025": 0.11822393239667228,
+        "2026": 0.09015358472702717
+      },
+      "sharpe_daily_mean_rf0": 0.7933426294577404,
+      "final_value_cny": 2460423.9099999988,
+      "annualized_return_calendar": 0.1246201227634327,
+      "annualized_one_way_turnover_calendar": 1.235542737257086,
+      "cumulative_one_way_turnover": 9.471648636057058,
+      "trade_days": 465,
+      "average_exposure": 0.9762245340765379,
+      "longest_underwater_calendar_days": 623,
+      "underwater_peak_date": "2021-03-16",
+      "underwater_end_date": "2022-11-29"
+    },
+    "etf": {
+      "total_return": 1.27027797,
+      "annualized_return": 0.11650349102532553,
+      "maximum_drawdown": 0.16332928089325593,
+      "sharpe": 0.46041667861048274,
+      "annualized_volatility": 0.1661614241608486,
+      "average_cash_ratio": 0.012557550949665132,
+      "maximum_cash_ratio": 0.01983280086324002,
+      "longest_underwater_trading_days": 299,
+      "yearly_returns": {
+        "2019": 0.1552479700000009,
+        "2020": 0.0940854282565855,
+        "2021": 0.19422916105738985,
+        "2022": 0.028555074853656492,
+        "2023": 0.11587750846120715,
+        "2024": 0.22715938607673536,
+        "2025": 0.04583674417214789,
+        "2026": 0.02107106712343798
+      },
+      "sharpe_daily_mean_rf0": 0.7466486008981835,
+      "final_value_cny": 2270277.9699999997,
+      "annualized_return_calendar": 0.11288230827099355,
+      "annualized_one_way_turnover_calendar": 0.06392540276785715,
+      "cumulative_one_way_turnover": 0.490051,
+      "trade_days": 1,
+      "average_exposure": 0.9874424490503348,
+      "longest_underwater_calendar_days": 453,
+      "underwater_peak_date": "2019-04-10",
+      "underwater_end_date": "2020-07-06"
+    },
+    "annualized_return_difference": 0.012135628791947406,
+    "drawdown_difference": 0.02616477631809966,
+    "final_value_difference_cny": 190145.939999999
+  },
+  "validation": {
+    "source_matches_repository": true,
+    "comparator_tests_passed": 6,
+    "repository_tests_passed": 546,
+    "same_calendar_as_bank": true,
+    "etf_trade_count": 1,
+    "single_trade_fee_verified_cny": 294.03,
+    "platform_runtime_seconds": 31
+  },
+  "decision": "省心红利配置直接持有分散红利低波ETF；银行规则用于银行行业增强，逆向择时不作为默认操作。"
+}

@@ -38,6 +38,7 @@ quant-strategies/
 - `strategies/joinquant/oneil-canslim-a-share/`：欧奈尔 CAN SLIM 风格的 A 股成长突破策略。
 - `strategies/joinquant/social-security-shareholders/`：基于全国社保基金前十大流通股东披露的 A 股策略。
 - [Amihud 流动性溢价](strategies/joinquant/amihud-liquidity-premium/README.md)：独立基线与低触板、动量、行业分散、流动性权重的逐层实验。
+- [股债黄金战略配置](strategies/joinquant/stock-bond-gold-allocation/README.md)：固定40/40/20投资预算、周度偏离检查与真实现金约束的低频配置。
 
 跨策略研究：
 

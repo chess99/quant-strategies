@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "strategy_id": "stock-bond-gold-allocation",
+  "variant": "baseline",
+  "platform": "joinquant",
+  "archived_at": "2026-11-13",
+  "run_id": "4775600018a8319ca4e403b99ae482bf",
+  "period": {
+    "start": "2014-01-02",
+    "end": "2026-11-12"
+  },
+  "frequency": "minute",
+  "initial_cash_cny": 1000000.0,
+  "benchmark": "000300.XSHG",
+  "source": {
+    "kind": "platform-snapshot",
+    "file": "source.py",
+    "sha256": "002edec4134bf5e82f4a927ab0f6d156c4e53acb81ebba1b0a4344a879f6a8f6"
+  },
+  "source_file": "source.py",
+  "source_sha256": "002edec4134bf5e82f4a927ab0f6d156c4e53acb81ebba1b0a4344a879f6a8f6",
+  "source_url": "https://www.joinquant.com/algorithm/backtest/detail?backtestId=4775600018a8319ca4e403b99ae482bf",
+  "execution": {
+    "target_weights": {
+      "510300.XSHG": 0.4,
+      "511010.XSHG": 0.4,
+      "518880.XSHG": 0.2
+    },
+    "cash_reserve": 0.005,
+    "drift_threshold_absolute_weight": 0.03,
+    "minimum_trade_value_cny": 2000,
+    "primary_check": "first trading day of week 10:30; initial and pending batches checked daily",
+    "retry_times": [
+      "10:35",
+      "10:45"
+    ],
+    "order_type": "protective limit orders; sell before buy; 100-share lots"
+  },
+  "costs": {
+    "buy_commission_rate": 0.0003,
+    "sell_commission_rate": 0.0003,
+    "minimum_commission_cny": 5,
+    "stamp_tax_rate": 0,
+    "price_related_slippage_parameter": 0.002,
+    "configured_one_side_slippage_rate": 0.001,
+    "fee_scope": "Exported fees are commission; execution slippage is embedded in filled prices and cannot be independently isolated without unshifted minute quotes."
+  },
+  "metrics": {
+    "trading_days": 3126,
+    "total_return": 1.26611313,
+    "annualized_return_250": 0.06761197060301449,
+    "annualized_return_calendar": 0.06568180145379854,
+    "maximum_drawdown": 0.19198836844856537,
+    "sharpe_zero_risk_free_250": 0.7465113038487415,
+    "annualized_volatility_250": 0.09351680652417757,
+    "ending_value": 2266113.13,
+    "annualized_return": 0.06761197060301449,
+    "sharpe": 0.7465113038487415,
+    "initial_cash": 1000000.0,
+    "cumulative_return": 1.26611313,
+    "one_way_turnover_close_nav": 1.4057297266327207,
+    "annualized_one_way_turnover_close_nav_250": 0.11242240296166993,
+    "annualized_one_way_turnover_close_nav_calendar": 0.10931291944913801,
+    "annualized_one_way_turnover_previous_nav_250": 0.11259984743220613,
+    "transaction_fees": 1189.84,
+    "gross_traded_value": 3863036.2,
+    "buy_value": 2485262.9,
+    "sell_value_absolute": 1377773.2999999998,
+    "executed_order_rows": 70,
+    "trading_days_with_orders": 48,
+    "buy_order_rows": 46,
+    "sell_order_rows": 24,
+    "orders_at_minimum_fee": 12,
+    "longest_underwater": {
+      "underwater_trading_days": 878,
+      "peak_to_recovery_calendar_days": 1325,
+      "peak_date": "2021-02-10",
+      "recovery_date": "2024-09-27",
+      "recovered": true
+    },
+    "longest_underwater_trading_days": 878,
+    "maximum_drawdown_start": "2015-06-08",
+    "maximum_drawdown_end": "2015-08-25",
+    "maximum_drawdown_recovery": "2018-01-22",
+    "worst_rolling_750_session_return": -0.08356154908296398,
+    "worst_rolling_750_session_end": "2024-02-05",
+    "daily_export_rounding_maximum_error_cny": 49.96999999997206,
+    "last_order_date": "2025-10-20",
+    "order_time_counts": {
+      "10:30:00": 66,
+      "10:35:00": 2,
+      "10:45:00": 2
+    },
+    "status_counts": {
+      "全部成交": 70
+    },
+    "mixed_side_days": 14,
+    "mixed_day_export_rows_sell_before_buy": true,
+    "retries": [
+      {
+        "platform_row": 8,
+        "date": "2014-12-08",
+        "order_time": "10:35:00",
+        "symbol": "518880.XSHG",
+        "display_name": "黄金ETF",
+        "side": "buy",
+        "order_type": "限价单",
+        "filled_quantity": 1000,
+        "filled_price": 2.382,
+        "signed_traded_value": 2382.0,
+        "ordered_quantity": 1000,
+        "limit_price": 2.385,
+        "realized_pnl": 0.0,
+        "fee": 5.0,
+        "status": "全部成交",
+        "last_updated_at": "2014-12-08 10:35:00"
+      },
+      {
+        "platform_row": 9,
+        "date": "2014-12-08",
+        "order_time": "10:45:00",
+        "symbol": "518880.XSHG",
+        "display_name": "黄金ETF",
+        "side": "buy",
+        "order_type": "限价单",
+        "filled_quantity": 900,
+        "filled_price": 2.382,
+        "signed_traded_value": 2143.8,
+        "ordered_quantity": 900,
+        "limit_price": 2.385,
+        "realized_pnl": 0.0,
+        "fee": 5.0,
+        "status": "全部成交",
+        "last_updated_at": "2014-12-08 10:45:00"
+      },
+      {
+        "platform_row": 15,
+        "date": "2015-04-13",
+        "order_time": "10:35:00",
+        "symbol": "518880.XSHG",
+        "display_name": "黄金ETF",
+        "side": "buy",
+        "order_type": "限价单",
+        "filled_quantity": 900,
+        "filled_price": 2.399,
+        "signed_traded_value": 2159.1,
+        "ordered_quantity": 900,
+        "limit_price": 2.402,
+        "realized_pnl": 0.0,
+        "fee": 5.0,
+        "status": "全部成交",
+        "last_updated_at": "2015-04-13 10:35:00"
+      },
+      {
+        "platform_row": 16,
+        "date": "2015-04-13",
+        "order_time": "10:45:00",
+        "symbol": "518880.XSHG",
+        "display_name": "黄金ETF",
+        "side": "buy",
+        "order_type": "限价单",
+        "filled_quantity": 900,
+        "filled_price": 2.398,
+        "signed_traded_value": 2158.2,
+        "ordered_quantity": 900,
+        "limit_price": 2.401,
+        "realized_pnl": 0.0,
+        "fee": 5.0,
+        "status": "全部成交",
+        "last_updated_at": "2015-04-13 10:45:00"
+      }
+    ]
+  },
+  "platform_display_metrics": {
+    "backtest_id": "4775600018a8319ca4e403b99ae482bf",
+    "url": "https://www.joinquant.com/algorithm/backtest/detail?backtestId=4775600018a8319ca4e403b99ae482bf",
+    "period": {
+      "start": "2014-01-02",
+      "end": "2026-11-12"
+    },
+    "initial_cash_cny": 1000000.0,
+    "frequency": "minute",
+    "language": "Python 3",
+    "runtime_seconds": 49,
+    "cumulative_return_display": 1.2661,
+    "annualized_return_display": 0.0676,
+    "maximum_drawdown_display": 0.192,
+    "sharpe_platform_display": 0.295,
+    "annualized_volatility_display": 0.094,
+    "beta_display": 0.404,
+    "alpha_display": 0.026,
+    "maximum_drawdown_start_display": "2015-06-08",
+    "maximum_drawdown_end_display": "2015-08-25",
+    "capture_scope": "Official rendered summary transcribed; complete equity and order CSV exports independently reconciled."
+  },
+  "inputs": [
+    {
+      "dataset": "joinquant-official-daily-equity-export",
+      "provider": "JoinQuant official backtest",
+      "version": "4775600018a8319ca4e403b99ae482bf",
+      "date_range": {
+        "start": "2014-01-02",
+        "end": "2026-11-12"
+      },
+      "row_count": 3126,
+      "session_count": 3126,
+      "source_url": "https://www.joinquant.com/algorithm/backtest/detail?backtestId=4775600018a8319ca4e403b99ae482bf"
+    },
+    {
+      "dataset": "joinquant-official-order-export",
+      "provider": "JoinQuant official backtest",
+      "version": "4775600018a8319ca4e403b99ae482bf",
+      "date_range": {
+        "start": "2014-01-02",
+        "end": "2025-10-20"
+      },
+      "row_count": 70,
+      "symbol_count": 3,
+      "source_url": "https://www.joinquant.com/algorithm/backtest/detail?backtestId=4775600018a8319ca4e403b99ae482bf"
+    }
+  ],
+  "artifacts": {
+    "platform_daily_export": "raw/platform-equity-gb18030.csv",
+    "platform_order_export": "raw/platform-transactions-gb18030.csv",
+    "normalized_equity": "raw/equity.csv",
+    "normalized_orders": "raw/trades.csv",
+    "yearly": "raw/yearly.csv",
+    "stages": "raw/stages.csv",
+    "derived_metrics": "raw/derived-metrics.json"
+  },
+  "limitations": [
+    "Full history was already observable when rules were fixed; this is a retrospective engineering validation, not prospective evidence.",
+    "Daily equity is reconstructed from exported two-decimal currency P&L; comparison with rounded return percentages agrees within 50 CNY per day.",
+    "The complete daily position and cash export was not obtained. Order export rows cannot reconstruct unreported corporate-action share changes or establish intratimestamp event ordering.",
+    "Commission reconciles to the stated schedule; slippage cost cannot be separately measured from the available exports.",
+    "Historical maximum drawdown and recovery periods do not impose future loss limits."
+  ]
+}

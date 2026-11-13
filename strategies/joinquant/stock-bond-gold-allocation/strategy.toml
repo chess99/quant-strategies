@@ -1,0 +1,18 @@
+schema_version = 1
+id = "stock-bond-gold-allocation"
+title = "股债黄金战略配置"
+platform = "joinquant"
+market = "CN-ETF"
+status = "research"
+baseline = "baseline.py"
+
+[execution]
+language = "python3"
+frequency = "minute"
+signal_time = "first_trading_day_of_week_10:30"
+execution_time = "10:30_with_10:35_and_10:45_retries"
+
+[research]
+primary_benchmark = "000300.XSHG"
+baseline_version = "frozen-2026-11-13"
+initial_cash_cny = 1000000

@@ -1,0 +1,1508 @@
+{
+  "schema_version": 1,
+  "study_id": "personal-active-quant-h1",
+  "platform": "local",
+  "period": {
+    "start": "2018-01-02",
+    "end": "2026-10-23"
+  },
+  "status": "completed-retrospective",
+  "case_labels": 168,
+  "unique_accounts": 168,
+  "comparisons": {
+    "base": {
+      "annualized_difference": 0.09528638781242407,
+      "ci95": [
+        0.02151334531239157,
+        0.18049577562196145
+      ],
+      "primary_annualized": 0.07143918448312152,
+      "median_control_annualized": -0.023847203329302562,
+      "control_annualized_distribution": [
+        -0.019593854236067538,
+        -0.03166089579901395,
+        -0.023723146683891208,
+        -0.02278699847710836,
+        -0.023558377353115324,
+        -0.02915378319118718,
+        -0.02146673735868202,
+        -0.03182339144123397,
+        -0.0074293154454400994,
+        -0.023906529252861318,
+        -0.010327194493245978,
+        -0.03152495731458415,
+        -0.011117548425196026,
+        -0.028588768849954597,
+        -0.02967200900882908,
+        -0.023787877405743806,
+        -0.023103228753591082,
+        -0.0304657490617599,
+        -0.026414020985103176,
+        -0.03466286092996569
+      ],
+      "block_sessions": 63,
+      "replications": 2000,
+      "seed": 20261114,
+      "point_estimate_meets_hurdle": true,
+      "sample_warning": null,
+      "interpretation": "paired circular time blocks on retrospective history; not independent OOS",
+      "effective_control_accounts": 20
+    },
+    "delay2": {
+      "annualized_difference": 0.09676041741970817,
+      "ci95": [
+        0.01458695288166276,
+        0.18568724998911798
+      ],
+      "primary_annualized": 0.04610684013865345,
+      "median_control_annualized": -0.050653577281054726,
+      "control_annualized_distribution": [
+        -0.05204081720304155,
+        -0.0506905541272551,
+        -0.041081521327138076,
+        -0.05213020746665455,
+        -0.041905131269767,
+        -0.0522077088530886,
+        -0.052489673350054035,
+        -0.05165276541243629,
+        -0.03925779539275698,
+        -0.0385195321343011,
+        -0.05061660043485435,
+        -0.052029207818724686,
+        -0.052571003548122594,
+        -0.04198270593261869,
+        -0.05218154962296694,
+        -0.04028619253068462,
+        -0.04126754648990368,
+        -0.0455444648783887,
+        -0.039371157574630944,
+        -0.05230670798441874
+      ],
+      "block_sessions": 63,
+      "replications": 2000,
+      "seed": 20261114,
+      "point_estimate_meets_hurdle": true,
+      "sample_warning": null,
+      "interpretation": "paired circular time blocks on retrospective history; not independent OOS",
+      "effective_control_accounts": 20
+    },
+    "delay5": {
+      "annualized_difference": 0.05626470627533509,
+      "ci95": [
+        -0.011682794295158309,
+        0.131567943258139
+      ],
+      "primary_annualized": 0.03174382032361186,
+      "median_control_annualized": -0.024520885951723234,
+      "control_annualized_distribution": [
+        -0.023260991804842972,
+        -0.024976216012562984,
+        -0.023152393836241292,
+        -0.026023256519012168,
+        -0.024316947707404873,
+        -0.024052098609267394,
+        -0.03169230425272557,
+        -0.02393318248684043,
+        -0.023049904720826714,
+        -0.02343016618440855,
+        -0.024880626517088875,
+        -0.030949847641800782,
+        -0.03265228841569697,
+        -0.03318183684301165,
+        -0.02396701614968897,
+        -0.026237762355554025,
+        -0.03159122583902756,
+        -0.024724824196041596,
+        -0.024294906496148266,
+        -0.02289016995135233
+      ],
+      "block_sessions": 63,
+      "replications": 2000,
+      "seed": 20261114,
+      "point_estimate_meets_hurdle": true,
+      "sample_warning": null,
+      "interpretation": "paired circular time blocks on retrospective history; not independent OOS",
+      "effective_control_accounts": 20
+    },
+    "doublecost": {
+      "annualized_difference": 0.12368982766824343,
+      "ci95": [
+        0.04527988052687689,
+        0.20751552948819085
+      ],
+      "primary_annualized": 0.04644598091838172,
+      "median_control_annualized": -0.0772438467498617,
+      "control_annualized_distribution": [
+        -0.07598828218097858,
+        -0.07647189528479087,
+        -0.07876162688094092,
+        -0.07745536291531312,
+        -0.07669187965414691,
+        -0.0772924669401113,
+        -0.07667256242992732,
+        -0.076441599680853,
+        -0.07759807022384126,
+        -0.077573429565652,
+        -0.07723775987918112,
+        -0.07772147473202766,
+        -0.07866499684967634,
+        -0.07636262940760581,
+        -0.07678297250421105,
+        -0.07724993362054229,
+        -0.076252268467842,
+        -0.07739767499482154,
+        -0.07610665963530482,
+        -0.07755527994940445
+      ],
+      "block_sessions": 63,
+      "replications": 2000,
+      "seed": 20261114,
+      "point_estimate_meets_hurdle": true,
+      "sample_warning": null,
+      "interpretation": "paired circular time blocks on retrospective history; not independent OOS",
+      "effective_control_accounts": 20
+    },
+    "age40": {
+      "annualized_difference": 0.10212920448467985,
+      "ci95": [
+        0.03613977990225181,
+        0.16728854889982583
+      ],
+      "primary_annualized": 0.06993643853159971,
+      "median_control_annualized": -0.03219276595308014,
+      "control_annualized_distribution": [
+        -0.03069453237855324,
+        -0.0319889953463951,
+        -0.03251591115993241,
+        -0.03356902967310019,
+        -0.03239653655976519,
+        -0.03428970369507938,
+        -0.03143772091597239,
+        -0.037128583513032026,
+        -0.03310378486805086,
+        -0.03338789910548571,
+        -0.030742949149392823,
+        -0.03025401216701195,
+        -0.0325269583426185,
+        -0.03080399464881769,
+        -0.0314025932968251,
+        -0.03318416753202687,
+        -0.03174313913255482,
+        -0.031338411196983995,
+        -0.03723344825498306,
+        -0.031533305600897704
+      ],
+      "block_sessions": 63,
+      "replications": 2000,
+      "seed": 20261114,
+      "point_estimate_meets_hurdle": true,
+      "sample_warning": null,
+      "interpretation": "paired circular time blocks on retrospective history; not independent OOS",
+      "effective_control_accounts": 20
+    },
+    "age80": {
+      "annualized_difference": 0.076496417325156,
+      "ci95": [
+        0.010685362512151051,
+        0.150948155994483
+      ],
+      "primary_annualized": 0.028582484344200597,
+      "median_control_annualized": -0.04791393298095539,
+      "control_annualized_distribution": [
+        -0.05699383988197346,
+        -0.045217065180283865,
+        -0.056388260296724266,
+        -0.04771274289549176,
+        -0.047111881044679706,
+        -0.04716011078651253,
+        -0.05149076538504193,
+        -0.04925293490944197,
+        -0.04142058388646001,
+        -0.0442877450538099,
+        -0.05648119710194136,
+        -0.05870669644336759,
+        -0.04523245163276239,
+        -0.04811512306641903,
+        -0.04649913093263365,
+        -0.05241042873108085,
+        -0.0432821854226163,
+        -0.045273035514446926,
+        -0.05132690511041993,
+        -0.05313119133010293
+      ],
+      "block_sessions": 63,
+      "replications": 2000,
+      "seed": 20261114,
+      "point_estimate_meets_hurdle": true,
+      "sample_warning": null,
+      "interpretation": "paired circular time blocks on retrospective history; not independent OOS",
+      "effective_control_accounts": 20
+    },
+    "capital200k": {
+      "annualized_difference": 0.09946791499237323,
+      "ci95": [
+        0.04161825982249591,
+        0.17061847178581901
+      ],
+      "primary_annualized": 0.0639664370138348,
+      "median_control_annualized": -0.03550147797853843,
+      "control_annualized_distribution": [
+        -0.03479715485622972,
+        -0.02935315041239909,
+        -0.036392128985756986,
+        -0.036869775127004116,
+        -0.03651201053567309,
+        -0.03570089872346876,
+        -0.02980523998696664,
+        -0.028866677143240427,
+        -0.03629893955764538,
+        -0.03472888371681245,
+        -0.02879211201730452,
+        -0.03641780948484388,
+        -0.026863932056921364,
+        -0.03506450777217078,
+        -0.035302057233608096,
+        -0.038288422121696024,
+        -0.03687058241795787,
+        -0.03589500057600794,
+        -0.03523117821676112,
+        -0.03601095758379867
+      ],
+      "block_sessions": 63,
+      "replications": 2000,
+      "seed": 20261114,
+      "point_estimate_meets_hurdle": true,
+      "sample_warning": null,
+      "interpretation": "paired circular time blocks on retrospective history; not independent OOS",
+      "effective_control_accounts": 20
+    },
+    "capital2m": {
+      "annualized_difference": 0.09406354385437,
+      "ci95": [
+        0.013893426710586604,
+        0.17990316684376034
+      ],
+      "primary_annualized": 0.0795338516842268,
+      "median_control_annualized": -0.0145296921701432,
+      "control_annualized_distribution": [
+        -0.014536697219889042,
+        -0.015988770202606844,
+        -0.014557565419006562,
+        -0.014208699111294734,
+        -0.007490966535825073,
+        -0.015702853847244156,
+        -0.014522687120397358,
+        -0.013879091559655155,
+        -0.015315745772000889,
+        -0.015721567653983668,
+        -0.01579484599209588,
+        -0.014003532931372862,
+        -0.005035738181322529,
+        -0.014376320706886667,
+        -0.01578040467767866,
+        -0.014515541967103172,
+        -0.014566309071808638,
+        -0.008934416902649348,
+        -0.014702797192870685,
+        -0.013851073351287225
+      ],
+      "block_sessions": 63,
+      "replications": 2000,
+      "seed": 20261114,
+      "point_estimate_meets_hurdle": true,
+      "sample_warning": null,
+      "interpretation": "paired circular time blocks on retrospective history; not independent OOS",
+      "effective_control_accounts": 20
+    }
+  },
+  "artifacts": [
+    {
+      "path": "analysis.json"
+    },
+    {
+      "path": "assets/h1-drawdown.png"
+    },
+    {
+      "path": "assets/h1-equity.png"
+    },
+    {
+      "path": "assets/h1-fixed-diagnostics.png"
+    },
+    {
+      "path": "case-summary.csv"
+    },
+    {
+      "path": "financial-versions.jsonl.gz"
+    },
+    {
+      "path": "input-audit.json"
+    },
+    {
+      "path": "joint-reference-diagnostics.json"
+    },
+    {
+      "path": "raw/02f4365b6c1ddb90818887e217010a229b0c6ff642da670e1749cdb14a39fed2/equity.csv.gz"
+    },
+    {
+      "path": "raw/02f4365b6c1ddb90818887e217010a229b0c6ff642da670e1749cdb14a39fed2/trades.csv.gz"
+    },
+    {
+      "path": "raw/031ecdba64a2ba4fed0efb5c4205e092aba9816e93dd8ddc1d3192fb52b851ec/equity.csv.gz"
+    },
+    {
+      "path": "raw/031ecdba64a2ba4fed0efb5c4205e092aba9816e93dd8ddc1d3192fb52b851ec/trades.csv.gz"
+    },
+    {
+      "path": "raw/086f14ea6ce6f17fc16000cd8b3ac2d49fb283483990580ac4864ca6600aa5e4/equity.csv.gz"
+    },
+    {
+      "path": "raw/086f14ea6ce6f17fc16000cd8b3ac2d49fb283483990580ac4864ca6600aa5e4/trades.csv.gz"
+    },
+    {
+      "path": "raw/08fc0fb7608fcb32fa991ca47087ee5ed37fc057e3faf7010dc83a7d5a7b2117/equity.csv.gz"
+    },
+    {
+      "path": "raw/08fc0fb7608fcb32fa991ca47087ee5ed37fc057e3faf7010dc83a7d5a7b2117/trades.csv.gz"
+    },
+    {
+      "path": "raw/093e04bebf69d156483ebe2e11cd4f74110bd78b6e843ca982e241d225a0e16a/equity.csv.gz"
+    },
+    {
+      "path": "raw/093e04bebf69d156483ebe2e11cd4f74110bd78b6e843ca982e241d225a0e16a/trades.csv.gz"
+    },
+    {
+      "path": "raw/0ace1a9df4ce9278254051e06f6dc4fb3e221fc449851a5b04bb011742d375fe/equity.csv.gz"
+    },
+    {
+      "path": "raw/0ace1a9df4ce9278254051e06f6dc4fb3e221fc449851a5b04bb011742d375fe/trades.csv.gz"
+    },
+    {
+      "path": "raw/0c322334746d932d7b947268a2fefdd3ef37c92139c851145b95458f3b582459/equity.csv.gz"
+    },
+    {
+      "path": "raw/0c322334746d932d7b947268a2fefdd3ef37c92139c851145b95458f3b582459/trades.csv.gz"
+    },
+    {
+      "path": "raw/0c4174d0087734c4e0901484891ce24a2d262665edd14bdc2eb0bda45758064c/equity.csv.gz"
+    },
+    {
+      "path": "raw/0c4174d0087734c4e0901484891ce24a2d262665edd14bdc2eb0bda45758064c/trades.csv.gz"
+    },
+    {
+      "path": "raw/0e12b96b321eef8fcaa87a3aa83b4a93dd46835207ecdf550c4b203f24ffb2f8/equity.csv.gz"
+    },
+    {
+      "path": "raw/0e12b96b321eef8fcaa87a3aa83b4a93dd46835207ecdf550c4b203f24ffb2f8/trades.csv.gz"
+    },
+    {
+      "path": "raw/110161a855b4a08865934d6be181c03de6aafec6af14901755719dbc96c5cc40/equity.csv.gz"
+    },
+    {
+      "path": "raw/110161a855b4a08865934d6be181c03de6aafec6af14901755719dbc96c5cc40/trades.csv.gz"
+    },
+    {
+      "path": "raw/1190d6ef009c12066f9cf991e364df0d40ee9ec49e5707a8db84913d31b9aa98/equity.csv.gz"
+    },
+    {
+      "path": "raw/1190d6ef009c12066f9cf991e364df0d40ee9ec49e5707a8db84913d31b9aa98/trades.csv.gz"
+    },
+    {
+      "path": "raw/127a1612ea85d8d2f2e590318b8d72004753c036bda46dbfa958f7ab87fc9064/equity.csv.gz"
+    },
+    {
+      "path": "raw/127a1612ea85d8d2f2e590318b8d72004753c036bda46dbfa958f7ab87fc9064/trades.csv.gz"
+    },
+    {
+      "path": "raw/1657b15efb62c09cc94230790a20a70cdffc60429a8988c9be376359c0d753b5/equity.csv.gz"
+    },
+    {
+      "path": "raw/1657b15efb62c09cc94230790a20a70cdffc60429a8988c9be376359c0d753b5/trades.csv.gz"
+    },
+    {
+      "path": "raw/17759005ea1f540c401c9c43a4cf461220884f54cf11054bfe986183a10faca8/equity.csv.gz"
+    },
+    {
+      "path": "raw/17759005ea1f540c401c9c43a4cf461220884f54cf11054bfe986183a10faca8/trades.csv.gz"
+    },
+    {
+      "path": "raw/17a682076e7a232ffee99ec71470296451e7dac4dbf8131ad37767ebcdc819c3/equity.csv.gz"
+    },
+    {
+      "path": "raw/17a682076e7a232ffee99ec71470296451e7dac4dbf8131ad37767ebcdc819c3/trades.csv.gz"
+    },
+    {
+      "path": "raw/18381c4dc077e2af2b6540117192ca47da2484b642d1ab0e2507679e51f40a19/equity.csv.gz"
+    },
+    {
+      "path": "raw/18381c4dc077e2af2b6540117192ca47da2484b642d1ab0e2507679e51f40a19/trades.csv.gz"
+    },
+    {
+      "path": "raw/1a3e212eaa40d1cef363383cdafaf37e1a6466ec5ab4654ff912bff9d8b7a86e/equity.csv.gz"
+    },
+    {
+      "path": "raw/1a3e212eaa40d1cef363383cdafaf37e1a6466ec5ab4654ff912bff9d8b7a86e/trades.csv.gz"
+    },
+    {
+      "path": "raw/1d7c1d08f744bf899cc5307aebb4b957b82a9ab7ac25004cd48ad1e0828fa454/equity.csv.gz"
+    },
+    {
+      "path": "raw/1d7c1d08f744bf899cc5307aebb4b957b82a9ab7ac25004cd48ad1e0828fa454/trades.csv.gz"
+    },
+    {
+      "path": "raw/1da65bb610a698baad2c154d9e5425e261e1eea367951c02b8b1460355bf9288/equity.csv.gz"
+    },
+    {
+      "path": "raw/1da65bb610a698baad2c154d9e5425e261e1eea367951c02b8b1460355bf9288/trades.csv.gz"
+    },
+    {
+      "path": "raw/1e4891b835cfaa5bd5e9678e007b7000a60beb285624bfdf66388b0a4b79148a/equity.csv.gz"
+    },
+    {
+      "path": "raw/1e4891b835cfaa5bd5e9678e007b7000a60beb285624bfdf66388b0a4b79148a/trades.csv.gz"
+    },
+    {
+      "path": "raw/1e774a283d4515a10f3a0fc1895b7eebb96cb3602d26ebd1510fd750163ceb3d/equity.csv.gz"
+    },
+    {
+      "path": "raw/1e774a283d4515a10f3a0fc1895b7eebb96cb3602d26ebd1510fd750163ceb3d/trades.csv.gz"
+    },
+    {
+      "path": "raw/1eaf3fe70b1b90df8773c9f12736507cc2a6ed77b583867923ce68883f6e26b2/equity.csv.gz"
+    },
+    {
+      "path": "raw/1eaf3fe70b1b90df8773c9f12736507cc2a6ed77b583867923ce68883f6e26b2/trades.csv.gz"
+    },
+    {
+      "path": "raw/20341337ddfb3af4e93e5390926d63964162a04414fd00a90a62b70abf227b22/equity.csv.gz"
+    },
+    {
+      "path": "raw/20341337ddfb3af4e93e5390926d63964162a04414fd00a90a62b70abf227b22/trades.csv.gz"
+    },
+    {
+      "path": "raw/20cd10c3d417dc1d71c5b9df3bbd90f21aec82dde01b155783c42f83891a612c/equity.csv.gz"
+    },
+    {
+      "path": "raw/20cd10c3d417dc1d71c5b9df3bbd90f21aec82dde01b155783c42f83891a612c/trades.csv.gz"
+    },
+    {
+      "path": "raw/20f3033eb66e96163c5e4bcedbc769217596135d22f439c4c53cba1dd0d10e64/equity.csv.gz"
+    },
+    {
+      "path": "raw/20f3033eb66e96163c5e4bcedbc769217596135d22f439c4c53cba1dd0d10e64/trades.csv.gz"
+    },
+    {
+      "path": "raw/22a7ad02c43388492c5cd89a4152a81e9c60dd1107647474faa39aaaac87b0ab/equity.csv.gz"
+    },
+    {
+      "path": "raw/22a7ad02c43388492c5cd89a4152a81e9c60dd1107647474faa39aaaac87b0ab/trades.csv.gz"
+    },
+    {
+      "path": "raw/23c853afef8eb670aa98aa6515446c3ef67f4f7e7679100f2d24ce7e3f5eb0a3/equity.csv.gz"
+    },
+    {
+      "path": "raw/23c853afef8eb670aa98aa6515446c3ef67f4f7e7679100f2d24ce7e3f5eb0a3/trades.csv.gz"
+    },
+    {
+      "path": "raw/27d430016230a9195aa8894875e3e11ee6dfe324e0abc4fd0598aaefdd78bb4f/equity.csv.gz"
+    },
+    {
+      "path": "raw/27d430016230a9195aa8894875e3e11ee6dfe324e0abc4fd0598aaefdd78bb4f/trades.csv.gz"
+    },
+    {
+      "path": "raw/2ad3eb5045d2fdcb2a0326dc49e5896579f8ab32a3eaadba7e49337556c0842b/equity.csv.gz"
+    },
+    {
+      "path": "raw/2ad3eb5045d2fdcb2a0326dc49e5896579f8ab32a3eaadba7e49337556c0842b/trades.csv.gz"
+    },
+    {
+      "path": "raw/2c0b6f46d1262d54bf420f86ae56deb1dae242d791ff7e1695c66f738f1db057/equity.csv.gz"
+    },
+    {
+      "path": "raw/2c0b6f46d1262d54bf420f86ae56deb1dae242d791ff7e1695c66f738f1db057/trades.csv.gz"
+    },
+    {
+      "path": "raw/2c8253aeba7fccfc78a72de773d7f6dd3019e8945a4cb7c852e3a48270da70ca/equity.csv.gz"
+    },
+    {
+      "path": "raw/2c8253aeba7fccfc78a72de773d7f6dd3019e8945a4cb7c852e3a48270da70ca/trades.csv.gz"
+    },
+    {
+      "path": "raw/2d4cdbbd5952917f9ef93c2f4cf4a313b32369c406c43fadaf29c00f09671b08/equity.csv.gz"
+    },
+    {
+      "path": "raw/2d4cdbbd5952917f9ef93c2f4cf4a313b32369c406c43fadaf29c00f09671b08/trades.csv.gz"
+    },
+    {
+      "path": "raw/2fd4d0f9c4051809a0a7be78a3922b0e954cd577a4b2b65b54d044e0f17c9586/equity.csv.gz"
+    },
+    {
+      "path": "raw/2fd4d0f9c4051809a0a7be78a3922b0e954cd577a4b2b65b54d044e0f17c9586/trades.csv.gz"
+    },
+    {
+      "path": "raw/30b2e45430c791adf835a927798a7986c0305fc2fbf1f95518c6b06f8f4c2b07/equity.csv.gz"
+    },
+    {
+      "path": "raw/30b2e45430c791adf835a927798a7986c0305fc2fbf1f95518c6b06f8f4c2b07/trades.csv.gz"
+    },
+    {
+      "path": "raw/31b0bd292c6ad9860569a8089304ccebb4019cb7cfbce06bc62ff94fe462c65d/equity.csv.gz"
+    },
+    {
+      "path": "raw/31b0bd292c6ad9860569a8089304ccebb4019cb7cfbce06bc62ff94fe462c65d/trades.csv.gz"
+    },
+    {
+      "path": "raw/33abde5a3f9fd44e4548caf9d4528727b85d7186033749bb1f1a06a794f9090d/equity.csv.gz"
+    },
+    {
+      "path": "raw/33abde5a3f9fd44e4548caf9d4528727b85d7186033749bb1f1a06a794f9090d/trades.csv.gz"
+    },
+    {
+      "path": "raw/36d41feeac158c6cc826cd9ee4ca186ed24b53c8c56d1018dc468728a52cdbca/equity.csv.gz"
+    },
+    {
+      "path": "raw/36d41feeac158c6cc826cd9ee4ca186ed24b53c8c56d1018dc468728a52cdbca/trades.csv.gz"
+    },
+    {
+      "path": "raw/37427bce4db82e5395233e65a44f04554d93b4e21cde61698ea05c290a8279e3/equity.csv.gz"
+    },
+    {
+      "path": "raw/37427bce4db82e5395233e65a44f04554d93b4e21cde61698ea05c290a8279e3/trades.csv.gz"
+    },
+    {
+      "path": "raw/38007fd30e8e51ec52763155476a8abfe51d6c2215ef548e636180105caf4e02/equity.csv.gz"
+    },
+    {
+      "path": "raw/38007fd30e8e51ec52763155476a8abfe51d6c2215ef548e636180105caf4e02/trades.csv.gz"
+    },
+    {
+      "path": "raw/3858c2d8fe35fd099d69d61d128c206a0949a6a12623a5e33e9127d1678a0b88/equity.csv.gz"
+    },
+    {
+      "path": "raw/3858c2d8fe35fd099d69d61d128c206a0949a6a12623a5e33e9127d1678a0b88/trades.csv.gz"
+    },
+    {
+      "path": "raw/3b810136d0c168e97033c701764db69e3d7893d3771219ebdac70ac447ca1fc2/equity.csv.gz"
+    },
+    {
+      "path": "raw/3b810136d0c168e97033c701764db69e3d7893d3771219ebdac70ac447ca1fc2/trades.csv.gz"
+    },
+    {
+      "path": "raw/3c6b77c4d1fec8702ef1c91bbedcfc6de402a4e23c3d0c99f12f1d9af0598b2b/equity.csv.gz"
+    },
+    {
+      "path": "raw/3c6b77c4d1fec8702ef1c91bbedcfc6de402a4e23c3d0c99f12f1d9af0598b2b/trades.csv.gz"
+    },
+    {
+      "path": "raw/3d5785e3e590953753ec9c70f450f6962318e533753ebb5ec6d6c6dcec49c204/equity.csv.gz"
+    },
+    {
+      "path": "raw/3d5785e3e590953753ec9c70f450f6962318e533753ebb5ec6d6c6dcec49c204/trades.csv.gz"
+    },
+    {
+      "path": "raw/3f204ac44de64d73adfa3a0105fc93e2fa47e689e8dccee8b91446521c60c340/equity.csv.gz"
+    },
+    {
+      "path": "raw/3f204ac44de64d73adfa3a0105fc93e2fa47e689e8dccee8b91446521c60c340/trades.csv.gz"
+    },
+    {
+      "path": "raw/3f65f4a1e6db1232055c5bf6136a4fe38166502ea58481eeab6a21ebf9636eb6/equity.csv.gz"
+    },
+    {
+      "path": "raw/3f65f4a1e6db1232055c5bf6136a4fe38166502ea58481eeab6a21ebf9636eb6/trades.csv.gz"
+    },
+    {
+      "path": "raw/3ff86a11160366285f9ff0ea6941ccaa3a95ea8aa26c8895661f9b106725517e/equity.csv.gz"
+    },
+    {
+      "path": "raw/3ff86a11160366285f9ff0ea6941ccaa3a95ea8aa26c8895661f9b106725517e/trades.csv.gz"
+    },
+    {
+      "path": "raw/40c3b59fe11ab5b4862fcc7731b65a9496e9c08ea517dbe06994a031a96f1c34/equity.csv.gz"
+    },
+    {
+      "path": "raw/40c3b59fe11ab5b4862fcc7731b65a9496e9c08ea517dbe06994a031a96f1c34/trades.csv.gz"
+    },
+    {
+      "path": "raw/41b4a9bfdfbb98228989bc74b3c9827b515a536fec9b9e9e2e75df4c9df96e72/equity.csv.gz"
+    },
+    {
+      "path": "raw/41b4a9bfdfbb98228989bc74b3c9827b515a536fec9b9e9e2e75df4c9df96e72/trades.csv.gz"
+    },
+    {
+      "path": "raw/432f8f82656e27f455fb2146e10cd2b3c6836f8fb2f41752523f93409c62a563/equity.csv.gz"
+    },
+    {
+      "path": "raw/432f8f82656e27f455fb2146e10cd2b3c6836f8fb2f41752523f93409c62a563/trades.csv.gz"
+    },
+    {
+      "path": "raw/43d9cc1c1823f8354c09db8192583ff0d242f79e40c10e54414e09c64e5d528c/equity.csv.gz"
+    },
+    {
+      "path": "raw/43d9cc1c1823f8354c09db8192583ff0d242f79e40c10e54414e09c64e5d528c/trades.csv.gz"
+    },
+    {
+      "path": "raw/473255f86a6871501449a2663d15604a9711beefbeff601d1568dc15bd5f8a95/equity.csv.gz"
+    },
+    {
+      "path": "raw/473255f86a6871501449a2663d15604a9711beefbeff601d1568dc15bd5f8a95/trades.csv.gz"
+    },
+    {
+      "path": "raw/49d3701c3d9424b005f546f6b4b772faa2d00705395ab4be17cfc886233983d9/equity.csv.gz"
+    },
+    {
+      "path": "raw/49d3701c3d9424b005f546f6b4b772faa2d00705395ab4be17cfc886233983d9/trades.csv.gz"
+    },
+    {
+      "path": "raw/4aefbfbf75990fe3d83f8a38827c267c04123ef9172e667bded4b25eac7145dc/equity.csv.gz"
+    },
+    {
+      "path": "raw/4aefbfbf75990fe3d83f8a38827c267c04123ef9172e667bded4b25eac7145dc/trades.csv.gz"
+    },
+    {
+      "path": "raw/4bcd55a7dc97a532a672befeab6d94585b9808b6c4a49ff1cf16dd1ab34e919e/equity.csv.gz"
+    },
+    {
+      "path": "raw/4bcd55a7dc97a532a672befeab6d94585b9808b6c4a49ff1cf16dd1ab34e919e/trades.csv.gz"
+    },
+    {
+      "path": "raw/4c88b446bb0a69c9217acf058500485b694096d3a1d6e701ae7a201db0cbf009/equity.csv.gz"
+    },
+    {
+      "path": "raw/4c88b446bb0a69c9217acf058500485b694096d3a1d6e701ae7a201db0cbf009/trades.csv.gz"
+    },
+    {
+      "path": "raw/5260553313f4831022ae0583bad85342d49826c68f8b53bd8894f0d671e5ed6e/equity.csv.gz"
+    },
+    {
+      "path": "raw/5260553313f4831022ae0583bad85342d49826c68f8b53bd8894f0d671e5ed6e/trades.csv.gz"
+    },
+    {
+      "path": "raw/54713290bfb37be6cb79a9545cd36179055638c7eea8e0a7757d5d2d8364a52b/equity.csv.gz"
+    },
+    {
+      "path": "raw/54713290bfb37be6cb79a9545cd36179055638c7eea8e0a7757d5d2d8364a52b/trades.csv.gz"
+    },
+    {
+      "path": "raw/54f913c8dd19d3f96bac84ba20c1fe0be28242907f4cc36af336ece85fd5eed0/equity.csv.gz"
+    },
+    {
+      "path": "raw/54f913c8dd19d3f96bac84ba20c1fe0be28242907f4cc36af336ece85fd5eed0/trades.csv.gz"
+    },
+    {
+      "path": "raw/56a5ad56972520fafab176c1591c39d01d2762bdd4403f6b7795936b539ac0b6/equity.csv.gz"
+    },
+    {
+      "path": "raw/56a5ad56972520fafab176c1591c39d01d2762bdd4403f6b7795936b539ac0b6/trades.csv.gz"
+    },
+    {
+      "path": "raw/5748ec5777d6d0b4473b47a80b3ed4e00be6fadeb49dea102c83405ee0642019/equity.csv.gz"
+    },
+    {
+      "path": "raw/5748ec5777d6d0b4473b47a80b3ed4e00be6fadeb49dea102c83405ee0642019/trades.csv.gz"
+    },
+    {
+      "path": "raw/57b1498a22ba1f4c683687031e828abbe1ff246c016be264c49361296adf29e9/equity.csv.gz"
+    },
+    {
+      "path": "raw/57b1498a22ba1f4c683687031e828abbe1ff246c016be264c49361296adf29e9/trades.csv.gz"
+    },
+    {
+      "path": "raw/583234b74be099aefbc227a3feaa53467083082e761547f5b16c3c4701f7e72d/equity.csv.gz"
+    },
+    {
+      "path": "raw/583234b74be099aefbc227a3feaa53467083082e761547f5b16c3c4701f7e72d/trades.csv.gz"
+    },
+    {
+      "path": "raw/5849caae1d7630c73dbeadbb160074516f89dee40ce627bffd2208f7e32fea46/equity.csv.gz"
+    },
+    {
+      "path": "raw/5849caae1d7630c73dbeadbb160074516f89dee40ce627bffd2208f7e32fea46/trades.csv.gz"
+    },
+    {
+      "path": "raw/5c04f3d5be7ed68fee557be6d0dd37cb4298656e3b1453d2104abdb69288a70f/equity.csv.gz"
+    },
+    {
+      "path": "raw/5c04f3d5be7ed68fee557be6d0dd37cb4298656e3b1453d2104abdb69288a70f/trades.csv.gz"
+    },
+    {
+      "path": "raw/5c990ef633e0cbada84e10d3c2140145670814fd6d3d61cc8344a2433d7828e6/equity.csv.gz"
+    },
+    {
+      "path": "raw/5c990ef633e0cbada84e10d3c2140145670814fd6d3d61cc8344a2433d7828e6/trades.csv.gz"
+    },
+    {
+      "path": "raw/5d9a6dd239c601be5288084d6179163edb302df8b5fb74f0e9112f3bc112745a/equity.csv.gz"
+    },
+    {
+      "path": "raw/5d9a6dd239c601be5288084d6179163edb302df8b5fb74f0e9112f3bc112745a/trades.csv.gz"
+    },
+    {
+      "path": "raw/6671dc33803e26f7b1149b452fd5b654e220b9cde5bf235d0bda96bb6a6c5d7b/equity.csv.gz"
+    },
+    {
+      "path": "raw/6671dc33803e26f7b1149b452fd5b654e220b9cde5bf235d0bda96bb6a6c5d7b/trades.csv.gz"
+    },
+    {
+      "path": "raw/691505f1b3bf535eeb2aa496036d4df2ed7aa9197f6154a8c9512769dbc24736/equity.csv.gz"
+    },
+    {
+      "path": "raw/691505f1b3bf535eeb2aa496036d4df2ed7aa9197f6154a8c9512769dbc24736/trades.csv.gz"
+    },
+    {
+      "path": "raw/695b2ace68a6a7a324b346bbf7b281e06fc991022edfb9d79c085dd08b6572c7/equity.csv.gz"
+    },
+    {
+      "path": "raw/695b2ace68a6a7a324b346bbf7b281e06fc991022edfb9d79c085dd08b6572c7/trades.csv.gz"
+    },
+    {
+      "path": "raw/695b2e1e57f9cb13b7e9350db9c393886c73fed520d85c16239b6b719a145e51/equity.csv.gz"
+    },
+    {
+      "path": "raw/695b2e1e57f9cb13b7e9350db9c393886c73fed520d85c16239b6b719a145e51/trades.csv.gz"
+    },
+    {
+      "path": "raw/6a488c48e24529ed89c8f255111df683a469a7635a3d2b90b5d56ae6ffcdfc22/equity.csv.gz"
+    },
+    {
+      "path": "raw/6a488c48e24529ed89c8f255111df683a469a7635a3d2b90b5d56ae6ffcdfc22/trades.csv.gz"
+    },
+    {
+      "path": "raw/6a5538a120302de6c846dac4bf4bddad54efc9d26cd21c72dfbad039881f719f/equity.csv.gz"
+    },
+    {
+      "path": "raw/6a5538a120302de6c846dac4bf4bddad54efc9d26cd21c72dfbad039881f719f/trades.csv.gz"
+    },
+    {
+      "path": "raw/6aa154ce161d4c84907ae25600922a1688ea198461a03575cfc28576211af420/equity.csv.gz"
+    },
+    {
+      "path": "raw/6aa154ce161d4c84907ae25600922a1688ea198461a03575cfc28576211af420/trades.csv.gz"
+    },
+    {
+      "path": "raw/6ace61e5f20d6e2cccfe54b0af8b5e68c5dab067ae831429ba3153b9cd5abd81/equity.csv.gz"
+    },
+    {
+      "path": "raw/6ace61e5f20d6e2cccfe54b0af8b5e68c5dab067ae831429ba3153b9cd5abd81/trades.csv.gz"
+    },
+    {
+      "path": "raw/6b741c8d944c3d1d57df14d4c8a9ffc846d1a754d607c6c688b3580f66e0d7e2/equity.csv.gz"
+    },
+    {
+      "path": "raw/6b741c8d944c3d1d57df14d4c8a9ffc846d1a754d607c6c688b3580f66e0d7e2/trades.csv.gz"
+    },
+    {
+      "path": "raw/6de05b70d2365e0c549830a0ebf403aca72774c7103a491b57cea8590d9ae4a4/equity.csv.gz"
+    },
+    {
+      "path": "raw/6de05b70d2365e0c549830a0ebf403aca72774c7103a491b57cea8590d9ae4a4/trades.csv.gz"
+    },
+    {
+      "path": "raw/6f959cb470df4d6a6a9595f4ac77b779d99b8761d97b684f6262038d68444198/equity.csv.gz"
+    },
+    {
+      "path": "raw/6f959cb470df4d6a6a9595f4ac77b779d99b8761d97b684f6262038d68444198/trades.csv.gz"
+    },
+    {
+      "path": "raw/6fb1322afd33bbdb33ceae6a3abf9d40738307aed17917bd4616e241c1466aac/equity.csv.gz"
+    },
+    {
+      "path": "raw/6fb1322afd33bbdb33ceae6a3abf9d40738307aed17917bd4616e241c1466aac/trades.csv.gz"
+    },
+    {
+      "path": "raw/7071f223ca363a8ce42354f48e932c3830d0fe5c3e4b19b4f213e78729b5a76b/equity.csv.gz"
+    },
+    {
+      "path": "raw/7071f223ca363a8ce42354f48e932c3830d0fe5c3e4b19b4f213e78729b5a76b/trades.csv.gz"
+    },
+    {
+      "path": "raw/7205bae392637163cadda4b8450ab3159fca97e1e3db65635a30c8348192b72f/equity.csv.gz"
+    },
+    {
+      "path": "raw/7205bae392637163cadda4b8450ab3159fca97e1e3db65635a30c8348192b72f/trades.csv.gz"
+    },
+    {
+      "path": "raw/720f534d71895bcb71dca48a374b3b704564870120b12e0371fba0e37565dc0a/equity.csv.gz"
+    },
+    {
+      "path": "raw/720f534d71895bcb71dca48a374b3b704564870120b12e0371fba0e37565dc0a/trades.csv.gz"
+    },
+    {
+      "path": "raw/72c8563a9cb51fc8fd4efd63f853239e182aabfb8e914851fe719f0a7409bbf5/equity.csv.gz"
+    },
+    {
+      "path": "raw/72c8563a9cb51fc8fd4efd63f853239e182aabfb8e914851fe719f0a7409bbf5/trades.csv.gz"
+    },
+    {
+      "path": "raw/73a0a38835619bae5107e7681708e67f5082f6f8f7dbf4b8f5c90732d62b792b/equity.csv.gz"
+    },
+    {
+      "path": "raw/73a0a38835619bae5107e7681708e67f5082f6f8f7dbf4b8f5c90732d62b792b/trades.csv.gz"
+    },
+    {
+      "path": "raw/743c5bd4154a087153360ad9923f085220f098b505bf6dcc483a72579dc418c0/equity.csv.gz"
+    },
+    {
+      "path": "raw/743c5bd4154a087153360ad9923f085220f098b505bf6dcc483a72579dc418c0/trades.csv.gz"
+    },
+    {
+      "path": "raw/7647ada21a7a87d12228f03a86fbd8e7d4d8fe3508ffc02bdf87ea47aaf533ee/equity.csv.gz"
+    },
+    {
+      "path": "raw/7647ada21a7a87d12228f03a86fbd8e7d4d8fe3508ffc02bdf87ea47aaf533ee/trades.csv.gz"
+    },
+    {
+      "path": "raw/76766bbc65a10e2a361309538a19538b419a2edc91b36f171cff39ee495f2f28/equity.csv.gz"
+    },
+    {
+      "path": "raw/76766bbc65a10e2a361309538a19538b419a2edc91b36f171cff39ee495f2f28/trades.csv.gz"
+    },
+    {
+      "path": "raw/7844e3312fad53688ef1e028287ee3842d856e68c5bca5dc54d6b1a1ace80299/equity.csv.gz"
+    },
+    {
+      "path": "raw/7844e3312fad53688ef1e028287ee3842d856e68c5bca5dc54d6b1a1ace80299/trades.csv.gz"
+    },
+    {
+      "path": "raw/793209fb9be988dda664fee07d52c640bd0fc13ad034ef0f18d801031adc9301/equity.csv.gz"
+    },
+    {
+      "path": "raw/793209fb9be988dda664fee07d52c640bd0fc13ad034ef0f18d801031adc9301/trades.csv.gz"
+    },
+    {
+      "path": "raw/7a042083259de5f0b390981e378c7dedfc18c567664d138c3da1d36953e9d2df/equity.csv.gz"
+    },
+    {
+      "path": "raw/7a042083259de5f0b390981e378c7dedfc18c567664d138c3da1d36953e9d2df/trades.csv.gz"
+    },
+    {
+      "path": "raw/7a43ca4a6e088975d6662a7f4be80a6ea5300d16af4420c00266df62d39ad685/equity.csv.gz"
+    },
+    {
+      "path": "raw/7a43ca4a6e088975d6662a7f4be80a6ea5300d16af4420c00266df62d39ad685/trades.csv.gz"
+    },
+    {
+      "path": "raw/7abd2255f7432e8e8b1c53260a52b79c952e2324663e0638cc2f5ab1b5f90207/equity.csv.gz"
+    },
+    {
+      "path": "raw/7abd2255f7432e8e8b1c53260a52b79c952e2324663e0638cc2f5ab1b5f90207/trades.csv.gz"
+    },
+    {
+      "path": "raw/7b5e2320862fc5e7bf12ac477beb7f9b0323df7c4fb66d0940d123aa4c97225d/equity.csv.gz"
+    },
+    {
+      "path": "raw/7b5e2320862fc5e7bf12ac477beb7f9b0323df7c4fb66d0940d123aa4c97225d/trades.csv.gz"
+    },
+    {
+      "path": "raw/7dcafedff0f09eadf08715761d94a1159979c6d228c63ccf7157a35ec84b351c/equity.csv.gz"
+    },
+    {
+      "path": "raw/7dcafedff0f09eadf08715761d94a1159979c6d228c63ccf7157a35ec84b351c/trades.csv.gz"
+    },
+    {
+      "path": "raw/7e7368c0f9b29e3d0102f96105ab06fa631083d68ef06cfb863fe1385853d8de/equity.csv.gz"
+    },
+    {
+      "path": "raw/7e7368c0f9b29e3d0102f96105ab06fa631083d68ef06cfb863fe1385853d8de/trades.csv.gz"
+    },
+    {
+      "path": "raw/83e2c4adbaf40bfe2136e5a418851141c13097608a3bad2d59397da35412f3e0/equity.csv.gz"
+    },
+    {
+      "path": "raw/83e2c4adbaf40bfe2136e5a418851141c13097608a3bad2d59397da35412f3e0/trades.csv.gz"
+    },
+    {
+      "path": "raw/84aba4587e9d73c551e207e44249e82f1357535c39a373ea0388cf0ba10905f2/equity.csv.gz"
+    },
+    {
+      "path": "raw/84aba4587e9d73c551e207e44249e82f1357535c39a373ea0388cf0ba10905f2/trades.csv.gz"
+    },
+    {
+      "path": "raw/896ace56a326953904d75d07a0ae39e248c8749cf79512efc1ee27eb6a0762a3/equity.csv.gz"
+    },
+    {
+      "path": "raw/896ace56a326953904d75d07a0ae39e248c8749cf79512efc1ee27eb6a0762a3/trades.csv.gz"
+    },
+    {
+      "path": "raw/89d5505692617ca164ab638f06942477cf4f6e9a265a9742a8e749d79d8c60c5/equity.csv.gz"
+    },
+    {
+      "path": "raw/89d5505692617ca164ab638f06942477cf4f6e9a265a9742a8e749d79d8c60c5/trades.csv.gz"
+    },
+    {
+      "path": "raw/8a622ff7aeae178ce641a0e9a3d83f0a5f0a64409601e2271bfa808b6ff0cb67/equity.csv.gz"
+    },
+    {
+      "path": "raw/8a622ff7aeae178ce641a0e9a3d83f0a5f0a64409601e2271bfa808b6ff0cb67/trades.csv.gz"
+    },
+    {
+      "path": "raw/8af1be783dfb0b23469eb3eb2c48deb568ac37c7e9bc937f28d1e0e948992e4a/equity.csv.gz"
+    },
+    {
+      "path": "raw/8af1be783dfb0b23469eb3eb2c48deb568ac37c7e9bc937f28d1e0e948992e4a/trades.csv.gz"
+    },
+    {
+      "path": "raw/8b9b19d0418b04cd5b54cb6164dd7312d1e775b843f8f1f3be1de44b6e03c0b0/equity.csv.gz"
+    },
+    {
+      "path": "raw/8b9b19d0418b04cd5b54cb6164dd7312d1e775b843f8f1f3be1de44b6e03c0b0/trades.csv.gz"
+    },
+    {
+      "path": "raw/8d77a20a4ae9f247095286ada80ed6ef581665abef73b9ada040a2142fcbbaaa/equity.csv.gz"
+    },
+    {
+      "path": "raw/8d77a20a4ae9f247095286ada80ed6ef581665abef73b9ada040a2142fcbbaaa/trades.csv.gz"
+    },
+    {
+      "path": "raw/8f73bb0ed90f737d4f99138a041bc31cf14c1e553f3853a5209b494d464c731d/equity.csv.gz"
+    },
+    {
+      "path": "raw/8f73bb0ed90f737d4f99138a041bc31cf14c1e553f3853a5209b494d464c731d/trades.csv.gz"
+    },
+    {
+      "path": "raw/91ab9d7bbee43d59187167f08027ff6b3e497a9180164e154ce2d28f951e36b4/equity.csv.gz"
+    },
+    {
+      "path": "raw/91ab9d7bbee43d59187167f08027ff6b3e497a9180164e154ce2d28f951e36b4/trades.csv.gz"
+    },
+    {
+      "path": "raw/9b9fcb1dd4368510ae10973adf9d6c35bc39deb17e984c589146424ab25dbb23/equity.csv.gz"
+    },
+    {
+      "path": "raw/9b9fcb1dd4368510ae10973adf9d6c35bc39deb17e984c589146424ab25dbb23/trades.csv.gz"
+    },
+    {
+      "path": "raw/9bf1df631cd1ef71b73a92307f979a30c23dce4f433f5df8c3a6aa0ecea0fdd4/equity.csv.gz"
+    },
+    {
+      "path": "raw/9bf1df631cd1ef71b73a92307f979a30c23dce4f433f5df8c3a6aa0ecea0fdd4/trades.csv.gz"
+    },
+    {
+      "path": "raw/9cec2a29e14fd14d6c45cbc02fa23c9a72d102f201e3eb2b5b262e3a07f969b0/equity.csv.gz"
+    },
+    {
+      "path": "raw/9cec2a29e14fd14d6c45cbc02fa23c9a72d102f201e3eb2b5b262e3a07f969b0/trades.csv.gz"
+    },
+    {
+      "path": "raw/9e33b79d6fa8ad6dd7e290bbc357f6553dd830d21af550f7a518cb2267e1c0c5/actions.csv.gz"
+    },
+    {
+      "path": "raw/9e33b79d6fa8ad6dd7e290bbc357f6553dd830d21af550f7a518cb2267e1c0c5/cash.csv.gz"
+    },
+    {
+      "path": "raw/9e33b79d6fa8ad6dd7e290bbc357f6553dd830d21af550f7a518cb2267e1c0c5/equity.csv.gz"
+    },
+    {
+      "path": "raw/9e33b79d6fa8ad6dd7e290bbc357f6553dd830d21af550f7a518cb2267e1c0c5/holdings.csv.gz"
+    },
+    {
+      "path": "raw/9e33b79d6fa8ad6dd7e290bbc357f6553dd830d21af550f7a518cb2267e1c0c5/lifecycle.csv"
+    },
+    {
+      "path": "raw/9e33b79d6fa8ad6dd7e290bbc357f6553dd830d21af550f7a518cb2267e1c0c5/orders.csv.gz"
+    },
+    {
+      "path": "raw/9e33b79d6fa8ad6dd7e290bbc357f6553dd830d21af550f7a518cb2267e1c0c5/plans.csv"
+    },
+    {
+      "path": "raw/9e33b79d6fa8ad6dd7e290bbc357f6553dd830d21af550f7a518cb2267e1c0c5/receivables.csv"
+    },
+    {
+      "path": "raw/9e33b79d6fa8ad6dd7e290bbc357f6553dd830d21af550f7a518cb2267e1c0c5/trades.csv.gz"
+    },
+    {
+      "path": "raw/9e5a28b1bb4d2b74ed6250e6593484fd8572367f2a780903456296a3c0f77726/equity.csv.gz"
+    },
+    {
+      "path": "raw/9e5a28b1bb4d2b74ed6250e6593484fd8572367f2a780903456296a3c0f77726/trades.csv.gz"
+    },
+    {
+      "path": "raw/9f24520f5d4ff051366f4a6569033c8102bf4a05bbee2a2a78fc7ce0ad5804d9/equity.csv.gz"
+    },
+    {
+      "path": "raw/9f24520f5d4ff051366f4a6569033c8102bf4a05bbee2a2a78fc7ce0ad5804d9/trades.csv.gz"
+    },
+    {
+      "path": "raw/a0eeab1986fdbcb5a4483587358174bac1e1e38f9eeac98b4ae543fb6824588a/equity.csv.gz"
+    },
+    {
+      "path": "raw/a0eeab1986fdbcb5a4483587358174bac1e1e38f9eeac98b4ae543fb6824588a/trades.csv.gz"
+    },
+    {
+      "path": "raw/a0fefcfad8693e7d99f8a56c46bc14ba0b6095b712125599b9d34003c0d75686/equity.csv.gz"
+    },
+    {
+      "path": "raw/a0fefcfad8693e7d99f8a56c46bc14ba0b6095b712125599b9d34003c0d75686/trades.csv.gz"
+    },
+    {
+      "path": "raw/a1998db0eed5913babe6bde396a0da44a553e394ee7653e0824ed064930a5d32/equity.csv.gz"
+    },
+    {
+      "path": "raw/a1998db0eed5913babe6bde396a0da44a553e394ee7653e0824ed064930a5d32/trades.csv.gz"
+    },
+    {
+      "path": "raw/a3c1a0d4c47f775c5197dafbad314fdc00a90834715504b51075451c95339e5b/equity.csv.gz"
+    },
+    {
+      "path": "raw/a3c1a0d4c47f775c5197dafbad314fdc00a90834715504b51075451c95339e5b/trades.csv.gz"
+    },
+    {
+      "path": "raw/a597f2d99925dcd3d7e482a5fc0bdbf7993d5a8b173e3e855a360dd8df31011b/equity.csv.gz"
+    },
+    {
+      "path": "raw/a597f2d99925dcd3d7e482a5fc0bdbf7993d5a8b173e3e855a360dd8df31011b/trades.csv.gz"
+    },
+    {
+      "path": "raw/a5da4da0439c501782186661fef8dc87d773fe8a5995e791f4840c688dd234d9/equity.csv.gz"
+    },
+    {
+      "path": "raw/a5da4da0439c501782186661fef8dc87d773fe8a5995e791f4840c688dd234d9/trades.csv.gz"
+    },
+    {
+      "path": "raw/a94547c72ee2e8dd72f88aeb039f23de62876401c157ce5c437631e94bfede02/equity.csv.gz"
+    },
+    {
+      "path": "raw/a94547c72ee2e8dd72f88aeb039f23de62876401c157ce5c437631e94bfede02/trades.csv.gz"
+    },
+    {
+      "path": "raw/aa3da9604dfe9d40e22c1fc0e35d9c3d890210318ec5ed9b66ebb902d673df7c/equity.csv.gz"
+    },
+    {
+      "path": "raw/aa3da9604dfe9d40e22c1fc0e35d9c3d890210318ec5ed9b66ebb902d673df7c/trades.csv.gz"
+    },
+    {
+      "path": "raw/aa90a54914a8e1747b6c4b81a442b22c4ec0fc7075fab97181d0cf40ce344ef4/equity.csv.gz"
+    },
+    {
+      "path": "raw/aa90a54914a8e1747b6c4b81a442b22c4ec0fc7075fab97181d0cf40ce344ef4/trades.csv.gz"
+    },
+    {
+      "path": "raw/abe09857c293fac2215806cb8cb0f19ecfddeff7a12d54f226201785d30acafe/equity.csv.gz"
+    },
+    {
+      "path": "raw/abe09857c293fac2215806cb8cb0f19ecfddeff7a12d54f226201785d30acafe/trades.csv.gz"
+    },
+    {
+      "path": "raw/ac4f157a05b785e985d204cdc23f3955a83502db9cbe4f4fe31bca6e1a159167/equity.csv.gz"
+    },
+    {
+      "path": "raw/ac4f157a05b785e985d204cdc23f3955a83502db9cbe4f4fe31bca6e1a159167/trades.csv.gz"
+    },
+    {
+      "path": "raw/acc4a366ba7879c1c6f1bf3734ebbf7e2082b97c49575fa4d090a504a2860bfa/equity.csv.gz"
+    },
+    {
+      "path": "raw/acc4a366ba7879c1c6f1bf3734ebbf7e2082b97c49575fa4d090a504a2860bfa/trades.csv.gz"
+    },
+    {
+      "path": "raw/ad26a31d2120096648243d5f1aed45d2db33da3965f283f80065490ddebed0d8/equity.csv.gz"
+    },
+    {
+      "path": "raw/ad26a31d2120096648243d5f1aed45d2db33da3965f283f80065490ddebed0d8/trades.csv.gz"
+    },
+    {
+      "path": "raw/ae7b775788d36888ab562aac2e5801aec112a044393350b4f5df6e91edccc63e/equity.csv.gz"
+    },
+    {
+      "path": "raw/ae7b775788d36888ab562aac2e5801aec112a044393350b4f5df6e91edccc63e/trades.csv.gz"
+    },
+    {
+      "path": "raw/aec1c77793642e1ee6dae2ab293ce74b031a181b98c6198c683d3684c060bbf1/equity.csv.gz"
+    },
+    {
+      "path": "raw/aec1c77793642e1ee6dae2ab293ce74b031a181b98c6198c683d3684c060bbf1/trades.csv.gz"
+    },
+    {
+      "path": "raw/aee2a1087274683fdb45552b796767c04cf67bd67fca5cfa8fcc49066ef8a715/equity.csv.gz"
+    },
+    {
+      "path": "raw/aee2a1087274683fdb45552b796767c04cf67bd67fca5cfa8fcc49066ef8a715/trades.csv.gz"
+    },
+    {
+      "path": "raw/af6e5620178c6ad3f483007d38b38518fbfedc6e41a322cb3c32fbd56dcb5e47/equity.csv.gz"
+    },
+    {
+      "path": "raw/af6e5620178c6ad3f483007d38b38518fbfedc6e41a322cb3c32fbd56dcb5e47/trades.csv.gz"
+    },
+    {
+      "path": "raw/b09bea8563f067db4e5eb87eff939fed2c740edb9eaa06b4ee95abd226ef6646/equity.csv.gz"
+    },
+    {
+      "path": "raw/b09bea8563f067db4e5eb87eff939fed2c740edb9eaa06b4ee95abd226ef6646/trades.csv.gz"
+    },
+    {
+      "path": "raw/b6888eb4aa7b452b1321b814c6d0156d6058d4ea16ff3e19b351e19c72cbda28/equity.csv.gz"
+    },
+    {
+      "path": "raw/b6888eb4aa7b452b1321b814c6d0156d6058d4ea16ff3e19b351e19c72cbda28/trades.csv.gz"
+    },
+    {
+      "path": "raw/b7773ce24729062679600b577a1c61a719d7561a33af8124b2de8f6e9ac845d0/equity.csv.gz"
+    },
+    {
+      "path": "raw/b7773ce24729062679600b577a1c61a719d7561a33af8124b2de8f6e9ac845d0/trades.csv.gz"
+    },
+    {
+      "path": "raw/b9f1a6981e461ff10d7cebcb112e6eb632e8a3135b9d9bd71b344a180c400b08/equity.csv.gz"
+    },
+    {
+      "path": "raw/b9f1a6981e461ff10d7cebcb112e6eb632e8a3135b9d9bd71b344a180c400b08/trades.csv.gz"
+    },
+    {
+      "path": "raw/c15c84e38469bbb5bb4917a3987700a0515d696ab0fe6535076d9578ba0d2f3d/equity.csv.gz"
+    },
+    {
+      "path": "raw/c15c84e38469bbb5bb4917a3987700a0515d696ab0fe6535076d9578ba0d2f3d/trades.csv.gz"
+    },
+    {
+      "path": "raw/c24bb5247b2c097eb038f6e3149391d1fe3ce96c1696056742c39bb58e0f0284/equity.csv.gz"
+    },
+    {
+      "path": "raw/c24bb5247b2c097eb038f6e3149391d1fe3ce96c1696056742c39bb58e0f0284/trades.csv.gz"
+    },
+    {
+      "path": "raw/c2f707ed0277e1081e8d4c83b79ec163c19a421e5c0a789b7668052ef1021950/equity.csv.gz"
+    },
+    {
+      "path": "raw/c2f707ed0277e1081e8d4c83b79ec163c19a421e5c0a789b7668052ef1021950/trades.csv.gz"
+    },
+    {
+      "path": "raw/c3a20937d79beb3d21390a1ca0b6a1263f5762686a2d30c789d51ab118906f7a/equity.csv.gz"
+    },
+    {
+      "path": "raw/c3a20937d79beb3d21390a1ca0b6a1263f5762686a2d30c789d51ab118906f7a/trades.csv.gz"
+    },
+    {
+      "path": "raw/c7d12a3dbad04614899f6f3678ab5ba5c44c1e4998d845204867dbf49075d183/equity.csv.gz"
+    },
+    {
+      "path": "raw/c7d12a3dbad04614899f6f3678ab5ba5c44c1e4998d845204867dbf49075d183/trades.csv.gz"
+    },
+    {
+      "path": "raw/c7eb602b1e242a95e4baddc33cbdf33085ce8d1d3e1e8c0878024c8b5fe27e52/equity.csv.gz"
+    },
+    {
+      "path": "raw/c7eb602b1e242a95e4baddc33cbdf33085ce8d1d3e1e8c0878024c8b5fe27e52/trades.csv.gz"
+    },
+    {
+      "path": "raw/cf224cef2f46bac51988f1f8e62acb4308fb386e9b75ebf3f13bd7b8cd8bc768/equity.csv.gz"
+    },
+    {
+      "path": "raw/cf224cef2f46bac51988f1f8e62acb4308fb386e9b75ebf3f13bd7b8cd8bc768/trades.csv.gz"
+    },
+    {
+      "path": "raw/d03ac0cccb25d2b70c6a7b7c2485d5f954656ecb9cfaa114a45692db2aa8bc3b/equity.csv.gz"
+    },
+    {
+      "path": "raw/d03ac0cccb25d2b70c6a7b7c2485d5f954656ecb9cfaa114a45692db2aa8bc3b/trades.csv.gz"
+    },
+    {
+      "path": "raw/d37fa35d8406d93b8f791b37e6529fa3311484cabd5d696b8c6cfe54df7bf397/equity.csv.gz"
+    },
+    {
+      "path": "raw/d37fa35d8406d93b8f791b37e6529fa3311484cabd5d696b8c6cfe54df7bf397/trades.csv.gz"
+    },
+    {
+      "path": "raw/d6860dd0a6b3996a945d4efb525fe8eaa20b97bac5b81d09274d380f1d603e19/equity.csv.gz"
+    },
+    {
+      "path": "raw/d6860dd0a6b3996a945d4efb525fe8eaa20b97bac5b81d09274d380f1d603e19/trades.csv.gz"
+    },
+    {
+      "path": "raw/d836a818c40814cd3526ad3f72d07879aeda2c0c51641028df2415059a2cac9c/actions.csv.gz"
+    },
+    {
+      "path": "raw/d836a818c40814cd3526ad3f72d07879aeda2c0c51641028df2415059a2cac9c/cash.csv.gz"
+    },
+    {
+      "path": "raw/d836a818c40814cd3526ad3f72d07879aeda2c0c51641028df2415059a2cac9c/equity.csv.gz"
+    },
+    {
+      "path": "raw/d836a818c40814cd3526ad3f72d07879aeda2c0c51641028df2415059a2cac9c/holdings.csv.gz"
+    },
+    {
+      "path": "raw/d836a818c40814cd3526ad3f72d07879aeda2c0c51641028df2415059a2cac9c/lifecycle.csv"
+    },
+    {
+      "path": "raw/d836a818c40814cd3526ad3f72d07879aeda2c0c51641028df2415059a2cac9c/orders.csv.gz"
+    },
+    {
+      "path": "raw/d836a818c40814cd3526ad3f72d07879aeda2c0c51641028df2415059a2cac9c/plans.csv"
+    },
+    {
+      "path": "raw/d836a818c40814cd3526ad3f72d07879aeda2c0c51641028df2415059a2cac9c/receivables.csv"
+    },
+    {
+      "path": "raw/d836a818c40814cd3526ad3f72d07879aeda2c0c51641028df2415059a2cac9c/trades.csv.gz"
+    },
+    {
+      "path": "raw/d9f11ee42f05156d10a039cdf16aa86566bbb29e957d55ea9dc8c69ecb580a83/equity.csv.gz"
+    },
+    {
+      "path": "raw/d9f11ee42f05156d10a039cdf16aa86566bbb29e957d55ea9dc8c69ecb580a83/trades.csv.gz"
+    },
+    {
+      "path": "raw/da4baeeba4283c0d384c2f9ca98177001d78de98c96bf43ca443a0f58cbc8689/equity.csv.gz"
+    },
+    {
+      "path": "raw/da4baeeba4283c0d384c2f9ca98177001d78de98c96bf43ca443a0f58cbc8689/trades.csv.gz"
+    },
+    {
+      "path": "raw/db6bc37db7ea0b73efae62b1e2ea35749c535767c0353747eecb771a8b48d259/equity.csv.gz"
+    },
+    {
+      "path": "raw/db6bc37db7ea0b73efae62b1e2ea35749c535767c0353747eecb771a8b48d259/trades.csv.gz"
+    },
+    {
+      "path": "raw/dc7630bdb86723f17e6835eef1f8155ab5c1ebf439e498f6c1d5ac414ea0f42f/equity.csv.gz"
+    },
+    {
+      "path": "raw/dc7630bdb86723f17e6835eef1f8155ab5c1ebf439e498f6c1d5ac414ea0f42f/trades.csv.gz"
+    },
+    {
+      "path": "raw/dd165777bd8ddab573a2e6c023ff4e7baddb4c94035e82d058c3e3870fd1b803/equity.csv.gz"
+    },
+    {
+      "path": "raw/dd165777bd8ddab573a2e6c023ff4e7baddb4c94035e82d058c3e3870fd1b803/trades.csv.gz"
+    },
+    {
+      "path": "raw/dd3373ae50220a4d3ca549de5724bcb0a1ede89978d613017f1f6411c7244bad/equity.csv.gz"
+    },
+    {
+      "path": "raw/dd3373ae50220a4d3ca549de5724bcb0a1ede89978d613017f1f6411c7244bad/trades.csv.gz"
+    },
+    {
+      "path": "raw/dd54c87e9461a0427211e1c14e8fec00d3307707c2a117f4e9734e6ed43c3d50/equity.csv.gz"
+    },
+    {
+      "path": "raw/dd54c87e9461a0427211e1c14e8fec00d3307707c2a117f4e9734e6ed43c3d50/trades.csv.gz"
+    },
+    {
+      "path": "raw/e04d7a7fd5b7cda8b211094d119fa0c33c5bb4d2578c1af8f4ca04b59b5a2260/equity.csv.gz"
+    },
+    {
+      "path": "raw/e04d7a7fd5b7cda8b211094d119fa0c33c5bb4d2578c1af8f4ca04b59b5a2260/trades.csv.gz"
+    },
+    {
+      "path": "raw/e324369c3474db206a8f8a705728759f36b7baa6e37d13a05716d3fadb2c42d0/equity.csv.gz"
+    },
+    {
+      "path": "raw/e324369c3474db206a8f8a705728759f36b7baa6e37d13a05716d3fadb2c42d0/trades.csv.gz"
+    },
+    {
+      "path": "raw/e35caeed6c18e99af65cfaa1c92f79f6a591f0c52f3122a18df6295c7f2ee565/equity.csv.gz"
+    },
+    {
+      "path": "raw/e35caeed6c18e99af65cfaa1c92f79f6a591f0c52f3122a18df6295c7f2ee565/trades.csv.gz"
+    },
+    {
+      "path": "raw/e4de870d769a33abf00aa35a6036e68246df76fa26d1c228e4044ae94e3fc418/equity.csv.gz"
+    },
+    {
+      "path": "raw/e4de870d769a33abf00aa35a6036e68246df76fa26d1c228e4044ae94e3fc418/trades.csv.gz"
+    },
+    {
+      "path": "raw/e6adeb5e75ad72a550776b9e16ce109c7ad958f97fa7ec791392de7e4e889dbf/equity.csv.gz"
+    },
+    {
+      "path": "raw/e6adeb5e75ad72a550776b9e16ce109c7ad958f97fa7ec791392de7e4e889dbf/trades.csv.gz"
+    },
+    {
+      "path": "raw/e77aba59111ba93ce3f4f69e49ca785291f6b0d6ff92c71dd89f2afa6abce073/equity.csv.gz"
+    },
+    {
+      "path": "raw/e77aba59111ba93ce3f4f69e49ca785291f6b0d6ff92c71dd89f2afa6abce073/trades.csv.gz"
+    },
+    {
+      "path": "raw/eb542bb7046c130c7d69a8661239979fd05470e90ad250eead3c2cdda2e815b2/equity.csv.gz"
+    },
+    {
+      "path": "raw/eb542bb7046c130c7d69a8661239979fd05470e90ad250eead3c2cdda2e815b2/trades.csv.gz"
+    },
+    {
+      "path": "raw/ecbef2c78ecd7783432466083ea13627809b6d096fe0f8479efd37f48dda3178/equity.csv.gz"
+    },
+    {
+      "path": "raw/ecbef2c78ecd7783432466083ea13627809b6d096fe0f8479efd37f48dda3178/trades.csv.gz"
+    },
+    {
+      "path": "raw/f01eea17f8f72a2401e9b010c472eeabf571bbd912acc3663917768d7223cf40/equity.csv.gz"
+    },
+    {
+      "path": "raw/f01eea17f8f72a2401e9b010c472eeabf571bbd912acc3663917768d7223cf40/trades.csv.gz"
+    },
+    {
+      "path": "raw/f359e4e1c08a9e4667067653bb63a9d677846e7f9224a1bf6655605218a274ff/equity.csv.gz"
+    },
+    {
+      "path": "raw/f359e4e1c08a9e4667067653bb63a9d677846e7f9224a1bf6655605218a274ff/trades.csv.gz"
+    },
+    {
+      "path": "raw/f7848628253a93b9be0291b20667b38c069d6a709940e371dce5a2fa32acd9c7/equity.csv.gz"
+    },
+    {
+      "path": "raw/f7848628253a93b9be0291b20667b38c069d6a709940e371dce5a2fa32acd9c7/trades.csv.gz"
+    },
+    {
+      "path": "raw/f83d4977d45f260fe8b61597c0811efe0ea9b478a77543b25b411c8dc036aef2/equity.csv.gz"
+    },
+    {
+      "path": "raw/f83d4977d45f260fe8b61597c0811efe0ea9b478a77543b25b411c8dc036aef2/trades.csv.gz"
+    },
+    {
+      "path": "raw/fb86a07ec6be212734ccb5c7b01f655e91fbe62e83465436a2f23d01bc99072b/equity.csv.gz"
+    },
+    {
+      "path": "raw/fb86a07ec6be212734ccb5c7b01f655e91fbe62e83465436a2f23d01bc99072b/trades.csv.gz"
+    },
+    {
+      "path": "raw/fba164e3ba2a0182e3cd088cd88ec289c7a13b96bf916672074253b0a7743a09/equity.csv.gz"
+    },
+    {
+      "path": "raw/fba164e3ba2a0182e3cd088cd88ec289c7a13b96bf916672074253b0a7743a09/trades.csv.gz"
+    },
+    {
+      "path": "raw/fbfdd1c9b3b0adec3aa43dccff7067df09d49824cd90c0a65abdfe5515a062f5/equity.csv.gz"
+    },
+    {
+      "path": "raw/fbfdd1c9b3b0adec3aa43dccff7067df09d49824cd90c0a65abdfe5515a062f5/trades.csv.gz"
+    },
+    {
+      "path": "raw/fe14779c485eec99c53a0b3fb65c8078ec34cb82c1f6f7f450906a04e8739af7/equity.csv.gz"
+    },
+    {
+      "path": "raw/fe14779c485eec99c53a0b3fb65c8078ec34cb82c1f6f7f450906a04e8739af7/trades.csv.gz"
+    },
+    {
+      "path": "raw/feab1bf23246849d44cc8e9afdd22ad4170b1005d1ce29f9ad2d9f12555284ac/equity.csv.gz"
+    },
+    {
+      "path": "raw/feab1bf23246849d44cc8e9afdd22ad4170b1005d1ce29f9ad2d9f12555284ac/trades.csv.gz"
+    },
+    {
+      "path": "raw/ff3b1fa522f886917b9a85961d6d080c57666e6d870c6b36e8a53ad97863e846/equity.csv.gz"
+    },
+    {
+      "path": "raw/ff3b1fa522f886917b9a85961d6d080c57666e6d870c6b36e8a53ad97863e846/trades.csv.gz"
+    },
+    {
+      "path": "raw/ff9b9db4b4fadf8928a37dc5269914d5a4b21f680ac5d94d66e61b08587a366a/equity.csv.gz"
+    },
+    {
+      "path": "raw/ff9b9db4b4fadf8928a37dc5269914d5a4b21f680ac5d94d66e61b08587a366a/trades.csv.gz"
+    },
+    {
+      "path": "registry.json"
+    },
+    {
+      "path": "report-data.json"
+    },
+    {
+      "path": "report.md"
+    },
+    {
+      "path": "schedules/d0-age40/audit.json"
+    },
+    {
+      "path": "schedules/d0-age40/event-catalog.csv.gz"
+    },
+    {
+      "path": "schedules/d0-age40/primary.json"
+    },
+    {
+      "path": "schedules/d0-age60/audit.json"
+    },
+    {
+      "path": "schedules/d0-age60/event-catalog.csv.gz"
+    },
+    {
+      "path": "schedules/d0-age60/primary.json"
+    },
+    {
+      "path": "schedules/d0-age80/audit.json"
+    },
+    {
+      "path": "schedules/d0-age80/event-catalog.csv.gz"
+    },
+    {
+      "path": "schedules/d0-age80/primary.json"
+    },
+    {
+      "path": "schedules/d2-age60/audit.json"
+    },
+    {
+      "path": "schedules/d2-age60/event-catalog.csv.gz"
+    },
+    {
+      "path": "schedules/d2-age60/primary.json"
+    },
+    {
+      "path": "schedules/d5-age60/audit.json"
+    },
+    {
+      "path": "schedules/d5-age60/event-catalog.csv.gz"
+    },
+    {
+      "path": "schedules/d5-age60/primary.json"
+    },
+    {
+      "path": "validation.json"
+    }
+  ],
+  "full_account_ids": [
+    "d836a818c40814cd3526ad3f72d07879aeda2c0c51641028df2415059a2cac9c",
+    "9e33b79d6fa8ad6dd7e290bbc357f6553dd830d21af550f7a518cb2267e1c0c5"
+  ],
+  "archive_policy": "all labels: equity/trades/summary; base primary and fixed first control: full ledger; primary targets, event catalog and schedule audits retained",
+  "protocol_sha256": "a32bb753b2de1fa86625bbf3e232e66787828dcf9c178cf1ecf62a2c42dfa31e",
+  "checkpoint": {
+    "run_signature": "97a992fcd150f0def1b2379cd77e4b45e8fcf93c9e42b6fa7eef350254177855",
+    "restored_unique_accounts": 0,
+    "computed_unique_accounts": 168,
+    "contract": "all effective inputs and executable sources signed; only fully audited atomic account packages reused"
+  },
+  "inputs": [
+    {
+      "dataset": "h1-minimal-versioned-financial-cache",
+      "provider": "Tushare-compatible local cache",
+      "version": "fe8fbae27a97ee5aeb00ca14da5ac262e189f69c4daaa8e0d6cddf699b5a786e",
+      "date_range": {
+        "start": "2014-01-01",
+        "end": "2026-10-23"
+      },
+      "row_count": 228077,
+      "symbol_count": 1403,
+      "quality_grade": "B-retrospective"
+    }
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/personal-active-quant/h1_run.py",
+      "studies/personal-active-quant/h1_signal.py",
+      "studies/personal-active-quant/h1_market.py",
+      "studies/personal-active-quant/h1_portfolio.py",
+      "studies/personal-active-quant/h1_tushare.py",
+      "studies/personal-active-quant/h1_sina_actions.py",
+      "studies/personal-active-quant/account.py",
+      "studies/personal-active-quant/h1-protocol.json",
+      "src/quant_research/backtest.py",
+      "studies/personal-active-quant/h1_checkpoint.py",
+      "studies/personal-active-quant/h1_validate.py",
+      "studies/personal-active-quant/h1_references.py"
+    ],
+    "commit": "627b4659147fb165d8fc148d090153ce1180a6d9"
+  },
+  "archive_date": "2026-11-15",
+  "run_completed_at": "2026-11-15T11:43:38.202416+00:00",
+  "independent_validation": {
+    "path": "validation.json",
+    "all_passed": true,
+    "full_accounts": 2,
+    "metric_and_trade_accounts": 166,
+    "raw_price_scope": "consistency with audited original input columns; not whole-history second-vendor certification",
+    "unverified_carried_mark_rows_by_full_account": [
+      209,
+      202
+    ]
+  }
+}

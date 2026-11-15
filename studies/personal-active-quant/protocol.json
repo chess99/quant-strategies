@@ -2,7 +2,7 @@
   "schema_version": 1,
   "study_id": "personal-active-quant",
   "created_at": "2026-11-13",
-  "status": "H1-input-verification-pending-and-H2-retrospective-completed",
+  "status": "completed-retrospective-with-capital-decision",
   "primary_capital_cny": 1000000,
   "maximum_primary_hypotheses": 2,
   "hypotheses": [
@@ -14,8 +14,10 @@
         "dated previews, preliminary earnings and regular reports with original values and corrections",
         "raw prices, corporate actions and executable liquidity"
       ],
-      "status": "input-audit-awaiting-versioned-data",
-      "confirmation_results_allowed": false
+      "status": "168-frozen-retrospective-accounts-completed-and-independently-reconciled",
+      "confirmation_results_allowed": true,
+      "result": "results/2026-11-15__h1-frozen-earnings__original-disclosure-account/report.md",
+      "decision": "primary-relative-hurdle-passed; no-capital-adoption"
     },
     {
       "id": "H2",
@@ -26,7 +28,9 @@
         "cross-market availability and QDII price-versus-NAV limitations"
       ],
       "status": "36-frozen-retrospective-cases-completed",
-      "confirmation_results_allowed": true
+      "confirmation_results_allowed": true,
+      "result": "results/2026-11-14__h2-frozen-trend__raw-price-account/report.md",
+      "decision": "frozen-EPO-limited-execution-candidate; no-core-promotion"
     }
   ],
   "scope": {
@@ -63,5 +67,14 @@
     "rare_regime_count_veto": false,
     "report_effect_size_and_time_block_intervals": true,
     "record_all_investment_trials": true
+  },
+  "completed_on": "2026-11-15",
+  "capital_decision": {
+    "core_budget_cny": 800000,
+    "h2_execution_trial_maximum_cny": 200000,
+    "h1_budget_cny": 0,
+    "trial_cumulative_loss_review_budget_cny": 30000,
+    "decision_document": "assessment.md",
+    "interpretation": "Prospective judgmental budget; no mixed-account backtest or deployment. External loss-review discipline was not in the frozen return experiment."
   }
 }

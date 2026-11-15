@@ -1,0 +1,38 @@
+{
+  "status": "completed-descriptive-existing-accounts",
+  "period": {
+    "start": "2018-01-02",
+    "end": "2026-10-23"
+  },
+  "sessions": 2135,
+  "references": {
+    "equity_etf": {
+      "daily_return_correlation": 0.7751826064451253,
+      "both_underwater_sessions": 2019,
+      "both_underwater_fraction": 0.9456674473067915,
+      "longest_joint_underwater_sessions": 1073,
+      "maximum_primary_drawdown_when_both_underwater": 0.49270216898308994,
+      "maximum_reference_drawdown_when_both_underwater": 0.40421885702133853,
+      "fraction_primary_underwater_also_reference_underwater": 0.9901912702305051,
+      "interpretation": "each net account below its own running peak; no combined-risk or alpha claim"
+    },
+    "core_40_40_20": {
+      "daily_return_correlation": 0.7366305241549803,
+      "both_underwater_sessions": 1920,
+      "both_underwater_fraction": 0.8992974238875878,
+      "longest_joint_underwater_sessions": 735,
+      "maximum_primary_drawdown_when_both_underwater": 0.49270216898308994,
+      "maximum_reference_drawdown_when_both_underwater": 0.13513096685005388,
+      "fraction_primary_underwater_also_reference_underwater": 0.9416380578715057,
+      "interpretation": "each net account below its own running peak; no combined-risk or alpha claim"
+    }
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/personal-active-quant/h1_references.py"
+    ],
+    "entrypoint": "joint_diagnostics"
+  },
+  "interpretation": "Actual net accounts with distinct risk budgets; correlation and own-peak common underwater only. No new mix or risk matching backtest."
+}

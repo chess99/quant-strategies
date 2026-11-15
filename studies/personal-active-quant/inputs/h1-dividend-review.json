@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-14",
+  "scope": "2017-01-01 through 2026-11-12 known-date corporate actions",
+  "accepted_supplements": [
+    {
+      "ts_code": "001872.SZ",
+      "full_request_status": "potential_truncation",
+      "full_request_rows": 110,
+      "validated_ex_dates": [
+        "20170801",
+        "20180523",
+        "20190710",
+        "20200715",
+        "20210721",
+        "20220517",
+        "20230628",
+        "20240717",
+        "20250625",
+        "20260715",
+        "20261106"
+      ],
+      "check_method": "every known research-period ex-date from independent local actions and parent implemented records queried separately with ts_code and ex_date",
+      "request_count": 11,
+      "all_crosschecks_match": true,
+      "queries": [
+        {
+          "ex_date": "20170801",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20180523",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20190710",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20200715",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20210721",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20220517",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20230628",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20240717",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20250625",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20260715",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20261106",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        }
+      ],
+      "limitations": [
+        "Known-date crosscheck does not prove that no unknown corporate-action date is omitted by both sources.",
+        "Parent response above local 100-row threshold is retained; official 2000-row cap is not assumed to be the relay cap."
+      ],
+      "full_cache_sha256": "99fd3b7f5bd42cafd97ea822407e2ff4c5769f715bd2fa0f82b48695214d0e21",
+      "coverage_start": "20170101",
+      "coverage_end": "20261112"
+    },
+    {
+      "ts_code": "001914.SZ",
+      "full_request_status": "potential_truncation",
+      "full_request_rows": 105,
+      "validated_ex_dates": [
+        "20170622",
+        "20180606",
+        "20190606",
+        "20200812",
+        "20210617",
+        "20220616",
+        "20230727",
+        "20240821",
+        "20250813",
+        "20260724"
+      ],
+      "check_method": "every known research-period ex-date from independent local actions and parent implemented records queried separately with ts_code and ex_date",
+      "request_count": 10,
+      "all_crosschecks_match": true,
+      "queries": [
+        {
+          "ex_date": "20170622",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20180606",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20190606",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20200812",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20210617",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20220616",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20230727",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20240821",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20250813",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20260724",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        }
+      ],
+      "limitations": [
+        "Known-date crosscheck does not prove that no unknown corporate-action date is omitted by both sources.",
+        "Parent response above local 100-row threshold is retained; official 2000-row cap is not assumed to be the relay cap."
+      ],
+      "full_cache_sha256": "59f666e45133ec30e49bd9d2d22de1194babc87991138a27849317495019f86d",
+      "coverage_start": "20170101",
+      "coverage_end": "20261112"
+    },
+    {
+      "ts_code": "600690.SH",
+      "full_request_status": "potential_truncation",
+      "full_request_rows": 100,
+      "validated_ex_dates": [
+        "20170801",
+        "20180607",
+        "20190808",
+        "20200716",
+        "20210823",
+        "20220823",
+        "20230825",
+        "20240816",
+        "20250725",
+        "20251107",
+        "20260821"
+      ],
+      "check_method": "every known research-period ex-date from independent local actions and parent implemented records queried separately with ts_code and ex_date",
+      "request_count": 11,
+      "all_crosschecks_match": true,
+      "queries": [
+        {
+          "ex_date": "20170801",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20180607",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20190808",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20200716",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20210823",
+          "status": "success",
+          "row_count": 2,
+          "implemented_rows": 2,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20220823",
+          "status": "success",
+          "row_count": 2,
+          "implemented_rows": 2,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20230825",
+          "status": "success",
+          "row_count": 2,
+          "implemented_rows": 2,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20240816",
+          "status": "success",
+          "row_count": 2,
+          "implemented_rows": 2,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20250725",
+          "status": "success",
+          "row_count": 2,
+          "implemented_rows": 2,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20251107",
+          "status": "success",
+          "row_count": 2,
+          "implemented_rows": 2,
+          "parent_rows_match": true,
+          "scope_valid": true
+        },
+        {
+          "ex_date": "20260821",
+          "status": "success",
+          "row_count": 1,
+          "implemented_rows": 1,
+          "parent_rows_match": true,
+          "scope_valid": true
+        }
+      ],
+      "limitations": [
+        "Known-date crosscheck does not prove that no unknown corporate-action date is omitted by both sources.",
+        "Parent response above local 100-row threshold is retained; official 2000-row cap is not assumed to be the relay cap."
+      ],
+      "full_cache_sha256": "5519e0e8a13683bb9038a85045e06d682ef20288d1ae329697fabae8995363d5",
+      "coverage_start": "20170101",
+      "coverage_end": "20261112"
+    }
+  ]
+}

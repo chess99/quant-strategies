@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "completed-descriptive-diagnostics",
+  "period": {
+    "start": "2014-01-02",
+    "end": "2026-11-12"
+  },
+  "sessions": 3126,
+  "initial_cash_cny": 1000000,
+  "primary_case_ids": [
+    "base__trend_equal",
+    "base__trend_epo"
+  ],
+  "reference_case_id": "base__core_40_40_20",
+  "common_risk_budget": {
+    "annual_volatility_target": 0.1,
+    "covariance_lookback_sessions": 63,
+    "rule": "scale risky weights down by min(1, 0.10 / lagged portfolio forecast volatility), then multiply by 0.995; no leverage",
+    "missing_covariance": "cash until sufficient common history",
+    "realized_volatility_matching": "attribution-only diagnostic, never an investable backtest"
+  },
+  "source": {
+    "kind": "local-reference",
+    "paths": [
+      "studies/personal-active-quant/h1_references.py"
+    ],
+    "entrypoint": "joint_diagnostics(primary_returns, reference_returns)"
+  },
+  "input_equity_paths": {
+    "base__trend_equal": "studies/personal-active-quant/results/2026-11-14__h2-frozen-trend__raw-price-account/raw/base__trend_equal/equity.csv",
+    "base__trend_epo": "studies/personal-active-quant/results/2026-11-14__h2-frozen-trend__raw-price-account/raw/base__trend_epo/equity.csv",
+    "base__core_40_40_20": "studies/personal-active-quant/results/2026-11-14__h2-frozen-trend__raw-price-account/raw/base__core_40_40_20/equity.csv"
+  },
+  "diagnostics": {
+    "base__trend_equal": {
+      "daily_return_correlation": 0.582716376674445,
+      "both_underwater_sessions": 2797,
+      "both_underwater_fraction": 0.8947536788227767,
+      "longest_joint_underwater_sessions": 585,
+      "maximum_primary_drawdown_when_both_underwater": 0.17187508506453097,
+      "maximum_reference_drawdown_when_both_underwater": 0.14918817755160385,
+      "fraction_primary_underwater_also_reference_underwater": 0.9500679347826086,
+      "interpretation": "each net account below its own running peak; no combined-risk or alpha claim"
+    },
+    "base__trend_epo": {
+      "daily_return_correlation": 0.4944558117499173,
+      "both_underwater_sessions": 2764,
+      "both_underwater_fraction": 0.8841970569417786,
+      "longest_joint_underwater_sessions": 585,
+      "maximum_primary_drawdown_when_both_underwater": 0.16173250248941762,
+      "maximum_reference_drawdown_when_both_underwater": 0.14918817755160385,
+      "fraction_primary_underwater_also_reference_underwater": 0.9475488515598217,
+      "interpretation": "each net account below its own running peak; no combined-risk or alpha claim"
+    }
+  },
+  "interpretation": "Existing published H2 base accounts only; common-date net daily returns; each account underwater relative to its own prior wealth peak. No new portfolio, weight optimization, account rerun, forward evidence or combined-risk claim."
+}

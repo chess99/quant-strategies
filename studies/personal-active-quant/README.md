@@ -33,12 +33,13 @@ Amihud仅引用现有研究作对照，不在本轮继续扩展增强链。静�
 
 [H2主实验](h2-protocol.json)已在收益计算前冻结并完成36组固定实验。趋势等权/EPO年化7.14%/8.03%；与简单核心比较的成本、回撤、水下期及容量代价见[本轮判断](assessment.md)，不把历史较高收益直接升级为主要资金配置。
 
-H1已完成[原件输入审计](results/2026-11-14__h1-input-audit__original-disclosure/report.md)，确认原有结构化快报有历史回填。新增Tushare兼容通道通过已知回填案例和固定原件样本初核，正在采集完整历史池并验收版本覆盖及公司行动；尚未检验投资收益。原始数据合同与已知限制见[输入审计](data-audit.md)。同一问题修错与重跑更新原结果。
+H1已完成[原件输入审计](results/2026-11-14__h1-input-audit__original-disclosure/report.md)，确认原有结构化快报有历史回填。新增Tushare兼容通道完成1403只历史成员的财务及分红采集，预告/快报/原报/调整报请求窗均完整；固定原件核对、独立分红表、原实施公告及换股条款用于输入恢复。冻结股票实验处于账户验收与主控比较阶段，尚无通过全部验收的H1策略收益。原始数据合同与已知限制见[输入审计](data-audit.md)。同一问题修错与重跑更新原结果。
 
 ## 结果与复验
 
 - [H2完整结果](results/2026-11-14__h2-frozen-trend__raw-price-account/report.md)：主比较、成本、延迟、容量、邻域、分阶段与年度、完整基准账本及不确定性。
 - [H1原件对照](results/2026-11-14__h1-input-audit__original-disclosure/report.md)：回填案例与披露合同；不含收益曲线。
+- [H1同期固定参考](results/2026-11-14__h1-fixed-references__raw-price-account/report.md)：2018—2026-10-23，95%沪深300ETF年化2.10%、核心5.30%，真实风险分别保留，独立验账已通过。
 - [免费输入获取与执行](inputs/README.md)：固定来源事实、日历与运行命令。
 - 专项验证：`.venv/bin/python -m pytest studies/personal-active-quant/tests -q`。
 

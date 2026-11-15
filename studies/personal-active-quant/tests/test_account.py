@@ -75,6 +75,89 @@ def test_buyer_on_ex_date_does_not_receive_dividend():
     assert not out["cash"].event.eq("dividend_payment").any()
 
 
+def test_sparse_calendar_applies_prior_actions_once_in_original_ex_date_order():
+    dates, bars = inputs()
+    bars.loc[bars.trade_date >= dates[21], ["open", "close"]] = 9.
+    bars.loc[bars.trade_date >= dates[22], ["open", "close"]] = 7.
+    actions = pd.DataFrame([
+        dict(symbol="SH510300", ex_date=dates[0] - pd.Timedelta(days=1),
+             pay_date=dates[0], cash_per_share=.1, share_multiplier=1., source_ref="pre-account"),
+        dict(symbol="SH510300", ex_date=dates[22], pay_date=dates[23],
+             cash_per_share=2., share_multiplier=1., source_ref="second"),
+        dict(symbol="SH510300", ex_date=dates[21], pay_date=dates[23],
+             cash_per_share=1., share_multiplier=1., source_ref="first"),
+    ])
+    out = run(bars, dates.delete([21, 22]), [schedule(dates)], actions)
+    assert out["actions"].source_ref.tolist() == ["first", "second"]
+    assert out["actions"].trade_date.eq(dates[23]).all()
+    assert out["receivables"].entitled_shares.tolist() == [500, 500]
+    assert out["cash"].query("event == 'dividend_payment'").amount.sum() == 1500.
+    assert out["equity"].iloc[-1].total_value == pytest.approx(10_000.)
+
+
+def test_quote_storage_excludes_never_positive_targets_and_keeps_all_economic_tables(monkeypatch):
+    dates, bars = inputs(symbols=("SH510300", "SH518880", "SH511010"))
+    plans = [schedule(dates, weights={"SH510300": .5, "SH511010": 0.}),
+             schedule(dates, 22, {"SH518880": .9})]
+    actions = pd.DataFrame([dict(symbol="SH511010", ex_date=dates[21], pay_date=dates[23],
+        cash_per_share=1., share_multiplier=2., source_ref="official/unheld")])
+    original_bars = bars.copy(deep=True)
+    quotes_seen = []
+    original_tuples = pd.DataFrame.itertuples
+    def observe_quotes(frame, *args, **kwargs):
+        if {"symbol", "trade_date", "open", "close", "volume"}.issubset(frame):
+            quotes_seen.append(set(frame.symbol))
+        return original_tuples(frame, *args, **kwargs)
+    monkeypatch.setattr(pd.DataFrame, "itertuples", observe_quotes)
+    full = run(bars, dates, plans, actions)
+    minimal = run(bars[bars.symbol.ne("SH511010")], dates, plans, actions)
+    assert quotes_seen == [{"SH510300", "SH518880"}] * 2
+    for name in full:
+        if isinstance(full[name], pd.DataFrame):
+            pd.testing.assert_frame_equal(full[name], minimal[name], check_exact=True)
+        else:
+            assert full[name] == minimal[name]
+    pd.testing.assert_frame_equal(bars, original_bars)
+    assert full["actions"].source_ref.tolist() == ["official/unheld"]
+    assert full["actions"].shares_before.eq(0).all() and full["actions"].shares_after.eq(0).all()
+    assert full["receivables"].empty
+    assert full["trades"].query("symbol == 'SH518880'").iloc[0].trade_date == dates[22]
+
+
+@pytest.mark.parametrize("weights", [{}, {"SH518880": 0.}])
+def test_all_cash_targets_need_no_quote_storage_but_keep_zero_rights_actions(monkeypatch, weights):
+    dates, bars = inputs(symbols=("SH510300", "SH518880"))
+    tuples = pd.DataFrame.itertuples
+    def reject_stored_quotes(frame, *args, **kwargs):
+        if {"symbol", "trade_date", "open", "close", "volume"}.issubset(frame):
+            assert frame.empty
+        return tuples(frame, *args, **kwargs)
+    monkeypatch.setattr(pd.DataFrame, "itertuples", reject_stored_quotes)
+    actions = pd.DataFrame([dict(symbol="SH518880", ex_date=dates[21], pay_date=dates[22],
+        cash_per_share=.1, share_multiplier=2., source_ref="official/unheld")])
+    result = run(bars, dates, [schedule(dates, weights=weights)], actions)
+    assert len(result["actions"]) == 1
+    assert result["actions"].iloc[0].shares_before == result["actions"].iloc[0].shares_after == 0
+    assert result["actions"].iloc[0].receivable_created == 0
+    assert result["trades"].empty and result["holdings"].empty and result["receivables"].empty
+    assert result["equity"].total_value.eq(10_000.).all()
+
+
+def test_raw_duplicate_keys_of_untargeted_security_are_still_rejected():
+    dates, bars = inputs(symbols=("SH510300", "SH518880"))
+    duplicate = bars[bars.symbol.eq("SH518880")].iloc[[0]]
+    with pytest.raises(ValueError, match="duplicate raw bars"):
+        run(pd.concat([bars, duplicate], ignore_index=True), dates, [schedule(dates)])
+
+
+def test_invalid_action_of_untargeted_security_is_still_rejected():
+    dates, bars = inputs(symbols=("SH510300", "SH518880"))
+    actions = pd.DataFrame([dict(symbol="SH518880", ex_date=dates[21], pay_date=dates[22],
+        cash_per_share=-.1, share_multiplier=1., source_ref="official/unheld")])
+    with pytest.raises(ValueError, match="invalid or undocumented corporate action"):
+        run(bars, dates, [schedule(dates)], actions)
+
+
 def test_documented_split_preserves_wealth_and_converts_lag_volume_units():
     dates, bars = inputs()
     bars.loc[bars.trade_date >= dates[21], ["open", "close"]] = 5.

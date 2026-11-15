@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "validation_kind": "h1-independent-ledger",
+  "scope": "independent exported-ledger and metric reconciliation; no account/runner execution",
+  "all_passed": true,
+  "study_scope": "reference",
+  "case_labels": 2,
+  "full_account_ids": [
+    "core_40_40_20"
+  ],
+  "accounts": [
+    {
+      "account_id": "equity_etf",
+      "all_passed": true,
+      "scope": "metrics-only",
+      "issues": [],
+      "checks": {
+        "required-full-ledger": true,
+        "duplicate-trade": true,
+        "trade-side": true,
+        "trade-gross": true,
+        "trade-quantity": true,
+        "trade-price": true,
+        "buy-round-lots": true,
+        "transaction-fees": true,
+        "raw-close": true,
+        "raw-open-slippage": true,
+        "daily-return": true
+      },
+      "not_checked": [
+        "cash-ledger",
+        "share-ledger",
+        "record-entitlements",
+        "claims",
+        "account-identity"
+      ],
+      "independent_price_check": {
+        "status": "verified",
+        "checked_holding_rows": 0,
+        "checked_trade_rows": 100,
+        "unverified_carried_mark_rows": 0,
+        "limitation": "carried stale marks are not independently source-verified"
+      },
+      "asset_type": "etf",
+      "fee_totals": {
+        "commission": 789.01502942,
+        "stamp_tax": 0.0,
+        "transfer_fee": 0.0,
+        "total_fee": 789.01502942
+      },
+      "equity_sessions": 2135,
+      "filled_orders": 100,
+      "metrics_recomputed": {
+        "annualized_return": 0.021047520607149206,
+        "sharpe": 0.20508886605060683,
+        "maximum_drawdown": 0.40421885702135174,
+        "longest_underwater_trading_days": 1377,
+        "annualized_volatility": 0.18500141490373023,
+        "total_return": 0.19468237407057987,
+        "turnover": 1.194655957726955,
+        "yearly_returns": {
+          "2018": -0.2330397058985002,
+          "2019": 0.3628406208772672,
+          "2020": 0.27566411090357823,
+          "2021": -0.037802322385649845,
+          "2022": -0.19092026110352178,
+          "2023": -0.09284905249776054,
+          "2024": 0.16849324464136095,
+          "2025": 0.19686539584846185,
+          "2026": -0.09282418585552543
+        }
+      },
+      "reported_metrics_checked": true,
+      "case_ids": [
+        "equity_etf"
+      ]
+    },
+    {
+      "account_id": "core_40_40_20",
+      "all_passed": true,
+      "scope": "full-ledger",
+      "issues": [],
+      "checks": {
+        "required-full-ledger": true,
+        "duplicate-trade": true,
+        "trade-side": true,
+        "trade-gross": true,
+        "trade-quantity": true,
+        "trade-price": true,
+        "buy-round-lots": true,
+        "transaction-fees": true,
+        "duplicate-holdings": true,
+        "duplicate-action": true,
+        "duplicate-claim": true,
+        "action-dates": true,
+        "claim-dates": true,
+        "claim-gross-tax": true,
+        "holding-quantity-and-price": true,
+        "ledger-dates": true,
+        "initial-cash": true,
+        "cash-dates": true,
+        "cash-running-balance": true,
+        "cash-daily-balance": true,
+        "cash-nonnegative": true,
+        "record-entitlement": true,
+        "action-claim-coverage": true,
+        "claim-net-amount": true,
+        "claim-action-terms": true,
+        "claim-tax": true,
+        "claim-payment-date": true,
+        "cash-event-coverage": true,
+        "cash-trade-and-tax-flows": true,
+        "claim-outstanding": true,
+        "action-share-change": true,
+        "action-prior-shares": true,
+        "sell-available-shares": true,
+        "share-ledger": true,
+        "holding-value": true,
+        "positions-value": true,
+        "account-identity": true,
+        "raw-close": true,
+        "raw-open-slippage": true,
+        "daily-return": true
+      },
+      "not_checked": [],
+      "independent_price_check": {
+        "status": "verified",
+        "checked_holding_rows": 6405,
+        "checked_trade_rows": 267,
+        "unverified_carried_mark_rows": 0,
+        "limitation": "carried stale marks are not independently source-verified"
+      },
+      "asset_type": "etf",
+      "fee_totals": {
+        "commission": 1785.12883319,
+        "stamp_tax": 0.0,
+        "transfer_fee": 0.0,
+        "total_fee": 1785.12883319
+      },
+      "max_cash_ledger_error_cny": 5.820766091346741e-11,
+      "max_account_identity_error_cny": 6.984919309616089e-10,
+      "equity_sessions": 2135,
+      "filled_orders": 267,
+      "metrics_recomputed": {
+        "annualized_return": 0.052977829710425084,
+        "sharpe": 0.6710882005006,
+        "maximum_drawdown": 0.13513096685006387,
+        "longest_underwater_trading_days": 878,
+        "annualized_volatility": 0.08193287772674802,
+        "total_return": 0.5540328715668101,
+        "turnover": 3.247313614837856,
+        "yearly_returns": {
+          "2018": -0.07028470379619922,
+          "2019": 0.18929341142960276,
+          "2020": 0.14231470790243228,
+          "2021": -0.007825905642479758,
+          "2022": -0.052322309809445855,
+          "2023": 0.004498241901936151,
+          "2024": 0.1584894695416046,
+          "2025": 0.1791004346585765,
+          "2026": -0.046337222451627746
+        }
+      },
+      "reported_metrics_checked": true,
+      "case_ids": [
+        "core_40_40_20"
+      ]
+    }
+  ],
+  "issues": []
+}

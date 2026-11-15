@@ -164,6 +164,9 @@
     },
     {
       "path": "validation.json"
+    },
+    {
+      "path": "joint-core-diagnostics.json"
     }
   ],
   "inputs": [
@@ -189,7 +192,8 @@
       "studies/personal-active-quant/h2-protocol.json",
       "studies/personal-active-quant/h2_data.py",
       "strategies/joinquant/multi-asset-etf-momentum-epo/baseline.py",
-      "src/quant_research/backtest.py"
+      "src/quant_research/backtest.py",
+      "studies/personal-active-quant/h1_references.py"
     ]
   },
   "limitations": [
@@ -261,5 +265,10 @@
       }
     ],
     "first_and_archived_36_case_summaries_exactly_equal": true
+  },
+  "joint_core_diagnostics": {
+    "path": "joint-core-diagnostics.json",
+    "entrypoint": "joint_diagnostics(primary_returns, reference_returns)",
+    "kind": "descriptive-existing-account-returns-only"
   }
 }

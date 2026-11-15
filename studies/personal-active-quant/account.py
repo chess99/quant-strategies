@@ -1,34 +1,150 @@
-"""本研究专用的原始价 ETF 日频账户；不推断公司行动，不模拟开盘排队。
+"""本研究专用的原始价股票/ETF 日频账户；不推断公司行动，不模拟开盘排队。
 
 bars 的 volume 单位为原始份额；buy_blocked/sell_blocked 必须显式为假才允许交易。
 actions 的 cash_per_share 统一为除息前每份权益，share_multiplier 为新份额/旧份额。
-除息前持仓取得应收款，支付日（非交易日顺延）开盘前转现金；不自动再投资。
+股票送转的新增股份须有 share_available_date，除权后入账，到上市日才可出售。
+除息前持仓取得税后应收款，支付日（非交易日顺延）开盘前转现金；不自动再投资。
 目标份额在首个行情完整的执行日冻结，最多重试 retry_days 个后续交易日。
 """
 
 import math
+from decimal import Decimal, InvalidOperation, ROUND_FLOOR, localcontext
+import re
 
 import numpy as np
 import pandas as pd
 
-from quant_research.backtest import performance_metrics
+from quant_research.backtest import CostModel, performance_metrics
+
+
+# 上交所2019-04-10科创板投教第7问：最低200股，余额不足200须一次卖出。
+# https://edu.sse.com.cn/tib/qa/c/4761956.shtml
+# 本日频代理继续保守使用100股增量；不将实际可用股数冒充完整持仓余额。
+def _star_stock(symbol, asset_type):
+    return asset_type == "stock" and symbol.startswith(("SH688", "SH689"))
+
+
+class EntitlementInputError(ValueError):
+    """可定位的实质股票权益输入失败；不携带账户净值或本机文件路径。"""
+
+    def __init__(self, event, reason_code, message):
+        def day(value):
+            return None if pd.isna(value) else pd.Timestamp(value).date().isoformat()
+        self.audit = dict(symbol=event["symbol"], ex_date=day(event["ex_date"]),
+                          record_date=day(event.get("record_date", pd.NaT)),
+                          source_ref=event["source_ref"], reason_code=reason_code)
+        super().__init__(message + ": " + self.audit["symbol"] + " " + str(self.audit["ex_date"]))
+
+
+class LifecycleInputError(ValueError):
+    """换股输入或实际权益无法落实时保留准确事件定位。"""
+
+    def __init__(self, event, reason_code, message):
+        day = pd.to_datetime(event.get("exchange_date"), errors="coerce")
+        self.audit = dict(symbol=event.get("symbol"), new_symbol=event.get("new_symbol"),
+            exchange_date=None if pd.isna(day) else day.date().isoformat(),
+            conversion_id=event.get("conversion_id"), source_ref=event.get("source_ref"), reason_code=reason_code)
+        super().__init__(message + ": " + str(self.audit["symbol"]) + " " + str(self.audit["exchange_date"]))
+
+
+LIFECYCLE_COLUMNS = ["conversion_id", "kind", "symbol", "new_symbol", "exchange_date", "executed_date",
+    "record_date", "source_publication_date", "share_available_date", "ratio", "old_shares_before", "old_shares_after",
+    "new_shares_before", "new_shares_after", "new_shares_issued", "uncredited_fractional_shares",
+    "uncredited_fractional_shares_decimal", "fractional_valuation_price", "uncredited_fractional_value_cny",
+    "fractional_value_upper_bound_cny", "fractional_policy", "source_ref", "status",
+    "new_shares_bought_after_conversion", "new_shares_sold_after_conversion", "new_shares_end_of_day",
+    "valuation_price_source", "pre_listing_valuation_policy"]
+
+PRELISTING_VALUATION_POLICY = "carry-old-last-value-through-final-ratio"
+
+COMPONENT_COLUMNS = ["stock_bonus_rate_decimal", "capital_conversion_rate_decimal",
+    "bonus_shares_exact_decimal", "bonus_shares_credited", "bonus_uncredited_fraction_decimal",
+    "capital_shares_exact_decimal", "capital_shares_credited", "capital_uncredited_fraction_decimal",
+    "bonus_taxable_shares", "bonus_tax_rounding_surcharge_cny", "bonus_tax_rounding_upper_bound_cny",
+    "fractional_valuation_price", "fractional_valuation_price_source", "uncredited_fractional_value_cny",
+    "fractional_value_upper_bound_cny", "fractional_pressure_value_cny", "fractional_pressure_upper_bound_cny",
+    "share_fractional_policy"]
+
+
+def _whole_exchange(shares, ratio):
+    with localcontext() as context:
+        context.prec = max(50, len(str(abs(shares))) + len(ratio.as_tuple().digits) + 4)
+        exact = Decimal(shares) * ratio
+        whole = int(exact.to_integral_value(rounding=ROUND_FLOOR))
+        return exact, whole, exact - whole
+
+
+def _prepare_lifecycle(rows, asset_type):
+    if rows is None or len(rows) == 0:
+        return pd.DataFrame(columns=["exchange_date"])
+    if asset_type != "stock":
+        raise ValueError("share-exchange lifecycle is stock-only")
+    frame = pd.DataFrame(rows).copy()
+    required = {"symbol", "new_symbol", "kind", "resolution_status", "exchange_date", "share_available_date",
+                "source_publication_date", "ratio", "source_ref"}
+    if required.difference(frame):
+        raise ValueError("documented share-exchange rows require dated source and terms")
+    for field in ("symbol", "new_symbol"):
+        frame[field] = frame[field].astype(str).str.upper()
+    if "record_date" not in frame:
+        frame["record_date"] = pd.NaT
+    if "pre_listing_valuation_policy" not in frame:
+        frame["pre_listing_valuation_policy"] = None
+    if not frame.pre_listing_valuation_policy.map(
+            lambda value: pd.isna(value) or value == PRELISTING_VALUATION_POLICY).all():
+        raise ValueError("unsupported pre-listing share-exchange valuation policy")
+    for field in ("exchange_date", "record_date", "share_available_date", "source_publication_date"):
+        frame[field] = pd.to_datetime(frame[field], errors="coerce").dt.normalize()
+    frame["ratio"] = frame.ratio.map(str)
+    for row in frame.to_dict("records"):
+        try:
+            ratio = Decimal(row["ratio"])
+            valid_ratio = ratio.is_finite() and ratio > 0
+        except InvalidOperation:
+            valid_ratio = False
+        if (not valid_ratio or any(not re.fullmatch(r"(?:SH|SZ)\d{6}", row[f]) for f in ("symbol", "new_symbol"))
+                or row["symbol"] == row["new_symbol"] or row["kind"] != "share-exchange"
+                or row["resolution_status"] != "documented-share-exchange"
+                or pd.isna(row["exchange_date"]) or pd.isna(row["share_available_date"])
+                or pd.isna(row["source_publication_date"]) or row["source_publication_date"] >= row["exchange_date"]
+                or row["share_available_date"] < row["exchange_date"]
+                or (pd.notna(row["record_date"]) and row["record_date"] >= row["exchange_date"])
+                or pd.isna(row["source_ref"]) or not str(row["source_ref"]).strip()):
+            raise LifecycleInputError(row, "invalid-documented-share-exchange", "invalid documented share-exchange terms")
+    if "fractional_policy" not in frame:
+        frame["fractional_policy"] = "floor-whole-shares-conservative"
+    if not frame.fractional_policy.eq("floor-whole-shares-conservative").all():
+        raise ValueError("unsupported share-exchange fractional policy")
+    if "conversion_id" not in frame:
+        frame["conversion_id"] = [r.symbol + "->" + r.new_symbol + "@" + r.exchange_date.date().isoformat()
+                                  for r in frame.itertuples(index=False)]
+    if frame.duplicated(["symbol", "exchange_date"]).any() or frame.conversion_id.duplicated().any():
+        raise ValueError("duplicate share-exchange identity")
+    return frame.sort_values(["exchange_date", "conversion_id"]).reset_index(drop=True)
 
 
 def _valid(value):
     return pd.notna(value) and np.isfinite(value) and value > 0
 
 
-def _prepare_actions(actions):
+def _prepare_actions(actions, asset_type="etf"):
     columns = ["symbol", "ex_date", "pay_date", "cash_per_share", "share_multiplier",
                "source_ref"]
     if actions is None or len(actions) == 0:
-        return pd.DataFrame(columns=columns)
+        return pd.DataFrame(columns=columns + ["share_available_date"])
     frame = pd.DataFrame(actions).copy()
-    if set(columns).difference(frame):
+    required = set(columns) - ({"pay_date"} if asset_type == "stock" else set())
+    if required.difference(frame):
         raise ValueError("actions must include ex_date/pay_date/cash/share_multiplier/source_ref")
+    if "pay_date" not in frame:
+        frame["pay_date"] = pd.NaT
     frame["symbol"] = frame.symbol.str.upper()
     for field in ("ex_date", "pay_date"):
-        frame[field] = pd.to_datetime(frame[field]).dt.normalize()
+        frame[field] = pd.to_datetime(frame[field], errors="coerce" if asset_type == "stock" and field == "pay_date" else "raise").dt.normalize()
+    # 上市日只约束实际取得的股票权益；其他未持有证券缺该日期不废掉全部输入。
+    frame["share_available_date"] = pd.to_datetime(
+        frame.get("share_available_date", pd.Series(pd.NaT, index=frame.index)),
+        errors="coerce").dt.normalize()
     for field in ("cash_per_share", "share_multiplier"):
         frame[field] = pd.to_numeric(frame[field], errors="raise")
     if (frame.ex_date.isna().any() or frame.source_ref.isna().any()
@@ -37,9 +153,24 @@ def _prepare_actions(actions):
             or frame.cash_per_share.lt(0).any() or frame.share_multiplier.le(0).any()):
         raise ValueError("invalid or undocumented corporate action")
     cash = frame.cash_per_share.gt(0)
-    if (frame.loc[cash, "pay_date"].isna().any()
+    if asset_type != "stock" and (frame.loc[cash, "pay_date"].isna().any()
             or frame.loc[cash, "pay_date"].lt(frame.loc[cash, "ex_date"]).any()):
         raise ValueError("cash distributions require pay_date >= ex_date")
+    if asset_type == "stock":
+        frame["record_date"] = pd.to_datetime(
+            frame.get("record_date", pd.Series(pd.NaT, index=frame.index)), errors="coerce").dt.normalize()
+        for field in ("stock_bonus_rate", "capital_conversion_rate", "bonus_tax_par_value_per_share"):
+            raw = frame.get(field, pd.Series(np.nan, index=frame.index))
+            if field in ("stock_bonus_rate", "capital_conversion_rate"):
+                precise = frame.get(field + "_decimal", raw.map(str))
+                frame[field + "_decimal"] = precise.where(precise.notna(), raw.map(str)).map(str)
+            frame[field] = pd.to_numeric(raw, errors="coerce")
+        frame["bonus_tax_basis_source_ref"] = frame.get("bonus_tax_basis_source_ref", None)
+        raw_tax_date = frame.get("bonus_tax_pay_date", pd.Series(pd.NaT, index=frame.index))
+        frame["bonus_tax_pay_date_provided"] = raw_tax_date.notna() & raw_tax_date.astype(str).str.strip().ne("")
+        frame["bonus_tax_pay_date"] = pd.to_datetime(raw_tax_date, errors="coerce").dt.normalize()
+        frame["action_requires_manual_review"] = frame.get(
+            "action_requires_manual_review", pd.Series(False, index=frame.index)).fillna(False).astype(bool)
     if frame.duplicated(columns[:-1]).any():
         raise ValueError("duplicate corporate action")
     # 同一日期的拆并份必须先在适配器合并，避免不明确的现金权益单位。
@@ -50,32 +181,68 @@ def _prepare_actions(actions):
 
 def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_000_000.,
                 commission=.0003, min_commission=5., slippage=.001, max_adv=.005,
-                retry_days=2, cash_rate=0.):
+                retry_days=2, cash_rate=0., asset_type="etf", cash_dividend_tax=None,
+                stock_bonus_tax=None, lifecycle_events=None):
     """返回 equity/orders/trades/cash/holdings/actions/receivables/plans/metrics。
 
     target_schedule 是含 execution_date、observation_date、weights(dict) 的行表。
     观察日必须严格早于执行日；新计划显式终止尚未结束的旧计划。账户无杠杆，
-    权重合计不超过 .995。所有 ETF 保守按 T+1；卖出未完成则该日不新增买入。
+    权重合计不超过 .995。股票和 ETF 保守按 T+1；卖出未完成则该日不新增买入。
     成交额度来自前20交易日成交份额中位数，已核验拆并份转换到当前份额单位。
     缺20日量、方向状态或开盘价均拒单。滑点为开盘代理，不声称真实排队成交。
+    asset_type 为全账户的 etf（默认）或 stock。股票采用历史印花税与双边过户费。
+    cash_dividend_tax 默认股票 .20、ETF 0，是固定税率的保守研究模型；不模拟个人
+    券商持有期补税。receivables 的 amount 为净额，gross_amount/tax_amount 留存毛额与预留税。
+    stock 送转份额从除权日起计入净值；只有除权前实际持仓取得新增权益时才要求
+    share_available_date，未到日期不可出售。ETF 维持原有拆份处理。
+    stock_bonus_tax 默认股票 .20、ETF 0；仅送红股按有据面值计税，资本转增不计。
+    stock现金/新增股权益按record_date收盘持仓登记，之后卖出不取消；起始资金为全现金，
+    起始日前登记的权益为0，不要求更早持仓。曾持有而登记日未知则阻断可能的权益。
+    股票新增股须有 stock_bonus_rate/capital_conversion_rate 分拆；送红股另须
+    bonus_tax_par_value_per_share/bonus_tax_basis_source_ref，不默认面值1元。
+    送股税在除权日记负应收，默认新增股上市日扣现金；可用 bonus_tax_pay_date
+    显式指定压力扣税日。该日现金不足则阻断账户，不透支或自行卖股。
+    科创股票SH688/SH689最低成交代理数量为200股，仍保守取100股增量；仅完整
+    持仓不足200股且全部可卖时允许一次卖光。现金/历史量不足时不填非法100股。
+    lifecycle_events只接已文档化换股。旧股全可卖才注销，按Decimal精确乘法后向下
+    取整承接新股；不足一股不补未知现金，另记权益与当日原始开盘价的损耗上界。
+    未上市新股仅在显式pre_listing_valuation_policy授权、尚无已有持仓、缺开盘价且
+    仍未到可卖日时按旧股最后已知估值/最终换股率作非成交估值；不取未来首日价。
+    冻结中的目标仅承接本周期旧股经济目标，下一次原定调仓照常重算，不新增调仓日。
+    普通stock送红股/资本转增按登记权益分别Decimal floor；BO税按ceil(exact BO)
+    的有据面值计保守税。个户不足整股及额外税只记事件时价格压力，不冒充CSDC实际
+    分配或未来损失上界。行情/量的全市场倍率及冻结计划经济单位不按个户floor改。
     """
+    if cash_dividend_tax is None:
+        cash_dividend_tax = .20 if asset_type == "stock" else 0.
+    if stock_bonus_tax is None:
+        stock_bonus_tax = .20 if asset_type == "stock" else 0.
     if (not all(np.isfinite(v) for v in (initial_cash, commission, min_commission,
-                                       slippage, max_adv, cash_rate, retry_days))
+                                       slippage, max_adv, cash_rate, retry_days, cash_dividend_tax, stock_bonus_tax))
             or not _valid(initial_cash) or not 0 < max_adv <= 1 or not 0 <= slippage < 1
             or commission < 0 or min_commission < 0 or cash_rate <= -1
+            or asset_type not in ("etf", "stock") or not 0 <= cash_dividend_tax <= 1
+            or not 0 <= stock_bonus_tax <= 1
             or retry_days < 0 or int(retry_days) != retry_days):
         raise ValueError("invalid account parameters")
+    cost_model = CostModel(buy_commission=commission, sell_commission=commission,
+                           minimum_commission=min_commission)
     dates = pd.DatetimeIndex(pd.to_datetime(list(calendar))).normalize()
     if dates.empty or dates.has_duplicates or not dates.is_monotonic_increasing:
         raise ValueError("calendar must be nonempty, unique and increasing")
-    frame = pd.DataFrame(bars).copy()
+    frame = pd.DataFrame(bars)
     if {"symbol", "trade_date", "open", "close", "volume"}.difference(frame):
         raise ValueError("raw bars must include symbol/trade_date/open/close/volume")
+    # 研究特征不参与账户撮合，避免为每个账户复制整套市场因子与来源字段。
+    account_fields = ("symbol", "trade_date", "open", "close", "volume", "paused",
+                      "buy_blocked", "sell_blocked")
+    frame = frame.loc[:, [field for field in account_fields if field in frame]].copy()
     frame["symbol"] = frame.symbol.str.upper()
     frame["trade_date"] = pd.to_datetime(frame.trade_date).dt.normalize()
     if frame.duplicated(["symbol", "trade_date"]).any():
         raise ValueError("duplicate raw bars")
-    events = _prepare_actions(actions)
+    events = _prepare_actions(actions, asset_type=asset_type)
+    exchanges = _prepare_lifecycle(lifecycle_events, asset_type)
     schedule_rows = (target_schedule.to_dict("records") if isinstance(target_schedule, pd.DataFrame)
                      else list(target_schedule))
     scheduled = {}
@@ -88,6 +255,17 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                 or sum(weights.values()) > .995 + 1e-12):
             raise ValueError("noncausal, duplicate or invalid target schedule")
         scheduled[execution] = {"observation_date": observation, "weights": weights}
+    # 全现金起点下，持仓只来自正权重买入及其换股后继。未来目标仅裁剪计算资源，
+    # 不参与信号、当期成交额度或日期选择；全量输入已校验，行动与登记日志仍全保留。
+    possible_symbols = {symbol for plan in scheduled.values()
+                        for symbol, weight in plan["weights"].items() if weight > 0}
+    while True:
+        expanded = possible_symbols | {event.new_symbol for event in exchanges.itertuples(index=False)
+                                       if event.symbol in possible_symbols}
+        if expanded == possible_symbols:
+            break
+        possible_symbols = expanded
+    frame = frame.loc[frame.symbol.isin(possible_symbols)]
     # 未来行不会进入历史流动性预算；拆份仅用于把已知历史成交量换到当日单位。
     liquidity = {}
     for symbol, group in frame.groupby("symbol"):
@@ -101,13 +279,30 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
         liquidity[symbol] = ((valid_volumes / factors).rolling(20, min_periods=20).median()
                              .shift(1) * factors)
     bar_map = {(row.trade_date, row.symbol): row._asdict() for row in frame.itertuples(index=False)}
+    # 每个行动在首个不早于其生效日的账户交易日处理一次；保留原排序与Series语义。
+    # 避免每个交易日再次扫描所有已处理的历史行动。
+    def event_sessions(table, field):
+        result = {}
+        for event_index, event in table.iterrows():
+            session = int(dates.searchsorted(event[field], side="left"))
+            if session < len(dates):
+                result.setdefault(session, []).append((event_index, event))
+        return result
+    action_sessions = event_sessions(events, "ex_date")
+    exchange_sessions = event_sessions(exchanges, "exchange_date")
     cash = float(initial_cash)
-    positions, receivables, applied = {}, [], set()
+    positions, receivables, applied, ever_held, registrations = {}, [], set(), set(), {}
+    record_days = {}
+    if asset_type == "stock":
+        for event_index, event in events.iterrows():
+            if pd.notna(event.record_date):
+                record_days.setdefault(event.record_date, []).append((event_index, event.symbol))
     logs = {name: [] for name in ("equity", "orders", "trades", "cash", "holdings",
                                  "actions", "plans")}
     logs["cash"].append(dict(trade_date=pd.NaT, event="initial_cash", symbol=None,
                              amount=cash, cash_after=cash))
     plan, previous_date, previous_total = None, None, cash
+    lifecycle_logs, applied_exchanges = [], set()
 
     def cash_move(date, event, symbol, amount):
         nonlocal cash
@@ -117,6 +312,14 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
 
     def bar(date, symbol):
         return bar_map.get((date, symbol), {})
+
+    def fees(date, side, gross):
+        commission_fee, stamp_tax = cost_model.fees(asset_type, side, gross, date)
+        transfer_rate = 0.
+        if asset_type == "stock":
+            transfer_rate = .00002 if date < pd.Timestamp("2022-04-29") else .00001
+        transfer_fee = gross * transfer_rate
+        return commission_fee, stamp_tax, transfer_fee, commission_fee + stamp_tax + transfer_fee
 
     def value(date, field):
         held = sum(position["shares"] * (bar(date, symbol).get(field)
@@ -128,8 +331,11 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
     def order(date, symbol, side, wanted, used):
         quote = bar(date, symbol)
         raw = quote.get("open", np.nan)
-        reason, filled, price, fee = "filled", 0, np.nan, 0.
+        reason, filled, price = "filled", 0, np.nan
+        commission_fee, stamp_tax, transfer_fee, total_fee = 0., 0., 0., 0.
         adv = liquidity.get(symbol, pd.Series(dtype=float)).get(date, np.nan)
+        position_before = positions.get(symbol, {})
+        shares_before, available_before = position_before.get("shares", 0), position_before.get("available", 0)
         blocked = quote.get("buy_blocked" if side == "buy" else "sell_blocked", None)
         if not _valid(raw):
             reason = "missing_price"
@@ -151,32 +357,41 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                     filled = filled // 100 * 100
             else:
                 filled = filled // 100 * 100
-                while filled > 0 and filled * price + max(min_commission, filled * price * commission) > cash + 1e-9:
+                while filled > 0 and filled * price + fees(date, side, filled * price)[3] > cash + 1e-9:
                     filled -= 100
+            if _star_stock(symbol, asset_type) and 0 < filled < 200:
+                full_small_exit = (side == "sell" and filled == shares_before == available_before
+                                   and shares_before < 200)
+                if not full_small_exit:
+                    filled, reason = 0, "below_star_minimum_quantity"
             if filled:
-                fee = max(min_commission, filled * price * commission)
                 gross = filled * price
+                commission_fee, stamp_tax, transfer_fee, total_fee = fees(date, side, gross)
                 if side == "sell":
                     positions[symbol]["shares"] -= filled
                     positions[symbol]["available"] -= filled
-                    cash_move(date, "sell", symbol, gross - fee)
+                    cash_move(date, "sell", symbol, gross - total_fee)
                     if positions[symbol]["shares"] == 0:
                         del positions[symbol]
                 else:
                     position = positions.setdefault(symbol, dict(shares=0, available=0,
                                                                  average_cost=0., last_price=float(raw)))
-                    cost = position["average_cost"] * position["shares"] + gross + fee
+                    cost = position["average_cost"] * position["shares"] + gross + total_fee
                     position["shares"] += filled
+                    ever_held.add(symbol)
                     position["average_cost"] = cost / position["shares"]
-                    cash_move(date, "buy", symbol, -gross - fee)
+                    cash_move(date, "buy", symbol, -gross - total_fee)
                 used[symbol] = used.get(symbol, 0) + filled
-            if filled < wanted:
+            if filled < wanted and reason == "filled":
                 reason = "partial_or_blocked_capacity_cash_t1"
         record = dict(trade_date=date, observation_date=plan["observation_date"], symbol=symbol,
                       side=side, requested_shares=wanted, filled_shares=filled,
-                      unfilled_shares=wanted - filled, price=price, commission=fee,
+                      unfilled_shares=wanted - filled, price=price, commission=commission_fee,
+                      stamp_tax=stamp_tax, transfer_fee=transfer_fee, total_fee=total_fee,
                       gross_value=0. if not filled else price * filled,
                       lag_median_volume=adv, reason=reason)
+        if asset_type == "stock":
+            record.update(position_shares_before=shares_before, available_shares_before=available_before)
         logs["orders"].append(record)
         if filled:
             logs["trades"].append(record.copy())
@@ -190,33 +405,172 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
 
     for index, date in enumerate(dates):
         used = {}
+        day_trade_start = len(logs["trades"])
         if previous_date is not None and cash_rate:
             interest = cash * ((1 + cash_rate) ** ((date - previous_date).days / 365.25) - 1)
             cash_move(date, "interest", None, interest)
         for position in positions.values():
-            position["available"] = position["shares"]
-        for event_index, event in events[events.ex_date.le(date)].iterrows():
+            if (position.get("locked_shares", 0)
+                    and date >= position["share_available_date"]):
+                position["locked_shares"] = 0
+            position["exchange_locks"] = [(release, quantity) for release, quantity in position.get("exchange_locks", []) if release > date]
+            position["available"] = (position["shares"] - position.get("locked_shares", 0)
+                                     - sum(quantity for _, quantity in position["exchange_locks"]))
+        for event_index, event in action_sessions.get(index, ()):
             if event_index in applied:
                 continue
             applied.add(event_index)
             symbol = event.symbol
             position = positions.get(symbol)
             shares = 0 if position is None else position["shares"]
-            entitlement = shares * event.cash_per_share
+            rights_shares, registered_price = shares, np.nan
+            bonus_shares = bonus_taxable_amount = bonus_tax_amount = 0.
+            bonus_tax_date = pd.NaT
+            component = dict(bonus_shares_exact_decimal="0", bonus_shares_credited=0,
+                bonus_uncredited_fraction_decimal="0", capital_shares_exact_decimal="0", capital_shares_credited=0,
+                capital_uncredited_fraction_decimal="0", bonus_taxable_shares=0, bonus_tax_rounding_surcharge_cny=0.,
+                bonus_tax_rounding_upper_bound_cny=0., fractional_valuation_price=np.nan,
+                fractional_valuation_price_source="not-needed", uncredited_fractional_value_cny=0.,
+                fractional_value_upper_bound_cny=0., fractional_pressure_value_cny=0.,
+                fractional_pressure_upper_bound_cny=0., share_fractional_policy="component-floor-bonus-tax-ceil-conservative")
+            bonus_fraction = capital_fraction = Decimal(0)
+            if asset_type == "stock":
+                action_has_rights = event.cash_per_share > 0 or event.share_multiplier != 1
+                potential = shares > 0 or symbol in ever_held
+                if (pd.isna(event.record_date) or event.record_date >= event.ex_date):
+                    if action_has_rights and potential:
+                        raise EntitlementInputError(event, "record-date-missing-or-invalid",
+                                                    "stock entitlement requires documented record_date < ex_date")
+                    rights_shares = 0
+                elif event.record_date < dates[0]:
+                    rights_shares = 0  # 本账户开始时只有现金，无开始日前的股份权益。
+                elif event_index not in registrations:
+                    if action_has_rights and potential:
+                        raise EntitlementInputError(event, "record-date-not-observed",
+                                                    "stock record_date must be an observed account session")
+                    rights_shares = 0
+                else:
+                    rights_shares, registered_price = registrations[event_index]
+            if asset_type == "stock" and rights_shares:
+                material = event.cash_per_share > 0 or event.share_multiplier != 1
+                if material and event.action_requires_manual_review:
+                    raise EntitlementInputError(event, "corporate-action-manual-review",
+                                                "material stock action requires manual review")
+                if event.cash_per_share > 0 and (pd.isna(event.pay_date) or event.pay_date < event.ex_date):
+                    raise EntitlementInputError(event, "cash-pay-date-missing-or-invalid",
+                                                "stock cash entitlement requires pay_date >= ex_date")
+                if event.share_multiplier < 1:
+                    raise EntitlementInputError(event, "stock-consolidation-unresolved",
+                                                "stock share consolidation requires documented settlement")
+                if event.share_multiplier > 1:
+                    if (pd.isna(event.share_available_date)
+                            or event.share_available_date < event.ex_date):
+                        raise EntitlementInputError(event, "share-available-date-missing-or-invalid",
+                                                    "stock bonus entitlement requires share_available_date >= ex_date")
+                    if position is not None and (position.get("locked_shares", 0) or position.get("exchange_locks", [])):
+                        raise EntitlementInputError(event, "overlapping-unreleased-shares",
+                                                    "overlapping unreleased stock bonus requires documented settlement")
+                    components = (event.stock_bonus_rate, event.capital_conversion_rate)
+                    if (not all(np.isfinite(v) and v >= 0 for v in components)
+                            or abs(1 + sum(components) - event.share_multiplier) > 1e-8):
+                        raise EntitlementInputError(event, "share-components-missing-or-conflicting",
+                                                    "stock share increase requires verified bonus/conversion components")
+                    try:
+                        bonus_rate, capital_rate = Decimal(event.stock_bonus_rate_decimal), Decimal(event.capital_conversion_rate_decimal)
+                        valid_precise = all(v.is_finite() and v >= 0 for v in (bonus_rate, capital_rate))
+                        valid_precise &= abs(float(bonus_rate) - event.stock_bonus_rate) <= 1e-12
+                        valid_precise &= abs(float(capital_rate) - event.capital_conversion_rate) <= 1e-12
+                    except InvalidOperation:
+                        valid_precise = False
+                    if not valid_precise:
+                        raise EntitlementInputError(event, "share-components-missing-or-conflicting", "invalid precise share components")
+                    exact_bonus, credited_bonus, bonus_fraction = _whole_exchange(rights_shares, bonus_rate)
+                    exact_capital, credited_capital, capital_fraction = _whole_exchange(rights_shares, capital_rate)
+                    component.update(bonus_shares_exact_decimal=format(exact_bonus, "f"), bonus_shares_credited=credited_bonus,
+                        bonus_uncredited_fraction_decimal=format(bonus_fraction, "f"), capital_shares_exact_decimal=format(exact_capital, "f"),
+                        capital_shares_credited=credited_capital, capital_uncredited_fraction_decimal=format(capital_fraction, "f"))
+                    bonus_shares = float(exact_bonus)
+                    if exact_bonus > 0:
+                        if not _valid(event.bonus_tax_par_value_per_share):
+                            raise EntitlementInputError(event, "bonus-tax-par-value-missing",
+                                                        "stock bonus tax requires documented par_value")
+                        if (pd.isna(event.bonus_tax_basis_source_ref)
+                                or not str(event.bonus_tax_basis_source_ref).strip()):
+                            raise EntitlementInputError(event, "bonus-tax-source-missing",
+                                                        "stock bonus tax requires basis_source_ref")
+                        taxed_bonus = credited_bonus + int(bool(bonus_fraction))
+                        component["bonus_taxable_shares"] = taxed_bonus
+                        component["bonus_tax_rounding_surcharge_cny"] = float(Decimal(taxed_bonus) - exact_bonus) * event.bonus_tax_par_value_per_share * stock_bonus_tax
+                        component["bonus_tax_rounding_upper_bound_cny"] = event.bonus_tax_par_value_per_share * stock_bonus_tax if bonus_fraction else 0.
+                        bonus_taxable_amount = taxed_bonus * event.bonus_tax_par_value_per_share
+                        bonus_tax_amount = bonus_taxable_amount * stock_bonus_tax
+                        bonus_tax_date = (event.bonus_tax_pay_date if event.bonus_tax_pay_date_provided
+                                          else event.share_available_date)
+                        if pd.isna(bonus_tax_date) or bonus_tax_date < event.ex_date:
+                            raise EntitlementInputError(event, "bonus-tax-date-missing-or-invalid",
+                                                        "stock bonus requires bonus_tax_pay_date >= ex_date")
+            if bonus_fraction or capital_fraction:
+                raw_price = bar(date, symbol).get("open", np.nan)
+                base_price = position["last_price"] if position is not None else registered_price
+                reference_price = (base_price - event.cash_per_share) / event.share_multiplier
+                mark = raw_price if _valid(raw_price) else reference_price
+                if not _valid(mark):
+                    raise EntitlementInputError(event, "fraction-valuation-price-missing", "fractional rights require raw open or known ex-reference")
+                lost = float(bonus_fraction + capital_fraction) * float(mark)
+                bound = (int(bool(bonus_fraction)) + int(bool(capital_fraction))) * float(mark)
+                component.update(fractional_valuation_price=float(mark),
+                    fractional_valuation_price_source="raw-open" if _valid(raw_price) else "known-ex-reference",
+                    uncredited_fractional_value_cny=lost, fractional_value_upper_bound_cny=bound,
+                    fractional_pressure_value_cny=lost + component["bonus_tax_rounding_surcharge_cny"],
+                    fractional_pressure_upper_bound_cny=bound + component["bonus_tax_rounding_upper_bound_cny"])
+            entitlement = rights_shares * event.cash_per_share
+            tax_amount = entitlement * cash_dividend_tax
+            net_entitlement = entitlement - tax_amount
             if entitlement:
                 receivables.append(dict(symbol=symbol, ex_date=event.ex_date,
-                                         pay_date=event.pay_date, entitled_shares=shares,
-                                         amount=entitlement, paid_date=pd.NaT,
+                                         record_date=event.record_date if asset_type == "stock" else pd.NaT,
+                                         pay_date=event.pay_date, entitled_shares=rights_shares,
+                                         gross_amount=entitlement, tax_amount=tax_amount,
+                                         amount=net_entitlement, paid_date=pd.NaT,
+                                         claim_kind="cash_dividend",
                                          source_ref=event.source_ref))
+            if bonus_tax_amount:
+                receivables.append(dict(symbol=symbol, ex_date=event.ex_date, pay_date=bonus_tax_date,
+                    record_date=event.record_date,
+                    entitled_shares=rights_shares, gross_amount=0., tax_amount=bonus_tax_amount,
+                    amount=-bonus_tax_amount, paid_date=pd.NaT, claim_kind="stock_bonus_tax",
+                    bonus_shares=bonus_shares, taxable_amount=bonus_taxable_amount,
+                    bonus_shares_exact_decimal=component["bonus_shares_exact_decimal"], bonus_shares_credited=component["bonus_shares_credited"],
+                    bonus_taxable_shares=component["bonus_taxable_shares"], bonus_tax_rounding_surcharge_cny=component["bonus_tax_rounding_surcharge_cny"],
+                    bonus_tax_rounding_upper_bound_cny=component["bonus_tax_rounding_upper_bound_cny"],
+                    bonus_tax_par_value_per_share=event.bonus_tax_par_value_per_share,
+                    bonus_tax_basis_source_ref=event.bonus_tax_basis_source_ref, source_ref=event.source_ref))
+            delivered = component["bonus_shares_credited"] + component["capital_shares_credited"] if asset_type == "stock" else 0
+            if position is None and delivered > 0:
+                position = positions.setdefault(symbol, dict(shares=0, available=0, average_cost=0.,
+                                                             last_price=registered_price))
             if position is not None:
-                new_shares = shares * event.share_multiplier
+                new_shares = shares + delivered if asset_type == "stock" else shares * event.share_multiplier
                 if abs(new_shares - round(new_shares)) > 1e-7:
+                    if asset_type == "stock":
+                        raise EntitlementInputError(event, "fractional-entitlement-unresolved",
+                                                    "fractional split entitlement requires documented settlement")
                     raise ValueError("fractional split entitlement requires documented settlement")
                 position["shares"] = int(round(new_shares))
-                position["available"] = int(round(position["available"] * event.share_multiplier))
-                position["average_cost"] /= event.share_multiplier
+                if (asset_type == "stock" and delivered > 0
+                        and event.share_available_date > date):
+                    position["locked_shares"] = position["shares"] - shares
+                    position["share_available_date"] = event.share_available_date
+                else:
+                    position["available"] = (position["available"] + int(round(delivered)) if asset_type == "stock"
+                                             else int(round(position["available"] * event.share_multiplier)))
+                position["average_cost"] = (position["average_cost"] * shares / new_shares if asset_type == "stock"
+                                            else position["average_cost"] / event.share_multiplier)
                 position["last_price"] = (position["last_price"] - event.cash_per_share) / event.share_multiplier
                 if not _valid(position["last_price"]):
+                    if asset_type == "stock":
+                        raise EntitlementInputError(event, "corporate-action-price-inconsistent",
+                                                    "corporate action inconsistent with last known raw quote")
                     raise ValueError("corporate action inconsistent with last known raw quote")
             if plan is not None and plan["targets"] is not None and symbol in plan["targets"]:
                 plan["targets"][symbol] = int(math.floor(plan["targets"][symbol] * event.share_multiplier + 1e-9))
@@ -226,11 +580,89 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                                              cash_per_share=event.cash_per_share,
                                              share_multiplier=event.share_multiplier,
                                              shares_before=shares,
+                                             entitled_shares=rights_shares,
+                                             record_date=event.record_date if asset_type == "stock" else pd.NaT,
+                                             share_available_date=event.share_available_date,
+                                             stock_bonus_rate=event.get("stock_bonus_rate", np.nan),
+                                             capital_conversion_rate=event.get("capital_conversion_rate", np.nan),
                                              shares_after=0 if position is None else position["shares"],
-                                             receivable_created=entitlement, source_ref=event.source_ref))
-        for claim in receivables:
+                                             receivable_created=net_entitlement - bonus_tax_amount,
+                                             bonus_shares=bonus_shares, bonus_taxable_amount=bonus_taxable_amount,
+                                             bonus_tax_amount=bonus_tax_amount, bonus_tax_pay_date=bonus_tax_date,
+                                             **component,
+                                             stock_bonus_rate_decimal=event.get("stock_bonus_rate_decimal", None),
+                                             capital_conversion_rate_decimal=event.get("capital_conversion_rate_decimal", None),
+                                             source_ref=event.source_ref))
+        for event_index, event in exchange_sessions.get(index, ()):
+            if event_index in applied_exchanges:
+                continue
+            applied_exchanges.add(event_index)
+            old = positions.get(event.symbol)
+            if old is None or old["shares"] == 0:
+                continue
+            if old["available"] != old["shares"]:
+                raise LifecycleInputError(event, "old-unreleased-rights", "old share-exchange position has unreleased rights")
+            ratio = Decimal(event.ratio)
+            new = positions.get(event.new_symbol)
+            new_before = 0 if new is None else new["shares"]
+            price = bar(date, event.new_symbol).get("open", np.nan)
+            valuation_source = "raw-open"
+            if not _valid(price):
+                permitted = (isinstance(event.pre_listing_valuation_policy, str)
+                    and event.pre_listing_valuation_policy == PRELISTING_VALUATION_POLICY
+                    and date < event.share_available_date and new_before == 0
+                    and pd.isna(price) and _valid(old["last_price"]))
+                if not permitted:
+                    raise LifecycleInputError(event, "new-open-missing-or-invalid", "share-exchange new raw open is missing or invalid")
+                with localcontext() as context:
+                    context.prec = max(50, len(ratio.as_tuple().digits) + 20)
+                    price = float(Decimal(str(old["last_price"])) / ratio)
+                if not _valid(price):
+                    raise LifecycleInputError(event, "new-open-missing-or-invalid", "share-exchange known reference is invalid")
+                valuation_source = "known-old-last-over-final-ratio"
+            exact, issued, fraction = _whole_exchange(old["shares"], ratio)
+            if issued:
+                new = positions.setdefault(event.new_symbol, dict(shares=0, available=0, average_cost=0., last_price=float(price)))
+                cost = new["average_cost"] * new_before + old["average_cost"] * old["shares"] * float(Decimal(issued) / exact)
+                new["shares"] += issued
+                new["average_cost"] = cost / new["shares"]
+                new["last_price"] = float(price)
+                if event.share_available_date > date:
+                    new.setdefault("exchange_locks", []).append((event.share_available_date, issued))
+                else:
+                    new["available"] += issued
+                ever_held.add(event.new_symbol)
+            lifecycle_logs.append(dict(conversion_id=event.conversion_id, kind=event.kind,
+                symbol=event.symbol, new_symbol=event.new_symbol, exchange_date=event.exchange_date,
+                executed_date=date, record_date=event.record_date, source_publication_date=event.source_publication_date,
+                share_available_date=event.share_available_date, ratio=event.ratio,
+                old_shares_before=old["shares"], old_shares_after=0, new_shares_before=new_before,
+                new_shares_after=new_before + issued, new_shares_issued=issued,
+                uncredited_fractional_shares=float(fraction), uncredited_fractional_shares_decimal=format(fraction, "f"),
+                fractional_valuation_price=float(price), uncredited_fractional_value_cny=float(fraction * Decimal(str(price))),
+                fractional_value_upper_bound_cny=float(price) if fraction else 0., fractional_policy=event.fractional_policy,
+                source_ref=event.source_ref, status="executed", valuation_price_source=valuation_source,
+                pre_listing_valuation_policy=event.pre_listing_valuation_policy))
+            del positions[event.symbol]
+            if plan is not None:
+                if event.symbol in plan["weights"]:
+                    plan["weights"][event.new_symbol] = plan["weights"].get(event.new_symbol, 0.) + plan["weights"].pop(event.symbol)
+                if plan["targets"] is not None and event.symbol in plan["targets"]:
+                    old_target = plan["targets"].pop(event.symbol)
+                    mapped = _whole_exchange(old_target, ratio)[1]
+                    plan["targets"][event.new_symbol] = plan["targets"].get(event.new_symbol, 0) + mapped
+        # 同日先到账现金分红，再支付已确认的送股税；不从未来支付垫付现金。
+        for claim in sorted(receivables, key=lambda row: row["claim_kind"] == "stock_bonus_tax"):
             if pd.isna(claim["paid_date"]) and claim["pay_date"] <= date:
-                cash_move(date, "dividend_payment", claim["symbol"], claim["amount"])
+                if claim["claim_kind"] == "stock_bonus_tax":
+                    if cash + 1e-9 < claim["tax_amount"]:
+                        raise EntitlementInputError(claim, "insufficient-cash-for-bonus-tax",
+                                                    "insufficient cash to settle stock bonus tax")
+                    cash_move(date, "stock_bonus_tax", claim["symbol"], -claim["tax_amount"])
+                else:
+                    cash_move(date, "dividend_payment", claim["symbol"], claim["gross_amount"])
+                if claim["claim_kind"] == "cash_dividend" and claim["tax_amount"]:
+                    cash_move(date, "dividend_tax", claim["symbol"], -claim["tax_amount"])
                 claim["paid_date"] = date
         if date in scheduled:
             if plan is not None:
@@ -280,6 +712,15 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                                          shares=position["shares"], available_shares=position["available"],
                                          average_cost=position["average_cost"], close=position["last_price"],
                                          stale_quote=stale, market_value=position["shares"] * position["last_price"]))
+        day_trades = logs["trades"][day_trade_start:]
+        for receipt in lifecycle_logs:
+            if receipt["executed_date"] == date:
+                for side, field in (("buy", "new_shares_bought_after_conversion"), ("sell", "new_shares_sold_after_conversion")):
+                    receipt[field] = sum(t["filled_shares"] for t in day_trades if t["symbol"] == receipt["new_symbol"] and t["side"] == side)
+                receipt["new_shares_end_of_day"] = positions.get(receipt["new_symbol"], {}).get("shares", 0)
+        for event_index, symbol in record_days.get(date, []):
+            registered = positions.get(symbol, {})
+            registrations[event_index] = (registered.get("shares", 0), registered.get("last_price", np.nan))
         total, held, unpaid = value(date, "close")
         logs["equity"].append(dict(trade_date=date, cash=cash, positions_value=held,
                                    receivables=unpaid, total_value=total, cash_ratio=cash / total,
@@ -288,8 +729,11 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
     if plan is not None:
         finish_plan(dates[-1], "unfinished_at_end")
     order_columns = ["trade_date", "observation_date", "symbol", "side", "requested_shares",
-                     "filled_shares", "unfilled_shares", "price", "commission", "gross_value",
+                     "filled_shares", "unfilled_shares", "price", "commission", "stamp_tax",
+                     "transfer_fee", "total_fee", "gross_value",
                      "lag_median_volume", "reason"]
+    if asset_type == "stock":
+        order_columns += ["position_shares_before", "available_shares_before"]
     columns = {
         "orders": order_columns, "trades": order_columns,
         "cash": ["trade_date", "event", "symbol", "amount", "cash_after"],
@@ -301,11 +745,32 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                     "share_multiplier", "shares_before", "shares_after", "receivable_created", "source_ref"],
         "plans": ["execution_date", "end_date", "observation_date", "status", "attempts"],
     }
+    if asset_type == "stock":
+        columns["actions"] += ["record_date", "share_available_date", "entitled_shares", "stock_bonus_rate",
+                               "capital_conversion_rate", "bonus_shares", "bonus_taxable_amount",
+                               "bonus_tax_amount", "bonus_tax_pay_date"]
+        columns["actions"] += COMPONENT_COLUMNS
     result = {name: pd.DataFrame(rows, columns=columns[name]) for name, rows in logs.items()}
-    result["receivables"] = pd.DataFrame(receivables, columns=["symbol", "ex_date", "pay_date",
-                                        "entitled_shares", "amount", "paid_date", "source_ref"])
+    claim_columns = ["symbol", "ex_date", "pay_date", "entitled_shares", "gross_amount", "tax_amount",
+                     "amount", "paid_date", "source_ref"]
+    if asset_type == "stock":
+        claim_columns += ["record_date", "claim_kind", "bonus_shares", "taxable_amount",
+                          "bonus_tax_par_value_per_share", "bonus_tax_basis_source_ref"]
+        claim_columns += ["bonus_shares_exact_decimal", "bonus_shares_credited", "bonus_taxable_shares",
+                          "bonus_tax_rounding_surcharge_cny", "bonus_tax_rounding_upper_bound_cny"]
+    result["receivables"] = pd.DataFrame(receivables, columns=claim_columns)
+    if asset_type == "stock":
+        result["lifecycle"] = pd.DataFrame(lifecycle_logs, columns=LIFECYCLE_COLUMNS)
     result["metrics"] = performance_metrics(result["equity"], result["trades"], trading_days=250)
     result["metrics"]["annualized_turnover"] = result["metrics"]["turnover"] * 250 / len(dates)
     result["metrics"]["turnover_definition"] = "two-sided gross traded value / average NAV"
     result["metrics"]["accounting"] = "raw-price; ex-date receivable; pay-date cash; zero cash rate by default"
+    if asset_type == "stock" or cash_dividend_tax:
+        result["metrics"]["accounting"] += (
+            "; historical transaction taxes; conservative fixed-rate dividend tax reserve "
+            + format(cash_dividend_tax, ".6g"))
+    if asset_type == "stock":
+        result["metrics"]["accounting"] += (
+            "; sourced-face-value stock-bonus tax reserve " + format(stock_bonus_tax, ".6g")
+            + "; bonus tax cash on explicit date or share listing; conversion excluded")
     return result

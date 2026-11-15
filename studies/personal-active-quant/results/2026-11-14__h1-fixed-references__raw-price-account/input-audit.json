@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "study_id": "personal-active-quant",
+  "hypothesis": "H2",
+  "created_utc": "2026-11-13T16:24:30.149917+00:00",
+  "start": "2012-01-01",
+  "end": "2026-11-12",
+  "confirmation_ready": true,
+  "frozen_pool": [
+    "SH518880",
+    "SZ159985",
+    "SH513100",
+    "SH510300",
+    "SZ159915",
+    "SZ159992",
+    "SH515700",
+    "SH510150",
+    "SH515790",
+    "SH515880",
+    "SH512720",
+    "SH512660",
+    "SZ159740"
+  ],
+  "benchmark_only_extra_symbols": [
+    "SH511010"
+  ],
+  "assets": [
+    {
+      "symbol": "SH518880",
+      "confirmation_ready": true,
+      "blocking_reasons": [],
+      "raw_rows": 3231,
+      "signal_rows": 3126,
+      "raw_first": "2013-07-29",
+      "raw_last": "2026-11-12",
+      "missing_calendar_dates": [],
+      "adjustment_discrepancy_dates": [],
+      "independent_price_crosscheck_start": "2014-01-02",
+      "reviewed_action_count": 0,
+      "volume_multiplier": 100.0,
+      "amount_available": false,
+      "download_errors": [],
+      "warmup_source_limitations": [
+        {
+          "scope": "raw",
+          "start": "2013-07-29",
+          "end": "2013-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        },
+        {
+          "scope": "qfq",
+          "start": "2013-07-29",
+          "end": "2013-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        }
+      ]
+    },
+    {
+      "symbol": "SZ159985",
+      "confirmation_ready": true,
+      "blocking_reasons": [],
+      "raw_rows": 1681,
+      "signal_rows": 1681,
+      "raw_first": "2019-12-05",
+      "raw_last": "2026-11-12",
+      "missing_calendar_dates": [],
+      "adjustment_discrepancy_dates": [],
+      "independent_price_crosscheck_start": "2014-01-02",
+      "reviewed_action_count": 0,
+      "volume_multiplier": 100.0,
+      "amount_available": false,
+      "download_errors": [],
+      "warmup_source_limitations": []
+    },
+    {
+      "symbol": "SH513100",
+      "confirmation_ready": true,
+      "blocking_reasons": [],
+      "raw_rows": 3280,
+      "signal_rows": 3125,
+      "raw_first": "2013-05-15",
+      "raw_last": "2026-11-12",
+      "missing_calendar_dates": [],
+      "adjustment_discrepancy_dates": [],
+      "independent_price_crosscheck_start": "2014-01-02",
+      "reviewed_action_count": 1,
+      "volume_multiplier": 100.0,
+      "amount_available": false,
+      "download_errors": [],
+      "warmup_source_limitations": [
+        {
+          "scope": "raw",
+          "start": "2013-05-15",
+          "end": "2013-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        },
+        {
+          "scope": "qfq",
+          "start": "2013-05-15",
+          "end": "2013-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        }
+      ]
+    },
+    {
+      "symbol": "SH510300",
+      "confirmation_ready": true,
+      "blocking_reasons": [],
+      "raw_rows": 3514,
+      "signal_rows": 3126,
+      "raw_first": "2012-05-28",
+      "raw_last": "2026-11-12",
+      "missing_calendar_dates": [],
+      "adjustment_discrepancy_dates": [],
+      "independent_price_crosscheck_start": "2014-01-02",
+      "reviewed_action_count": 14,
+      "volume_multiplier": 100.0,
+      "amount_available": false,
+      "download_errors": [],
+      "warmup_source_limitations": [
+        {
+          "scope": "raw",
+          "start": "2012-05-28",
+          "end": "2012-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        },
+        {
+          "scope": "raw",
+          "start": "2013-01-01",
+          "end": "2013-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        },
+        {
+          "scope": "qfq",
+          "start": "2012-05-28",
+          "end": "2012-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        },
+        {
+          "scope": "qfq",
+          "start": "2013-01-01",
+          "end": "2013-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        }
+      ]
+    },
+    {
+      "symbol": "SZ159915",
+      "confirmation_ready": true,
+      "blocking_reasons": [],
+      "raw_rows": 3606,
+      "signal_rows": 3125,
+      "raw_first": "2012-01-04",
+      "raw_last": "2026-11-12",
+      "missing_calendar_dates": [],
+      "adjustment_discrepancy_dates": [],
+      "independent_price_crosscheck_start": "2014-01-02",
+      "reviewed_action_count": 0,
+      "volume_multiplier": 100.0,
+      "amount_available": false,
+      "download_errors": [],
+      "warmup_source_limitations": [
+        {
+          "scope": "raw",
+          "start": "2012-01-01",
+          "end": "2012-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        },
+        {
+          "scope": "raw",
+          "start": "2013-01-01",
+          "end": "2013-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        },
+        {
+          "scope": "qfq",
+          "start": "2012-01-01",
+          "end": "2012-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        },
+        {
+          "scope": "qfq",
+          "start": "2013-01-01",
+          "end": "2013-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        }
+      ]
+    },
+    {
+      "symbol": "SZ159992",
+      "confirmation_ready": true,
+      "blocking_reasons": [],
+      "raw_rows": 1598,
+      "signal_rows": 1598,
+      "raw_first": "2020-04-10",
+      "raw_last": "2026-11-12",
+      "missing_calendar_dates": [],
+      "adjustment_discrepancy_dates": [],
+      "independent_price_crosscheck_start": "2014-01-02",
+      "reviewed_action_count": 0,
+      "volume_multiplier": 100.0,
+      "amount_available": false,
+      "download_errors": [],
+      "warmup_source_limitations": []
+    },
+    {
+      "symbol": "SH515700",
+      "confirmation_ready": true,
+      "blocking_reasons": [],
+      "raw_rows": 1641,
+      "signal_rows": 1641,
+      "raw_first": "2020-02-10",
+      "raw_last": "2026-11-12",
+      "missing_calendar_dates": [],
+      "adjustment_discrepancy_dates": [],
+      "independent_price_crosscheck_start": "2014-01-02",
+      "reviewed_action_count": 0,
+      "volume_multiplier": 100.0,
+      "amount_available": false,
+      "download_errors": [],
+      "warmup_source_limitations": []
+    },
+    {
+      "symbol": "SH510150",
+      "confirmation_ready": true,
+      "blocking_reasons": [],
+      "raw_rows": 3593,
+      "signal_rows": 3113,
+      "raw_first": "2012-01-04",
+      "raw_last": "2026-11-12",
+      "missing_calendar_dates": [],
+      "adjustment_discrepancy_dates": [],
+      "independent_price_crosscheck_start": "2014-01-02",
+      "reviewed_action_count": 1,
+      "volume_multiplier": 100.0,
+      "amount_available": false,
+      "download_errors": [],
+      "warmup_source_limitations": [
+        {
+          "scope": "raw",
+          "start": "2012-01-01",
+          "end": "2012-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        },
+        {
+          "scope": "raw",
+          "start": "2013-01-01",
+          "end": "2013-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        },
+        {
+          "scope": "qfq",
+          "start": "2012-01-01",
+          "end": "2012-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        },
+        {
+          "scope": "qfq",
+          "start": "2013-01-01",
+          "end": "2013-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        }
+      ]
+    },
+    {
+      "symbol": "SH515790",
+      "confirmation_ready": true,
+      "blocking_reasons": [],
+      "raw_rows": 1429,
+      "signal_rows": 1429,
+      "raw_first": "2020-12-18",
+      "raw_last": "2026-11-12",
+      "missing_calendar_dates": [],
+      "adjustment_discrepancy_dates": [],
+      "independent_price_crosscheck_start": "2014-01-02",
+      "reviewed_action_count": 0,
+      "volume_multiplier": 100.0,
+      "amount_available": false,
+      "download_errors": [],
+      "warmup_source_limitations": []
+    },
+    {
+      "symbol": "SH515880",
+      "confirmation_ready": true,
+      "blocking_reasons": [],
+      "raw_rows": 1739,
+      "signal_rows": 1739,
+      "raw_first": "2019-09-06",
+      "raw_last": "2026-11-12",
+      "missing_calendar_dates": [],
+      "adjustment_discrepancy_dates": [],
+      "independent_price_crosscheck_start": "2014-01-02",
+      "reviewed_action_count": 2,
+      "volume_multiplier": 100.0,
+      "amount_available": false,
+      "download_errors": [],
+      "warmup_source_limitations": []
+    },
+    {
+      "symbol": "SH512720",
+      "confirmation_ready": true,
+      "blocking_reasons": [],
+      "raw_rows": 1754,
+      "signal_rows": 1754,
+      "raw_first": "2019-08-16",
+      "raw_last": "2026-11-12",
+      "missing_calendar_dates": [],
+      "adjustment_discrepancy_dates": [],
+      "independent_price_crosscheck_start": "2014-01-02",
+      "reviewed_action_count": 2,
+      "volume_multiplier": 100.0,
+      "amount_available": false,
+      "download_errors": [],
+      "warmup_source_limitations": []
+    },
+    {
+      "symbol": "SH512660",
+      "confirmation_ready": true,
+      "blocking_reasons": [],
+      "raw_rows": 2491,
+      "signal_rows": 2491,
+      "raw_first": "2016-08-08",
+      "raw_last": "2026-11-12",
+      "missing_calendar_dates": [],
+      "adjustment_discrepancy_dates": [],
+      "independent_price_crosscheck_start": "2014-01-02",
+      "reviewed_action_count": 0,
+      "volume_multiplier": 100.0,
+      "amount_available": false,
+      "download_errors": [],
+      "warmup_source_limitations": []
+    },
+    {
+      "symbol": "SZ159740",
+      "confirmation_ready": true,
+      "blocking_reasons": [],
+      "raw_rows": 1325,
+      "signal_rows": 1325,
+      "raw_first": "2021-05-27",
+      "raw_last": "2026-11-12",
+      "missing_calendar_dates": [],
+      "adjustment_discrepancy_dates": [],
+      "independent_price_crosscheck_start": "2014-01-02",
+      "reviewed_action_count": 0,
+      "volume_multiplier": 100.0,
+      "amount_available": false,
+      "download_errors": [],
+      "warmup_source_limitations": []
+    },
+    {
+      "symbol": "SH511010",
+      "confirmation_ready": true,
+      "blocking_reasons": [],
+      "raw_rows": 3313,
+      "signal_rows": 3126,
+      "raw_first": "2013-03-25",
+      "raw_last": "2026-11-12",
+      "missing_calendar_dates": [],
+      "adjustment_discrepancy_dates": [],
+      "independent_price_crosscheck_start": "2014-01-02",
+      "reviewed_action_count": 7,
+      "volume_multiplier": 100.0,
+      "amount_available": false,
+      "download_errors": [],
+      "warmup_source_limitations": [
+        {
+          "scope": "raw",
+          "start": "2013-03-25",
+          "end": "2013-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        },
+        {
+          "scope": "qfq",
+          "start": "2013-03-25",
+          "end": "2013-12-31",
+          "error": "HTTPError: HTTP Error 501: Not Implemented"
+        }
+      ]
+    }
+  ],
+  "execution_contract": "raw OHLC and unadjusted fund shares; actions explicit; qfq signal-only",
+  "warmup_contract": {
+    "independent_price_crosscheck_start": "2014-01-02",
+    "pre_crosscheck_raw_sources": [
+      "sina",
+      "eastmoney-gap-supplement"
+    ],
+    "no_synthetic_quotes": true
+  },
+  "qdii_scope": "price-based historical comparison only; no timestamped NAV/IOPV, premium, PCF or FX feed verified; no deployment approval",
+  "investment_returns_computed": false
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "hypothesis_id": "H1",
+  "status": "frozen-before-portfolio-return-calculation",
+  "frozen_on": "2026-11-14",
+  "question": "Do first recoverable quantitative earnings disclosures with positive seasonal earnings change lead to medium-horizon net return beyond industry/size/liquidity matched controls?",
+  "interpretation": "Seasonal earnings innovation is relative to a fixed historical model, not analyst consensus or a claim to know the market's true expectation.",
+  "period": {
+    "start": "2018-01-02",
+    "end": "2026-10-23"
+  },
+  "financial_warmup_start": "2014-01-01",
+  "universe": {
+    "membership": "historical CSI300 union CSI500 at the prior trading observation date",
+    "exclude_industries": [
+      "480000",
+      "490000"
+    ],
+    "security_model": "ordinary A-share stocks only; exclude Shanghai689 depositary receipts because underlying-share and traded-receipt profit/distribution units require a separate model; retain their raw retrieval records and exclusion counts",
+    "industry_source": "historical SW level 1; B-grade interval history",
+    "minimum_listing_sessions": 120,
+    "financial_history_for_signal_and_controls": "eight consecutive prior seasonal changes must be recoverable; control eligibility includes the same financial-history requirement without requiring a positive active event",
+    "minimum_median_20_session_traded_value_cny": 20000000,
+    "common_data_admission": "primary and matched controls both require finite positive prior-session circulating market cap and median traded value; a missing required field excludes that security from this date's common data-available research pool with an explicit reason, never fills from the future",
+    "tradability": "historical ST, pause and limits; missing required state prevents order; no current-survivor universe"
+  },
+  "disclosure_contract": {
+    "metric": "consolidated parent net profit in CNY; forecast amounts converted from 10000 CNY and raw units retained",
+    "event_types": [
+      "forecast",
+      "express",
+      "income-original"
+    ],
+    "original_income_report_type": "1",
+    "historical_revision_report_type": "4; only available after its actual disclosed date",
+    "same_date_income_history": "for prior-quarter history strictly before the first event, first select the latest public date; on that date adjusted consolidated report_type4 precedes original type1; conflicts within the selected type block the snapshot and never fall back to an older type or date; retain all originals",
+    "first_event": "earliest recoverable quantitative disclosure per symbol and report period; later duplicate/revised disclosures remain in the audit chain but do not create another first-entry signal",
+    "same_date_batch": "all disclosures assigned to the same date are considered available only after that date; regular report before express before forecast is an explicit source-authority rule for the daily batch, not an assertion of intraday chronology",
+    "earlier_nonstandard_disclosures": "use fixed original-document validation and known earlier quantitative announcements; unresolved missing earlier information limits or excludes the affected period, never silently declares the formal report first",
+    "time_precision": "date-only means uncertain intraday; news must be dated strictly before the execution day",
+    "versions": "do not overwrite earlier publication with a later value; conflicting same-key versions or known backfill block the affected input",
+    "missing_initial_timing_barrier": "when an original type1 record has ann_date earlier than f_ann_date, preserve its amount only from the later date for financial history; if the reconstructed first quantitative event is later than the earlier ann_date, block that report period's first-event signal because an earlier original cannot be recovered; an equally early or earlier quantitative forecast/express remains eligible under the normal contract. Date divergence is a recovery warning, not proof that every amount is erroneous.",
+    "cash_display_precision": "Only an independent HTTPS source with explicit raw per-ten-share decimal text, exact gross CNY unit and matched share multiplier permits a cash rounding interval: half its displayed last unit divided by10, capped at0.0000005 CNY per share. Preserve existing amounts/source priority and observed differences; zero remains exact and quantities, tax bases, dates or larger cash differences are not relaxed. Without such evidence retain the original0.00000001 tolerance."
+  },
+  "signal": {
+    "current_quarter_profit": "first cumulative disclosure midpoint minus the previous cumulative quarter of the same fiscal year known strictly before the disclosure date; Q1 uses cumulative amount directly",
+    "seasonal_baseline": "same fiscal quarter of the preceding year, using only income records available strictly before the disclosure date",
+    "scale": "sample standard deviation of eight consecutive prior quarterly year-on-year profit changes ending at the latest already-disclosed prior report period known strictly before disclosure; an unpublished preceding quarter naturally permits a lag, but an already-disclosed invalid endpoint or missing comparison cannot be skipped to rescue an older complete block",
+    "minimum_prior_seasonal_changes": 8,
+    "zero_or_missing_scale": "ineligible with reason; no fabricated denominator",
+    "score": "(current quarterly profit minus seasonal baseline) / scale",
+    "negative_profit_base": "allowed because the denominator is historical change dispersion rather than a percentage growth denominator",
+    "positive_score_required": true,
+    "maximum_signal_age_trading_sessions": 60,
+    "one_first_signal_per_symbol_report_period": true,
+    "later_earnings_events": "not a second entry for the same report period; realized post-entry revisions are part of the holding risk, not used to repair the historical first signal"
+  },
+  "portfolio": {
+    "primary_capital_cny": 1000000,
+    "target_slots": 30,
+    "maximum_symbols_per_industry": 4,
+    "maximum_risky_budget": 0.95,
+    "slot_weight": "0.95 / 30; empty slots remain cash",
+    "selection": "highest positive active first-disclosure score per symbol across report periods; all signals retained but at most one holding per company; deterministic symbol tie-break",
+    "schedule": "first China trading session each week; news cutoff is prior calendar-day end; prices/membership/industry/liquidity use the previous trading session",
+    "execution": "next available open proxy, sell before buy, ordinary/mainboard/ChiNext 100-share increments; STAR-board stock orders at least200 shares with conservative100-share increments, remaining full positions below200 may be sold once; real cash, T+1 and dated bonus-share availability constraints",
+    "retries": 2,
+    "timing_overlay": "none",
+    "leverage": "none"
+  },
+  "costs": {
+    "commission_each_side": 0.0003,
+    "minimum_commission_cny": 5,
+    "slippage_each_side": 0.002,
+    "stock_stamp_tax": "historical schedule from the repository; including 2023-08-28 change",
+    "transfer_fee": "explicit historical schedule; no omission from the account",
+    "cash_dividend_tax": "primary conservative 20% reserve at ex-date and cash deduction at payment; this is a maximum-rate research cost model, not an exact FIFO personal tax history",
+    "maximum_participation_of_lagged_20_session_median_volume": 0.005,
+    "corporate_actions": "raw prices and explicit cash/share events, with record-date entitlements, dated share availability and company lifecycle handling; unresolved material exits block the affected confirmation account",
+    "documented_share_exchange": "retain old halted holdings at explicitly stale marks until the documented post-close conversion is represented before the next open; exchange into successor shares using the final effective ratio, preserve unrelated cash claims, respect successor-share availability and the unchanged weekly schedule/retry deadline; map only the current pending economic target and re-evaluate on the next scheduled date; no assumed cash exit at the old last price",
+    "share_exchange_fractional_pressure": "credit floor(exact Decimal old shares times final ratio) whole successor shares, credit no unknown cash compensation, separately record the uncredited fractional right and a less-than-one-successor-share value bound. This conservative research loss is not a claim about actual event-wide fractional-remainder ordering or random CSDC allocation.",
+    "stock_distribution_fractional_pressure": "For documented bonus and capital-conversion rates, compute both components with Decimal and credit each component's whole-share floor. Reserve maximum-rate bonus tax on ceil(exact bonus shares) at documented par value; no bonus tax on capital conversion. Retain exact components, uncredited rights and the event-time valuation difference (less than two shares plus at most one bonus-share par-value tax). This is a uniform conservative settlement/cost convention, not recovered CSDC individual allocations or a future investment-loss bound; integer entitlements and global quoted share-unit multipliers are unchanged.",
+    "bonus_share_tax": "conservative 20% of documented taxable par value for bonus shares only; capitalization shares distinguished explicitly; liability recognized at ex-date and deducted at documented payment or bonus-share availability date. Unknown material tax basis blocks the account; no assumed universal one-CNY par value."
+  },
+  "controls": {
+    "matched_portfolios": 20,
+    "seed": 20261114,
+    "matching": "same date, eligibility, position count and industry slots; nearest prior-session circulating-market-cap and liquidity ranks; deterministic seeded tie variation; retain full control distribution; securities missing common required matching inputs are excluded from both sides with coverage counts",
+    "small_industry_fallback": "normally exclude all primary-selected securities from matching; if an industry's non-primary eligible pool cannot fill its entire primary industry-slot count, that industry control uses the same primary industry basket and budget, records overlap/no separate selection identification, and does not manufacture alternative stocks or cash exposure",
+    "risk_diagnostics": [
+      "realized volatility",
+      "equity exposure",
+      "industry and size exposure",
+      "momentum and valuation exposure",
+      "joint drawdown with simple core"
+    ],
+    "simple_references": {
+      "equity_etf": {
+        "weights": {
+          "SH510300": 0.95
+        }
+      },
+      "core_40_40_20": {
+        "weights": {
+          "SH510300": 0.38,
+          "SH511010": 0.38,
+          "SH518880": 0.19
+        }
+      },
+      "schedule": "first trading session monthly, prior-session observation, same H1 evaluation calendar",
+      "inputs": "already reviewed H2 raw ETF prices and explicit actions, no pre-listing proxy",
+      "account": "1000000 CNY, ETF commission0.0003/min5/slippage0.001, lag20 volume participation0.005, retry2, cash_rate0, no volatility scaling or leverage",
+      "interpretation": "descriptive investable alternatives at their actual risks; the matched-control median remains the sole primary economic hurdle. Historical CSI800 eligibility is already represented by the matched comparison pool."
+    },
+    "forbidden_control": "selecting the weakest random control or using a present-day universe"
+  },
+  "primary_economic_hurdle": {
+    "annualized_trading_cost_net_increment": 0.02,
+    "against": "median matched-control account, with full control dispersion",
+    "fixed_data_and_maintenance_expense": "reported separately; the hurdle is not a return forecast",
+    "statistics": "paired time-block intervals and event/calendar concentration; no single significance veto"
+  },
+  "diagnostics_not_parameter_selection": {
+    "additional_execution_delay_sessions": [
+      2,
+      5
+    ],
+    "friction_stress": "double commission, minimum fee and slippage",
+    "signal_age_neighbors_sessions": [
+      40,
+      60,
+      80
+    ],
+    "capital_cny": [
+      200000,
+      1000000,
+      2000000
+    ],
+    "calendar_stages": [
+      [
+        "2018-01-02",
+        "2020-12-31"
+      ],
+      [
+        "2021-01-01",
+        "2023-12-31"
+      ],
+      [
+        "2024-01-01",
+        "2026-10-23"
+      ]
+    ]
+  },
+  "stop_rules": [
+    "known initial versions cannot be recovered or metric basis cannot be matched",
+    "earnings effect exists only in unavailable first-day jumps",
+    "net increment is explained by industry/size/momentum exposure or insufficient for maintenance",
+    "continuation requires adding exceptions or changing the first signal on already-observed returns"
+  ],
+  "no_deployment": true,
+  "historical_evidence_scope": "All history remains retrospective; vendor sample checks are input validation, not independent investment OOS. Recoverable-version exclusions describe the available research subset and do not establish exhaustive first-disclosure coverage.",
+  "input_contract_clarifications": [
+    {
+      "date": "2026-11-14",
+      "before_portfolio_return_calculation": true,
+      "evidence": "CNINFO document1205318927 publishes SH601985 2018H1 parent profit 2579053513.00 on 2018-08-24; current type1 has ann_date20180824/f_ann_date20181213 and 2529222300.46. Document1205340757 independently states the report was already public on August24.",
+      "scope": "Uniform missing-initial-timing barrier and material corporate-action tax/record-date implementation; investment signal, ranking, costs and selected parameters unchanged."
+    },
+    {
+      "date": "2026-11-14",
+      "before_portfolio_return_calculation": true,
+      "evidence": "SH689009 cash distribution values differ by10 between underlying-share and traded-receipt sources; STAR-board share order minimum is200 rather than the mainboard100 convention.",
+      "scope": "Ordinary-A-share instrument boundary and exchange order validity; no security excluded by returns, no signal/window/industry/maintenance hurdle changed."
+    },
+    {
+      "date": "2026-11-14",
+      "before_validated_portfolio_return_publication": true,
+      "evidence": "The frozen primary account held600 SZ000418 shares at the cached quotation boundary. Official CNINFO1206364892/1206364715 establish final1.15144821 exchange into SZ000333, registration2019-06-20 and new-share availability2019-06-21; CNINFO1206325281 specifies event-wide fractional allocation that cannot be recovered per hypothetical account.",
+      "scope": "Restore a material legal share conversion and conservative sub-share settlement pressure; no investment selection, parameter, account-size specification or comparison changed; no primary strategy performance was published or inspected before this input/execution repair."
+    },
+    {
+      "date": "2026-11-14",
+      "before_validated_portfolio_return_publication": true,
+      "evidence": "SH600176 ex2021-05-21 has documented pure capital conversion0.143 per registered share and new-share availability2021-05-24. The hypothetical account's exact entitlement is fractional; individual CSDC allocation cannot be recovered from a distribution percentage.",
+      "scope": "Apply the same explicit conservative whole-share pressure consistently to stock bonus/capital distributions, with ceil bonus-tax reserve and reported event-time uncertainty; no ranking, holding age, news cutoff, target budget or comparison changed."
+    }
+  ]
+}

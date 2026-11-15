@@ -2,7 +2,7 @@
   "schema_version": 1,
   "study_id": "personal-active-quant",
   "created_at": "2026-11-13",
-  "status": "data-feasibility-before-specification-freeze",
+  "status": "H1-input-verification-pending-and-H2-retrospective-completed",
   "primary_capital_cny": 1000000,
   "maximum_primary_hypotheses": 2,
   "hypotheses": [
@@ -14,7 +14,7 @@
         "dated previews, preliminary earnings and regular reports with original values and corrections",
         "raw prices, corporate actions and executable liquidity"
       ],
-      "status": "input-audit",
+      "status": "input-audit-awaiting-versioned-data",
       "confirmation_results_allowed": false
     },
     {
@@ -25,8 +25,8 @@
         "raw OHLCV, cash dividends and documented share changes",
         "cross-market availability and QDII price-versus-NAV limitations"
       ],
-      "status": "input-audit",
-      "confirmation_results_allowed": false
+      "status": "36-frozen-retrospective-cases-completed",
+      "confirmation_results_allowed": true
     }
   ],
   "scope": {

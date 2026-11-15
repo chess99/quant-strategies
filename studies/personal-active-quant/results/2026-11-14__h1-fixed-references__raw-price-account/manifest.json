@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "study_id": "personal-active-quant-h1-references",
+  "platform": "local",
+  "status": "completed-retrospective",
+  "period": {
+    "start": "2018-01-02",
+    "end": "2026-10-23"
+  },
+  "references": {
+    "equity_etf": {
+      "weights": {
+        "SH510300": 0.95
+      },
+      "account": {
+        "initial_cash": 1000000.0,
+        "commission": 0.0003,
+        "min_commission": 5.0,
+        "slippage": 0.001,
+        "max_adv": 0.005,
+        "retry_days": 2,
+        "cash_rate": 0.0,
+        "asset_type": "etf",
+        "cash_dividend_tax": 0.0
+      }
+    },
+    "core_40_40_20": {
+      "weights": {
+        "SH510300": 0.38,
+        "SH511010": 0.38,
+        "SH518880": 0.19
+      },
+      "account": {
+        "initial_cash": 1000000.0,
+        "commission": 0.0003,
+        "min_commission": 5.0,
+        "slippage": 0.001,
+        "max_adv": 0.005,
+        "retry_days": 2,
+        "cash_rate": 0.0,
+        "asset_type": "etf",
+        "cash_dividend_tax": 0.0
+      }
+    }
+  },
+  "full_account_ids": [
+    "core_40_40_20"
+  ],
+  "primary_economic_hurdle": "matched-control-median-only",
+  "artifacts": [
+    {
+      "path": "registry.json"
+    },
+    {
+      "path": "report.md"
+    },
+    {
+      "path": "analysis.json"
+    },
+    {
+      "path": "case-summary.csv"
+    },
+    {
+      "path": "input-audit.json"
+    },
+    {
+      "path": "raw/source-bars.csv.gz"
+    },
+    {
+      "path": "raw/source-actions.csv"
+    },
+    {
+      "path": "raw/core_40_40_20/cash.csv"
+    },
+    {
+      "path": "raw/core_40_40_20/holdings.csv"
+    },
+    {
+      "path": "raw/core_40_40_20/orders.csv"
+    },
+    {
+      "path": "raw/core_40_40_20/receivables.csv"
+    },
+    {
+      "path": "raw/core_40_40_20/trades.csv"
+    },
+    {
+      "path": "raw/core_40_40_20/schedule.json"
+    },
+    {
+      "path": "raw/core_40_40_20/plans.csv"
+    },
+    {
+      "path": "raw/core_40_40_20/equity.csv"
+    },
+    {
+      "path": "raw/core_40_40_20/actions.csv"
+    },
+    {
+      "path": "raw/equity_etf/trades.csv"
+    },
+    {
+      "path": "raw/equity_etf/schedule.json"
+    },
+    {
+      "path": "raw/equity_etf/equity.csv"
+    },
+    {
+      "path": "validation.json"
+    }
+  ],
+  "protocol_sha256": "4159c7bc00f6f49760920113058eba85b7049e4f861e794d4808aeaa1700ce80",
+  "inputs": [
+    {
+      "dataset": "reviewed-H2-raw-reference-ETFs",
+      "provider": "reviewed H2 raw ETF inputs and explicit actions",
+      "date_range": {
+        "start": "2018-01-02",
+        "end": "2026-10-23"
+      },
+      "row_count": 10016,
+      "symbol_count": 3,
+      "quality_grade": "B market / C open execution proxy"
+    }
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/personal-active-quant/h1_references.py",
+      "studies/personal-active-quant/h2_run.py",
+      "studies/personal-active-quant/h2_research.py",
+      "studies/personal-active-quant/account.py",
+      "studies/personal-active-quant/h1-protocol.json",
+      "studies/personal-active-quant/h2-protocol.json",
+      "src/quant_research/backtest.py"
+    ]
+  },
+  "independent_validation": {
+    "artifact": "validation.json",
+    "all_passed": true,
+    "full_ledger_reference": "core_40_40_20",
+    "equity_reference_scope": "metrics-and-trades"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "references": {
+    "equity_etf": {
+      "total_return": 0.1946823740705801,
+      "annualized_return": 0.021047520607149206,
+      "maximum_drawdown": 0.40421885702135174,
+      "sharpe": 0.20508886605060625,
+      "annualized_volatility": 0.1850014149037302,
+      "turnover": 1.194655957726955,
+      "average_cash_ratio": 0.05058202216223516,
+      "maximum_cash_ratio": 0.07382553569165613,
+      "longest_underwater_trading_days": 1377,
+      "yearly_returns": {
+        "2018": -0.23303970589849987,
+        "2019": 0.3628406208772652,
+        "2020": 0.27566411090357756,
+        "2021": -0.03780232238565018,
+        "2022": -0.19092026110352156,
+        "2023": -0.09284905249776076,
+        "2024": 0.16849324464136228,
+        "2025": 0.1968653958484612,
+        "2026": -0.09282418585552521
+      },
+      "annualized_half_side_turnover": 0.07429059866593953,
+      "worst_750_session_return": -0.3532911900422524,
+      "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions",
+      "stages": [
+        {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "total_return": 0.33338107870150013,
+          "annualized_return": 0.10355139573811067,
+          "maximum_drawdown": 0.2993701531408275,
+          "sharpe": 0.5784849450973079,
+          "annualized_volatility": 0.20762595245449508,
+          "turnover": 1.0549923145823246,
+          "average_cash_ratio": 0.05031305085609481,
+          "maximum_cash_ratio": 0.06587689954990757,
+          "longest_underwater_trading_days": 587,
+          "yearly_returns": {
+            "2018": -0.23303970589849987,
+            "2019": 0.3628406208772652,
+            "2020": 0.27566411090357756
+          },
+          "annualized_half_side_turnover": 0.17818715791325992,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "start": "2021-01-01",
+          "end": "2023-12-31",
+          "total_return": -0.29378784446340234,
+          "annualized_return": -0.11273777780830918,
+          "maximum_drawdown": 0.3847386888606199,
+          "sharpe": -0.6392801141276636,
+          "annualized_volatility": 0.16561633912471058,
+          "turnover": 0.10265755457148208,
+          "average_cash_ratio": 0.050730753908942716,
+          "maximum_cash_ratio": 0.06951492063016214,
+          "longest_underwater_trading_days": 699,
+          "yearly_returns": {
+            "2021": -0.03780232238565018,
+            "2022": -0.19092026110352156,
+            "2023": -0.09284905249776076
+          },
+          "annualized_half_side_turnover": 0.017337076858854675,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2026-10-23",
+          "total_return": 0.26871180192557254,
+          "annualized_return": 0.09172484310180451,
+          "maximum_drawdown": 0.1842774465585979,
+          "sharpe": 0.5803844564578058,
+          "annualized_volatility": 0.1786469479052448,
+          "turnover": 0.12574868068704662,
+          "average_cash_ratio": 0.050712141739854714,
+          "maximum_cash_ratio": 0.07382553569165613,
+          "longest_underwater_trading_days": 211,
+          "yearly_returns": {
+            "2024": 0.16849324464136228,
+            "2025": 0.1968653958484612,
+            "2026": -0.09282418585552521
+          },
+          "annualized_half_side_turnover": 0.02349520353792598,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        }
+      ]
+    },
+    "core_40_40_20": {
+      "total_return": 0.5540328715668099,
+      "annualized_return": 0.052977829710425084,
+      "maximum_drawdown": 0.13513096685006387,
+      "sharpe": 0.6710882005006011,
+      "annualized_volatility": 0.08193287772674802,
+      "turnover": 3.2473136148378563,
+      "average_cash_ratio": 0.055680289146858235,
+      "maximum_cash_ratio": 0.070408495888236,
+      "longest_underwater_trading_days": 878,
+      "yearly_returns": {
+        "2018": -0.07028470379619933,
+        "2019": 0.18929341142960232,
+        "2020": 0.14231470790243383,
+        "2021": -0.007825905642480424,
+        "2022": -0.052322309809445966,
+        "2023": 0.004498241901936373,
+        "2024": 0.15848946954160414,
+        "2025": 0.17910043465857628,
+        "2026": -0.04633722245162741
+      },
+      "annualized_half_side_turnover": 0.19849264720157295,
+      "worst_750_session_return": -0.08875581697133306,
+      "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions",
+      "stages": [
+        {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "total_return": 0.2630622573858299,
+          "annualized_return": 0.08326448783467577,
+          "maximum_drawdown": 0.11012601331271066,
+          "sharpe": 0.9828435779342248,
+          "annualized_volatility": 0.08506329491348347,
+          "turnover": 1.7009242041047372,
+          "average_cash_ratio": 0.05530307610870256,
+          "maximum_cash_ratio": 0.06173947085515465,
+          "longest_underwater_trading_days": 286,
+          "yearly_returns": {
+            "2018": -0.07028470379619933,
+            "2019": 0.18929341142960232,
+            "2020": 0.14231470790243383
+          },
+          "annualized_half_side_turnover": 0.2999677963564481,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "start": "2021-01-01",
+          "end": "2023-12-31",
+          "total_return": -0.055509223420815657,
+          "annualized_return": -0.01944712296038964,
+          "maximum_drawdown": 0.13513096685006387,
+          "sharpe": -0.25006455072676226,
+          "annualized_volatility": 0.06901416853554512,
+          "turnover": 0.707338781458316,
+          "average_cash_ratio": 0.05631903634137028,
+          "maximum_cash_ratio": 0.0646153559847465,
+          "longest_underwater_trading_days": 699,
+          "yearly_returns": {
+            "2021": -0.007825905642480424,
+            "2022": -0.052322309809445966,
+            "2023": 0.004498241901936373
+          },
+          "annualized_half_side_turnover": 0.12201851936701726,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2026-10-23",
+          "total_return": 0.30267992939226995,
+          "annualized_return": 0.10241291578461276,
+          "maximum_drawdown": 0.10660397912115527,
+          "sharpe": 1.120541282967353,
+          "annualized_volatility": 0.09069961769776422,
+          "turnover": 0.9357925007830922,
+          "average_cash_ratio": 0.055401522638662624,
+          "maximum_cash_ratio": 0.070408495888236,
+          "longest_underwater_trading_days": 174,
+          "yearly_returns": {
+            "2024": 0.15848946954160414,
+            "2025": 0.17910043465857628,
+            "2026": -0.04633722245162741
+          },
+          "annualized_half_side_turnover": 0.17123576232349486,
+          "worst_750_session_return": null,
+          "half_side_turnover_definition": "sum(daily gross traded value / (2 * daily NAV)) * 250 / sessions"
+        }
+      ]
+    }
+  },
+  "joint_diagnostics": {}
+}

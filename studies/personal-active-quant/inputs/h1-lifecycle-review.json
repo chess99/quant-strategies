@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "symbol": "SZ000418",
+      "new_symbol": "SZ000333",
+      "kind": "share-exchange",
+      "resolution_status": "documented-share-exchange",
+      "record_date": "2019-06-20",
+      "share_available_date": "2019-06-21",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2019-06-19/1206364892.PDF",
+      "source_publication_date": "2019-06-19",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2019-06-19/1206364892.PDF",
+          "publication_date": "2019-06-19",
+          "title": "美的集团发行A股股份换股吸收合并无锡小天鹅股份有限公司暨关联交易实施情况暨新增股份上市公告书（摘要）",
+          "locators": {
+            "final_ratio": "PDF pages 4 and 29 (printed pages 3 and 28)",
+            "cash_adjustments": "PDF page 4 (printed page 3)",
+            "record_and_conversion": "PDF page 26 (printed page 25)",
+            "new_share_tradability": "PDF pages 5 and 29 (printed pages 4 and 28)"
+          },
+          "excerpts": [
+            "1:1.15144821",
+            "新增股份的上市日为2019年6月21日"
+          ]
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2019-06-19/1206364715.PDF",
+          "publication_date": "2019-06-19",
+          "title": "无锡小天鹅股份有限公司关于公司A股股票终止上市并摘牌的公告（2019-72）",
+          "locators": {
+            "record_and_ratio": "PDF page 1",
+            "transferred_restrictions": "PDF page 2"
+          },
+          "excerpts": [
+            "换股股权登记日为2019年6月20日",
+            "1：1.15144821"
+          ]
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2019-06-04/1206325281.PDF",
+          "publication_date": "2019-06-04",
+          "title": "无锡小天鹅股份有限公司关于美的集团发行A股股份换股吸收合并本公司事宜的提示性公告（2019-68）",
+          "locators": {
+            "fractional_distribution": "PDF page 7",
+            "adjusted_ratio": "PDF page 5",
+            "suspension": "PDF page 7"
+          },
+          "excerpts": [
+            "尾数从大到小排序",
+            "计算机系统随机发放"
+          ]
+        }
+      ],
+      "limitations": [
+        "share_available_date applies to ordinary unrestricted shares; legal pledges/freezes or other shareholder-specific restrictions carry into the new shares.",
+        "model_exchange_date is the next-session pre-open accounting representation of the documented post-close conversion, not a claim to know the exact CSDC posting timestamp.",
+        "No cash settlement at the old last price is documented. Actual individual fractional-share allocation is not recoverable from these notices.",
+        "The research floor-whole-shares-conservative policy is an explicit conservative execution loss; it must not be described as actual CSDC personal allocation."
+      ],
+      "ratio": "1.15144821",
+      "exchange_date": "2019-06-21",
+      "fractional_policy": "floor-whole-shares-conservative",
+      "conversion_timing": "after-record-date-market-close",
+      "last_tradable_date": "2019-05-07",
+      "old_suspension_start": "2019-05-08",
+      "old_suspension_source_ref": "https://static.cninfo.com.cn/finalpage/2019-06-04/1206325281.PDF",
+      "old_suspension_source_publication_date": "2019-06-04"
+    },
+    {
+      "symbol": "SH600270",
+      "new_symbol": "SH601598",
+      "kind": "share-exchange",
+      "resolution_status": "documented-share-exchange",
+      "record_date": "2018-12-27",
+      "registered_issue_date": "2019-01-10",
+      "share_available_date": "2019-01-18",
+      "ratio_decimal": "3.8225",
+      "last_tradable_date": "2018-12-12",
+      "old_suspension_start": "2018-12-13",
+      "old_suspension_source_ref": "https://static.cninfo.com.cn/finalpage/2018-12-05/1205650901.PDF",
+      "old_suspension_source_publication_date": "2018-12-05",
+      "ratio": "3.8225",
+      "exchange_date": "2019-01-11",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2018-12-28/1205699322.PDF",
+      "source_publication_date": "2018-12-28",
+      "fractional_policy": "floor-whole-shares-conservative",
+      "pre_listing_valuation_policy": "carry-old-last-value-through-final-ratio",
+      "conversion_timing": "next-session-preopen-representation-of-documented-registration",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2018-12-05/1205650901.PDF",
+          "publication_date": "2018-12-05",
+          "title": "中外运空运发展股份有限公司关于公司股票连续停牌直至终止上市的提示性公告（临2018-047）",
+          "locators": {
+            "last_trade_and_suspension": "物理第1页特别提示及正文"
+          },
+          "excerpts": [
+            "2018年12月12日为公司股票的最后一个交易日",
+            "2018年12月13日开市起开始停牌，直至公司退市，不再复牌"
+          ]
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2018-12-04/1205646932.PDF",
+          "publication_date": "2018-12-04",
+          "title": "中外运空运发展股份有限公司关于中国外运股份有限公司换股吸收合并本公司事宜的提示性公告",
+          "locators": {
+            "final_adjusted_ratio": "物理第2页，现金分红后的价格调整及四位小数最终换股比例",
+            "fractional_distribution": "物理第3页"
+          },
+          "excerpts": [
+            "1:3.8225"
+          ]
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2018-12-24/1205685377.PDF",
+          "publication_date": "2018-12-24",
+          "title": "中外运空运发展股份有限公司关于公司股票终止上市的公告（临2018-056）",
+          "locators": {
+            "delisting_and_final_ratio": "物理第1页",
+            "fractional_distribution": "物理第1页末至第2页首",
+            "restrictions": "物理第2页",
+            "shareholder_registration": "物理第3页股票过户"
+          },
+          "excerpts": [
+            "终止上市日期：2018年12月28日",
+            "1:3.8225",
+            "尾数大小排序",
+            "计算机系统随机发放"
+          ]
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2018-12-28/1205699322.PDF",
+          "publication_date": "2018-12-28",
+          "title": "中国外运股份有限公司有關主要及可能關連交易的最新情況—賦權日期",
+          "locators": {
+            "record_and_adjusted_ratio": "物理第1页正文"
+          },
+          "excerpts": [
+            "賦權日期為二零一八年十二月二十七日",
+            "經調整換股比率",
+            "3.8225"
+          ]
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2019-01-11/1205734431.PDF",
+          "publication_date": "2019-01-11",
+          "title": "中国外运股份有限公司有關主要及可能關連交易的最新情況—發行本公司A股股份",
+          "locators": {
+            "registered_issuance": "物理第1页中国结算证券登记证明及发行交换段落",
+            "signed": "物理第2页2019年1月11日落款"
+          },
+          "excerpts": [
+            "二零一九年一月十日",
+            "1,351,637,231股A股股份以交換其持有的目標股份"
+          ]
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2019-01-15/1205769860.PDF",
+          "publication_date": "2019-01-15",
+          "title": "中国外运股份有限公司发行A股股份换股吸收合并中外运空运发展股份有限公司上市公告书暨2018年第三季度财务报表",
+          "locators": {
+            "listing_date": "物理第2、15页；第15页印刷页14",
+            "unrestricted_share_tradability": "物理第15页本次上市无流通限制及锁定安排的股份",
+            "record_and_final_ratio": "物理第23页印刷页22"
+          },
+          "excerpts": [
+            "2019年1月18日起上市交易",
+            "1,351,637,231股",
+            "2018年12月27日收市后",
+            "1:3.8225"
+          ]
+        }
+      ],
+      "limitations": [
+        "1月10日为官方确认登记发行日；模型在下一交易日开盘前表达，不声称个户精确到账时刻。",
+        "较晚发行结果和上市公告仅恢复结算事实，不参与盈利信号或上市前下单；最终比例及登记基准日此前已公开。",
+        "上市前仅用旧股最后已知价值除最终比例作非成交估值并锁定，不以未来首日价倒填。",
+        "个人碎股按统一向下整股压力，不冒充实际尾数排序补派结果。"
+      ]
+    },
+    {
+      "symbol": "SH600068",
+      "new_symbol": "SH601868",
+      "kind": "share-exchange",
+      "resolution_status": "documented-share-exchange",
+      "record_date": "2021-09-10",
+      "registered_issue_date": "2021-09-16",
+      "exchange_date": "2021-09-17",
+      "share_available_date": "2021-09-28",
+      "ratio": "4.4337",
+      "ratio_decimal": "4.4337",
+      "source_ref": "https://www.sse.com.cn/disclosure/unlistedinfo/announcement/c/new/2021-09-14/600068_20210914_1_mcD0on1V.pdf",
+      "source_publication_date": "2021-09-14",
+      "last_tradable_date": "2021-09-01",
+      "old_suspension_start": "2021-09-02",
+      "old_suspension_source_ref": "https://static.cninfo.com.cn/finalpage/2021-08-26/1210861898.PDF",
+      "old_suspension_source_publication_date": "2021-08-26",
+      "fractional_policy": "floor-whole-shares-conservative",
+      "pre_listing_valuation_policy": "carry-old-last-value-through-final-ratio",
+      "conversion_timing": "next-session-preopen-representation-of-documented-registration",
+      "sources": [
+        {
+          "url": "https://www.sse.com.cn/disclosure/unlistedinfo/announcement/c/new/2021-09-14/600068_20210914_1_mcD0on1V.pdf",
+          "publication_date": "2021-09-14",
+          "title": "中国能建换股实施提示性公告",
+          "locator": "PDF第2、4、5页",
+          "excerpt": "9月10日收市登记；最终1:4.4337；尾数排序、同尾随机补派。"
+        },
+        {
+          "url": "https://www.sse.com.cn/disclosure/unlistedinfo/announcement/c/new/2021-09-18/600068_20210918_1_zPeb0ijm.pdf",
+          "publication_date": "2021-09-18",
+          "title": "中国能建换股实施结果、股份变动公告",
+          "locator": "PDF第1页",
+          "excerpt": "9月17日取得登记证明，完成换股登记程序。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2023-05-26/1216906897.PDF",
+          "publication_date": "2023-05-26",
+          "title": "中国能建2023年度向特定对象发行A股股票法律意见书",
+          "locator": "PDF第25页",
+          "excerpt": "2021年9月16日办理完成新增股份登记托管手续。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2021-09-27/1211161840.PDF",
+          "publication_date": "2021-09-27",
+          "title": "中国能建发行A股股份换股吸收合并葛洲坝上市公告书",
+          "locator": "PDF第2、17、25页",
+          "excerpt": "2021年9月28日起上市交易；最终1:4.4337。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2021-08-26/1210861898.PDF",
+          "publication_date": "2021-08-26",
+          "title": "葛洲坝连续停牌提示性公告",
+          "locator": "PDF第1页",
+          "excerpt": "9月1日最后交易；9月2日起连续停牌直至终止上市。"
+        }
+      ],
+      "limitations": [
+        "登记托管日9月16日与登记证明日9月17日分别记录；模型在登记后下一交易日开盘前表达，不声称个户精确到账时刻。",
+        "较晚完成公告及法律意见书仅核结算事实，不参与盈利信号、选股或提前出售；最终比例在9月14日已公开。",
+        "9月28日前仅用旧股最后已知价值除最终比例作非成交估值并锁定，不以未来首日价或发行价填充。",
+        "不假设本账户具有异议股东现金选择权资格；碎股按统一保守约定。"
+      ]
+    }
+  ]
+}

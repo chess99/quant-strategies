@@ -1,0 +1,4589 @@
+{
+  "symbols": [
+    "000025.SZ",
+    "000046.SZ",
+    "000100.SZ",
+    "000413.SZ",
+    "000418.SZ",
+    "000538.SZ",
+    "000540.SZ",
+    "000564.SZ",
+    "000627.SZ",
+    "000656.SZ",
+    "000657.SZ",
+    "000662.SZ",
+    "000667.SZ",
+    "000669.SZ",
+    "000671.SZ",
+    "000685.SZ",
+    "000728.SZ",
+    "000732.SZ",
+    "000792.SZ",
+    "000932.SZ",
+    "000951.SZ",
+    "000961.SZ",
+    "000975.SZ",
+    "000980.SZ",
+    "000981.SZ",
+    "000990.SZ",
+    "002001.SZ",
+    "002002.SZ",
+    "002013.SZ",
+    "002122.SZ",
+    "002153.SZ",
+    "002157.SZ",
+    "002217.SZ",
+    "002251.SZ",
+    "002271.SZ",
+    "002308.SZ",
+    "002310.SZ",
+    "002325.SZ",
+    "002326.SZ",
+    "002335.SZ",
+    "002354.SZ",
+    "002366.SZ",
+    "002368.SZ",
+    "002408.SZ",
+    "002411.SZ",
+    "002450.SZ",
+    "002458.SZ",
+    "002477.SZ",
+    "002482.SZ",
+    "002503.SZ",
+    "002508.SZ",
+    "002509.SZ",
+    "002602.SZ",
+    "002665.SZ",
+    "002707.SZ",
+    "002709.SZ",
+    "002936.SZ",
+    "300010.SZ",
+    "300014.SZ",
+    "300015.SZ",
+    "300058.SZ",
+    "300114.SZ",
+    "300116.SZ",
+    "300133.SZ",
+    "300159.SZ",
+    "300202.SZ",
+    "300273.SZ",
+    "300297.SZ",
+    "300324.SZ",
+    "300413.SZ",
+    "300432.SZ",
+    "300438.SZ",
+    "300442.SZ",
+    "300450.SZ",
+    "300475.SZ",
+    "300620.SZ",
+    "300630.SZ",
+    "300677.SZ",
+    "300679.SZ",
+    "300750.SZ",
+    "300763.SZ",
+    "300769.SZ",
+    "300803.SZ",
+    "301236.SZ",
+    "600007.SH",
+    "600068.SH",
+    "600094.SH",
+    "600120.SH",
+    "600122.SH",
+    "600126.SH",
+    "600157.SH",
+    "600167.SH",
+    "600179.SH",
+    "600188.SH",
+    "600219.SH",
+    "600221.SH",
+    "600240.SH",
+    "600260.SH",
+    "600270.SH",
+    "600277.SH",
+    "600291.SH",
+    "600297.SH",
+    "600317.SH",
+    "600393.SH",
+    "600399.SH",
+    "600466.SH",
+    "600482.SH",
+    "600507.SH",
+    "600515.SH",
+    "600516.SH",
+    "600518.SH",
+    "600519.SH",
+    "600565.SH",
+    "600595.SH",
+    "600601.SH",
+    "600606.SH",
+    "600687.SH",
+    "600699.SH",
+    "600705.SH",
+    "600733.SH",
+    "600759.SH",
+    "600803.SH",
+    "600804.SH",
+    "600811.SH",
+    "600823.SH",
+    "600837.SH",
+    "600930.SH",
+    "600938.SH",
+    "600971.SH",
+    "600978.SH",
+    "600989.SH",
+    "600998.SH",
+    "601020.SH",
+    "601059.SH",
+    "601198.SH",
+    "601318.SH",
+    "601777.SH",
+    "601808.SH",
+    "601828.SH",
+    "601898.SH",
+    "601918.SH",
+    "601919.SH",
+    "601966.SH",
+    "601985.SH",
+    "601989.SH",
+    "603025.SH",
+    "603056.SH",
+    "603185.SH",
+    "603288.SH",
+    "603737.SH",
+    "603883.SH",
+    "688005.SH",
+    "688072.SH",
+    "688200.SH",
+    "688375.SH",
+    "688536.SH",
+    "688692.SH",
+    "689009.SH"
+  ],
+  "start": "2018-01-02",
+  "end": "2026-10-23",
+  "scope_sha256": "d23e201b30b1a70f01b8d21b5f75e4c90e19dc96880bdbab8a27bd5c83d0e6d1",
+  "candidate_rows": 280,
+  "candidate_records": [
+    {
+      "symbol": "SH600007",
+      "ex_date": "2024-06-24",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.8,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 1.3,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH600068",
+      "ex_date": "2018-06-25",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.268,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600068",
+      "ex_date": "2019-08-08",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.18,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600068",
+      "ex_date": "2020-08-07",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.156,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600068",
+      "ex_date": "2021-05-21",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.073,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600094",
+      "ex_date": "2024-09-11",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.03,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600120",
+      "ex_date": "2019-10-17",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600122",
+      "ex_date": "2018-06-25",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.055,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600126",
+      "ex_date": "2018-07-16",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.3,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.3,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600157",
+      "ex_date": "2020-12-29",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.78803558,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600167",
+      "ex_date": "2024-12-27",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.12,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600179",
+      "ex_date": "2020-12-07",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 2.935,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600188",
+      "ex_date": "2021-07-23",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.6,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 1.0,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH600219",
+      "ex_date": "2025-12-12",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.2584,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600221",
+      "ex_date": "2021-12-06",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 2.0,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600240",
+      "ex_date": "2018-07-13",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.1,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600260",
+      "ex_date": "2018-07-26",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.1,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600260",
+      "ex_date": "2019-08-28",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.16,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600270",
+      "ex_date": "2018-07-10",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.6,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600277",
+      "ex_date": "2018-08-27",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.06,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600277",
+      "ex_date": "2019-08-27",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.085,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600277",
+      "ex_date": "2020-08-27",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.1,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600277",
+      "ex_date": "2021-08-24",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.057,
+      "vendor_share_multiplier": 1.3,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600277",
+      "ex_date": "2023-08-28",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.023,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600291",
+      "ex_date": "2018-07-26",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.03,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600291",
+      "ex_date": "2019-07-10",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.016,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600297",
+      "ex_date": "2018-06-01",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.15,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600297",
+      "ex_date": "2019-07-11",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.015,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600317",
+      "ex_date": "2018-07-18",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.025,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600317",
+      "ex_date": "2019-08-08",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.047,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600317",
+      "ex_date": "2020-07-31",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.048,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600393",
+      "ex_date": "2018-07-18",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.14,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600399",
+      "ex_date": "2018-12-27",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.517,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600466",
+      "ex_date": "2018-06-13",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.1,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600466",
+      "ex_date": "2019-05-08",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.26,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600466",
+      "ex_date": "2020-07-06",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.287,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600482",
+      "ex_date": "2024-11-22",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.03138,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600507",
+      "ex_date": "2020-04-09",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.49,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.49,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600515",
+      "ex_date": "2021-12-22",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 2.92387,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600516",
+      "ex_date": "2019-06-28",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.49,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.49,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600516",
+      "ex_date": "2020-06-04",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600518",
+      "ex_date": "2021-12-15",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 2.8,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600519",
+      "ex_date": "2022-12-27",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 21.91,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600519",
+      "ex_date": "2023-12-20",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 19.106,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600565",
+      "ex_date": "2018-07-13",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.09,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600565",
+      "ex_date": "2019-06-13",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.28,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600565",
+      "ex_date": "2020-07-31",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.06,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600565",
+      "ex_date": "2021-06-04",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.08,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600595",
+      "ex_date": "2021-10-08",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 2.0,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600601",
+      "ex_date": "2022-12-23",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.9,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600606",
+      "ex_date": "2022-08-02",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.1,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.1,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600687",
+      "ex_date": "2018-08-29",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.04,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600699",
+      "ex_date": "2019-07-29",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600705",
+      "ex_date": "2018-07-26",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.055,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600705",
+      "ex_date": "2018-12-28",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.039,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600705",
+      "ex_date": "2019-12-18",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.036,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600705",
+      "ex_date": "2020-10-23",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.105,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600705",
+      "ex_date": "2021-08-05",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.112,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600705",
+      "ex_date": "2022-07-07",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.152,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600705",
+      "ex_date": "2023-07-11",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.06,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600705",
+      "ex_date": "2024-08-26",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.01,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600733",
+      "ex_date": "2018-09-19",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.0,
+      "vendor_share_multiplier": 3.5,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600759",
+      "ex_date": "2023-12-25",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.833,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH600803",
+      "ex_date": "2024-08-01",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.6599999999999999,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 0.91,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH600803",
+      "ex_date": "2025-07-22",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.8099999999999999,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 1.03,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH600804",
+      "ex_date": "2018-07-18",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.165,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600811",
+      "ex_date": "2018-08-16",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.021,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600823",
+      "ex_date": "2018-07-06",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.06,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600823",
+      "ex_date": "2019-07-11",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.26,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600823",
+      "ex_date": "2020-07-16",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.26,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600823",
+      "ex_date": "2021-07-16",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.17,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600837",
+      "ex_date": "2018-08-01",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.23,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600837",
+      "ex_date": "2019-07-26",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.15,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600837",
+      "ex_date": "2020-11-27",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.28,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600837",
+      "ex_date": "2021-07-29",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.25,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600837",
+      "ex_date": "2022-07-28",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.3,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600837",
+      "ex_date": "2023-07-28",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.21,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600837",
+      "ex_date": "2024-08-08",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.1,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600837",
+      "ex_date": "2024-10-18",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.03,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600930",
+      "ex_date": "2026-02-11",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.03,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600938",
+      "ex_date": "2022-07-15",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 1.00699,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600971",
+      "ex_date": "2025-01-22",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.2,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600978",
+      "ex_date": "2018-07-16",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.055,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600978",
+      "ex_date": "2019-07-30",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.027,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH600989",
+      "ex_date": "2019-09-27",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.32091,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 0.28,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH600989",
+      "ex_date": "2020-06-04",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.32091,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 0.28,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH600989",
+      "ex_date": "2022-05-12",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.26480000000000004,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 0.321,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH600989",
+      "ex_date": "2022-12-27",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.1216,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 0.1841,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH600989",
+      "ex_date": "2025-05-13",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.4099932,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 0.4598,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH600989",
+      "ex_date": "2026-04-28",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.42000000000000004,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 0.4921,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH600998",
+      "ex_date": "2023-10-12",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH601020",
+      "ex_date": "2023-06-16",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH601059",
+      "ex_date": "2023-08-18",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.044,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601059",
+      "ex_date": "2024-08-21",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.046,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601059",
+      "ex_date": "2024-10-25",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.037,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601059",
+      "ex_date": "2025-08-15",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.027,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601059",
+      "ex_date": "2025-10-27",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.047,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601059",
+      "ex_date": "2026-07-28",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.04,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601198",
+      "ex_date": "2018-08-09",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.15,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601198",
+      "ex_date": "2019-07-19",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.11,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601198",
+      "ex_date": "2020-07-23",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.14,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601198",
+      "ex_date": "2021-07-06",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.17,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601198",
+      "ex_date": "2022-07-28",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.26,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601198",
+      "ex_date": "2023-08-18",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.05,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601198",
+      "ex_date": "2024-08-09",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.102,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601198",
+      "ex_date": "2024-10-15",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.054,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601198",
+      "ex_date": "2025-08-15",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.09,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601198",
+      "ex_date": "2025-10-15",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.076,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601198",
+      "ex_date": "2026-07-28",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.09,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601318",
+      "ex_date": "2018-06-07",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 1.0,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 0.2,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH601777",
+      "ex_date": "2020-12-23",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 3.49969516,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH601808",
+      "ex_date": "2022-06-17",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.02,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 0.15,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH601828",
+      "ex_date": "2023-07-24",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.034,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 0.046,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH601898",
+      "ex_date": "2024-08-20",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.442,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 0.113,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH601918",
+      "ex_date": "2026-02-06",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.05,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601919",
+      "ex_date": "2021-07-14",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.3,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.3,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH601966",
+      "ex_date": "2025-10-23",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.11,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601966",
+      "ex_date": "2026-06-24",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.042,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601985",
+      "ex_date": "2024-12-02",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.02,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601989",
+      "ex_date": "2018-08-16",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.011,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601989",
+      "ex_date": "2019-07-18",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.009,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601989",
+      "ex_date": "2022-08-23",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.003,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601989",
+      "ex_date": "2024-08-01",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.01,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH601989",
+      "ex_date": "2025-06-18",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.018,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH603025",
+      "ex_date": "2018-08-30",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.45,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.45,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH603056",
+      "ex_date": "2018-06-22",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.171,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH603056",
+      "ex_date": "2019-06-28",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.219,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH603056",
+      "ex_date": "2020-07-07",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.03,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH603056",
+      "ex_date": "2021-07-14",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.15012,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH603056",
+      "ex_date": "2024-07-19",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.079,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH603056",
+      "ex_date": "2025-06-11",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.144,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH603185",
+      "ex_date": "2023-07-07",
+      "status": "conflict",
+      "reasons": [
+        "missing-pay-date",
+        "missing-share-available-date",
+        "share_multiplier-conflict"
+      ],
+      "local_cash_per_share": 2.43401,
+      "local_share_multiplier": 1.3973900000000001,
+      "vendor_cash_per_share": 2.43401,
+      "vendor_share_multiplier": 1.39739,
+      "selection_reasons": [
+        "share_multiplier-conflict"
+      ]
+    },
+    {
+      "symbol": "SH603288",
+      "ex_date": "2026-02-06",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.3,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SH603737",
+      "ex_date": "2023-06-16",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH603883",
+      "ex_date": "2024-06-27",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date",
+        "missing-share-available-date"
+      ],
+      "local_cash_per_share": 0.6599999999999999,
+      "local_share_multiplier": 1.3,
+      "vendor_cash_per_share": 0.5,
+      "vendor_share_multiplier": 1.3,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH688005",
+      "ex_date": "2025-03-06",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.49,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.49,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH688072",
+      "ex_date": "2023-09-28",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.48,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.48,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH688200",
+      "ex_date": "2022-09-27",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.48,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.48,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH688375",
+      "ex_date": "2024-07-02",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.49,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.49,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH688536",
+      "ex_date": "2022-09-20",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.49,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.49,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH688692",
+      "ex_date": "2025-05-23",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.49,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.49,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SH689009",
+      "ex_date": "2024-05-24",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.2835,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 2.835,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH689009",
+      "ex_date": "2025-06-13",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 1.131,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 11.31,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH689009",
+      "ex_date": "2025-10-31",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.42073,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 4.2073,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SH689009",
+      "ex_date": "2026-08-07",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 1.2385199999999998,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 12.3852,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SZ000025",
+      "ex_date": "2019-05-15",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.45,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.45,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ000046",
+      "ex_date": "2018-07-17",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.15,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000046",
+      "ex_date": "2019-07-05",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.15,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000046",
+      "ex_date": "2020-07-17",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.1,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000100",
+      "ex_date": "2023-05-08",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.1,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.1,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ000413",
+      "ex_date": "2018-07-09",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.07,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000413",
+      "ex_date": "2019-07-17",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.07,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000418",
+      "ex_date": "2018-05-28",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 1.0,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000418",
+      "ex_date": "2019-04-23",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 4.0,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000538",
+      "ex_date": "2024-11-25",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 1.213,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000538",
+      "ex_date": "2025-09-24",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 1.019,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000538",
+      "ex_date": "2026-09-24",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 1.038,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000540",
+      "ex_date": "2018-05-17",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.05,
+      "vendor_share_multiplier": 1.5,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000540",
+      "ex_date": "2019-07-12",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.0501871,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000564",
+      "ex_date": "2021-12-31",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.0,
+      "vendor_share_multiplier": 3.2035714,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000627",
+      "ex_date": "2018-06-08",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.01,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000627",
+      "ex_date": "2018-10-12",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.03,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000627",
+      "ex_date": "2019-09-26",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.03,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000627",
+      "ex_date": "2020-05-20",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.1,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000627",
+      "ex_date": "2021-06-04",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.01,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000627",
+      "ex_date": "2022-06-02",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.005,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000627",
+      "ex_date": "2023-05-30",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.11,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000656",
+      "ex_date": "2025-09-12",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 2.0,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ000657",
+      "ex_date": "2018-07-02",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ000657",
+      "ex_date": "2023-06-09",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.3,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.3,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ000662",
+      "ex_date": "2018-06-15",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.0700136,
+      "vendor_share_multiplier": 1.3000584,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000667",
+      "ex_date": "2018-07-09",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.025,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000669",
+      "ex_date": "2018-06-12",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ000671",
+      "ex_date": "2018-07-04",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.05,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000671",
+      "ex_date": "2019-05-29",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.056338,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000671",
+      "ex_date": "2020-06-12",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.1993946,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000671",
+      "ex_date": "2021-07-05",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.3806425,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000685",
+      "ex_date": "2025-01-15",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.35,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000728",
+      "ex_date": "2025-01-21",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.06,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000732",
+      "ex_date": "2018-07-13",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.22,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000732",
+      "ex_date": "2019-07-05",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.22,
+      "vendor_share_multiplier": 2.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000792",
+      "ex_date": "2020-03-31",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.95,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ000932",
+      "ex_date": "2019-06-13",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ000951",
+      "ex_date": "2021-09-29",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ000961",
+      "ex_date": "2018-07-18",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.02,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000961",
+      "ex_date": "2019-07-11",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.12,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000961",
+      "ex_date": "2020-08-12",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.28,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000961",
+      "ex_date": "2021-07-16",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.556,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ000975",
+      "ex_date": "2020-09-24",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ000980",
+      "ex_date": "2021-12-15",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 2.5,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ000981",
+      "ex_date": "2022-02-25",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 2.482,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ000990",
+      "ex_date": "2026-07-30",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002001",
+      "ex_date": "2025-01-22",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.2,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002002",
+      "ex_date": "2018-05-21",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.11,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002002",
+      "ex_date": "2019-06-06",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.06,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002002",
+      "ex_date": "2020-07-16",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.059999,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002002",
+      "ex_date": "2021-06-22",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.0094591,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002013",
+      "ex_date": "2018-04-26",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.025,
+      "vendor_share_multiplier": 1.5,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002013",
+      "ex_date": "2019-05-29",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.03,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002013",
+      "ex_date": "2020-08-19",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.06,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002013",
+      "ex_date": "2021-06-23",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.08,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002013",
+      "ex_date": "2022-06-09",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.1,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002122",
+      "ex_date": "2022-12-22",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.0,
+      "vendor_share_multiplier": 1.628,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002153",
+      "ex_date": "2023-06-19",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.3,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.3,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002157",
+      "ex_date": "2023-12-08",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.0,
+      "vendor_share_multiplier": 2.623,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002217",
+      "ex_date": "2024-12-31",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 2.4,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002251",
+      "ex_date": "2024-08-02",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 3.2,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002271",
+      "ex_date": "2020-10-22",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.5,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.5,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002308",
+      "ex_date": "2018-07-06",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.043,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002310",
+      "ex_date": "2024-12-30",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 2.234,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002325",
+      "ex_date": "2018-07-13",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.02,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002325",
+      "ex_date": "2019-07-26",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.01,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002325",
+      "ex_date": "2020-07-21",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.02,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002326",
+      "ex_date": "2019-09-30",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.1206188,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002335",
+      "ex_date": "2020-09-28",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.7,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.7,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002354",
+      "ex_date": "2020-12-08",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.784,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002366",
+      "ex_date": "2022-12-22",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 2.4,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002368",
+      "ex_date": "2020-07-09",
+      "status": "conflict",
+      "reasons": [
+        "cash_per_share-conflict",
+        "missing-pay-date",
+        "missing-share-available-date",
+        "share_multiplier-conflict"
+      ],
+      "local_cash_per_share": 0.24397649999999999,
+      "local_share_multiplier": 1.3999614999999999,
+      "vendor_cash_per_share": 0.2439765,
+      "vendor_share_multiplier": 1.3999615,
+      "selection_reasons": [
+        "share_multiplier-conflict"
+      ]
+    },
+    {
+      "symbol": "SZ002408",
+      "ex_date": "2021-09-29",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002411",
+      "ex_date": "2018-07-11",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.1,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002450",
+      "ex_date": "2018-09-28",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.06995,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002458",
+      "ex_date": "2026-05-15",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.3,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.3,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002477",
+      "ex_date": "2018-07-18",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.02,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002482",
+      "ex_date": "2023-12-20",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 2.44,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002503",
+      "ex_date": "2018-05-16",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.2,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002508",
+      "ex_date": "2024-01-10",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.5,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002509",
+      "ex_date": "2018-08-14",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.015,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002602",
+      "ex_date": "2020-07-13",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.2,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.2,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002665",
+      "ex_date": "2018-06-14",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.0110955,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ002707",
+      "ex_date": "2018-06-22",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.028000000000000004,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 0.0279999,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SZ002709",
+      "ex_date": "2026-04-29",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 0.2,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 0.3,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SZ002936",
+      "ex_date": "2021-12-20",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.1,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.1,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ002936",
+      "ex_date": "2023-07-03",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.1,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.1,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300010",
+      "ex_date": "2023-12-27",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 2.38,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300014",
+      "ex_date": "2020-06-09",
+      "status": "conflict",
+      "reasons": [
+        "missing-pay-date",
+        "missing-share-available-date",
+        "share_multiplier-conflict"
+      ],
+      "local_cash_per_share": 0.170165,
+      "local_share_multiplier": 1.9008737999999998,
+      "vendor_cash_per_share": 0.170165,
+      "vendor_share_multiplier": 1.9008738,
+      "selection_reasons": [
+        "share_multiplier-conflict"
+      ]
+    },
+    {
+      "symbol": "SZ300015",
+      "ex_date": "2021-06-24",
+      "status": "conflict",
+      "reasons": [
+        "missing-pay-date",
+        "missing-share-available-date",
+        "share_multiplier-conflict"
+      ],
+      "local_cash_per_share": 0.1482893,
+      "local_share_multiplier": 1.2965786000000001,
+      "vendor_cash_per_share": 0.1482893,
+      "vendor_share_multiplier": 1.2965786,
+      "selection_reasons": [
+        "share_multiplier-conflict"
+      ]
+    },
+    {
+      "symbol": "SZ300015",
+      "ex_date": "2022-07-11",
+      "status": "conflict",
+      "reasons": [
+        "missing-pay-date",
+        "missing-share-available-date",
+        "share_multiplier-conflict"
+      ],
+      "local_cash_per_share": 0.1196653,
+      "local_share_multiplier": 1.2991633999999999,
+      "vendor_cash_per_share": 0.1196653,
+      "vendor_share_multiplier": 1.2991634,
+      "selection_reasons": [
+        "share_multiplier-conflict"
+      ]
+    },
+    {
+      "symbol": "SZ300058",
+      "ex_date": "2025-06-04",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.4,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300114",
+      "ex_date": "2018-05-16",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.05,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300114",
+      "ex_date": "2019-05-24",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.045,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300114",
+      "ex_date": "2020-08-11",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.049538,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300114",
+      "ex_date": "2021-06-04",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.0504002,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300114",
+      "ex_date": "2022-06-14",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.05,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300114",
+      "ex_date": "2023-06-06",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.03,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300116",
+      "ex_date": "2020-04-01",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.85,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300133",
+      "ex_date": "2025-03-06",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.02,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300159",
+      "ex_date": "2025-12-24",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 2.2,
+      "selection_reasons": [
+        "vendor-only",
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300202",
+      "ex_date": "2018-05-15",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.1,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300202",
+      "ex_date": "2020-06-24",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.08,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300273",
+      "ex_date": "2018-06-21",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.03,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300273",
+      "ex_date": "2019-07-16",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.015,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300297",
+      "ex_date": "2018-07-20",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.0360093,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300297",
+      "ex_date": "2019-07-19",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.0319895,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300324",
+      "ex_date": "2018-05-25",
+      "status": "conflict",
+      "reasons": [
+        "missing-pay-date",
+        "missing-share-available-date",
+        "share_multiplier-conflict"
+      ],
+      "local_cash_per_share": 0.0707409,
+      "local_share_multiplier": 1.5052927999999999,
+      "vendor_cash_per_share": 0.0707409,
+      "vendor_share_multiplier": 1.5052928,
+      "selection_reasons": [
+        "share_multiplier-conflict"
+      ]
+    },
+    {
+      "symbol": "SZ300413",
+      "ex_date": "2019-10-08",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.7,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.7,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300432",
+      "ex_date": "2020-05-28",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.7,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.7,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300432",
+      "ex_date": "2022-05-31",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.5,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.5,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300438",
+      "ex_date": "2020-06-03",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.5,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.5,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300442",
+      "ex_date": "2023-05-24",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.8,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.8,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300450",
+      "ex_date": "2018-05-24",
+      "status": "conflict",
+      "reasons": [
+        "missing-pay-date",
+        "missing-share-available-date",
+        "share_multiplier-conflict"
+      ],
+      "local_cash_per_share": 0.2292785,
+      "local_share_multiplier": 1.9968631000000001,
+      "vendor_cash_per_share": 0.2292785,
+      "vendor_share_multiplier": 1.9968631,
+      "selection_reasons": [
+        "share_multiplier-conflict"
+      ]
+    },
+    {
+      "symbol": "SZ300475",
+      "ex_date": "2019-10-08",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.5,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.5,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300620",
+      "ex_date": "2021-11-01",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.5,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.5,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300630",
+      "ex_date": "2018-05-22",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.16,
+      "vendor_share_multiplier": 1.5,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300630",
+      "ex_date": "2019-06-19",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.21,
+      "vendor_share_multiplier": 1.5,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300630",
+      "ex_date": "2020-07-03",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.21287,
+      "vendor_share_multiplier": 1.532175,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300630",
+      "ex_date": "2021-07-09",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.187,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300630",
+      "ex_date": "2022-07-13",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.191803,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300630",
+      "ex_date": "2023-07-18",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 0.0787211,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300677",
+      "ex_date": "2021-09-30",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.5,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.5,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300679",
+      "ex_date": "2018-06-07",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.8,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.8,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300750",
+      "ex_date": "2024-04-30",
+      "status": "conflict",
+      "reasons": [
+        "local-vendor-cash-conflict",
+        "missing-pay-date"
+      ],
+      "local_cash_per_share": 2.011,
+      "local_share_multiplier": 1.0,
+      "vendor_cash_per_share": 5.028,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "local-vendor-cash-conflict"
+      ]
+    },
+    {
+      "symbol": "SZ300750",
+      "ex_date": "2025-01-24",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_cash_per_share": 1.23,
+      "vendor_share_multiplier": 1.0,
+      "selection_reasons": [
+        "vendor-only"
+      ]
+    },
+    {
+      "symbol": "SZ300763",
+      "ex_date": "2020-05-15",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.7,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.7,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300763",
+      "ex_date": "2021-06-30",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.7,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.7,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300763",
+      "ex_date": "2022-05-26",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.5,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.5,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300769",
+      "ex_date": "2020-05-26",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.8,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.8,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300803",
+      "ex_date": "2025-03-17",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.45,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.45,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ300803",
+      "ex_date": "2026-09-22",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.45,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.45,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ301236",
+      "ex_date": "2022-06-09",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.5,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.5,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    },
+    {
+      "symbol": "SZ301236",
+      "ex_date": "2023-06-20",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-implemented-conflict",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.5,
+      "vendor_cash_per_share": null,
+      "vendor_share_multiplier": 1.5,
+      "selection_reasons": [
+        "unknown-cash-positive-stock"
+      ]
+    }
+  ],
+  "candidate_records_sha256": "22ceb8f614c92010287f8231761b6dcb2f79b0475c540e58b312b07e5d870c0f",
+  "selection_rule": "pre-return vendor-only / unknown cash with positive stock / explicit local-vendor cash or multiplier conflicts"
+}

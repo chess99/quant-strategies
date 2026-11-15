@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "study_id": "personal-active-quant",
+  "experiment_id": "h1-format-probe",
+  "frozen_at": "2026-11-14",
+  "status": "frozen-before-document-retrieval",
+  "purpose": "固定行业样本的免费公告目录、原件与数值定位工程可行性；不计算投资收益。",
+  "selection": {
+    "observation_date": "2018-01-02",
+    "universe": "union of historical csi300 and csi500 effective intervals",
+    "universe_count": 800,
+    "industry_coverage_count": 800,
+    "missing_industry_symbols": [],
+    "overlapping_industry_symbols": [],
+    "classification": "sw_l1",
+    "excluded_financial_codes": [
+      "480000",
+      "490000"
+    ],
+    "industry_sort": "member_count descending, industry_code ascending",
+    "selected_industry_count": 8,
+    "members_per_industry": 3,
+    "seed": 20261113,
+    "sampling_algorithm": "Python random.Random(20261113), one generator; process selected industries in rank order; random.sample(sorted(symbols), 3); store sampled symbols sorted",
+    "uses_price_or_return": false,
+    "uses_profit_or_parse_success": false,
+    "substitution_allowed": false,
+    "failure_policy": "缺历史行业则停止冻结；固定后退市、缺报告、目录错误、超限、文本或数值失败均保留原样本与失败原因。",
+    "sources": [
+      {
+        "dataset": "csi300",
+        "path": "data/qlib/cn_data/instruments/csi300.txt",
+        "sha256": "f4d05dcb2a65ca9fc8b6a6c7bf2263030f52976d793d9ab820ab6ecdae300bc3",
+        "fields": [
+          "symbol",
+          "start_date",
+          "end_date"
+        ],
+        "interval": "inclusive",
+        "quality_grade": "B",
+        "provider": "qlib-community-cn"
+      },
+      {
+        "dataset": "csi500",
+        "path": "data/qlib/cn_data/instruments/csi500.txt",
+        "sha256": "606ba36c1ad8ef7771a90e812f506254eea170e380b48af582433c9024e8b7ae",
+        "fields": [
+          "symbol",
+          "start_date",
+          "end_date"
+        ],
+        "interval": "inclusive",
+        "quality_grade": "B",
+        "provider": "qlib-community-cn"
+      },
+      {
+        "dataset": "industry_membership",
+        "path": "data/quant-research/raw/swsresearch/industry-history/StockClassifyUse_stock.xls",
+        "sha256": "3dc3ecfe833940f4b206d9a69484715982aac923e377826a2c6a38e1a7756681",
+        "fields": {
+          "股票代码": "symbol",
+          "计入日期": "historical effective start",
+          "行业代码": "first two digits padded to sw_l1",
+          "更新日期": "source update only; never publication date"
+        },
+        "normalized_fields": [
+          "symbol",
+          "classification",
+          "industry_code",
+          "start_date",
+          "end_date",
+          "observed_date"
+        ],
+        "provider": "swsresearch/official-industry-history",
+        "quality_grade": "B",
+        "limitations": "后取历史生效区间可能已修订；不声称2018当时可见行业。仅用于格式分层。"
+      }
+    ]
+  },
+  "industry_ranking": [
+    {
+      "industry_code": "370000",
+      "member_count": 73
+    },
+    {
+      "industry_code": "270000",
+      "member_count": 51
+    },
+    {
+      "industry_code": "430000",
+      "member_count": 47
+    },
+    {
+      "industry_code": "220000",
+      "member_count": 46
+    },
+    {
+      "industry_code": "720000",
+      "member_count": 42
+    },
+    {
+      "industry_code": "710000",
+      "member_count": 41
+    },
+    {
+      "industry_code": "240000",
+      "member_count": 38
+    },
+    {
+      "industry_code": "410000",
+      "member_count": 38
+    },
+    {
+      "industry_code": "420000",
+      "member_count": 36
+    },
+    {
+      "industry_code": "640000",
+      "member_count": 36
+    },
+    {
+      "industry_code": "630000",
+      "member_count": 34
+    },
+    {
+      "industry_code": "280000",
+      "member_count": 28
+    },
+    {
+      "industry_code": "450000",
+      "member_count": 27
+    },
+    {
+      "industry_code": "620000",
+      "member_count": 24
+    },
+    {
+      "industry_code": "210000",
+      "member_count": 21
+    },
+    {
+      "industry_code": "340000",
+      "member_count": 20
+    },
+    {
+      "industry_code": "650000",
+      "member_count": 20
+    },
+    {
+      "industry_code": "110000",
+      "member_count": 19
+    },
+    {
+      "industry_code": "730000",
+      "member_count": 18
+    },
+    {
+      "industry_code": "330000",
+      "member_count": 15
+    },
+    {
+      "industry_code": "230000",
+      "member_count": 13
+    },
+    {
+      "industry_code": "360000",
+      "member_count": 13
+    },
+    {
+      "industry_code": "610000",
+      "member_count": 11
+    },
+    {
+      "industry_code": "510000",
+      "member_count": 9
+    },
+    {
+      "industry_code": "350000",
+      "member_count": 7
+    },
+    {
+      "industry_code": "460000",
+      "member_count": 5
+    }
+  ],
+  "selected_industries": [
+    {
+      "rank": 1,
+      "industry_code": "370000",
+      "historical_label": "医药生物",
+      "member_count": 73,
+      "selected_symbols": [
+        "SH600079",
+        "SH600521",
+        "SH600594"
+      ]
+    },
+    {
+      "rank": 2,
+      "industry_code": "270000",
+      "historical_label": "电子",
+      "member_count": 51,
+      "selected_symbols": [
+        "SH600074",
+        "SZ000727",
+        "SZ002475"
+      ]
+    },
+    {
+      "rank": 3,
+      "industry_code": "430000",
+      "historical_label": "房地产",
+      "member_count": 47,
+      "selected_symbols": [
+        "SH600240",
+        "SZ000069",
+        "SZ000540"
+      ]
+    },
+    {
+      "rank": 4,
+      "industry_code": "220000",
+      "historical_label": "化工",
+      "member_count": 46,
+      "selected_symbols": [
+        "SH600143",
+        "SH600256",
+        "SH600309"
+      ]
+    },
+    {
+      "rank": 5,
+      "industry_code": "720000",
+      "historical_label": "传媒",
+      "member_count": 42,
+      "selected_symbols": [
+        "SH600633",
+        "SZ002354",
+        "SZ300058"
+      ]
+    },
+    {
+      "rank": 6,
+      "industry_code": "710000",
+      "historical_label": "计算机",
+      "member_count": 41,
+      "selected_symbols": [
+        "SH603019",
+        "SZ002195",
+        "SZ300287"
+      ]
+    },
+    {
+      "rank": 7,
+      "industry_code": "240000",
+      "historical_label": "有色金属",
+      "member_count": 38,
+      "selected_symbols": [
+        "SH600219",
+        "SH601958",
+        "SZ000970"
+      ]
+    },
+    {
+      "rank": 8,
+      "industry_code": "410000",
+      "historical_label": "公用事业",
+      "member_count": 38,
+      "selected_symbols": [
+        "SH600008",
+        "SH601985",
+        "SZ002573"
+      ]
+    }
+  ],
+  "sample_count": 24,
+  "samples": [
+    {
+      "symbol": "SH600079",
+      "industry_code": "370000",
+      "display_name_at_capture": "ST人福",
+      "industry_start_date": "1997-06-06",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2015-10-27"
+    },
+    {
+      "symbol": "SH600521",
+      "industry_code": "370000",
+      "display_name_at_capture": "华海药业",
+      "industry_start_date": "2003-03-04",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2021-03-03"
+    },
+    {
+      "symbol": "SH600594",
+      "industry_code": "370000",
+      "display_name_at_capture": "益佰制药",
+      "industry_start_date": "2004-03-23",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2015-10-27"
+    },
+    {
+      "symbol": "SH600074",
+      "industry_code": "270000",
+      "display_name_at_capture": "退市保千",
+      "industry_start_date": "2015-04-01",
+      "industry_end_date": "2020-05-26",
+      "source_record_updated_date": "2015-10-27"
+    },
+    {
+      "symbol": "SZ000727",
+      "industry_code": "270000",
+      "display_name_at_capture": "冠捷科技",
+      "industry_start_date": "1997-05-20",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2015-10-27"
+    },
+    {
+      "symbol": "SZ002475",
+      "industry_code": "270000",
+      "display_name_at_capture": "立讯精密",
+      "industry_start_date": "2010-09-15",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2023-04-25"
+    },
+    {
+      "symbol": "SH600240",
+      "industry_code": "430000",
+      "display_name_at_capture": "退市华业",
+      "industry_start_date": "2006-09-01",
+      "industry_end_date": "2020-01-23",
+      "source_record_updated_date": "2015-10-27"
+    },
+    {
+      "symbol": "SZ000069",
+      "industry_code": "430000",
+      "display_name_at_capture": "华侨城Ａ",
+      "industry_start_date": "2008-01-02",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2026-02-26"
+    },
+    {
+      "symbol": "SZ000540",
+      "industry_code": "430000",
+      "display_name_at_capture": "*ST中天",
+      "industry_start_date": "2001-05-01",
+      "industry_end_date": "2023-05-18",
+      "source_record_updated_date": "2015-10-27"
+    },
+    {
+      "symbol": "SH600143",
+      "industry_code": "220000",
+      "display_name_at_capture": "金发科技",
+      "industry_start_date": "2004-06-23",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2015-10-27"
+    },
+    {
+      "symbol": "SH600256",
+      "industry_code": "220000",
+      "display_name_at_capture": "广汇能源",
+      "industry_start_date": "2007-07-02",
+      "industry_end_date": "2021-07-29",
+      "source_record_updated_date": "2015-10-27"
+    },
+    {
+      "symbol": "SH600309",
+      "industry_code": "220000",
+      "display_name_at_capture": "万华化学",
+      "industry_start_date": "2001-01-05",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2024-09-27"
+    },
+    {
+      "symbol": "SH600633",
+      "industry_code": "720000",
+      "display_name_at_capture": "浙数文化",
+      "industry_start_date": "2014-02-21",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2025-10-15"
+    },
+    {
+      "symbol": "SZ002354",
+      "industry_code": "720000",
+      "display_name_at_capture": "天娱数科",
+      "industry_start_date": "2014-02-21",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2025-10-15"
+    },
+    {
+      "symbol": "SZ300058",
+      "industry_code": "720000",
+      "display_name_at_capture": "蓝色光标",
+      "industry_start_date": "2014-02-21",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2025-10-15"
+    },
+    {
+      "symbol": "SH603019",
+      "industry_code": "710000",
+      "display_name_at_capture": "中科曙光",
+      "industry_start_date": "2014-11-06",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2024-10-09"
+    },
+    {
+      "symbol": "SZ002195",
+      "industry_code": "710000",
+      "display_name_at_capture": "岩山科技",
+      "industry_start_date": "2014-02-21",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2024-09-27"
+    },
+    {
+      "symbol": "SZ300287",
+      "industry_code": "710000",
+      "display_name_at_capture": "飞利信",
+      "industry_start_date": "2014-02-21",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2024-09-27"
+    },
+    {
+      "symbol": "SH600219",
+      "industry_code": "240000",
+      "display_name_at_capture": "南山铝业",
+      "industry_start_date": "2005-07-01",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2024-09-27"
+    },
+    {
+      "symbol": "SH601958",
+      "industry_code": "240000",
+      "display_name_at_capture": "金钼股份",
+      "industry_start_date": "2008-04-17",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2025-01-21"
+    },
+    {
+      "symbol": "SZ000970",
+      "industry_code": "240000",
+      "display_name_at_capture": "中科三环",
+      "industry_start_date": "2010-01-01",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2015-10-27"
+    },
+    {
+      "symbol": "SH600008",
+      "industry_code": "410000",
+      "display_name_at_capture": "首创环保",
+      "industry_start_date": "2000-04-27",
+      "industry_end_date": "2021-07-29",
+      "source_record_updated_date": "2015-10-27"
+    },
+    {
+      "symbol": "SH601985",
+      "industry_code": "410000",
+      "display_name_at_capture": "XD中国核",
+      "industry_start_date": "2015-06-15",
+      "industry_end_date": "2099-12-31",
+      "source_record_updated_date": "2025-10-15"
+    },
+    {
+      "symbol": "SZ002573",
+      "industry_code": "410000",
+      "display_name_at_capture": "清新环境",
+      "industry_start_date": "2011-04-22",
+      "industry_end_date": "2021-07-29",
+      "source_record_updated_date": "2015-10-27"
+    }
+  ],
+  "reports": {
+    "report_years": [
+      2018,
+      2021,
+      2024
+    ],
+    "periods": {
+      "Q1": "03-31",
+      "H1": "06-30",
+      "Q3": "09-30",
+      "FY": "12-31"
+    },
+    "expected_base_report_slots": 288,
+    "base_report_definition": "每公司每报告期第一份中文完整定期报告；摘要/英文稿不代替完整稿，更正稿单列。槽位缺失仍留在288的分母。",
+    "metadata_windows": [
+      {
+        "report_year": 2018,
+        "start": "2018-01-01",
+        "end": "2019-06-30"
+      },
+      {
+        "report_year": 2021,
+        "start": "2021-01-01",
+        "end": "2022-06-30"
+      },
+      {
+        "report_year": 2024,
+        "start": "2024-01-01",
+        "end": "2025-06-30"
+      }
+    ],
+    "metadata_query": "all categories, all pages, no earnings-title-only search",
+    "retain_metadata": "全部返回目录，分类预告、快报、完整定期报告、摘要、经营公告、更正/修订/补充/追溯、其他待复核；标题分类只是候选。",
+    "late_correction_limit": "窗口结束后的迟发更正未系统覆盖；本试验不能证明完整历史首披露链。发现后保留，但不倒填原数值。"
+  },
+  "network": {
+    "metadata_endpoint": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+    "security_lookup_endpoint": "https://www.cninfo.com.cn/new/information/topSearch/query",
+    "original_host": "https://static.cninfo.com.cn/",
+    "metadata_page_size": 30,
+    "request_interval_seconds": 1.0,
+    "parallel_requests": 1,
+    "timeout_seconds": 30,
+    "max_attempts": 3,
+    "retry_wait_seconds": [
+      3,
+      10
+    ],
+    "max_original_bytes": 31457280,
+    "max_original_pages": 1500,
+    "default_download_batch": 24,
+    "resume": "保留响应与失败日志；已经成功且哈希一致的原件不重下；失败单列，不静默丢弃或换样本。",
+    "auth": "public HTTPS only; no login, credentials, cookies or payment"
+  },
+  "provenance": {
+    "required_original_fields": [
+      "symbol",
+      "document_id",
+      "document_url",
+      "announcement_title",
+      "announcement_date",
+      "time_precision",
+      "report_period",
+      "kind",
+      "document_sha256",
+      "bytes",
+      "observed_at",
+      "document_file"
+    ],
+    "raw_metadata_fields": [
+      "secCode",
+      "secName",
+      "orgId",
+      "announcementId",
+      "announcementTitle",
+      "announcementTime",
+      "adjunctUrl",
+      "adjunctSize",
+      "adjunctType",
+      "announcementType"
+    ],
+    "date_contract": "announcementTime与官方原件路径日期相互核对，只有日期证据则精度date；不用storageTime或UPDATE_DATE替代公告日。date记录在当日结束后才可用。",
+    "ordering_contract": "相同或重叠发布时间区间不靠docID确定先后；初值、更正、同控重述分别保留，未人工链接前驱不得构建新增信息。"
+  },
+  "extraction": {
+    "metrics": [
+      "parent_net_profit",
+      "deducted_parent_net_profit"
+    ],
+    "basis": "consolidated cumulative CNY; original label and unit retained",
+    "comparative_base": "保留上年同期/上年同期调整前后；单季与累计、归母与扣非分别定位。",
+    "automatic_output": "页码、锚点上下文、数字候选、单位与重述风险标记；一律未经数值人工验收。",
+    "success_layers": [
+      "metadata pagination complete",
+      "official original reachable and hash saved",
+      "text extractable",
+      "target metric label anchors located; current cumulative and comparative columns require manual verification",
+      "manual original numerical verification"
+    ],
+    "manual_required": [
+      "单位与币种",
+      "归母/扣非及合并口径",
+      "本期与比较期列含义",
+      "同控合并/会计差错/追溯调整",
+      "预告范围/约数",
+      "原始首披露顺序及修订前驱"
+    ],
+    "prohibited_inference": "文本可提取率或锚点命中率不得称为数值正确率；格式试验不得输出投资信号或收益。"
+  },
+  "output": {
+    "default_root": "data/quant-research/experiments/personal-active-quant/h1-format-probe",
+    "tracked_protocol": "studies/personal-active-quant/h1-format-protocol.json",
+    "raw_originals_tracked": false,
+    "failure_fields": [
+      "stage",
+      "symbol",
+      "document_id",
+      "report_period",
+      "reason",
+      "attempts"
+    ],
+    "result_status_until_manual_verification": "input-not-ready"
+  },
+  "operational_amendments": [
+    {
+      "date": "2026-11-14",
+      "scope": "transport-only; frozen companies, years and denominator unchanged",
+      "reason": "完整条数下仍发现跨页重复公告ID，不能静默去重视为完整。",
+      "rule": "在同一冻结公告日期窗内按自然日中点二分，分别完整分页；总量、唯一ID和证券代码复验通过才恢复该窗。单日仍重复则保留失败。",
+      "numerical_or_return_selection": false
+    }
+  ],
+  "priority_crosscheck": {
+    "rule": "每个已选行业selected_symbols中字典序第一家公司，最早固定年度2018的Q1与FY。",
+    "expected_slots": 16,
+    "substitution_allowed": false,
+    "purpose": "与已有结构化渠道交叉核验；不急于下载全部288份。"
+  }
+}

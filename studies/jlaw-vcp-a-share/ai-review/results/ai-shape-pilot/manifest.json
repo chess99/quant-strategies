@@ -1,0 +1,175 @@
+{
+  "experiment": "jlaw-ai-review-pilot",
+  "phase": "evaluated-after-decision-lock",
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/jlaw-vcp-a-share/ai-review/run_review.py",
+      "studies/jlaw-vcp-a-share/ai-review/protocol.json",
+      "studies/jlaw-vcp-a-share/ai-review/decisions.json",
+      "studies/jlaw-vcp-a-share/run_study.py"
+    ]
+  },
+  "seed": "jlaw-ai-review-2026-11-15",
+  "case_count": 32,
+  "decision_sha256": "cdfe3153ea4df6e911dd60f818743301289c6173afc01c7dc490c62cb80ff525",
+  "visible_pack_sha256": "687d1d97ff94b4c3e1aabfd52571639ec0d5b8b969b8d848271925eebf2285bb",
+  "protocol": {
+    "schema_version": 1,
+    "experiment": "jlaw-ai-review-pilot",
+    "frozen_on": "2026-11-15",
+    "purpose": "固定历史匿名候选上检验AI图形筛选相对机械全买的增量；不复刻完整JLaw系统。",
+    "seed": "jlaw-ai-review-2026-11-15",
+    "sample": {
+      "count": 32,
+      "year_quota": "2016—2025每年3例，2026上半年2例",
+      "unique_economic_security": true,
+      "selection": "按seed、身份及观察日稳定哈希抽样，再以独立blind-order哈希打乱编号；仅按日历要求有61个后续交易日，不按未来收益或缺价挑样",
+      "excluded_known_symbols": [
+        "SH600343",
+        "SZ000930",
+        "SZ000890",
+        "SH600120",
+        "SH600548",
+        "SH600019",
+        "SZ002647",
+        "SH603226",
+        "SZ002568",
+        "SH600179",
+        "SH600593"
+      ]
+    },
+    "candidate": {
+      "universe": "历史主板、非停牌非ST、状态A/B、20日平均成交额>=2000万元",
+      "trend": "close>MA50>MA200，两线均较20日前上行，距252日高<=15%，252日涨幅在当日有效历史池前11%",
+      "breakout": "最近2—10交易日close突破此前20日high，量>=此前20日均量1.25倍",
+      "first_pullback": "D0 low<=pivot*1.02、high>=pivot*.98、close在pivot*.98—1.03，量<此前20日均量；突破后到D0前没有先触同一枢轴带；多个合格突破固定采用最近者",
+      "stop": "D0及以前最近5日最低low*.995，距D0收盘1%—8%"
+    },
+    "visible_packet": {
+      "price": "D0 close=100，252根OHLC和MA10/20/50/200，图仅最后180根",
+      "volume": "除以截至D0的50日均量",
+      "identity": "隐藏代码、名称、实际日期与原价；private_mapping仅留忽略目录",
+      "financial": "不提供未经原始披露核验的财务同比或加速数值，全部None；仅以notice_date与update_date均<D0保留报告覆盖数量与年龄用于数据可得性说明；status=not_supplied_unverified_original_disclosure，vintage_verified=False。不能据此通过基本面。",
+      "missing": [
+        "财报预期差及历史一致预期",
+        "公告原始版本与发布时间",
+        "分钟与盘口",
+        "行业叙事",
+        "完整主观交易与风险切换系统"
+      ]
+    },
+    "review": {
+      "choices": [
+        "accept",
+        "watch",
+        "reject"
+      ],
+      "accept": "波动收缩、首次回踩、MA10/20或明确趋势线支撑重合、量缩、当下可执行且无明显失败形态",
+      "watch": "结构或确认不足，本轮不事后转买",
+      "reject": "收缩不清、支撑破坏、追高或强异常缺口",
+      "required_record": "决定、理由和相对bar证据区间；不得使用真实股票故事或未来走势",
+      "financial_use": "未核实vintage的财务只作背景，不作为通过完整基本面的证据"
+    },
+    "execution": {
+      "arms": [
+        "mechanical-all-candidates",
+        "ai-accepted-only"
+      ],
+      "capital_per_case": 1000000,
+      "risk_fraction": 0.0035,
+      "maximum_position_fraction": 0.1,
+      "entry": "仅D1开盘尝试一次，含滑点价在pivot*.98至pivot*1.02之间且距统一形态stop为1%—8%才下单；watch/reject不买，不追单。",
+      "exits": "前收触发形态stop或跌破MA20，次开尝试；收盘浮盈>=10%后次日起止损抬至含买费成本，最长60交易日到期收盘退出；失败卖出继续尝试并单列",
+      "constraints": "复用既有ReplayBook整手、T+1、停牌ST涨跌停、历史税费、佣金万三最低5、滑点10bp、成交量1%上限；不假设止损硬兑现",
+      "corporate_actions": "分红送转显式入账；实际命中未覆盖合并/退市则标输入不合格，不把归零当策略损失",
+      "terminal_retry": "第60个持仓交易日收盘尝试退出；失败则第61日开盘继续尝试，仍未平仓单列open并按市值记录，不能计入闭合胜率。"
+    },
+    "analysis": {
+      "primary": "覆盖/成交/闭合净胜率与条件交易收益分别报告；主指标为32原候选各独立100万元的平均净账户收益，watch/reject/未成交计0，非组合年化。输入不合格案例保留并使完整主指标不可确认。",
+      "diagnostics": "20/60日事件收益、MFE/MAE；非账户年化，不作独立样本显著性宣称",
+      "limitations": "历史匿名pilot；预训练与研究者历史知识仍可能泄露，匿名不能保证真正前瞻；32例不能证明稳定投资优势",
+      "optimization": "固定32例与共同执行规则，先锁决策再解封，不按未来结果调参或补抽赢家"
+    }
+  },
+  "metrics": {
+    "mechanical": {
+      "case_count": 32,
+      "filled_trades": 9,
+      "closed_trades": 9,
+      "winning_trades": 3,
+      "win_rate": 0.3333333333333333,
+      "mean_closed_trade_return": 0.15277747929094937,
+      "input_invalid_cases": 0,
+      "mean_account_return_all_original_cases": 0.004552364700207199,
+      "account_returns_not_annualized": true
+    },
+    "ai": {
+      "case_count": 32,
+      "filled_trades": 2,
+      "closed_trades": 2,
+      "winning_trades": 0,
+      "win_rate": 0.0,
+      "mean_closed_trade_return": -0.04243314279794837,
+      "input_invalid_cases": 0,
+      "mean_account_return_all_original_cases": -0.00021297275842905948,
+      "account_returns_not_annualized": true
+    }
+  },
+  "inputs": [
+    {
+      "dataset": "price_liquidity_panel",
+      "provider": "local-public-source-assembly",
+      "date_range": {
+        "start": "2014-01-02",
+        "end": "2026-10-23"
+      },
+      "row_count": 8838604,
+      "quality_grade": "C"
+    },
+    {
+      "dataset": "fundamentals_pit",
+      "provider": "eastmoney/securities-financial-statements",
+      "date_range": {
+        "start": "1991-07-29",
+        "end": "2026-10-24"
+      },
+      "row_count": 346418,
+      "quality_grade": "B"
+    },
+    {
+      "dataset": "security_master",
+      "provider": "qlib-community-cn",
+      "date_range": {
+        "start": "2000-01-04",
+        "end": "2026-10-23"
+      },
+      "row_count": 6172,
+      "quality_grade": "B"
+    },
+    {
+      "dataset": "corporate_actions",
+      "provider": "eastmoney/sharebonus",
+      "date_range": {
+        "start": "2015-01-09",
+        "end": "2026-11-02"
+      },
+      "row_count": 45506,
+      "quality_grade": "B"
+    },
+    {
+      "dataset": "benchmark_total_return",
+      "provider": "csindex/CSI500-total-return",
+      "date_range": {
+        "start": "2014-01-02",
+        "end": "2026-10-23"
+      },
+      "row_count": 3112,
+      "quality_grade": "B"
+    }
+  ],
+  "limitations": [
+    "historical anonymized chart pilot; no portfolio annualization; not a verified prospective test",
+    "unverified financial performance values not supplied to the actor; no consensus surprise or intraday tape"
+  ]
+}

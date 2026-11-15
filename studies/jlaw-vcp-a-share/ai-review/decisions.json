@@ -1,0 +1,517 @@
+{
+  "review_scope": "仅使用匿名D0及以前量价资料判断图形；财务数值未提供。suggested_support仅用于解释，不改变共同交易规则。",
+  "decisions": [
+    {
+      "case_id": "C01",
+      "decision": "watch",
+      "reason": "较长整理中存在由深到浅的回撤，但最新回落尚未明确获得支撑，D0价格也略高于枢轴上方2%的执行边界。等待支撑确认，本轮不追单。",
+      "evidence_bars": [
+        [
+          -100,
+          -25
+        ],
+        [
+          -8,
+          0
+        ]
+      ],
+      "suggested_support": 97.83
+    },
+    {
+      "case_id": "C02",
+      "decision": "watch",
+      "reason": "走势呈上行台阶，枢轴与MA20接近，但最后几次回撤并未清楚逐次收缩，D0已高于枢轴约2.5%。位置和形态确认都不足。",
+      "evidence_bars": [
+        [
+          -65,
+          -15
+        ],
+        [
+          -8,
+          0
+        ]
+      ],
+      "suggested_support": 98.04
+    },
+    {
+      "case_id": "C03",
+      "decision": "reject",
+      "reason": "近期主要是从较深低点快速反弹，未看到突破前清楚的多轮波动收缩；枢轴附近也缺乏MA20支撑重合。只凭三日回落不足以认定VCP。",
+      "evidence_bars": [
+        [
+          -65,
+          -15
+        ],
+        [
+          -12,
+          0
+        ]
+      ],
+      "suggested_support": 98.29
+    },
+    {
+      "case_id": "C04",
+      "decision": "reject",
+      "reason": "由深跌转为连续急拉，最后一段价格和量能仍显著扩张，突破前的紧密收缩基底不清楚。靠近一条均线不足以抵消形态缺口。",
+      "evidence_bars": [
+        [
+          -70,
+          -15
+        ],
+        [
+          -12,
+          0
+        ]
+      ],
+      "suggested_support": 98.64
+    },
+    {
+      "case_id": "C05",
+      "decision": "reject",
+      "reason": "底部修复后近期上涨过陡，突破前缺少足够清晰的逐次收缩，回落位置与MA20相距较远。当前更像急涨后的首次波动，而非多重支撑回踩。",
+      "evidence_bars": [
+        [
+          -60,
+          -20
+        ],
+        [
+          -15,
+          0
+        ]
+      ],
+      "suggested_support": 98.13
+    },
+    {
+      "case_id": "C06",
+      "decision": "watch",
+      "reason": "首次回落靠近MA10和枢轴，量能有收敛，但此前是较快单边上涨，尚缺多轮收缩确认。D0也略在2%追价边界外。",
+      "evidence_bars": [
+        [
+          -35,
+          -8
+        ],
+        [
+          -5,
+          0
+        ]
+      ],
+      "suggested_support": 99.24
+    },
+    {
+      "case_id": "C07",
+      "decision": "reject",
+      "reason": "最后一段存在强烈跳跃式拉升，MA20尚远，之前没有对应的紧密收缩基底。极窄的统一止损距离不能替代形态与支撑证据。",
+      "evidence_bars": [
+        [
+          -30,
+          -7
+        ],
+        [
+          -7,
+          0
+        ]
+      ],
+      "suggested_support": 98.27
+    },
+    {
+      "case_id": "C08",
+      "decision": "watch",
+      "reason": "较长底部和最近横盘有一定整理基础，但D0明显超过枢轴上方2%，统一止损距离接近8%上限。量缩程度也有限，等待更贴近支撑的确认。",
+      "evidence_bars": [
+        [
+          -55,
+          -8
+        ],
+        [
+          -5,
+          0
+        ]
+      ],
+      "suggested_support": 97.14
+    },
+    {
+      "case_id": "C09",
+      "decision": "reject",
+      "reason": "最近主要是单边加速上升，局部回撤幅度未形成清楚的逐次收缩，当前枢轴附近缺少MA20等第二支撑。仅首次回落不够确认VCP。",
+      "evidence_bars": [
+        [
+          -45,
+          -10
+        ],
+        [
+          -5,
+          0
+        ]
+      ],
+      "suggested_support": 99.96
+    },
+    {
+      "case_id": "C10",
+      "decision": "watch",
+      "reason": "强势趋势和MA10回踩可以观察，但最近几段震荡幅度未明确递减，D0略超枢轴上方2%的买价范围。等待更明确的整理与确认。",
+      "evidence_bars": [
+        [
+          -45,
+          -15
+        ],
+        [
+          -8,
+          0
+        ]
+      ],
+      "suggested_support": 100.34
+    },
+    {
+      "case_id": "C11",
+      "decision": "reject",
+      "reason": "长期箱体之后的最新突破上涨过急，所给枢轴更像急拉途中形成的短期价位，距离MA20较远。尚无围绕该枢轴的清晰收缩和多重支撑。",
+      "evidence_bars": [
+        [
+          -90,
+          -20
+        ],
+        [
+          -10,
+          0
+        ]
+      ],
+      "suggested_support": 97.65
+    },
+    {
+      "case_id": "C12",
+      "decision": "watch",
+      "reason": "突破价附近有回踩，但此前由平底迅速放量抬升，只有很短的高位整理，MA20明显落后。当前不足以确认成熟的逐次收缩结构。",
+      "evidence_bars": [
+        [
+          -45,
+          -8
+        ],
+        [
+          -4,
+          0
+        ]
+      ],
+      "suggested_support": 99.98
+    },
+    {
+      "case_id": "C13",
+      "decision": "watch",
+      "reason": "枢轴与MA20较接近，但最近一次回落未明显小于之前几段，D0也已高于枢轴约3%。保留观察，不在本轮追价。",
+      "evidence_bars": [
+        [
+          -70,
+          -15
+        ],
+        [
+          -8,
+          0
+        ]
+      ],
+      "suggested_support": 97.13
+    },
+    {
+      "case_id": "C14",
+      "decision": "accept",
+      "reason": "宽幅整理后可见多轮回撤逐渐变浅，最近波动收紧，枢轴与MA10几乎重合。允许按共同规则尝试首次回踩，但次日含滑点价格必须回到既定枢轴买价带内才执行。",
+      "evidence_bars": [
+        [
+          -75,
+          -12
+        ],
+        [
+          -12,
+          0
+        ]
+      ],
+      "suggested_support": 97.94
+    },
+    {
+      "case_id": "C15",
+      "decision": "watch",
+      "reason": "较早的整理有一定收缩基础，但这次突破后回撤较深且尚未明确守稳枢轴，量能收缩程度有限。先观察支撑确认，当前不作立即买入。",
+      "evidence_bars": [
+        [
+          -90,
+          -15
+        ],
+        [
+          -6,
+          0
+        ]
+      ],
+      "suggested_support": 100.58
+    },
+    {
+      "case_id": "C16",
+      "decision": "reject",
+      "reason": "近期急拉与大幅波动主导，缺少突破前充分的逐次收缩，MA20与枢轴距离较大。当前回落不足以证明稳定的多重支撑。",
+      "evidence_bars": [
+        [
+          -35,
+          -8
+        ],
+        [
+          -8,
+          0
+        ]
+      ],
+      "suggested_support": 97.35
+    },
+    {
+      "case_id": "C17",
+      "decision": "watch",
+      "reason": "长时间横盘具有压缩波动基础，但这次突破后回落仍较急，D0超过枢轴上方2%，量能也未显著干涸。等待支撑与位置共同确认。",
+      "evidence_bars": [
+        [
+          -75,
+          -10
+        ],
+        [
+          -6,
+          0
+        ]
+      ],
+      "suggested_support": 97.61
+    },
+    {
+      "case_id": "C18",
+      "decision": "reject",
+      "reason": "近期价格和成交量从平台快速扩张，枢轴附近缺少反复收缩的成熟结构，当前形态主要是急涨后第一次回落。MA10靠近不足以构成完整优势。",
+      "evidence_bars": [
+        [
+          -45,
+          -10
+        ],
+        [
+          -6,
+          0
+        ]
+      ],
+      "suggested_support": 97.64
+    },
+    {
+      "case_id": "C19",
+      "decision": "accept",
+      "reason": "较大回撤后可见几轮更浅的整理，右侧低点逐步抬高；枢轴、MA20和近期支撑区域接近。只在D1回到共同执行带且风险限制满足时尝试，不能按D0价格追入。",
+      "evidence_bars": [
+        [
+          -65,
+          -12
+        ],
+        [
+          -10,
+          0
+        ]
+      ],
+      "suggested_support": 97.56
+    },
+    {
+      "case_id": "C20",
+      "decision": "reject",
+      "reason": "上涨主要由近期快速抬升组成，当前枢轴之前缺少充分的窄幅收缩，MA10和MA20仍落后。两日回落不能确认稳定支撑。",
+      "evidence_bars": [
+        [
+          -60,
+          -10
+        ],
+        [
+          -5,
+          0
+        ]
+      ],
+      "suggested_support": 97.92
+    },
+    {
+      "case_id": "C21",
+      "decision": "watch",
+      "reason": "中期整理逐渐收紧，但最新突破后的冲高回落较急，D0量能几乎等于此前均量，尚缺安静的支撑确认。保留观察，不把首次碰到枢轴直接当买点。",
+      "evidence_bars": [
+        [
+          -65,
+          -8
+        ],
+        [
+          -5,
+          0
+        ]
+      ],
+      "suggested_support": 99.03
+    },
+    {
+      "case_id": "C22",
+      "decision": "watch",
+      "reason": "上升趋势和枢轴附近MA10可以观察，但突破仅两日、当日量几乎未缩，统一止损又接近8%上限。需要更充分的低波动确认。",
+      "evidence_bars": [
+        [
+          -50,
+          -8
+        ],
+        [
+          -4,
+          0
+        ]
+      ],
+      "suggested_support": 97.13
+    },
+    {
+      "case_id": "C23",
+      "decision": "reject",
+      "reason": "最近突破存在较强跳跃和宽幅摆动，前面几段波动没有稳定递减，D0也超过2%追价边界。支撑尚未稳定，不认定为成熟VCP回踩。",
+      "evidence_bars": [
+        [
+          -55,
+          -10
+        ],
+        [
+          -9,
+          0
+        ]
+      ],
+      "suggested_support": 97.41
+    },
+    {
+      "case_id": "C24",
+      "decision": "accept",
+      "reason": "较长整理中回撤逐步变浅、右侧低点抬高，最后区域相对紧密；枢轴与MA10、MA20接近，D0位于执行带内且有量缩。可以按统一形态止损小风险尝试。",
+      "evidence_bars": [
+        [
+          -75,
+          -10
+        ],
+        [
+          -5,
+          0
+        ]
+      ],
+      "suggested_support": 99.28
+    },
+    {
+      "case_id": "C25",
+      "decision": "reject",
+      "reason": "此前平台虽安静，但当前枢轴主要形成于最近快速上涨途中，缺少围绕该价位逐次收缩的整理。量缩不明显，且止损距离较宽，不直接追入。",
+      "evidence_bars": [
+        [
+          -90,
+          -20
+        ],
+        [
+          -10,
+          0
+        ]
+      ],
+      "suggested_support": 97.51
+    },
+    {
+      "case_id": "C26",
+      "decision": "reject",
+      "reason": "底部平台后近期快速拉升，最后所给枢轴附近没有充分的连续收缩，前一段整理还出现较大下探。均线支撑接近不能单独使结构成熟。",
+      "evidence_bars": [
+        [
+          -95,
+          -15
+        ],
+        [
+          -6,
+          0
+        ]
+      ],
+      "suggested_support": 98.85
+    },
+    {
+      "case_id": "C27",
+      "decision": "accept",
+      "reason": "修复过程中可见由较深回撤转为更浅的右侧整理，最近回落贴近枢轴和MA20，量能明显收缩。允许按共同价带与风险下限小仓尝试，不能因为支撑接近而放松固定止损。",
+      "evidence_bars": [
+        [
+          -85,
+          -15
+        ],
+        [
+          -7,
+          0
+        ]
+      ],
+      "suggested_support": 98.49
+    },
+    {
+      "case_id": "C28",
+      "decision": "watch",
+      "reason": "枢轴与MA20接近、回落量缩明显，但突破后从高位回撤较深，D0收盘仍略低于枢轴。先等重新守稳支撑，本轮不将其事后转为买入。",
+      "evidence_bars": [
+        [
+          -55,
+          -12
+        ],
+        [
+          -7,
+          0
+        ]
+      ],
+      "suggested_support": 100.88
+    },
+    {
+      "case_id": "C29",
+      "decision": "reject",
+      "reason": "此前整理的回撤深度未持续减小，近期又由快速跳升推动，未形成成熟的收缩回踩。D0还超过枢轴2%的追价限制。",
+      "evidence_bars": [
+        [
+          -95,
+          -15
+        ],
+        [
+          -10,
+          0
+        ]
+      ],
+      "suggested_support": 97.13
+    },
+    {
+      "case_id": "C30",
+      "decision": "reject",
+      "reason": "最近主要是较陡的单边加速，所给枢轴之前缺少充分的波动收缩，MA20明显落后。量能收敛有限，不能仅因首次触线即买。",
+      "evidence_bars": [
+        [
+          -45,
+          -10
+        ],
+        [
+          -5,
+          0
+        ]
+      ],
+      "suggested_support": 97.22
+    },
+    {
+      "case_id": "C31",
+      "decision": "reject",
+      "reason": "此前下跌深、底部修复后最近又急速拉高，最后回撤仍较宽，没有清楚的成熟收缩基底。当前主要是反弹加速后的波动，不作直接入场。",
+      "evidence_bars": [
+        [
+          -160,
+          -65
+        ],
+        [
+          -30,
+          0
+        ]
+      ],
+      "suggested_support": 98.04
+    },
+    {
+      "case_id": "C32",
+      "decision": "accept",
+      "reason": "上涨过程中可见从较宽回撤转向更浅的右侧整理，枢轴与MA10接近且回落量能减弱。允许在D1回到共同价带时小风险尝试；统一止损约5.5%，不另放宽风险。",
+      "evidence_bars": [
+        [
+          -70,
+          -12
+        ],
+        [
+          -6,
+          0
+        ]
+      ],
+      "suggested_support": 97.72
+    }
+  ]
+}

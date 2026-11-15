@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "experiment": "vcp-proxy",
+  "analysis": "closed-trade-diagnostics",
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/jlaw-vcp-a-share/analyze_trade_examples.py"
+    ]
+  },
+  "inputs": [
+    {
+      "dataset": "price_liquidity_panel",
+      "provider": "local-public-source-assembly",
+      "date_range": {
+        "start": "2014-01-02",
+        "end": "2026-10-23"
+      },
+      "row_count": 8838604,
+      "quality_grade": "C"
+    },
+    {
+      "dataset": "security_master",
+      "provider": "qlib-community-cn",
+      "date_range": {
+        "start": "2000-01-04",
+        "end": "2026-10-23"
+      },
+      "row_count": 6172,
+      "quality_grade": "B"
+    },
+    {
+      "dataset": "existing_vcp_account_ledgers",
+      "provider": "local-vcp-proxy",
+      "date_range": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "row_count": 603,
+      "symbol_count": 464
+    }
+  ],
+  "statistics": {
+    "closed_trades": 603,
+    "winning_trades": 148,
+    "losing_trades": 455,
+    "flat_trades": 0,
+    "win_rate": 0.24543946932006633,
+    "average_win": 0.21723293057328327,
+    "average_loss": -0.0620361062919811,
+    "open_positions_at_end": 2
+  },
+  "unique_closed_symbols": 464,
+  "unique_traded_symbols": 465,
+  "closed_episodes_without_valid_close_window": 0,
+  "losing_trades_with_positive_close_gain": 307,
+  "losing_trades_with_close_gain_at_least_10pct": 50,
+  "example_count": 11,
+  "definitions": {
+    "win_rate": "已完全清仓且税费和分红计入后净盈利的交易数/所有闭合交易数；未平仓不进入分母。",
+    "maximum_close_gain": "含滑点买价换算到连续复权单位，取入场日收盘至退出前一日收盘最高涨幅；不含费，不含退出当日收盘，不等于可实现止盈。",
+    "pnl_over_entry_account_nav": "该笔净现金盈亏/入场前账户净值；不是同段整个账户收益。",
+    "display_name_current": "当前证券主表显示名，仅用于代码识别，不声称为交易时历史名称。",
+    "selection": "先取按入场日和代码排序的前5笔，再标记事后最好/最差各3笔及两项解释案例；不筛选或优化买卖点。",
+    "scope": "对既有账户的事后解释，未改变规则、净值或原指标；不作为AI盲测输入。"
+  }
+}

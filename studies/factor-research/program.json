@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "study_id": "factor-research",
+  "updated_on": "2026-11-16",
+  "status": "active",
+  "objective": "实际执行可复验的因子发现、去重与条件增量、简单/学习组合、策略映射、组级消融和成本容量研究，形成可采用候选或有证据的淘汰结论；资金规模不作为因子发现前置限制。",
+  "execution_authority": {
+    "plan": "README.md",
+    "data_readiness": "data-readiness.md",
+    "scope_revision": "User steering on 2026-11-16 supersedes the earlier two-workstream and one-million-CNY-first framing. Amihud and H1/H2 are candidates or prior evidence, not mandatory final answers.",
+    "resume_rule": "先读本program、README和最近有效结果报告；从next_actions第一条未完成工作继续，保留全部有效负结果。S2可分轨验收，未解个别格不阻塞其他明确范围的训练开发；外层结果须等完整选择/模型/策略映射冻结。每个完整迭代更新事实、问题、命令与下一步后仅提交自身文件；不得在计划或工程验收时结束总目标。"
+  },
+  "artifact_path_convention": "Paths beginning src/, tests/ or studies/ are repository-relative; local filenames are relative to this program directory.",
+  "system_goal_handoff": {
+    "status": "active",
+    "objective_text_update": "unavailable-through-current-tools-while-goal-is-unfinished",
+    "effective_scope": "The latest user steering and this program supersede the legacy one-million-CNY and two-workstream wording in the system goal. Keep doing research; do not falsely complete the goal to replace its text.",
+    "successor_first_read": [
+      "studies/factor-research/program.json",
+      "studies/factor-research/README.md"
+    ]
+  },
+  "scope": {
+    "capital_is_discovery_filter": false,
+    "capacity_evaluation": "after a defined strategy, using independently replayed capital/cost/participation scenarios",
+    "first_data_track": "A-share daily data and available versioned financial statements; stock universes are explicit per experiment, not implicitly inherited from H1",
+    "factor_diagnostics": "both raw and risk-adjusted information; long/short diagnostics explicitly separate from executable long-only accounts",
+    "deployment": "excluded",
+    "spending": "free data and existing authorized subscriptions allowed; new charges require user agreement"
+  },
+  "stages": [
+    {
+      "id": "S0",
+      "name": "method-and-data-feasibility",
+      "status": "completed",
+      "evidence": [
+        "README.md",
+        "data-readiness.md"
+      ],
+      "completion": "Sources and existing data inspected; plan independently reviewed; no new factor returns inspected."
+    },
+    {
+      "id": "S1",
+      "name": "candidate-registry-and-experiment-contract",
+      "status": "completed",
+      "evidence": [
+        "catalog.json",
+        "evaluation-contract.json",
+        "trial-plan.json",
+        "src/quant_research/factors/catalog.py",
+        "src/quant_research/factors/experiment.py"
+      ],
+      "completion": "73 definitions in16 families,25 data-blocked,16 initial representatives;96 diagnostic definitions with explicit cohort/fold subruns; directory hash and time contract bound before any real statistics."
+    },
+    {
+      "id": "S2",
+      "name": "causal-panels-and-mature-labels",
+      "status": "in-progress",
+      "evidence": [
+        "src/quant_research/factors/features.py",
+        "src/quant_research/factors/labels.py",
+        "src/quant_research/factors/validation.py",
+        "src/quant_research/factors/financial.py",
+        "src/quant_research/factors/input_cache.py",
+        "tests/test_factor_pipeline_contract.py",
+        "inputs/income-cache-audit.json",
+        "inputs/financial-sample-audit.json",
+        "audit_financial_sample.py",
+        "src/quant_research/factors/market.py",
+        "studies/factor-research/build_gross_inputs.py",
+        "inputs/gross-action-selection.json",
+        "inputs/type5-probe-audit.json",
+        "studies/factor-research/run_development.py",
+        "studies/factor-research/results/2026-11-16__activity-development__inner-training/manifest.json",
+        "studies/factor-research/results/2026-11-16__activity-development__inner-training/raw/coverage.json"
+      ],
+      "current_limit": "四量价因子开发子运行已完成207644因子/标签格；51911请求标签格保留，41600有效标签端点报价及权益算术核对，2939跨行动；固定8独立复核246标签含15行动。全A、总收益预热、复杂退出及原始财报vintage仍未全域验收。type5六请求2成功4空，6019852018H1五字段及日期匹配原件，尚未接回财务。",
+      "completion": "Point-in-time feature and independent label audits pass, including exits and missing outcomes; all coverage losses explained."
+    },
+    {
+      "id": "S3",
+      "name": "single-factor-and-redundancy-diagnostics",
+      "status": "in-progress",
+      "completion": "IC, groups, decay, turnover, style and correlation evidence retained for all registered trials on own and common-coverage samples; selection nested in past windows; non-alpha roles judged by their intended use.",
+      "evidence": [
+        "studies/factor-research/results/2026-11-16__activity-development__inner-training/manifest.json",
+        "studies/factor-research/results/2026-11-16__activity-development__inner-training/report.md",
+        "studies/factor-research/results/2026-11-16__activity-development__inner-training/raw/per-date.csv",
+        "studies/factor-research/results/2026-11-16__activity-development__inner-training/raw/missing-rank-scenarios.csv",
+        "studies/factor-research/results/2026-11-16__activity-development__inner-training/raw/missingness-strata.csv"
+      ],
+      "current_limit": "首四量价代表2018—2020训练raw20及paired-adjusted诊断已归档，36有效市场截面；并非16因子/96定义/全市场诊断完成，无完整检验家族校正，不支持策略采用。"
+    },
+    {
+      "id": "S4",
+      "name": "simple-and-learned-combinations",
+      "status": "pending",
+      "completion": "Simple family-balanced baseline and bounded learned alternatives compared under identical inputs and time isolation."
+    },
+    {
+      "id": "S5",
+      "name": "frozen-strategies-and-ablation-specifications",
+      "status": "pending",
+      "completion": "Score-to-portfolio rules and family/model/execution/risk ablation specifications frozen; standardized gross diagnostics do not establish net economic increment."
+    },
+    {
+      "id": "S6",
+      "name": "net-ablations-capacity-and-independent-reconciliation",
+      "status": "pending",
+      "completion": "Dated shares, cash, actions, fees, execution delay, net ablations and multiple capital scenarios reconciled; no linear scaling of account returns."
+    },
+    {
+      "id": "S7",
+      "name": "research-and-capital-decision",
+      "status": "pending",
+      "completion": "Reproducible candidate/negative findings, risk/cost/capacity limits and forward evidence plan delivered; code/results/docs committed; no deployment."
+    }
+  ],
+  "next_actions": [
+    "从已归档四因子开发结果继续，不重做已完成工程验收、不调赢家窗口：低换手有排序信息但组均值不单调，CV两项2018反转；平均成交额raw近零但有条件调整信息，后续检验与换手的冗余/增量，不永久按单因子IC删除。先恢复财报原始版本和因果总收益输入，完成剩余12代表与已登记衰减/换手/去重，再做组合；不把四同家族因子当四条独立收益来源。",
+    "核对type5的6019852018Q3原报告和首次公开链，预先固定扩展原版财报的请求范围、接入优先级与缺失处理，再恢复受影响TTM；保留type1/4原样与已知披露屏障，不把type5标号自动当时间证明。",
+    "补齐因果总收益特征及其预热行动、全A标签覆盖和复杂退出；按明示范围分轨推进，保留未解行，不以删证券/换起点或改主预测期优化成绩。",
+    "完成已登记16代表的自身/共同覆盖诊断与训练内去重后比较家族等权、日期等权loss的ridge及浅层boosting；选择过程只用过去训练验证，复杂模型必须证明增量。",
+    "在外层结果释放前冻结持仓映射、风险/成本基准与消融；逐资金档独立回放净收益、延迟、冲击和容量，并独立验账。",
+    "继续更广的已登记目录及有明确机制的新候选，保留所有真实负结果；最终交付候选/淘汰、适用条件和容量结论，不部署任何账户。"
+  ],
+  "pending_artifacts": [
+    {
+      "path": "inputs/gross-cash-review.json",
+      "status": "source-reviewed-and-selected-for-gross-inputs"
+    },
+    {
+      "path": "inputs/gross-reorganization-review.json",
+      "status": "four-third-party-events-selected-two-conditional-ordinary-events-remain-blocked"
+    },
+    {
+      "path": "inputs/type5-probe-audit.json",
+      "status": "six-live-probes-complete-one-five-field-original-match-not-yet-integrated"
+    },
+    {
+      "path": "studies/factor-research/run_development.py",
+      "status": "real-input-and-diagnostics-complete;public-result-archived"
+    }
+  ],
+  "open_questions": [
+    "Registered initial universe/time tracks require real coverage acceptance; insufficiency must be resolved explicitly before statistics, never fixed by selecting favorable returns.",
+    "Complete versioned balance-sheet/cash-flow/analyst/event coverage may require additional data; existing wide income is not a substitute.",
+    "已获得四因子真实训练IC、分组和缺失敏感性；尚无完整多因子组合、净策略、容量或采用证据。有效负结果保留。"
+  ],
+  "completion_rule": "Complete only after the registered research batch has actual factor/combination/strategy, ablation, cost-capacity and independent validation evidence with a clear adoption or rejection decision; no positive result is guaranteed.",
+  "checkpoints": {
+    "activity_development": {
+      "private_output": "data/quant-research/experiments/factor-research/activity-development",
+      "materialize": ".venv/bin/python studies/factor-research/run_development.py",
+      "diagnose": ".venv/bin/python studies/factor-research/run_development.py --diagnose",
+      "resume": "先读归档报告及此处next_actions；diagnostics.json/公开manifest表明统计已完成，progress.json的computed_ic仅描述输入阶段，不据此重复回到工程验收。源变更重跑同投资实验，不归档调试错误。",
+      "status": "first-four-inner-training-diagnostics-archived",
+      "public_result": "studies/factor-research/results/2026-11-16__activity-development__inner-training/report.md"
+    },
+    "gross_inputs": {
+      "recompute": ".venv/bin/python studies/factor-research/build_gross_inputs.py",
+      "mandatory_gate": "build_forward_labels后必须调用gate_unresolved_labels，不能只读actions然后把未解当无事件。"
+    }
+  },
+  "research_history_visibility": [
+    {
+      "subrun": "activity-on-income-cohort-inner-training",
+      "declared_before_statistics": true,
+      "forecast_period": "2018—2020",
+      "overlap": "Includes securities/dates in the planned price-wide2019/2020 outer folds.",
+      "treatment": "These early price-wide folds are development-influenced retrospective diagnostics, not untouched outer adoption evidence. Do not restore an unseen claim by changing cohort names. The income/common2023+ outer statistics remain unconsumed; all prior market history is already retrospective.",
+      "forward_rule": "Only post-complete-strategy-freeze new data can provide genuinely forward evidence."
+    }
+  ],
+  "latest_iteration": {
+    "result": "studies/factor-research/results/2026-11-16__activity-development__inner-training",
+    "actual_factor_diagnostics": 4,
+    "registered_batch_representatives": 16,
+    "complete_registered_family": false,
+    "net_strategy_or_capacity": false,
+    "deployment": false,
+    "verification": "402 factor tests and repository validators passed before final artifact validation; same-source raw-unit and label arithmetic independently cross-checked."
+  },
+  "bounded_execution_scope": {
+    "initial_batch": "16 registered representatives, complete own/common diagnostics and planned simple/learned combinations followed by strategy/cost/capacity decision; four activity factors do not complete it.",
+    "catalogue": "73 definitions are a candidate inventory, not a requirement to endlessly exhaust every unavailable dataset.",
+    "extension": "A later batch needs an explicit new mechanism, incremental-information question or resolved data gap and preregistration; negative findings do not justify unlimited parameter/window searches.",
+    "decision": "A reproducible adoption or rejection decision is required; a positive strategy is not guaranteed."
+  }
+}

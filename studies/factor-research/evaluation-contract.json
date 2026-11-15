@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "experiment_id": "initial-daily-income",
+  "registered_on": "2026-11-16",
+  "status": "registered-before-local-statistics",
+  "evidence_scope": "time_isolated_retrospective",
+  "catalog": {
+    "path": "catalog.json",
+    "sha256": "8b6c7a24daad3be083eb745aaf065bf0adf7807895a14968c18185899480902a",
+    "batch": "initial-daily-income",
+    "factor_ids": [
+      "amount_level_20",
+      "amount_cv_20",
+      "turnover_level_20",
+      "turnover_cv_20",
+      "amihud_20",
+      "return_20",
+      "return_63",
+      "return_252",
+      "momentum_252_skip20",
+      "volatility_63",
+      "earnings_yield_ttm",
+      "sales_yield_ttm",
+      "operating_profit_yield_ttm",
+      "operating_margin_ttm",
+      "gross_margin_ttm",
+      "net_margin_ttm"
+    ]
+  },
+  "scope": {
+    "capital_is_discovery_filter": false,
+    "uses_current_members": false,
+    "early_amount_threshold_cny": null,
+    "early_market_cap_threshold_cny": null,
+    "labels_are_account_returns": false,
+    "deployment": false,
+    "pilot_not_overall_goal_completion": true
+  },
+  "time_validation": {
+    "schema_version": 1,
+    "split_unit": "date",
+    "split_method": "purged_walk_forward",
+    "min_train_months": 36,
+    "validation_months": 24,
+    "outer_test_months": 12,
+    "refit_frequency": "annual",
+    "label_maturity": "label_end_strictly_before_cutoff",
+    "feature_availability": "available_at_not_after_decision_at",
+    "selection_scope": "past_training_validation_only",
+    "random_row_cv": false,
+    "history_scope": "time_isolated_retrospective",
+    "fit_metadata_required": true,
+    "month_count_interpretation": "calendar windows; report actual mature dates/months after purge without shifting the outer start based on returns",
+    "fold_generation": {
+      "outer_years": "annual from each track.first_outer_test_start until track.end",
+      "train_start": "fixed at track.feature_start; expands by one year for every next outer fold",
+      "validation_start": "outer_start minus exactly24 calendar months",
+      "validation_end": "strictly before outer_start, purged by label_end",
+      "test_start": "outer_start on January01; observations selected from actual calendar",
+      "test_end": "min(outer_start plus12 calendar months minus1day, track.end)",
+      "fit_cutoff": "outer_start00:00 Asia/Shanghai; all fitted labels strictly mature before it",
+      "coverage": "report actual rows/dates/months after purge; do not shift outer years after reading returns"
+    },
+    "outer_test_release_gate": "Do not inspect decision-driving outer-test factor/combination metrics before the full selection/model and strategy-mapping procedure for the batch is frozen; training/validation evidence may guide registered development. Store held-back outputs separately; any later change after inspection is a new retrospective experiment, not fresh OOS."
+  },
+  "timing": {
+    "timezone": "Asia/Shanghai",
+    "forecast_date": "observation trading day; date-only",
+    "decision_at": "next calendar day 00:00 Asia/Shanghai; includes all date-only disclosures from observation date",
+    "entry": "next trading session raw open, 09:30 Asia/Shanghai",
+    "primary_horizon_sessions": 20,
+    "diagnostic_horizons_sessions": [
+      5,
+      60
+    ],
+    "label_end": "entry session plus horizon trading sessions, raw open at09:30",
+    "data_as_of": "2026-10-23T23:59:59.999999+08:00",
+    "availability_to_validation": "pass actual timezone-aware timestamps; do not pass ambiguous date-only as_of",
+    "primary_observation_stride_sessions": 20,
+    "observation_anchor": "2014-01-02",
+    "daily_overlapping_ic": "descriptive diagnostic only; never multiply sample size by stocks or assume independent daily labels"
+  },
+  "data_tracks": [
+    {
+      "id": "price-wide",
+      "factor_ids": [
+        "amount_level_20",
+        "amount_cv_20",
+        "turnover_level_20",
+        "turnover_cv_20",
+        "amihud_20",
+        "return_20",
+        "return_63",
+        "return_252",
+        "momentum_252_skip20",
+        "volatility_63"
+      ],
+      "universe": "historically listed ordinary A-shares with explicit instrument units; retain ST, age, board, size and liquidity diagnostics; no capital-size admission filter",
+      "financial_applicability": "none",
+      "requested_history_start": "2012-01-01",
+      "feature_start": "2014-01-02",
+      "first_validation_start": "2017-01-01",
+      "first_outer_test_start": "2019-01-01",
+      "end": "2026-10-23",
+      "coverage_gate": "audit actual history and instruments before IC; do not forward fill unavailable bars or silently remove future exits"
+    },
+    {
+      "id": "income-historical-csi800",
+      "factor_ids": [
+        "earnings_yield_ttm",
+        "sales_yield_ttm",
+        "operating_profit_yield_ttm",
+        "operating_margin_ttm",
+        "gross_margin_ttm",
+        "net_margin_ttm"
+      ],
+      "universe": "prior observation-date historical CSI300 union CSI500; ordinary industrial statements comp_type1; scope limitation retained",
+      "requested_history_start": "2014-01-01",
+      "feature_start": "2018-01-02",
+      "first_validation_start": "2021-01-01",
+      "first_outer_test_start": "2023-01-01",
+      "end": "2026-10-23",
+      "coverage_gate": "TTM components and total market cap known at observation; original/revision precedence and conflicts audited; no default balance-sheet/cash-flow proxy"
+    },
+    {
+      "id": "common-combination",
+      "factor_ids": [
+        "amount_level_20",
+        "amount_cv_20",
+        "turnover_level_20",
+        "turnover_cv_20",
+        "amihud_20",
+        "return_20",
+        "return_63",
+        "return_252",
+        "momentum_252_skip20",
+        "volatility_63",
+        "earnings_yield_ttm",
+        "sales_yield_ttm",
+        "operating_profit_yield_ttm",
+        "operating_margin_ttm",
+        "gross_margin_ttm",
+        "net_margin_ttm"
+      ],
+      "universe": "common information-available cohort of the two tracks at each observation; all coverage differences and missing reasons retained",
+      "feature_start": "2018-01-02",
+      "first_validation_start": "2021-01-01",
+      "first_outer_test_start": "2023-01-01",
+      "end": "2026-10-23",
+      "coverage_gate": "same cohort for simple/learned/ablation comparisons; separate own-coverage reports cannot rank one universe against another"
+    }
+  ],
+  "input_and_label_contract": {
+    "feature_rows": "point-in-time observation-day inputs with available_at, units and provenance",
+    "total_return_close": "causal total-return index level, not executable price or raw return",
+    "actions": "audited explicit cash/share terms and record dates; source completeness declared separately; unknown actions/lifecycle retained as blocked",
+    "gross_labels": "One initial proportional unit; no dividend reinvestment; documented economic cash/share rights valued at the stated raw same-class share price; this is not a tradable liquidation claim or liquidity-discount estimate.",
+    "missing_outcomes": "retain full requested grid and reasons; no silent label dropna; quantify exits/pauses/missing quotes before any fitting",
+    "maturity": "label_end strictly earlier than each historical fit cutoff; future label existence never grants feature access",
+    "as_of": "explicit aware timestamp from timing.data_as_of",
+    "label_kind": "gross_economic_mark",
+    "share_availability": "Known locks and unknown share availability are execution descriptors. If economic ownership, quantity, effective date and reference price are verified, missing share_available_date alone does not invalidate gross wealth. Do not infer that unknown units are sellable. Actual account acceptance remains strict.",
+    "economic_unknowns": "Unknown amount, ownership, effective date or valuation still blocks affected label cells. Preserve the full grid and event evidence; an exceptional unresolved event does not automatically block all unrelated securities or dates.",
+    "latest_financial_period": "Track known type1 standard-quarter announcement periods separately from recovered amount periods. If the newest known disclosed standard period is unrecovered, block its TTM instead of using an older period as current. A recovered version of the same period is allowed; old gaps do not permanently block newer complete standard periods.",
+    "income_type_semantics": "Tushare type1 latest consolidated and type4 adjusted consolidated are not certificates of original values. Type5 pre-adjustment data needs its own retrieval/vintage validation; type2/3 single-quarter rows must not be mixed into this cumulative-YTD formula.",
+    "financial_period_scope": "Latest known standard calendar-quarter/year-end report only (03/31,06/30,09/30,12/31). Legitimate IPO/interim non-quarter statements are retained in exact out-of-scope audit, not rounded into quarters, not treated as wrong amounts, not used as quarter-presence barriers, and never cause removal of the security or its valid quarterly reports."
+  },
+  "single_factor_analysis": {
+    "primary": "cross-sectional Spearman rank IC at fixed20-session observations for20-session labels",
+    "minimum_pairs_per_cross_section": 50,
+    "diagnostics": [
+      "raw and style-adjusted results",
+      "five ordered groups and top/bottom legs",
+      "horizon decay at5/20/60",
+      "turnover proxies",
+      "size/industry/liquidity/board/age partitions",
+      "calendar phases and missingness"
+    ],
+    "style_adjustment": {
+      "role": "diagnostic only; never an alternative prediction input for this batch",
+      "sample": "same current-observation sample with finite X, future Y label and visible industry/positive total_market_cap; retain losses and paired raw result",
+      "transform": "cross-sectional average percentile ranks for X and Y; log total_market_cap standardized within current sample",
+      "controls": "intercept + current industry one-hot dummies dropping lexical first industry + standardized log total_market_cap",
+      "residuals": "OLS least-squares residuals of ranked X and ranked Y on the same controls",
+      "coefficient": "Pearson correlation of these two residual vectors (partial rank correlation); do not rank the residuals again",
+      "minimum_residual_degrees_of_freedom": 20,
+      "outcome_isolation": "Y residualization is label analysis only; future outcomes never enter feature/model construction"
+    },
+    "statistics": {
+      "primary_unit": "one cross-section at every20-session anchor; paired views resample identical dates",
+      "bootstrap": "circular time blocks of60 trading sessions (3 primary observation intervals)",
+      "bootstrap_sensitivity": "120-session blocks reported separately, not selected for best interval",
+      "replications": 2000,
+      "random_seed": 20261116,
+      "dependence": "daily overlapping labels are diagnostics; neither stock rows nor overlapping dates are independent market histories",
+      "multiplicity": "Benjamini-Yekutieli adjustment on the complete registered analysis table of all tested factor/horizon/style/cohort hypotheses; report raw and adjusted results, missing/not-tested counts and test family explicitly",
+      "folds": "outer folds are correlated subruns, not independent replications; no fold-champion selection",
+      "decision": "no universal IC or t threshold; uncertainty, effect size, stability, coverage and economic value assessed together",
+      "p_value": "two-sided circular block bootstrap under mean-zero null: center the IC series, resample same registered time blocks, p=(1+count(abs(null_mean)>=abs(observed_mean)))/(replications+1); report finite-sample and dependence limitations",
+      "confidence_interval": "percentiles2.5/97.5 of uncentered block-resampled mean IC; no alpha or account-return interpretation"
+    },
+    "factor_roles": "risk/cost/context descriptors evaluated for their purpose, not discarded solely on weak return IC",
+    "primary_for_selection": "20-session raw IC on inner training only; adjusted and5/60-session outputs are diagnostics, not alternatives from which to pick the best horizon or style",
+    "groups": {
+      "number": 5,
+      "assignment": "ceil(average percentile rank *5)-1, clipped to0..4; preserve ties, report actual group sizes and empty groups",
+      "returns": "equal-unit gross labels within group, no capacity/borrow/execution claim",
+      "constant_signal": "undefined correlation retained with reason; do not break ties with future returns"
+    }
+  },
+  "selection_and_combination": {
+    "signs": "registered economic prior; unknown direction may be estimated only from training IC, with that choice recorded; validation/test do not choose a global sign",
+    "redundancy": {
+      "economic_family_first": true,
+      "correlation": "within-training median over observation dates of absolute pairwise cross-sectional Spearman correlation on paired available samples",
+      "threshold": 0.85,
+      "algorithm": "complete-link agglomerative clustering within each economic family; distance=1-absolute correlation; lexical factor-ID input order; no test-window tuning",
+      "across_family": "report correlations and risk overlap; do not silently merge distinct roles or mechanisms into one winner"
+    },
+    "representative_tiebreak": [
+      "higher training information coverage",
+      "lower training top-quintile turnover proxy",
+      "factor_id lexical order"
+    ],
+    "simple_baseline": "equal weight across economic families, equal weight across retained representatives inside each family; no global best-factor search",
+    "learned_candidates": [
+      {
+        "id": "ridge",
+        "loss_target": "next20-session cross-sectional return rank",
+        "penalty": "alpha=lambda*n_training_rows",
+        "lambda_grid": [
+          0.01,
+          0.1,
+          1.0
+        ]
+      },
+      {
+        "id": "shallow-gradient-boosting",
+        "loss_target": "next20-session cross-sectional return rank",
+        "max_leaf_nodes": 7,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "l2_regularization": 1.0,
+        "random_state": 20261116,
+        "hyperparameter_search": false
+      }
+    ],
+    "preprocessing": "finite masks and per-observation ranks use current visible cohort; all time-learned imputation, signs, clustering and parameters use the permitted past sample only",
+    "validation_choice": "choose model hyperparameters on mean validation rank IC; report stability and turnover; simple baseline retained regardless; outer test never chooses them",
+    "ties": "within1e-6 validation IC prefer stronger ridge regularization or simpler registered model",
+    "outer_refit": "keep inner-training signs and cluster representatives fixed; refit numeric model coefficients only on permitted past training+validation mature observations after hyperparameter choice; do not reselect signs, representatives, factor set or thresholds with validation/test IC",
+    "prediction_input": "raw per-observation percentile ranks; industry-size-adjusted variants are diagnostics only, not a second selectable prediction track",
+    "missing_values": "initial batch uses explicit common finite-feature cohort; no unregistered imputation; retain all missing coverage and reasons; a later imputation design is a new registered transform",
+    "training_loss_weighting": "Each observation date has equal total sample weight; row weight is1/N_date among eligible training rows, normalized to mean1. Apply the same weights to ridge and boosting. Validation selection remains equally weighted mean per-date rank IC."
+  },
+  "later_strategy_contract": {
+    "status": "not-yet-frozen; must be registered before any portfolio return inspection",
+    "selection_rule": "factor IC alone is not an account result; freeze score-to-holdings and cost/risk references before strategy tests",
+    "capacity": "after strategy mapping, independently replay capital, participation, cost and execution scenarios; no linear scaling",
+    "ablations": "pre-register removal of economic families, learning, turnover buffering and risk overlay; compare common cohort/risk/cost with only past-data retraining",
+    "main_investor_use": "diagnostic long-short and executable long-only accounts separate; no assumption of borrow or leverage"
+  },
+  "attempt_accounting": {
+    "include": [
+      "formulas",
+      "signs",
+      "windows",
+      "horizons",
+      "preprocessing",
+      "clusters",
+      "model grids",
+      "strategy mappings"
+    ],
+    "unit": "same-window variants share economic family; trials are not independent market histories",
+    "repairs": "same intended experiment and parameters overwrite debugging outputs; changed investment choices get new registered identity",
+    "negative_results": "retain all valid registered results; data failures retain reasons, not erroneous equity curves"
+  },
+  "required_before_statistics": [
+    "independent acceptance of feature/label units and temporal availability",
+    "full-grid label/exit/missingness census",
+    "actual eligible coverage and warmup evidence for each track",
+    "trial-plan registration including all96 factor/horizon/style combinations",
+    "contract and input version recorded; no private paths or credentials"
+  ],
+  "interpretation": "This is an initial factor-research batch, not a completed strategy, promised return or capacity result. Actual scope/data defects must be resolved explicitly before viewing decision-driving statistics.",
+  "trial_plan": "trial-plan.json",
+  "reporting_views": {
+    "own_coverage": "each factor in its declared data track",
+    "common_coverage": "the full initial16-information-available cohort; same sample for combinations and ablations",
+    "outer_fold": "annual subrun with its own historical fit metadata",
+    "registry": "every actual factor/horizon/style/cohort/fold and model setting has an execution ID;96 definitions do not imply only96 analyses or96 independent discoveries"
+  },
+  "missingness_sensitivity": {
+    "primary": "verified gross-economic-label sample, retaining all requested forecasts and missing reason/coverage tables",
+    "execution_access": "compare known and unknown share-availability subgroups on own and common samples; not an alternative from which to choose a winner",
+    "selection_bias": "compare missing outcomes and features by predecision industry, size, ST, prior return and event class; explicitly report potentially nonrandom reconstruction",
+    "outcome_scenarios": "before adoption, retain registered missing-label stress scenarios (including adverse/favorable rank allocations); mark them scenarios, not actual observed returns or mathematical worst-case bounds",
+    "nonblocking_research": "clearly scoped valid samples may support training/development diagnostics while unresolved cells are retained; do not silently drop them or claim full-population unbiasedness"
+  },
+  "measurement_proxy_policy": {
+    "activated": false,
+    "role": "possible separately registered exploratory measurement branch, not a replacement for the primary audited economic target",
+    "requires": [
+      "independent label_kind and signal-input identity",
+      "data version and trial lineage",
+      "known erroneous distributions masked or corrected before reporting",
+      "common-date/security comparison with raw economic labels",
+      "past-only development and preserved outer-test release gate"
+    ],
+    "adoption": "provider-adjusted prices are never execution prices; a proxy winner cannot be adopted without its retained value in audited raw-economic labels and net accounts"
+  },
+  "pre_statistics_clarifications": [
+    {
+      "date": "2026-11-16",
+      "kind": "input-semantics-correction",
+      "scope": "known disclosed period versus recovered monetary version; no stale-period rescue, no future amounts in timing barriers",
+      "investment_parameters_changed": false
+    },
+    {
+      "date": "2026-11-16",
+      "kind": "research-execution-layer-separation",
+      "scope": "unknown sellability alone does not invalidate already verified economic wealth; keep explicit exit descriptors and strict account gates",
+      "investment_parameters_changed": false
+    },
+    {
+      "date": "2026-11-16",
+      "kind": "input-model-applicability",
+      "scope": "Six observed legitimate non-calendar-quarter IPO/interim records are outside this quarterly-TTM formula, retained with identity and dates; no security removal or invented quarter endpoints. Invalid period-after-actual-public timing remains invalid.",
+      "investment_parameters_changed": false
+    }
+  ],
+  "development_subruns": [
+    {
+      "id": "activity-on-income-cohort-inner-training",
+      "registered_on": "2026-11-16",
+      "status": "registered-before-statistics",
+      "parent_factor_track": "price-wide",
+      "cohort": "Historical observation-date CSI300 union CSI500 ordinary A-shares; no liquidity, size, age, ST or current-survivor admission threshold.",
+      "factor_ids": [
+        "amount_level_20",
+        "amount_cv_20",
+        "turnover_level_20",
+        "turnover_cv_20"
+      ],
+      "forecast_start": "2018-01-02",
+      "forecast_end": "2020-12-31",
+      "fit_cutoff": "2021-01-01T00:00:00+08:00",
+      "horizon_sessions": 20,
+      "style": "raw",
+      "purpose": "Staged inner-training input/diagnostic acceptance on the existing income cohort; not price-wide primary coverage, not a six-financial-factor trial, and not the16-factor finite-common cohort.",
+      "missingness": "Full requested symbol/date grid retained; report eligible historical members separately, predecision industry/size/ST strata and favorable/adverse missing-outcome rank scenarios.",
+      "outer_test_access": false,
+      "investment_adoption": false,
+      "sign_selection": "Raw signed diagnostics only; no global sign selected from validation or outer results.",
+      "diagnostic_styles": [
+        "raw",
+        "industry-size-adjusted"
+      ],
+      "style_scope": "raw is the primary selection/input style; paired industry-size-adjusted IC is the already registered diagnostic only, never a selectable replacement prediction track."
+    }
+  ]
+}

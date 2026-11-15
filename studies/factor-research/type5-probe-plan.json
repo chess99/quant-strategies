@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "plan_id": "income-type5-six-source-probes",
+  "registered_on": "2026-11-16",
+  "status": "mock-tested-not-live-probed",
+  "live_request_performed": false,
+  "vintage_verified": false,
+  "api_name": "income",
+  "report_type": "5",
+  "fields": [
+    "ts_code",
+    "ann_date",
+    "f_ann_date",
+    "end_date",
+    "report_type",
+    "comp_type",
+    "revenue",
+    "oper_cost",
+    "operate_profit",
+    "n_income",
+    "n_income_attr_p",
+    "update_flag"
+  ],
+  "max_requests": 6,
+  "max_scope": "每个请求仅一只证券的一个精确报告期；无自动重试、无全市场抓取、错误时停止剩余请求。",
+  "spending_policy": "仅使用用户已授权的现有订阅通道；不购买服务、不自动扣款。确有新增费用须另行商量。",
+  "execution_policy": "默认CLI只展示此计划，不读取访问材料或发HTTP。根后续可显式--execute并提供HTTPS地址，以既有私有环境或getpass执行；实际请求状态写单独receipt，不靠修改本计划解锁。",
+  "cache_policy": "文件身份只依公开endpoint/API/精确params/fields；不依赖访问材料。仅缓存白名单响应字段和安全状态，不保存响应消息、任意回显或异常repr。",
+  "acceptance_contract": {
+    "fetch_success": "success只表示响应的证券、精确报告期和report_type5身份已核；不是原版vintage或投资有效性通过。",
+    "empty": "有效无数据，原样记录；不得自动改查type1、复制当前值或造零值。",
+    "fieldwise": "对五项金额分别核原件单位、合并范围和累计/单季含义；缺列/空值标pending_fields，不补0。update_flag保留但不作金额真实或时点证明。",
+    "timing": "核ann_date、f_ann_date、原始公开日及后续修订链。type5是调整前数据的候选，不自动将可得日提前；仅金额吻合不能证明当时整条宽表均可见。",
+    "promotion": "本次不改financial/IO/evaluation冻结源或生产候选。样例验收后另行登记数据接入合同及已知限制，负结果保留。",
+    "scope": "仅六样例，不推断全1403证券版本完整。后续扩域须固定数据范围和覆盖验收，不只把有利样例接回。",
+    "quarter_basis": "type2为单季合并、type3为调整单季，不能混入当前YTD TTM算式。"
+  },
+  "official_semantics_source": {
+    "url": "https://tushare.pro/document/2?doc_id=33",
+    "reviewed_on": "2026-11-16",
+    "report_type1": "最新合并报表",
+    "report_type5": "数据变更前保留的原数据",
+    "report_type2": "单一季度合并",
+    "report_type3": "调整后的单季合并",
+    "scope": "本轮仅核公开文档，不调用服务或推断中转数据的实际覆盖承诺。"
+  },
+  "probes": [
+    {
+      "id": "cnnc-2018h1-original-gap",
+      "ts_code": "601985.SH",
+      "period": "20180630",
+      "role": "known-original-mismatch-gold-case",
+      "selection_basis": "既有原件验收发现type1较晚数值覆盖；不依据IC或收益选择。",
+      "original_document": {
+        "url": "https://static.cninfo.com.cn/finalpage/2018-08-24/1205318927.PDF",
+        "publication_date": "2018-08-24",
+        "pages_one_based": [
+          6
+        ],
+        "verified_fields": {
+          "n_income_attr_p": {
+            "original_cny": "2579053513.00",
+            "later_type1_cny": "2529222300.46"
+          }
+        }
+      },
+      "prior_publication_evidence": "https://static.cninfo.com.cn/finalpage/2018-08-28/1205340757.PDF",
+      "pending_acceptance": [
+        "另四项金额的原始合并累计口径",
+        "type5 ann_date/f_ann_date与原件公开日及后续修订链",
+        "不是仅按report_type5把金额提前放回原ann日"
+      ]
+    },
+    {
+      "id": "cnnc-2018q3-related-gap",
+      "ts_code": "601985.SH",
+      "period": "20180930",
+      "role": "related-period-version-probe",
+      "selection_basis": "同一已知恢复缺口公司的相邻报告期，用于检验版本机制；不依据收益选择。",
+      "original_document": null,
+      "pending_acceptance": [
+        "先恢复该季官方原件、首次公开日与修订目录",
+        "五项金额均未在本计划中声称原件通过",
+        "type5非空或日期较早均不自动解除披露屏障"
+      ]
+    },
+    {
+      "id": "600143-sh-20180331-source-control",
+      "ts_code": "600143.SH",
+      "period": "20180331",
+      "role": "previous-original-document-control",
+      "selection_basis": "从既有八公司十六原件对照选取，不按因子或策略表现选择。",
+      "original_document": {
+        "url": "https://static.cninfo.com.cn/finalpage/2018-04-24/1204698602.PDF",
+        "publication_date": "2018-04-24",
+        "previous_review_scope": [
+          "本期归母金额",
+          "原报公开日期"
+        ],
+        "previous_review_reference": "studies/personal-active-quant/inputs/h1-review.json#fixed_original_checks"
+      },
+      "pending_acceptance": [
+        "type5允许为空，空不等于原值已恢复",
+        "n_income/revenue/operate_profit/oper_cost仍须逐字段核原件",
+        "所有type5值与原件及已缓存1/4链对照，保留负结果"
+      ]
+    },
+    {
+      "id": "600143-sh-20181231-source-control",
+      "ts_code": "600143.SH",
+      "period": "20181231",
+      "role": "previous-original-document-control",
+      "selection_basis": "从既有八公司十六原件对照选取，不按因子或策略表现选择。",
+      "original_document": {
+        "url": "https://static.cninfo.com.cn/finalpage/2019-04-23/1206069869.PDF",
+        "publication_date": "2019-04-23",
+        "previous_review_scope": [
+          "本期归母金额",
+          "原报公开日期"
+        ],
+        "previous_review_reference": "studies/personal-active-quant/inputs/h1-review.json#fixed_original_checks"
+      },
+      "pending_acceptance": [
+        "type5允许为空，空不等于原值已恢复",
+        "n_income/revenue/operate_profit/oper_cost仍须逐字段核原件",
+        "所有type5值与原件及已缓存1/4链对照，保留负结果"
+      ]
+    },
+    {
+      "id": "603019-sh-20180331-source-control",
+      "ts_code": "603019.SH",
+      "period": "20180331",
+      "role": "previous-original-document-control",
+      "selection_basis": "从既有八公司十六原件对照选取，不按因子或策略表现选择。",
+      "original_document": {
+        "url": "https://static.cninfo.com.cn/finalpage/2018-04-26/1204794699.PDF",
+        "publication_date": "2018-04-26",
+        "previous_review_scope": [
+          "本期归母金额",
+          "原报公开日期"
+        ],
+        "previous_review_reference": "studies/personal-active-quant/inputs/h1-review.json#fixed_original_checks"
+      },
+      "pending_acceptance": [
+        "type5允许为空，空不等于原值已恢复",
+        "n_income/revenue/operate_profit/oper_cost仍须逐字段核原件",
+        "所有type5值与原件及已缓存1/4链对照，保留负结果"
+      ]
+    },
+    {
+      "id": "603019-sh-20181231-source-control",
+      "ts_code": "603019.SH",
+      "period": "20181231",
+      "role": "previous-original-document-control",
+      "selection_basis": "从既有八公司十六原件对照选取，不按因子或策略表现选择。",
+      "original_document": {
+        "url": "https://static.cninfo.com.cn/finalpage/2019-03-16/1205903322.PDF",
+        "publication_date": "2019-03-16",
+        "previous_review_scope": [
+          "本期归母金额",
+          "原报公开日期"
+        ],
+        "previous_review_reference": "studies/personal-active-quant/inputs/h1-review.json#fixed_original_checks"
+      },
+      "pending_acceptance": [
+        "type5允许为空，空不等于原值已恢复",
+        "n_income/revenue/operate_profit/oper_cost仍须逐字段核原件",
+        "所有type5值与原件及已缓存1/4链对照，保留负结果"
+      ]
+    }
+  ]
+}

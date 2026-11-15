@@ -1,0 +1,92 @@
+{
+  "requested_symbols": 1403,
+  "ordinary_symbols": 1402,
+  "observations": 37,
+  "feature_label_grid_rows": 207644,
+  "labels_grid_rows": 51911,
+  "member_coverage": [
+    {
+      "factor_id": "amount_cv_20",
+      "requested_member_rows": 29600,
+      "feature_status": {
+        "ok": 28738,
+        "missing_input": 862
+      },
+      "label_status": {
+        "ok": 28174,
+        "not_matured": 800,
+        "blocked": 626
+      },
+      "jointly_valid": 27793,
+      "label_reason_counts": {
+        "label_not_matured": 800,
+        "invalid_exit_price": 447,
+        "invalid_entry_price": 487
+      }
+    },
+    {
+      "factor_id": "amount_level_20",
+      "requested_member_rows": 29600,
+      "feature_status": {
+        "ok": 28738,
+        "missing_input": 862
+      },
+      "label_status": {
+        "ok": 28174,
+        "not_matured": 800,
+        "blocked": 626
+      },
+      "jointly_valid": 27793,
+      "label_reason_counts": {
+        "label_not_matured": 800,
+        "invalid_exit_price": 447,
+        "invalid_entry_price": 487
+      }
+    },
+    {
+      "factor_id": "turnover_cv_20",
+      "requested_member_rows": 29600,
+      "feature_status": {
+        "ok": 28727,
+        "missing_input": 873
+      },
+      "label_status": {
+        "ok": 28174,
+        "not_matured": 800,
+        "blocked": 626
+      },
+      "jointly_valid": 27782,
+      "label_reason_counts": {
+        "label_not_matured": 800,
+        "invalid_exit_price": 447,
+        "invalid_entry_price": 487
+      }
+    },
+    {
+      "factor_id": "turnover_level_20",
+      "requested_member_rows": 29600,
+      "feature_status": {
+        "ok": 28727,
+        "missing_input": 873
+      },
+      "label_status": {
+        "ok": 28174,
+        "not_matured": 800,
+        "blocked": 626
+      },
+      "jointly_valid": 27782,
+      "label_reason_counts": {
+        "label_not_matured": 800,
+        "invalid_exit_price": 447,
+        "invalid_entry_price": 487
+      }
+    }
+  ],
+  "label_arithmetic": {
+    "verified_rows": 41600,
+    "action_rows": 2939
+  },
+  "panel_sha256": "51c27267d05272dadd01aecc274388508aa3cfca71ed3dab892fcb517bfe0675",
+  "evaluation_contract_sha256": "35e39a543f2590b1414e56bc2f32c09a3e91e586f85a71d5243a150addcb3780",
+  "gross_summary_sha256": "ecdbbf0124eab0187cba2ab0874ce28331628744746933a9fae1396eeeced228"
+}

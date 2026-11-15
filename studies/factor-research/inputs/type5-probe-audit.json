@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-16",
+  "kind": "fixed-six-live-type5-input-probe-not-factor-or-strategy-result",
+  "plan_sha256": "8e3fb5b4c1cc452f5bbbb6e4158b53d3746d1a428abd03d9509efcb79dcab0c6",
+  "live_request_performed": true,
+  "requests_performed": 6,
+  "response_counts": {
+    "success": 2,
+    "empty": 4
+  },
+  "probes": [
+    {
+      "probe_id": "cnnc-2018h1-original-gap",
+      "status": "success",
+      "row_count": 1,
+      "pending_fields": [],
+      "records": [
+        {
+          "ts_code": "601985.SH",
+          "ann_date": "20180824",
+          "f_ann_date": "20180824",
+          "end_date": "20180630",
+          "report_type": "5",
+          "comp_type": "1",
+          "revenue": 17926062370.9,
+          "oper_cost": 10056296012.68,
+          "operate_profit": 5462223444.54,
+          "n_income": 4677597180.41,
+          "n_income_attr_p": 2579053513,
+          "update_flag": "0"
+        }
+      ],
+      "original_document_check": {
+        "source_url": "https://static.cninfo.com.cn/finalpage/2018-08-24/1205318927.PDF",
+        "pages_one_based": [
+          6,
+          40,
+          41
+        ],
+        "unit": "CNY consolidated cumulative2018H1",
+        "exact_amount_matches": {
+          "revenue": true,
+          "oper_cost": true,
+          "operate_profit": true,
+          "n_income": true,
+          "n_income_attr_p": true
+        },
+        "public_day_matches": true,
+        "full_revision_chain_verified": false
+      }
+    },
+    {
+      "probe_id": "cnnc-2018q3-related-gap",
+      "status": "success",
+      "row_count": 1,
+      "pending_fields": [],
+      "records": [
+        {
+          "ts_code": "601985.SH",
+          "ann_date": "20181026",
+          "f_ann_date": "20181026",
+          "end_date": "20180930",
+          "report_type": "5",
+          "comp_type": "1",
+          "revenue": 28155369920.52,
+          "oper_cost": 15754366853.34,
+          "operate_profit": 8338917724.36,
+          "n_income": 7019894876.25,
+          "n_income_attr_p": 3849551706.69,
+          "update_flag": "0"
+        }
+      ],
+      "original_document_check": {
+        "status": "pending-original-five-field-and-publication-chain-check"
+      }
+    },
+    {
+      "probe_id": "600143-sh-20180331-source-control",
+      "status": "empty",
+      "row_count": 0,
+      "pending_fields": []
+    },
+    {
+      "probe_id": "600143-sh-20181231-source-control",
+      "status": "empty",
+      "row_count": 0,
+      "pending_fields": []
+    },
+    {
+      "probe_id": "603019-sh-20180331-source-control",
+      "status": "empty",
+      "row_count": 0,
+      "pending_fields": []
+    },
+    {
+      "probe_id": "603019-sh-20181231-source-control",
+      "status": "empty",
+      "row_count": 0,
+      "pending_fields": []
+    }
+  ],
+  "conclusion": "Existing subscription returns pre-adjustment versions for the known601985 gap. All five2018H1 amounts match the original consolidated report and both provider dates match its2018-08-24 public day. Four controls are empty; emptiness does not prove no revisions or universal version completeness.",
+  "limits": [
+    "No type5 row has been merged into frozen financial factor inputs.",
+    "Six requests do not certify all1403 issuers or the full revision chain.",
+    "2018Q3 original-document check remains pending.",
+    "Existing type1/4 TTMs remain vendor-version arithmetic; they are not original-vintage certificates."
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "src/quant_research/factors/acquisition.py",
+      "studies/factor-research/type5-probe-plan.json"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "dataset": "versioned-wide-income-projection",
+  "provider": "Tushare-compatible cached responses",
+  "period": {
+    "start": "2014-01-01",
+    "end": "2026-10-23"
+  },
+  "scope_basis": "explicit-symbols",
+  "requested_symbols": 1403,
+  "request_scope_complete": true,
+  "coverage_gaps": [],
+  "request_status_counts": {
+    "success": 2810,
+    "potential_truncation": 4
+  },
+  "input_rows": 196870,
+  "retained_rows": 192487,
+  "duplicate_projected_rows": 404,
+  "before_start_rows": 0,
+  "after_as_of_rows": 3979,
+  "timing_only_disclosure_barriers": 0,
+  "invalid_initial_timing_rows": 0,
+  "disclosure_presence_scope": "Original type1 ann_date only, not an exhaustive record of all issuer disclosures; no future amounts or f_ann dates in barriers.",
+  "input_version": "b3549bc4e1a45fd9a5eac0bf5b7a00538db9c1cc7bdf830d17fdfb6d97f456ce",
+  "fields": [
+    "ts_code",
+    "ann_date",
+    "f_ann_date",
+    "end_date",
+    "report_type",
+    "comp_type",
+    "update_flag",
+    "n_income_attr_p",
+    "n_income",
+    "revenue",
+    "total_revenue",
+    "oper_cost",
+    "operate_profit"
+  ],
+  "limitations": [
+    "Request coverage does not certify complete issuer disclosure vintages.",
+    "Projected field conflicts are retained for field-specific point-in-time selection."
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "src/quant_research/factors/input_cache.py"
+    ]
+  }
+}

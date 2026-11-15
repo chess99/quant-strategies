@@ -1,0 +1,691 @@
+{
+  "schema_version": 1,
+  "study_id": "factor-research",
+  "experiment_id": "activity-on-income-cohort-inner-training",
+  "archived_on": "2026-11-16",
+  "status": "valid-development-diagnostics-no-adoption",
+  "period": {
+    "forecast_start": "2018-01-02",
+    "forecast_end": "2020-12-31",
+    "historical_fit_cutoff": "2021-01-01T00:00:00+08:00"
+  },
+  "universe": "observation-date historicalCSI300 union CSI500 ordinary A-shares; full requested-grid retained",
+  "benchmark": "same-date raw and industry-size paired samples; no account benchmark",
+  "cost": "gross proportional-unit economic labels, cash not reinvested; no fees, tax, borrow, execution or capacity claim",
+  "evidence_scope": "time-isolated-retrospective-development;price-wide2019/2020partly-observed-not-untouched-outer",
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/run_development.py",
+      "studies/factor-research/build_gross_inputs.py",
+      "src/quant_research/factors/market.py",
+      "src/quant_research/factors/features.py",
+      "src/quant_research/factors/labels.py",
+      "src/quant_research/factors/action_projection.py",
+      "src/quant_research/factors/diagnostics.py"
+    ]
+  },
+  "inputs": [
+    {
+      "dataset": "original-daily-market-and-dated-context",
+      "provider": "Qlib-community-cn plus local dated source store",
+      "version": "245bb32a907fe942c1a4c3671e35c0c5f7ecbb73b5aae90bbbc4ff7e7e83ae46",
+      "date_range": {
+        "start": "2017-12-07",
+        "end": "2020-12-31"
+      },
+      "symbol_count": 1403,
+      "quality_grade": "B",
+      "source_url": "https://github.com/chenditc/investment_data"
+    },
+    {
+      "dataset": "gross-economic-action-projection",
+      "provider": "cached Tushare-compatible and independently reviewed official issuer documents",
+      "version": "ecdbbf0124eab0187cba2ab0874ce28331628744746933a9fae1396eeeced228",
+      "date_range": {
+        "start": "2018-01-02",
+        "end": "2026-10-23"
+      },
+      "symbol_count": 1403,
+      "quality_grade": "B-plus-reviewed-exceptions"
+    }
+  ],
+  "parameters": {
+    "id": "activity-on-income-cohort-inner-training",
+    "registered_on": "2026-11-16",
+    "status": "registered-before-statistics",
+    "parent_factor_track": "price-wide",
+    "cohort": "Historical observation-date CSI300 union CSI500 ordinary A-shares; no liquidity, size, age, ST or current-survivor admission threshold.",
+    "factor_ids": [
+      "amount_level_20",
+      "amount_cv_20",
+      "turnover_level_20",
+      "turnover_cv_20"
+    ],
+    "forecast_start": "2018-01-02",
+    "forecast_end": "2020-12-31",
+    "fit_cutoff": "2021-01-01T00:00:00+08:00",
+    "horizon_sessions": 20,
+    "style": "raw",
+    "purpose": "Staged inner-training input/diagnostic acceptance on the existing income cohort; not price-wide primary coverage, not a six-financial-factor trial, and not the16-factor finite-common cohort.",
+    "missingness": "Full requested symbol/date grid retained; report eligible historical members separately, predecision industry/size/ST strata and favorable/adverse missing-outcome rank scenarios.",
+    "outer_test_access": false,
+    "investment_adoption": false,
+    "sign_selection": "Raw signed diagnostics only; no global sign selected from validation or outer results.",
+    "diagnostic_styles": [
+      "raw",
+      "industry-size-adjusted"
+    ],
+    "style_scope": "raw is the primary selection/input style; paired industry-size-adjusted IC is the already registered diagnostic only, never a selectable replacement prediction track."
+  },
+  "coverage": {
+    "requested_symbols": 1403,
+    "ordinary_symbols": 1402,
+    "observations": 37,
+    "feature_label_grid_rows": 207644,
+    "labels_grid_rows": 51911,
+    "member_coverage": [
+      {
+        "factor_id": "amount_cv_20",
+        "requested_member_rows": 29600,
+        "feature_status": {
+          "ok": 28738,
+          "missing_input": 862
+        },
+        "label_status": {
+          "ok": 28174,
+          "not_matured": 800,
+          "blocked": 626
+        },
+        "jointly_valid": 27793,
+        "label_reason_counts": {
+          "label_not_matured": 800,
+          "invalid_exit_price": 447,
+          "invalid_entry_price": 487
+        }
+      },
+      {
+        "factor_id": "amount_level_20",
+        "requested_member_rows": 29600,
+        "feature_status": {
+          "ok": 28738,
+          "missing_input": 862
+        },
+        "label_status": {
+          "ok": 28174,
+          "not_matured": 800,
+          "blocked": 626
+        },
+        "jointly_valid": 27793,
+        "label_reason_counts": {
+          "label_not_matured": 800,
+          "invalid_exit_price": 447,
+          "invalid_entry_price": 487
+        }
+      },
+      {
+        "factor_id": "turnover_cv_20",
+        "requested_member_rows": 29600,
+        "feature_status": {
+          "ok": 28727,
+          "missing_input": 873
+        },
+        "label_status": {
+          "ok": 28174,
+          "not_matured": 800,
+          "blocked": 626
+        },
+        "jointly_valid": 27782,
+        "label_reason_counts": {
+          "label_not_matured": 800,
+          "invalid_exit_price": 447,
+          "invalid_entry_price": 487
+        }
+      },
+      {
+        "factor_id": "turnover_level_20",
+        "requested_member_rows": 29600,
+        "feature_status": {
+          "ok": 28727,
+          "missing_input": 873
+        },
+        "label_status": {
+          "ok": 28174,
+          "not_matured": 800,
+          "blocked": 626
+        },
+        "jointly_valid": 27782,
+        "label_reason_counts": {
+          "label_not_matured": 800,
+          "invalid_exit_price": 447,
+          "invalid_entry_price": 487
+        }
+      }
+    ],
+    "label_arithmetic": {
+      "verified_rows": 41600,
+      "action_rows": 2939
+    },
+    "panel_sha256": "51c27267d05272dadd01aecc274388508aa3cfca71ed3dab892fcb517bfe0675",
+    "evaluation_contract_sha256": "35e39a543f2590b1414e56bc2f32c09a3e91e586f85a71d5243a150addcb3780",
+    "gross_summary_sha256": "ecdbbf0124eab0187cba2ab0874ce28331628744746933a9fae1396eeeced228"
+  },
+  "metrics": {
+    "ic_estimates": [
+      {
+        "factor_id": "amount_cv_20",
+        "metric": "ic_raw",
+        "mean_ic": -0.04786987741030429,
+        "ci95": [
+          -0.08540481306687427,
+          -0.008856932528952574
+        ],
+        "p_value": 0.012993503248375811,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "amount_cv_20",
+        "metric": "ic_raw",
+        "mean_ic": -0.04786987741030429,
+        "ci95": [
+          -0.08927985729818742,
+          -0.0030720997408629357
+        ],
+        "p_value": 0.02948525737131434,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 6,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "amount_cv_20",
+        "metric": "ic_adjusted",
+        "mean_ic": -0.03147012469186359,
+        "ci95": [
+          -0.059344834972526746,
+          -0.0026817973659903536
+        ],
+        "p_value": 0.02848575712143928,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "amount_cv_20",
+        "metric": "ic_adjusted",
+        "mean_ic": -0.03147012469186359,
+        "ci95": [
+          -0.06401205996691729,
+          0.00012732647500234443
+        ],
+        "p_value": 0.05697151424287856,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 6,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "amount_cv_20",
+        "metric": "paired_raw_ic",
+        "mean_ic": -0.044765500167047924,
+        "ci95": [
+          -0.08334223496522132,
+          -0.004298258166387873
+        ],
+        "p_value": 0.0239880059970015,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "amount_cv_20",
+        "metric": "paired_raw_ic",
+        "mean_ic": -0.044765500167047924,
+        "ci95": [
+          -0.08693153289339467,
+          0.0010470430073033173
+        ],
+        "p_value": 0.044977511244377814,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 6,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "amount_level_20",
+        "metric": "ic_raw",
+        "mean_ic": -0.0012857218061799397,
+        "ci95": [
+          -0.046234302179926266,
+          0.043919442868722985
+        ],
+        "p_value": 0.953023488255872,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "amount_level_20",
+        "metric": "ic_raw",
+        "mean_ic": -0.0012857218061799397,
+        "ci95": [
+          -0.03957337678859974,
+          0.03479986282977926
+        ],
+        "p_value": 0.9450274862568716,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 6,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "amount_level_20",
+        "metric": "ic_adjusted",
+        "mean_ic": -0.04316428047118073,
+        "ci95": [
+          -0.08036994797916774,
+          -0.0038064014450680307
+        ],
+        "p_value": 0.02798600699650175,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "amount_level_20",
+        "metric": "ic_adjusted",
+        "mean_ic": -0.04316428047118073,
+        "ci95": [
+          -0.07467740653454881,
+          -0.009878349869313494
+        ],
+        "p_value": 0.011494252873563218,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 6,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "amount_level_20",
+        "metric": "paired_raw_ic",
+        "mean_ic": 0.0022012434038367274,
+        "ci95": [
+          -0.04426809224761845,
+          0.048010984611006405
+        ],
+        "p_value": 0.9180409795102449,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "amount_level_20",
+        "metric": "paired_raw_ic",
+        "mean_ic": 0.0022012434038367274,
+        "ci95": [
+          -0.035893294807785074,
+          0.038368240666137754
+        ],
+        "p_value": 0.9075462268865567,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 6,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "turnover_cv_20",
+        "metric": "ic_raw",
+        "mean_ic": -0.04038515722938304,
+        "ci95": [
+          -0.07540224192428505,
+          -0.0032526505080415795
+        ],
+        "p_value": 0.02448775612193903,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "turnover_cv_20",
+        "metric": "ic_raw",
+        "mean_ic": -0.04038515722938304,
+        "ci95": [
+          -0.0794739250261006,
+          0.0014710307617213495
+        ],
+        "p_value": 0.04997501249375312,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 6,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "turnover_cv_20",
+        "metric": "ic_adjusted",
+        "mean_ic": -0.027275399724134414,
+        "ci95": [
+          -0.053233317189385315,
+          -0.0005982605054724203
+        ],
+        "p_value": 0.04097951024487756,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "turnover_cv_20",
+        "metric": "ic_adjusted",
+        "mean_ic": -0.027275399724134414,
+        "ci95": [
+          -0.058019224536457886,
+          0.002008173618251684
+        ],
+        "p_value": 0.07946026986506746,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 6,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "turnover_cv_20",
+        "metric": "paired_raw_ic",
+        "mean_ic": -0.037971347225944765,
+        "ci95": [
+          -0.07364115997505967,
+          0.0004303792206159476
+        ],
+        "p_value": 0.044977511244377814,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "turnover_cv_20",
+        "metric": "paired_raw_ic",
+        "mean_ic": -0.037971347225944765,
+        "ci95": [
+          -0.07763961009348397,
+          0.005080090035694931
+        ],
+        "p_value": 0.07446276861569215,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 6,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "turnover_level_20",
+        "metric": "ic_raw",
+        "mean_ic": -0.06592837514760913,
+        "ci95": [
+          -0.11825486694034121,
+          -0.009555457114072066
+        ],
+        "p_value": 0.01649175412293853,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "turnover_level_20",
+        "metric": "ic_raw",
+        "mean_ic": -0.06592837514760913,
+        "ci95": [
+          -0.11062904419776796,
+          -0.019566131685010497
+        ],
+        "p_value": 0.005997001499250375,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 6,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "turnover_level_20",
+        "metric": "ic_adjusted",
+        "mean_ic": -0.05973979117027336,
+        "ci95": [
+          -0.09618548660019986,
+          -0.02171275974931034
+        ],
+        "p_value": 0.0024987506246876563,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "turnover_level_20",
+        "metric": "ic_adjusted",
+        "mean_ic": -0.05973979117027336,
+        "ci95": [
+          -0.09053485735516378,
+          -0.02747114312829831
+        ],
+        "p_value": 0.0009995002498750624,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 6,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "turnover_level_20",
+        "metric": "paired_raw_ic",
+        "mean_ic": -0.057453638360430305,
+        "ci95": [
+          -0.10987936017300771,
+          -0.0013099645043195066
+        ],
+        "p_value": 0.03648175912043978,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      },
+      {
+        "factor_id": "turnover_level_20",
+        "metric": "paired_raw_ic",
+        "mean_ic": -0.057453638360430305,
+        "ci95": [
+          -0.10177722576407155,
+          -0.010817765434458653
+        ],
+        "p_value": 0.013993003498250875,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 6,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false
+      }
+    ]
+  },
+  "inference": {
+    "finite_market_cross_sections": 36,
+    "bootstrap_replications": 2000,
+    "block_observations": [
+      3,
+      6
+    ],
+    "complete_registered_family_adjustment": false,
+    "missing_rank_scenarios": "aligned/reversed percentile-rank allocations; scenarios, not actual returns or rigorous bounds"
+  },
+  "source_sha256": {
+    "studies/factor-research/run_development.py": "12cec40bd65c078d685ab6f1de33ecb949b92ac5bf72379307dbac628ecb4bfb",
+    "studies/factor-research/build_gross_inputs.py": "13d92720b9049c287b39a3c2f9a75b50835dfb3437ac57935ec85451a7ac1709",
+    "src/quant_research/factors/market.py": "d75349f362bd993c1889d78e8b0cc228d278bb3f60b88f028c600dcf9494dfd2",
+    "src/quant_research/factors/features.py": "9b2b6677a1b4e185a43658a59e9049030d8e8b646536df28b325c05d80b5e5ee",
+    "src/quant_research/factors/labels.py": "ab6301f43768e69eb22a9db09147f48f0ef0e7957d4af8a7a7a89313e02b75d6",
+    "src/quant_research/factors/action_projection.py": "7d9d1cc7ef85a2051dd48272ea62e2c8f90a818975c2b994f81137a3fb1306e8",
+    "src/quant_research/factors/diagnostics.py": "1f1e887b79894020b93a20548a7422d2590cf33c8a2e2965f636dc171049b30e"
+  },
+  "artifacts_sha256": {
+    "per-date.csv": "b85650e1a99e40ee7124d2282c3adcba7870ff64b8aac4f8c7c843505fa8e3c2",
+    "panel.parquet": "51c27267d05272dadd01aecc274388508aa3cfca71ed3dab892fcb517bfe0675",
+    "missing-rank-scenarios.csv": "0ddeec0fea8662ba637425442df013e95d019aec86a90ed7559bde4c1efeb2ee",
+    "coverage.json": "58c78ba3a1885a595d2f76146b4aecb4ac6f0b89ec71fb15b57a85e3fd04f400",
+    "missingness-strata.csv": "bc5acbedfc8f2f1d15e7e65335d272a92a1450f7213eb892463fd688d7ee0202"
+  },
+  "limitations": [
+    "Historical800 development cohort is not price-wide primary coverage or16-factor common-finite coverage.",
+    "Known unresolved actions/exits and unavailable outcomes remain in grid; diagnostic conditional sample may be biased.",
+    "Unit arithmetic uses the same grade-B source inputs; exhaustive issuer history and independent source certification are not established.",
+    "No strategy, net account return, original financial vintage or capacity evidence is produced here.",
+    "Rank IC is not an account return; no standalone strategy, Sharpe or capacity result exists.",
+    "Price-wide2019/2020folds overlap this development history and cannot be counted as untouched adoption evidence."
+  ]
+}

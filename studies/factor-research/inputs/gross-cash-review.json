@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "review_id": "factor-gross-cash-2026-11-16",
+  "reviewed_on": "2026-11-16",
+  "scope": "四项有明确实施日的普通A股现金/转增事件，以及融捷两条无ex供应商版本；不是全市场公司行动验收。",
+  "status": "original-evidence-reviewed; adapter-not-yet-applied",
+  "basis": "以法定实施公告完整条款及公司原始年度报告核对，不按供应商多数投票。金额为分配前每股税前人民币；gross诊断不冒充税后账户。",
+  "source_documents": [
+    {
+      "id": "cninfo-1205017466",
+      "title": "中国平安2017年年度与30周年特别分红派息实施公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2018-05-31/1205017466.PDF",
+      "publication_date": "2018-05-31",
+      "pages_one_based": [
+        1,
+        2
+      ],
+      "content_sha256": "0d9b55782f4e33e04deabbd3c79da9f49847278cac2cb65661d5212e2b84fc14",
+      "announcement_number": "2018-030",
+      "document_signed_date": "2018-05-30",
+      "authority": "statutory-disclosure-cninfo"
+    },
+    {
+      "id": "cninfo-1205044209",
+      "title": "天夏智慧2017年年度权益分派实施公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2018-06-08/1205044209.PDF",
+      "publication_date": "2018-06-08",
+      "pages_one_based": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "content_sha256": "e8c5e930c886da8e1e6e47c4e8c039a1ed5fb367295c2ebc75e9a3035e14ede6",
+      "announcement_number": "2018-048",
+      "authority": "statutory-disclosure-cninfo"
+    },
+    {
+      "id": "cninfo-1205061044",
+      "title": "众信旅游2017年度利润分配实施公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2018-06-15/1205061044.PDF",
+      "publication_date": "2018-06-15",
+      "pages_one_based": [
+        1,
+        2,
+        3
+      ],
+      "content_sha256": "4c11e5c81c6dad32dcb9b16d19591cd37f3b44ddf485e74975640dc3af0cb3dd",
+      "announcement_number": "2018-077",
+      "authority": "statutory-disclosure-cninfo"
+    },
+    {
+      "id": "cpic-57018",
+      "title": "中国太保2020年年度与30周年特别分红派息实施公告",
+      "url": "https://www.cpic.com.cn/upload/resources/file/2021/06/21/57018.pdf",
+      "publication_date": "2021-06-22",
+      "pages_one_based": [
+        1,
+        2,
+        4
+      ],
+      "content_sha256": "998bfd13ff18520cc7b957b3f5ea34f2ecb1d942a447cbfd1de9e1a1b81f1262",
+      "announcement_number": "2021-035",
+      "authority": "issuer-official",
+      "publication_date_evidence_url": "https://www.cpic.com.cn/ir/zybg/aggg/index_64.shtml",
+      "exchange_original_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2021-06-22/601601_20210622_1_yTCjYUZE.pdf",
+      "exchange_original_download_status": "exchange-directory-confirmed; direct-URL-returned-JavaScript-check; issuer-original-downloaded",
+      "mirror_byte_identity": "Issuer PDF SHA256 equals the examined Sina original-document mirror; neither issuer nor exchange facts were inferred from dividend-summary tables."
+    },
+    {
+      "id": "cninfo-1206072208",
+      "title": "融捷股份2018年度报告全文",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-04-23/1206072208.PDF",
+      "publication_date": "2019-04-23",
+      "pages_one_based": [
+        37
+      ],
+      "content_sha256": "79b757ce6c0e745b86d6e864ed5473441fcf6fbfa048ddd313d905cbe9a1333e",
+      "authority": "statutory-disclosure-cninfo"
+    },
+    {
+      "id": "cninfo-1207541012",
+      "title": "融捷股份2019年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2020-04-21/1207541012.PDF",
+      "publication_date": "2020-04-21",
+      "pages_one_based": [
+        38
+      ],
+      "content_sha256": "7610677c6d9cae78ce0bfdd5c008c726a54160b9d98dd714b72a2bc0f0c809cf",
+      "authority": "statutory-disclosure-cninfo"
+    },
+    {
+      "id": "cninfo-1204701039",
+      "title": "融捷股份第六届监事会第五次会议决议公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2018-04-24/1204701039.PDF",
+      "publication_date": "2018-04-24",
+      "pages_one_based": [
+        2
+      ],
+      "content_sha256": "e43ffe9613b2bc445bb513ff9e32ca1aed0b9772458bc70cafeb5f6b5d7b7616",
+      "announcement_number": "2018-013",
+      "authority": "statutory-disclosure-cninfo",
+      "document_signed_date": "2018-04-20"
+    }
+  ],
+  "entries": [
+    {
+      "id": "sh601318-2018-06-07-combined-cash",
+      "symbol": "SH601318",
+      "ex_date": "2018-06-07",
+      "disposition": "replace-one-combined-event-from-official-original",
+      "source_ids": [
+        "cninfo-1205017466"
+      ],
+      "observed_inputs": {
+        "local_cash_per_share": 1.0,
+        "local_share_multiplier": 1.0,
+        "independent_table_cash_per_share": 1.0,
+        "independent_table_share_multiplier": 1.0,
+        "raw_vendor_versions": [
+          {
+            "ts_code": "601318.SH",
+            "end_date": "20180427",
+            "ann_date": "20180427",
+            "div_proc": "实施",
+            "stk_div": 0,
+            "stk_bo_rate": null,
+            "stk_co_rate": null,
+            "cash_div": 0.2,
+            "cash_div_tax": 0.2,
+            "record_date": "20180606",
+            "ex_date": "20180607",
+            "pay_date": "20180607",
+            "div_listdate": null,
+            "imp_ann_date": "20180531"
+          },
+          {
+            "ts_code": "601318.SH",
+            "end_date": "20171231",
+            "ann_date": "20180524",
+            "div_proc": "实施",
+            "stk_div": 0,
+            "stk_bo_rate": null,
+            "stk_co_rate": null,
+            "cash_div": 0.2,
+            "cash_div_tax": 0.2,
+            "record_date": "20180606",
+            "ex_date": "20180607",
+            "pay_date": "20180607",
+            "div_listdate": null,
+            "imp_ann_date": "20180531"
+          }
+        ]
+      },
+      "canonical_action": {
+        "symbol": "SH601318",
+        "action_type": "distribution",
+        "ex_date": "2018-06-07",
+        "record_date": "2018-06-06",
+        "pay_date": "2018-06-07",
+        "cash_per_share": "1.20",
+        "share_multiplier": "1",
+        "stock_bonus_rate": "0",
+        "capital_conversion_rate": "0",
+        "share_credit_date": null,
+        "share_available_date": null,
+        "entitlement_basis": "pre-action ordinary A-share registered holding",
+        "cash_tax_basis": "gross-before-tax",
+        "cash_unit": "CNY per eligible pre-action share",
+        "cash_components": [
+          {
+            "kind": "2017-annual",
+            "cash_per_share": "1.00"
+          },
+          {
+            "kind": "30th-anniversary-special",
+            "cash_per_share": "0.20"
+          }
+        ],
+        "source_ref": "https://static.cninfo.com.cn/finalpage/2018-05-31/1205017466.PDF",
+        "source_publication_date": "2018-05-31",
+        "quality_grade": "A"
+      },
+      "evidence": [
+        {
+          "source_id": "cninfo-1205017466",
+          "pages_one_based": [
+            1
+          ],
+          "fact": "实施方案明确1.00年度和0.20特别股息，同一A股登记、除息及派发日，合计1.20元/股。"
+        },
+        {
+          "source_id": "cninfo-1205017466",
+          "pages_one_based": [
+            1,
+            2
+          ],
+          "fact": "登记2018-06-06，除息及现金派发2018-06-07；本实施操作仅适用A股。"
+        }
+      ],
+      "normalization": "同日两个供应商0.20版本不能互相投票，也不能与普通年度1.00择一；按实施公告只生成一次1.20合计动作，不重复计各原行。"
+    },
+    {
+      "id": "sz000662-2018-06-15-cash-capitalization",
+      "symbol": "SZ000662",
+      "ex_date": "2018-06-15",
+      "disposition": "replace-full-terms-from-official-original",
+      "source_ids": [
+        "cninfo-1205044209"
+      ],
+      "observed_inputs": {
+        "local_cash_per_share": null,
+        "local_share_multiplier": null,
+        "independent_table_cash_per_share": 0.0700136,
+        "independent_table_share_multiplier": 1.300058,
+        "raw_vendor_versions": [
+          {
+            "ts_code": "000662.SZ",
+            "end_date": "20171231",
+            "ann_date": "20180420",
+            "div_proc": "实施",
+            "stk_div": 0.3000584,
+            "stk_bo_rate": null,
+            "stk_co_rate": 0.3000584,
+            "cash_div": 0.0700136,
+            "cash_div_tax": 0.0700136,
+            "record_date": "20180614",
+            "ex_date": "20180615",
+            "pay_date": "20180615",
+            "div_listdate": "20180615",
+            "imp_ann_date": "20180608"
+          }
+        ],
+        "gross_candidate_before_original_review": {
+          "cash_per_share": 0.0700136,
+          "share_multiplier": 1.300058,
+          "record_date": "2018-06-14T00:00:00",
+          "share_available_date": null
+        }
+      },
+      "canonical_action": {
+        "symbol": "SZ000662",
+        "action_type": "distribution",
+        "ex_date": "2018-06-15",
+        "record_date": "2018-06-14",
+        "pay_date": "2018-06-15",
+        "cash_per_share": "0.0700136",
+        "share_multiplier": "1.3000584",
+        "stock_bonus_rate": "0",
+        "capital_conversion_rate": "0.3000584",
+        "share_credit_date": "2018-06-14",
+        "share_available_date": "2018-06-15",
+        "entitlement_basis": "pre-action ordinary A-share registered holding",
+        "cash_tax_basis": "gross-before-tax",
+        "cash_unit": "CNY per eligible pre-action share",
+        "gross_cash_per_10_pre_action_shares": "0.700136",
+        "capital_conversion_per_10_pre_action_shares": "3.000584",
+        "total_company_shares_before": "840844445",
+        "eligible_distribution_base_shares": "840680645",
+        "excluded_company_repurchase_shares": "163800",
+        "source_ref": "https://static.cninfo.com.cn/finalpage/2018-06-08/1205044209.PDF",
+        "source_publication_date": "2018-06-08",
+        "quality_grade": "A"
+      },
+      "evidence": [
+        {
+          "source_id": "cninfo-1205044209",
+          "pages_one_based": [
+            2,
+            3
+          ],
+          "fact": "总股本840844445中回购专户163800无分配权，分配基数840680645；每10股税前现金0.700136及资本转增3.000584。"
+        },
+        {
+          "source_id": "cninfo-1205044209",
+          "pages_one_based": [
+            3
+          ],
+          "fact": "登记2018-06-14，除权除息2018-06-15。"
+        },
+        {
+          "source_id": "cninfo-1205044209",
+          "pages_one_based": [
+            4,
+            5
+          ],
+          "fact": "转增股份2018-06-14记账，无限售新股2018-06-15起始交易，结算代派现金2018-06-15入账。"
+        }
+      ],
+      "eligibility_scope": "只适用于有利润分配权的普通登记持有人，不向公司回购专户分配。2018-06-15现金日为中国结算代派账户；公告列示5名自行派发股东不据此证明其个人到账日。",
+      "fractional_share_scope": "公告按全体股东小数尾数排序配整股，同尾数随机。这里只恢复法定比例与可卖日，不恢复假想个人账户的实际碎股分配。",
+      "normalization": "原1.300058与官方1.3000584的差异保留；采用原件完整比例，现金分红不得用于改变股份倍率。"
+    },
+    {
+      "id": "sz002707-2018-06-22-adjusted-cash",
+      "symbol": "SZ002707",
+      "ex_date": "2018-06-22",
+      "disposition": "replace-full-terms-from-official-original",
+      "source_ids": [
+        "cninfo-1205061044"
+      ],
+      "observed_inputs": {
+        "local_cash_per_share": 0.028000000000000004,
+        "local_share_multiplier": 1.0,
+        "independent_table_cash_per_share": 0.0279999,
+        "independent_table_share_multiplier": 1.0,
+        "raw_vendor_versions": [
+          {
+            "ts_code": "002707.SZ",
+            "end_date": "20171231",
+            "ann_date": "20180518",
+            "div_proc": "实施",
+            "stk_div": 0,
+            "stk_bo_rate": null,
+            "stk_co_rate": null,
+            "cash_div": 0.0279999,
+            "cash_div_tax": 0.0279999,
+            "record_date": "20180621",
+            "ex_date": "20180622",
+            "pay_date": "20180622",
+            "div_listdate": null,
+            "imp_ann_date": "20180615"
+          }
+        ],
+        "gross_candidate_before_original_review": {
+          "cash_per_share": 0.028000000000000004,
+          "share_multiplier": 1.0,
+          "record_date": null,
+          "share_available_date": null
+        }
+      },
+      "canonical_action": {
+        "symbol": "SZ002707",
+        "action_type": "distribution",
+        "ex_date": "2018-06-22",
+        "record_date": "2018-06-21",
+        "pay_date": "2018-06-22",
+        "cash_per_share": "0.0279999",
+        "share_multiplier": "1",
+        "stock_bonus_rate": "0",
+        "capital_conversion_rate": "0",
+        "share_credit_date": null,
+        "share_available_date": null,
+        "entitlement_basis": "pre-action ordinary A-share registered holding",
+        "cash_tax_basis": "gross-before-tax",
+        "cash_unit": "CNY per eligible pre-action share",
+        "gross_cash_per_10_pre_action_shares": "0.279999",
+        "source_ref": "https://static.cninfo.com.cn/finalpage/2018-06-15/1205061044.PDF",
+        "source_publication_date": "2018-06-15",
+        "quality_grade": "A"
+      },
+      "evidence": [
+        {
+          "source_id": "cninfo-1205061044",
+          "pages_one_based": [
+            2
+          ],
+          "fact": "转债转股后总股本849642820变为849643828，保持总派现金额，正式每10股派现从0.280000调整为0.279999；全方案仅现金。"
+        },
+        {
+          "source_id": "cninfo-1205061044",
+          "pages_one_based": [
+            1,
+            3
+          ],
+          "fact": "登记2018-06-21，除权除息及结算代派现金2018-06-22。"
+        }
+      ],
+      "normalization": "0.028与0.0279999不是本次可以静默容忍的显示差；原件明确比例调整，应保留差异并采用正式0.0279999。"
+    },
+    {
+      "id": "sh601601-2021-06-30-combined-cash",
+      "symbol": "SH601601",
+      "ex_date": "2021-06-30",
+      "disposition": "replace-one-combined-event-from-official-original",
+      "source_ids": [
+        "cpic-57018"
+      ],
+      "observed_inputs": {
+        "local_cash_per_share": 1.2,
+        "local_share_multiplier": 1.0,
+        "independent_table_cash_per_share": null,
+        "independent_table_share_multiplier": null,
+        "raw_vendor_versions": [
+          {
+            "ts_code": "601601.SH",
+            "end_date": "20210329",
+            "ann_date": "20210329",
+            "div_proc": "实施",
+            "stk_div": 0,
+            "stk_bo_rate": null,
+            "stk_co_rate": null,
+            "cash_div": 0.1,
+            "cash_div_tax": 0.1,
+            "record_date": "20210629",
+            "ex_date": "20210630",
+            "pay_date": "20210630",
+            "div_listdate": null,
+            "imp_ann_date": "20210622"
+          },
+          {
+            "ts_code": "601601.SH",
+            "end_date": "20201231",
+            "ann_date": "20210529",
+            "div_proc": "实施",
+            "stk_div": 0,
+            "stk_bo_rate": null,
+            "stk_co_rate": null,
+            "cash_div": 1.3,
+            "cash_div_tax": 1.3,
+            "record_date": "20210629",
+            "ex_date": "20210630",
+            "pay_date": "20210630",
+            "div_listdate": null,
+            "imp_ann_date": "20210622"
+          }
+        ],
+        "gross_candidate_before_original_review": {
+          "cash_per_share": 1.2,
+          "share_multiplier": 1.0,
+          "record_date": null,
+          "share_available_date": null
+        }
+      },
+      "canonical_action": {
+        "symbol": "SH601601",
+        "action_type": "distribution",
+        "ex_date": "2021-06-30",
+        "record_date": "2021-06-29",
+        "pay_date": "2021-06-30",
+        "cash_per_share": "1.30",
+        "share_multiplier": "1",
+        "stock_bonus_rate": "0",
+        "capital_conversion_rate": "0",
+        "share_credit_date": null,
+        "share_available_date": null,
+        "entitlement_basis": "pre-action ordinary A-share registered holding",
+        "cash_tax_basis": "gross-before-tax",
+        "cash_unit": "CNY per eligible pre-action share",
+        "cash_components": [
+          {
+            "kind": "2020-annual",
+            "cash_per_share": "1.20"
+          },
+          {
+            "kind": "30th-anniversary-special",
+            "cash_per_share": "0.10"
+          }
+        ],
+        "source_ref": "https://www.cpic.com.cn/upload/resources/file/2021/06/21/57018.pdf",
+        "source_publication_date": "2021-06-22",
+        "quality_grade": "A"
+      },
+      "evidence": [
+        {
+          "source_id": "cpic-57018",
+          "pages_one_based": [
+            1,
+            2
+          ],
+          "fact": "年度1.20加30周年特别0.10，A股合计1.30元/股；登记2021-06-29，除权除息及派现2021-06-30。"
+        },
+        {
+          "source_id": "cpic-57018",
+          "pages_one_based": [
+            4
+          ],
+          "fact": "公告编号2021-035、落款2021-06-22，与发行人A股公告目录及上交所目录一致。"
+        }
+      ],
+      "normalization": "供应商0.10是特别组件，1.30已是两组件合计；按官方合计生成一次1.30，不能再加0.10。H股及GDR自身派付操作不套用A股日程。"
+    },
+    {
+      "id": "sz002192-2019-undated-vendor-row",
+      "symbol": "SZ002192",
+      "ex_date": null,
+      "disposition": "reject-exact-vendor-row-as-ordinary-distribution",
+      "source_ids": [
+        "cninfo-1206072208",
+        "cninfo-1207541012"
+      ],
+      "observed_inputs": {
+        "raw_vendor_versions": [
+          {
+            "ts_code": "002192.SZ",
+            "end_date": "20190423",
+            "ann_date": "20190928",
+            "div_proc": "实施",
+            "stk_div": 0,
+            "stk_bo_rate": null,
+            "stk_co_rate": null,
+            "cash_div": 0.2872,
+            "cash_div_tax": 0.2872,
+            "record_date": "20190423",
+            "ex_date": null,
+            "pay_date": "20191025",
+            "div_listdate": null,
+            "imp_ann_date": "20191022"
+          }
+        ]
+      },
+      "canonical_action": null,
+      "evidence": [
+        {
+          "source_id": "cninfo-1206072208",
+          "pages_one_based": [
+            37
+          ],
+          "fact": "2018年报列示2016、2017、2018年度无普通股现金分红或送转，相关年度普通现金分红金额均为0；并非仅缺一条ex_date。"
+        },
+        {
+          "source_id": "cninfo-1207541012",
+          "pages_one_based": [
+            38
+          ],
+          "fact": "2019年报复核2017、2018、2019年度普通股无现金分红及送转，对应普通现金分红金额均为0。"
+        }
+      ],
+      "normalization": "只拒绝这里完整列示的原始供应商版本进入普通股分配集合，保留原始金额和日期。不得填造除权日、不得把金额置0生成虚构动作、不得整只证券或整年剔除。",
+      "evidence_timing": "年报属于事后实际公司行动核验，不用于倒填当时可见的财务特征；初期无分红预案和后续年度实际记录区分保留。"
+    },
+    {
+      "id": "sz002192-2018-undated-vendor-row",
+      "symbol": "SZ002192",
+      "ex_date": null,
+      "disposition": "reject-exact-vendor-row-as-ordinary-distribution",
+      "source_ids": [
+        "cninfo-1206072208",
+        "cninfo-1207541012",
+        "cninfo-1204701039"
+      ],
+      "observed_inputs": {
+        "raw_vendor_versions": [
+          {
+            "ts_code": "002192.SZ",
+            "end_date": "20180424",
+            "ann_date": "20180526",
+            "div_proc": "实施",
+            "stk_div": 0,
+            "stk_bo_rate": null,
+            "stk_co_rate": null,
+            "cash_div": 0.20737,
+            "cash_div_tax": 0.20737,
+            "record_date": "20180424",
+            "ex_date": null,
+            "pay_date": "20181017",
+            "div_listdate": null,
+            "imp_ann_date": "20180719"
+          }
+        ]
+      },
+      "canonical_action": null,
+      "evidence": [
+        {
+          "source_id": "cninfo-1206072208",
+          "pages_one_based": [
+            37
+          ],
+          "fact": "2018年报列示2016、2017、2018年度无普通股现金分红或送转，相关年度普通现金分红金额均为0；并非仅缺一条ex_date。"
+        },
+        {
+          "source_id": "cninfo-1207541012",
+          "pages_one_based": [
+            38
+          ],
+          "fact": "2019年报复核2017、2018、2019年度普通股无现金分红及送转，对应普通现金分红金额均为0。"
+        },
+        {
+          "source_id": "cninfo-1204701039",
+          "pages_one_based": [
+            2
+          ],
+          "fact": "2018-04-24公开的监事会决议记载2017年度方案不派现、不送股、不转增；这是当时预案证据，后续年报实际记录另行验证。"
+        }
+      ],
+      "normalization": "只拒绝这里完整列示的原始供应商版本进入普通股分配集合，保留原始金额和日期。不得填造除权日、不得把金额置0生成虚构动作、不得整只证券或整年剔除。",
+      "evidence_timing": "年报属于事后实际公司行动核验，不用于倒填当时可见的财务特征；初期无分红预案和后续年度实际记录区分保留。"
+    }
+  ],
+  "limits": [
+    "未修改H1输入review、共享适配器或历史策略规则；本文件本身不计算因子、标签或收益。",
+    "002192精确版本拒绝不等于可以把其他未知现金分红填0；未列示版本继续按原输入门禁处理。",
+    "转增法定比例与股份可卖日不等于假想个人账户的碎股实际配发；gross比例标签及整手账户分别审计。",
+    "同日多条供应商行可能是组件、合计或重复版本，必须按具体原件语义合并，禁止通用求和。"
+  ],
+  "runtime_projection_approved": false
+}

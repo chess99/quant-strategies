@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "scope": "gross-economic-information",
+  "selection_basis": "Independent source review; research use only; no account or market-unit override.",
+  "reviews": {
+    "original": {
+      "sha256": "29eaf9c5650093b56406d90c86cfe48fd0cc3971a7d55914eaa44224fc58fa27",
+      "allowed_entry_ids": [
+        "SZ000564@2021-12-31"
+      ]
+    },
+    "cash": {
+      "sha256": "5694409323a42903c0bd8c663aeb3d56b4c6bf62ea78420aeaee2afd44e0353d",
+      "allowed_entry_ids": [
+        "sh601318-2018-06-07-combined-cash",
+        "sz000662-2018-06-15-cash-capitalization",
+        "sz002707-2018-06-22-adjusted-cash",
+        "sh601601-2021-06-30-combined-cash",
+        "sz002192-2019-undated-vendor-row",
+        "sz002192-2018-undated-vendor-row"
+      ]
+    },
+    "reorganization": {
+      "sha256": "b4cd0124fb35704b475af051710aa1d1000e113934135a8d23332cb64c492cec",
+      "allowed_entry_ids": [
+        "SH600399@2018-12-27",
+        "SH601777@2020-12-23",
+        "SZ000980@2021-12-15",
+        "SZ002217@2024-12-31"
+      ]
+    }
+  },
+  "base_revisions": [
+    {
+      "operation": "remove-exact-base-action",
+      "review": "reorganization",
+      "entry_id": "SH601777@2020-12-23",
+      "base_action_sha256": "3eb3637d9c6e31fba62136ec2bfea5c684e803635fa8efc008158ce1d4531eab"
+    }
+  ],
+  "selected_on": "2026-11-16",
+  "review_basis": "Official combined cash totals and exact erroneous provider versions independently reviewed; one observed base601777 capitalization is wholly third-party allocation. Conditional002326/300116 remain unresolved. This authorizes gross research data use only."
+}

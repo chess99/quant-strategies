@@ -1,0 +1,206 @@
+{
+  "kind": "fixed-input-pilot-no-labels-IC-or-strategy-returns",
+  "selection": "Fixed eight prior quote/unit audit symbols, including financial-sector and corporate-action cases; not an investment universe or a coverage estimate for all stocks.",
+  "symbols": [
+    "SH600000",
+    "SH600519",
+    "SZ000001",
+    "SZ000564",
+    "SH600157",
+    "SZ002157",
+    "SZ300750",
+    "SH688005"
+  ],
+  "observations": 107,
+  "income": {
+    "dataset": "versioned-wide-income-projection",
+    "provider": "Tushare-compatible cached responses",
+    "period": {
+      "start": "2014-01-01",
+      "end": "2026-10-23"
+    },
+    "scope_basis": "explicit-symbols",
+    "requested_symbols": 8,
+    "request_scope_complete": true,
+    "coverage_gaps": [],
+    "request_status_counts": {
+      "success": 16
+    },
+    "input_rows": 1212,
+    "retained_rows": 1186,
+    "duplicate_projected_rows": 0,
+    "before_start_rows": 0,
+    "after_as_of_rows": 26,
+    "timing_only_disclosure_barriers": 0,
+    "invalid_initial_timing_rows": 0,
+    "disclosure_presence_scope": "Original type1 ann_date only, not an exhaustive record of all issuer disclosures; no future amounts or f_ann dates in barriers.",
+    "input_version": "6a10ea93c913ac1d80b3ce4facd7d6d547ab73b5d7991de77563889efa179f28",
+    "fields": [
+      "ts_code",
+      "ann_date",
+      "f_ann_date",
+      "end_date",
+      "report_type",
+      "comp_type",
+      "update_flag",
+      "n_income_attr_p",
+      "n_income",
+      "revenue",
+      "total_revenue",
+      "oper_cost",
+      "operate_profit"
+    ],
+    "limitations": [
+      "Request coverage does not certify complete issuer disclosure vintages.",
+      "Projected field conflicts are retained for field-specific point-in-time selection."
+    ]
+  },
+  "evaluation_contract_sha256": "dd2edefcc74a2d0a2b75816f776962bd99e24b9f9502e73733d5d0186c2f38b8",
+  "observation_grid": {
+    "calendar_sha256": "245bb32a907fe942c1a4c3671e35c0c5f7ecbb73b5aae90bbbc4ff7e7e83ae46",
+    "dates_sha256": "4d172f029cd9ce4703658b0a77614db097179184ba27f80912ae77b790538e6d",
+    "start": "2018-01-05",
+    "end": "2026-10-08",
+    "count": 107,
+    "anchor": "2014-01-02",
+    "stride_sessions": 20
+  },
+  "financial": {
+    "scope": "point-in-time selection and TTM arithmetic only; supplied vendor versions are not independently certified",
+    "model_scope": "latest-standard-calendar-quarter-or-year-ttm",
+    "input_income_rows": 1186,
+    "input_market_cap_rows": 831,
+    "requested_symbols": 8,
+    "observation_dates": 107,
+    "requested_grid_rows": 856,
+    "revenue_field": "revenue",
+    "ignored_income_rows": {},
+    "out_of_scope_income_records": [],
+    "out_of_scope_disclosure_barriers": [],
+    "explicit_timing_barrier_rows": 0,
+    "known_original_disclosure_notices": 386,
+    "known_disclosure_scope": "only standard calendar quarter/year periods from supplied original type1 ann_date and explicit timing-only barriers; type4 alone is not original-presence evidence; not exhaustive disclosure coverage",
+    "invalid_original_disclosure_timing": [],
+    "field_status_counts": {
+      "parent_profit_ttm": {
+        "ok": 619,
+        "unsupported_company_type": 214,
+        "missing_income_history": 18,
+        "missing_component": 5
+      },
+      "net_income_ttm": {
+        "ok": 619,
+        "unsupported_company_type": 214,
+        "missing_income_history": 18,
+        "missing_field": 5
+      },
+      "revenue_ttm": {
+        "ok": 619,
+        "unsupported_company_type": 214,
+        "missing_income_history": 18,
+        "missing_component": 5
+      },
+      "operating_profit_ttm": {
+        "ok": 619,
+        "unsupported_company_type": 214,
+        "missing_income_history": 18,
+        "missing_field": 5
+      },
+      "cogs_ttm": {
+        "ok": 619,
+        "unsupported_company_type": 214,
+        "missing_income_history": 18,
+        "missing_field": 5
+      },
+      "gross_profit_ttm": {
+        "ok": 619,
+        "unsupported_company_type": 214,
+        "missing_income_history": 18,
+        "missing_field": 5
+      },
+      "total_market_cap": {
+        "ok": 831,
+        "missing_market_cap": 25
+      }
+    }
+  },
+  "age": {
+    "all_selected_current_reports": {
+      "report_age_days": {
+        "available": 838,
+        "median": 98.0,
+        "maximum": 314.0
+      },
+      "publication_age_days": {
+        "available": 838,
+        "median": 56.5,
+        "maximum": 181.0
+      }
+    },
+    "complete_ttm_fields": {
+      "report_age_days": {
+        "available": 619,
+        "median": 98.0,
+        "maximum": 211.0
+      },
+      "publication_age_days": {
+        "available": 619,
+        "median": 57.0,
+        "maximum": 181.0
+      }
+    }
+  },
+  "valuation_files": [
+    {
+      "symbol": "SH600000",
+      "sha256": "e69f65e4859b8a4d97ecd20b4f5a91baf497462d95101c3f968d9347e699261b",
+      "exact_date_rows": 107
+    },
+    {
+      "symbol": "SH600519",
+      "sha256": "6938de4e89de83abff66e83feee52c821c9e3bb611feb4fb51e17c71f97a749c",
+      "exact_date_rows": 107
+    },
+    {
+      "symbol": "SZ000001",
+      "sha256": "fcbc572abbb2d028c6ca8bcab78a0699286065c5249e9d0edb9f3ef6eae0f4bb",
+      "exact_date_rows": 107
+    },
+    {
+      "symbol": "SZ000564",
+      "sha256": "463f7d1fb7218ea0d5a13fa47a75da0a10687d9887f560b04abc6683602725ab",
+      "exact_date_rows": 107
+    },
+    {
+      "symbol": "SH600157",
+      "sha256": "c706e641d5e7ddc4cc79df37231e440fbce0ebbff8202759efdf068523dc36d3",
+      "exact_date_rows": 107
+    },
+    {
+      "symbol": "SZ002157",
+      "sha256": "a9473767a50428e2879b90681e67dc23d4e5fcc719b131ad2e86c5600dc02077",
+      "exact_date_rows": 107
+    },
+    {
+      "symbol": "SZ300750",
+      "sha256": "bd511e425aa79b7ede0c5536b93f537e89c812470feb1830851192357600acbe",
+      "exact_date_rows": 101
+    },
+    {
+      "symbol": "SH688005",
+      "sha256": "2cedec6bd49b8ac223f94b6b7541d60e7f19bc766ea8a2f977dc8fabfc34ffdc",
+      "exact_date_rows": 88
+    }
+  ],
+  "age_scope": "All-selected includes unsupported company types and incomplete TTM; complete_ttm_fields requires all six TTM fields ok and does not impose a market-cap or trading-universe filter.",
+  "valuation_manifest_sha256": "b79f22f1f91033ca8e77270ca0ca0e3cbe6ac6972bd98b1204e50fcc2c659981",
+  "valuation_timing": "Dated public close-observable batch at16:00; source grade B, not independent vintage timestamp certification.",
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/audit_financial_sample.py",
+      "src/quant_research/factors/input_cache.py",
+      "src/quant_research/factors/financial.py"
+    ]
+  }
+}

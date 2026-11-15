@@ -1,0 +1,3314 @@
+{
+  "schema_version": 1,
+  "catalog_id": "factor-research",
+  "registered_on": "2026-11-16",
+  "evidence_scope": "candidate-definitions-only",
+  "description": "候选定义和字段合同；未计算本轮IC、组合收益或选择赢家；registered不等于数据或实现已验收。",
+  "batch_policy": "首批16项由机制、可得字段与实现范围选择；同族窗口并非独立收益源，容量不作为因子发现前置过滤。",
+  "source_policy": "原文、开源实现与自主假说分开；本地定义均明确改写，文献业绩不转成账户预期。",
+  "factors": [
+    {
+      "id": "amount_level_20",
+      "version": "1.0.0",
+      "name": "20日平均成交额",
+      "family": "trading-activity",
+      "factor_role": [
+        "alpha",
+        "cost",
+        "context"
+      ],
+      "formula": "mean(amount,20)",
+      "required_fields": [
+        "amount"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "rolling_mean",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "field": "amount",
+        "window": 20
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "amount_cv_20",
+      "version": "1.0.0",
+      "name": "20日成交额变异系数",
+      "family": "trading-activity",
+      "factor_role": "alpha",
+      "formula": "sample_std(amount,20)/mean(amount,20)",
+      "required_fields": [
+        "amount"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "rolling_cv",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "field": "amount",
+        "window": 20
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "turnover_level_20",
+      "version": "1.0.0",
+      "name": "20日平均换手",
+      "family": "trading-activity",
+      "factor_role": [
+        "alpha",
+        "cost"
+      ],
+      "formula": "mean(turnover,20)",
+      "required_fields": [
+        "turnover"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "rolling_mean",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "field": "turnover",
+        "window": 20
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "turnover_cv_20",
+      "version": "1.0.0",
+      "name": "20日换手变异系数",
+      "family": "trading-activity",
+      "factor_role": "alpha",
+      "formula": "sample_std(turnover,20)/mean(turnover,20)",
+      "required_fields": [
+        "turnover"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "rolling_cv",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "field": "turnover",
+        "window": 20
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "volume_cv_20",
+      "version": "1.0.0",
+      "name": "20日同单位成交股数变异系数",
+      "family": "trading-activity",
+      "factor_role": "alpha",
+      "formula": "sample_std(share_volume_comparable,20)/mean(share_volume_comparable,20)",
+      "required_fields": [
+        "share_volume_comparable"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "rolling_cv",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "share_volume_comparable",
+        "window": 20
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只按观察时点已生效的股份变化统一回看股数单位；现金分红不能改变股数。"
+    },
+    {
+      "id": "amihud_20",
+      "version": "1.0.0",
+      "name": "20日Amihud价格冲击",
+      "family": "liquidity-price-impact",
+      "factor_role": [
+        "alpha",
+        "cost"
+      ],
+      "formula": "mean(abs(pct_change(total_return_close))/amount,20)",
+      "required_fields": [
+        "total_return_close",
+        "amount"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "amihud",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "window": 20,
+        "return_field": "total_return_close",
+        "amount_field": "amount"
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "amount_level_63",
+      "version": "1.0.0",
+      "name": "63日平均成交额",
+      "family": "trading-activity",
+      "factor_role": [
+        "alpha",
+        "cost",
+        "context"
+      ],
+      "formula": "mean(amount,63)",
+      "required_fields": [
+        "amount"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "rolling_mean",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "amount",
+        "window": 63
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "amount_cv_63",
+      "version": "1.0.0",
+      "name": "63日成交额变异系数",
+      "family": "trading-activity",
+      "factor_role": "alpha",
+      "formula": "sample_std(amount,63)/mean(amount,63)",
+      "required_fields": [
+        "amount"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "rolling_cv",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "amount",
+        "window": 63
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "turnover_level_63",
+      "version": "1.0.0",
+      "name": "63日平均换手",
+      "family": "trading-activity",
+      "factor_role": [
+        "alpha",
+        "cost"
+      ],
+      "formula": "mean(turnover,63)",
+      "required_fields": [
+        "turnover"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "rolling_mean",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "turnover",
+        "window": 63
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "turnover_cv_63",
+      "version": "1.0.0",
+      "name": "63日换手变异系数",
+      "family": "trading-activity",
+      "factor_role": "alpha",
+      "formula": "sample_std(turnover,63)/mean(turnover,63)",
+      "required_fields": [
+        "turnover"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "rolling_cv",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "turnover",
+        "window": 63
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "volume_cv_63",
+      "version": "1.0.0",
+      "name": "63日同单位成交股数变异系数",
+      "family": "trading-activity",
+      "factor_role": "alpha",
+      "formula": "sample_std(share_volume_comparable,63)/mean(share_volume_comparable,63)",
+      "required_fields": [
+        "share_volume_comparable"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "rolling_cv",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "share_volume_comparable",
+        "window": 63
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只按观察时点已生效的股份变化统一回看股数单位；现金分红不能改变股数。"
+    },
+    {
+      "id": "amihud_63",
+      "version": "1.0.0",
+      "name": "63日Amihud价格冲击",
+      "family": "liquidity-price-impact",
+      "factor_role": [
+        "alpha",
+        "cost"
+      ],
+      "formula": "mean(abs(pct_change(total_return_close))/amount,63)",
+      "required_fields": [
+        "total_return_close",
+        "amount"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "amihud",
+        "status": "pending"
+      },
+      "parameters": {
+        "window": 63,
+        "return_field": "total_return_close",
+        "amount_field": "amount"
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "amount_level_252",
+      "version": "1.0.0",
+      "name": "252日平均成交额",
+      "family": "trading-activity",
+      "factor_role": [
+        "alpha",
+        "cost",
+        "context"
+      ],
+      "formula": "mean(amount,252)",
+      "required_fields": [
+        "amount"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "rolling_mean",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "amount",
+        "window": 252
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "amount_cv_252",
+      "version": "1.0.0",
+      "name": "252日成交额变异系数",
+      "family": "trading-activity",
+      "factor_role": "alpha",
+      "formula": "sample_std(amount,252)/mean(amount,252)",
+      "required_fields": [
+        "amount"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "rolling_cv",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "amount",
+        "window": 252
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "turnover_level_252",
+      "version": "1.0.0",
+      "name": "252日平均换手",
+      "family": "trading-activity",
+      "factor_role": [
+        "alpha",
+        "cost"
+      ],
+      "formula": "mean(turnover,252)",
+      "required_fields": [
+        "turnover"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "rolling_mean",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "turnover",
+        "window": 252
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "turnover_cv_252",
+      "version": "1.0.0",
+      "name": "252日换手变异系数",
+      "family": "trading-activity",
+      "factor_role": "alpha",
+      "formula": "sample_std(turnover,252)/mean(turnover,252)",
+      "required_fields": [
+        "turnover"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "rolling_cv",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "turnover",
+        "window": 252
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "volume_cv_252",
+      "version": "1.0.0",
+      "name": "252日同单位成交股数变异系数",
+      "family": "trading-activity",
+      "factor_role": "alpha",
+      "formula": "sample_std(share_volume_comparable,252)/mean(share_volume_comparable,252)",
+      "required_fields": [
+        "share_volume_comparable"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "rolling_cv",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "share_volume_comparable",
+        "window": 252
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只按观察时点已生效的股份变化统一回看股数单位；现金分红不能改变股数。"
+    },
+    {
+      "id": "amihud_252",
+      "version": "1.0.0",
+      "name": "252日Amihud价格冲击",
+      "family": "liquidity-price-impact",
+      "factor_role": [
+        "alpha",
+        "cost"
+      ],
+      "formula": "mean(abs(pct_change(total_return_close))/amount,252)",
+      "required_fields": [
+        "total_return_close",
+        "amount"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "amihud",
+        "status": "pending"
+      },
+      "parameters": {
+        "window": 252,
+        "return_field": "total_return_close",
+        "amount_field": "amount"
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "return_20",
+      "version": "1.0.0",
+      "name": "20日历史总收益",
+      "family": "past-return",
+      "factor_role": "alpha",
+      "formula": "TRI[t]/TRI[t-20]-1",
+      "required_fields": [
+        "total_return_close"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "da-liu-schaumburg-2014",
+          "title": "A Closer Look at the Short-Term Return Reversal",
+          "url": "https://academicweb.nd.edu/~zda/Reversal.pdf",
+          "kind": "primary-paper",
+          "relationship": "hypothesis-inspiration",
+          "note": "价格反转与消息区分的线索；未用行业残差冒充论文分析师修订残差。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "cumulative_return",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "field": "total_return_close",
+        "window": 20,
+        "skip": 0
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "保留原始正向收益值；是否反转或延续由预登记机制与过去训练窗决定，不因全历史IC翻符号。"
+    },
+    {
+      "id": "return_63",
+      "version": "1.0.0",
+      "name": "63日历史总收益",
+      "family": "past-return",
+      "factor_role": "alpha",
+      "formula": "TRI[t]/TRI[t-63]-1",
+      "required_fields": [
+        "total_return_close"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "da-liu-schaumburg-2014",
+          "title": "A Closer Look at the Short-Term Return Reversal",
+          "url": "https://academicweb.nd.edu/~zda/Reversal.pdf",
+          "kind": "primary-paper",
+          "relationship": "hypothesis-inspiration",
+          "note": "价格反转与消息区分的线索；未用行业残差冒充论文分析师修订残差。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "cumulative_return",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "field": "total_return_close",
+        "window": 63,
+        "skip": 0
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "保留原始正向收益值；是否反转或延续由预登记机制与过去训练窗决定，不因全历史IC翻符号。"
+    },
+    {
+      "id": "return_252",
+      "version": "1.0.0",
+      "name": "252日历史总收益",
+      "family": "past-return",
+      "factor_role": "alpha",
+      "formula": "TRI[t]/TRI[t-252]-1",
+      "required_fields": [
+        "total_return_close"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "da-liu-schaumburg-2014",
+          "title": "A Closer Look at the Short-Term Return Reversal",
+          "url": "https://academicweb.nd.edu/~zda/Reversal.pdf",
+          "kind": "primary-paper",
+          "relationship": "hypothesis-inspiration",
+          "note": "价格反转与消息区分的线索；未用行业残差冒充论文分析师修订残差。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "cumulative_return",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "field": "total_return_close",
+        "window": 252,
+        "skip": 0
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "保留原始正向收益值；是否反转或延续由预登记机制与过去训练窗决定，不因全历史IC翻符号。"
+    },
+    {
+      "id": "momentum_252_skip20",
+      "version": "1.0.0",
+      "name": "252日跨度剔除末20日收益",
+      "family": "past-return",
+      "factor_role": "alpha",
+      "formula": "TRI[t-20]/TRI[t-252]-1",
+      "required_fields": [
+        "total_return_close"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "cumulative_return",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "field": "total_return_close",
+        "window": 252,
+        "skip": 20
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "总跨度252交易日，忽略末20日，实际累计232个日收益；不是252个收益再额外后移20日。"
+    },
+    {
+      "id": "overnight_mean_20",
+      "version": "1.0.0",
+      "name": "20日平均隔夜总收益",
+      "family": "overnight-intraday",
+      "factor_role": "alpha",
+      "formula": "mean(overnight_total_return,20)",
+      "required_fields": [
+        "overnight_total_return"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "guo-han-li-li-2025",
+          "title": "The nexus of overnight trend and asset prices in China",
+          "url": "https://research-management.mq.edu.au/ws/portalfiles/portal/397611310/397269748.pdf",
+          "kind": "primary-paper",
+          "relationship": "hypothesis-inspiration",
+          "note": "隔夜与日内收益分解的线索；本地20/63日是改写，原文主要空头腿结果不作为纯多头收益。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "rolling_mean",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "overnight_total_return",
+        "window": 20
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "intraday_mean_20",
+      "version": "1.0.0",
+      "name": "20日平均日内收益",
+      "family": "overnight-intraday",
+      "factor_role": "alpha",
+      "formula": "mean(raw_close/raw_open-1,20)",
+      "required_fields": [
+        "raw_open",
+        "raw_close"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "guo-han-li-li-2025",
+          "title": "The nexus of overnight trend and asset prices in China",
+          "url": "https://research-management.mq.edu.au/ws/portalfiles/portal/397611310/397269748.pdf",
+          "kind": "primary-paper",
+          "relationship": "hypothesis-inspiration",
+          "note": "隔夜与日内收益分解的线索；本地20/63日是改写，原文主要空头腿结果不作为纯多头收益。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "intraday_mean",
+        "status": "pending"
+      },
+      "parameters": {
+        "window": 20
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "overnight_mean_63",
+      "version": "1.0.0",
+      "name": "63日平均隔夜总收益",
+      "family": "overnight-intraday",
+      "factor_role": "alpha",
+      "formula": "mean(overnight_total_return,63)",
+      "required_fields": [
+        "overnight_total_return"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "guo-han-li-li-2025",
+          "title": "The nexus of overnight trend and asset prices in China",
+          "url": "https://research-management.mq.edu.au/ws/portalfiles/portal/397611310/397269748.pdf",
+          "kind": "primary-paper",
+          "relationship": "hypothesis-inspiration",
+          "note": "隔夜与日内收益分解的线索；本地20/63日是改写，原文主要空头腿结果不作为纯多头收益。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "rolling_mean",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "overnight_total_return",
+        "window": 63
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "intraday_mean_63",
+      "version": "1.0.0",
+      "name": "63日平均日内收益",
+      "family": "overnight-intraday",
+      "factor_role": "alpha",
+      "formula": "mean(raw_close/raw_open-1,63)",
+      "required_fields": [
+        "raw_open",
+        "raw_close"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "guo-han-li-li-2025",
+          "title": "The nexus of overnight trend and asset prices in China",
+          "url": "https://research-management.mq.edu.au/ws/portalfiles/portal/397611310/397269748.pdf",
+          "kind": "primary-paper",
+          "relationship": "hypothesis-inspiration",
+          "note": "隔夜与日内收益分解的线索；本地20/63日是改写，原文主要空头腿结果不作为纯多头收益。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "intraday_mean",
+        "status": "pending"
+      },
+      "parameters": {
+        "window": 63
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "price_to_high_252",
+      "version": "1.0.0",
+      "name": "当前总收益指数相对252日高点",
+      "family": "past-return",
+      "factor_role": "alpha",
+      "formula": "TRI[t]/max(TRI,252)-1",
+      "required_fields": [
+        "total_return_close"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "qlib-open-source",
+          "title": "Qlib公开数据处理与特征实现",
+          "url": "https://github.com/microsoft/qlib/blob/main/qlib/contrib/data/handler.py",
+          "kind": "open-source",
+          "relationship": "implementation-reference",
+          "note": "用于核对常见量价定义与窗口组织，不证明候选具有alpha。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "price_to_high",
+        "status": "pending"
+      },
+      "parameters": {
+        "window": 252
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "industry_relative_return_20",
+      "version": "1.0.0",
+      "name": "20日行业内相对总收益",
+      "family": "past-return",
+      "factor_role": "alpha",
+      "formula": "return_20 - same_date_industry_mean(return_20)",
+      "required_fields": [
+        "total_return_close",
+        "industry"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "da-liu-schaumburg-2014",
+          "title": "A Closer Look at the Short-Term Return Reversal",
+          "url": "https://academicweb.nd.edu/~zda/Reversal.pdf",
+          "kind": "primary-paper",
+          "relationship": "hypothesis-inspiration",
+          "note": "价格反转与消息区分的线索；未用行业残差冒充论文分析师修订残差。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "industry_relative_return",
+        "status": "pending"
+      },
+      "parameters": {
+        "window": 20
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "仅为行业相对收益，未剔除分析师现金流消息，不称论文中的基本面残差。"
+    },
+    {
+      "id": "volatility_20",
+      "version": "1.0.0",
+      "name": "20日总收益波动",
+      "family": "volatility-tail-risk",
+      "factor_role": [
+        "alpha",
+        "risk"
+      ],
+      "formula": "sample_std(pct_change(total_return_close),20)*sqrt(250)",
+      "required_fields": [
+        "total_return_close"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "blitz-hanauer-vanvliet-2021",
+          "title": "The Volatility Effect in China",
+          "url": "https://link.springer.com/article/10.1057/s41260-021-00218-0",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "原文主规格为36个月月收益波动；本目录日线窗口为改写，原文多空及全样本beta处理不作为账户成绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "volatility",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "total_return_close",
+        "window": 20,
+        "annualization": 250
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "volatility_63",
+      "version": "1.0.0",
+      "name": "63日总收益波动",
+      "family": "volatility-tail-risk",
+      "factor_role": [
+        "alpha",
+        "risk"
+      ],
+      "formula": "sample_std(pct_change(total_return_close),63)*sqrt(250)",
+      "required_fields": [
+        "total_return_close"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "blitz-hanauer-vanvliet-2021",
+          "title": "The Volatility Effect in China",
+          "url": "https://link.springer.com/article/10.1057/s41260-021-00218-0",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "原文主规格为36个月月收益波动；本目录日线窗口为改写，原文多空及全样本beta处理不作为账户成绩。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "volatility",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "field": "total_return_close",
+        "window": 63,
+        "annualization": 250
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "volatility_252",
+      "version": "1.0.0",
+      "name": "252日总收益波动",
+      "family": "volatility-tail-risk",
+      "factor_role": [
+        "alpha",
+        "risk"
+      ],
+      "formula": "sample_std(pct_change(total_return_close),252)*sqrt(250)",
+      "required_fields": [
+        "total_return_close"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "blitz-hanauer-vanvliet-2021",
+          "title": "The Volatility Effect in China",
+          "url": "https://link.springer.com/article/10.1057/s41260-021-00218-0",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "原文主规格为36个月月收益波动；本目录日线窗口为改写，原文多空及全样本beta处理不作为账户成绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "volatility",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "total_return_close",
+        "window": 252,
+        "annualization": 250
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "downside_volatility_63",
+      "version": "1.0.0",
+      "name": "63日零阈值下行半偏差",
+      "family": "volatility-tail-risk",
+      "factor_role": "risk",
+      "formula": "sqrt(mean(min(pct_change(total_return_close),0)^2,63))*sqrt(250)",
+      "required_fields": [
+        "total_return_close"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "not-applicable",
+      "sources": [
+        {
+          "source_id": "own-factor-hypotheses",
+          "title": "本研究自主候选定义",
+          "url": null,
+          "kind": "own-hypothesis",
+          "relationship": "hypothesis-inspiration",
+          "note": "自主可证伪定义，暂无已验证投资效果；若与论文相近，按改写和独立版本登记。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "downside_volatility",
+        "status": "pending"
+      },
+      "parameters": {
+        "window": 63,
+        "annualization": 250
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "maximum_daily_return_20",
+      "version": "1.0.0",
+      "name": "20日最大单日总收益",
+      "family": "volatility-tail-risk",
+      "factor_role": "alpha",
+      "formula": "max(pct_change(total_return_close),20)",
+      "required_fields": [
+        "total_return_close"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "rolling_max",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "total_return_close",
+        "window": 20
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "market_beta_252",
+      "version": "1.0.0",
+      "name": "252日市场beta",
+      "family": "market-exposure",
+      "factor_role": "risk",
+      "formula": "cov(pct_change(total_return_close),market_total_return,252)/var(market_total_return,252)",
+      "required_fields": [
+        "total_return_close",
+        "market_total_return"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "not-applicable",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "market_beta",
+        "status": "pending"
+      },
+      "parameters": {
+        "window": 252
+      },
+      "batch": null,
+      "blocked_by": [
+        "共同市场总收益基准及其历史可见日合同尚待登记"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "idiosyncratic_volatility_63",
+      "version": "1.0.0",
+      "name": "63日市场模型残差波动",
+      "family": "volatility-tail-risk",
+      "factor_role": [
+        "alpha",
+        "risk"
+      ],
+      "formula": "std(residual(pct_change(total_return_close)~market_total_return),63)",
+      "required_fields": [
+        "total_return_close",
+        "market_total_return"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "idiosyncratic_volatility",
+        "status": "pending"
+      },
+      "parameters": {
+        "window": 63
+      },
+      "batch": null,
+      "blocked_by": [
+        "过去窗市场模型与共同基准合同尚待登记，不能使用全样本beta"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "past_drawdown_63",
+      "version": "1.0.0",
+      "name": "63日窗口历史最大回撤",
+      "family": "volatility-tail-risk",
+      "factor_role": "risk",
+      "formula": "max_running_drawdown(TRI over past63 sessions)",
+      "required_fields": [
+        "total_return_close"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "not-applicable",
+      "sources": [
+        {
+          "source_id": "own-factor-hypotheses",
+          "title": "本研究自主候选定义",
+          "url": null,
+          "kind": "own-hypothesis",
+          "relationship": "hypothesis-inspiration",
+          "note": "自主可证伪定义，暂无已验证投资效果；若与论文相近，按改写和独立版本登记。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "past_drawdown",
+        "status": "pending"
+      },
+      "parameters": {
+        "window": 63
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "earnings_yield_ttm",
+      "version": "1.0.0",
+      "name": "TTM归母盈利收益率",
+      "family": "valuation",
+      "factor_role": "alpha",
+      "formula": "parent_profit_ttm/total_market_cap",
+      "required_fields": [
+        "parent_profit_ttm",
+        "total_market_cap"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "liu-stambaugh-yuan-2019",
+          "title": "Size and Value in China",
+          "url": "https://hub.hku.hk/bitstream/10722/273695/1/content.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "中国价值、规模和异常控制的研究线索；采用本地已可见TTM字段，不声称逐字复制原文口径。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "ratio",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "numerator": "parent_profit_ttm",
+        "denominator": "total_market_cap"
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "sales_yield_ttm",
+      "version": "1.0.0",
+      "name": "TTM营业收入收益率",
+      "family": "valuation",
+      "factor_role": "alpha",
+      "formula": "revenue_ttm/total_market_cap",
+      "required_fields": [
+        "revenue_ttm",
+        "total_market_cap"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "liu-stambaugh-yuan-2019",
+          "title": "Size and Value in China",
+          "url": "https://hub.hku.hk/bitstream/10722/273695/1/content.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "中国价值、规模和异常控制的研究线索；采用本地已可见TTM字段，不声称逐字复制原文口径。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "ratio",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "numerator": "revenue_ttm",
+        "denominator": "total_market_cap"
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "operating_profit_yield_ttm",
+      "version": "1.0.0",
+      "name": "TTM营业利润收益率",
+      "family": "valuation",
+      "factor_role": "alpha",
+      "formula": "operating_profit_ttm/total_market_cap",
+      "required_fields": [
+        "operating_profit_ttm",
+        "total_market_cap"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "liu-stambaugh-yuan-2019",
+          "title": "Size and Value in China",
+          "url": "https://hub.hku.hk/bitstream/10722/273695/1/content.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "中国价值、规模和异常控制的研究线索；采用本地已可见TTM字段，不声称逐字复制原文口径。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "ratio",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "numerator": "operating_profit_ttm",
+        "denominator": "total_market_cap"
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "book_to_price",
+      "version": "1.0.0",
+      "name": "账面权益市值比",
+      "family": "valuation",
+      "factor_role": "alpha",
+      "formula": "parent_equity/total_market_cap",
+      "required_fields": [
+        "parent_equity",
+        "total_market_cap"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "liu-stambaugh-yuan-2019",
+          "title": "Size and Value in China",
+          "url": "https://hub.hku.hk/bitstream/10722/273695/1/content.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "中国价值、规模和异常控制的研究线索；采用本地已可见TTM字段，不声称逐字复制原文口径。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "ratio",
+        "status": "pending"
+      },
+      "parameters": {
+        "numerator": "parent_equity",
+        "denominator": "total_market_cap"
+      },
+      "batch": null,
+      "blocked_by": [
+        "可信历史原始母公司权益及更正链尚未全范围恢复"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "dividend_yield_12m",
+      "version": "1.0.0",
+      "name": "过去12个月已除息现金股息率",
+      "family": "valuation",
+      "factor_role": "alpha",
+      "formula": "sum(public gross cash dividends over12months)/raw_close",
+      "required_fields": [
+        "cash_dividend_per_share",
+        "cash_ex_date",
+        "raw_close"
+      ],
+      "availability": {
+        "observation": "observation_date时已公开事件及当时有效条款",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；公告公开时点和条款生效时点分开，字段实际可见时点取所需最大值",
+        "earliest_execution": "严格晚于available_at；不得以公告日内未知时点进行同收盘成交",
+        "missing_policy": "原始公告、版本、退出或事件覆盖不全则阻断，不用当前状态回填历史",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "dividend_yield",
+        "status": "pending"
+      },
+      "parameters": {
+        "months": 12
+      },
+      "batch": null,
+      "blocked_by": [
+        "完整原始分配、股份单位及全样本事件覆盖尚待按新范围审计"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "operating_margin_ttm",
+      "version": "1.0.0",
+      "name": "TTM营业利润率",
+      "family": "profitability",
+      "factor_role": "alpha",
+      "formula": "operating_profit_ttm/revenue_ttm",
+      "required_fields": [
+        "operating_profit_ttm",
+        "revenue_ttm"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "novy-marx-2013",
+          "title": "The Other Side of Value，作者稿",
+          "url": "https://mysimon.rochester.edu/novy-marx/research/OSoV.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "盈利水平、毛利润和价值的研究线索；利润率及本地更新周期是改写，不继承美股多空结果。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "ratio",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "numerator": "operating_profit_ttm",
+        "denominator": "revenue_ttm"
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "营业利润为income.operate_profit，不把它静默当EBIT。"
+    },
+    {
+      "id": "gross_margin_ttm",
+      "version": "1.0.0",
+      "name": "TTM毛利率",
+      "family": "profitability",
+      "factor_role": "alpha",
+      "formula": "gross_profit_ttm/revenue_ttm",
+      "required_fields": [
+        "gross_profit_ttm",
+        "revenue_ttm"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "novy-marx-2013",
+          "title": "The Other Side of Value，作者稿",
+          "url": "https://mysimon.rochester.edu/novy-marx/research/OSoV.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "盈利水平、毛利润和价值的研究线索；利润率及本地更新周期是改写，不继承美股多空结果。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "ratio",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "numerator": "gross_profit_ttm",
+        "denominator": "revenue_ttm"
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "gross_profit_ttm=revenue_ttm-cogs_ttm，cogs_ttm来自income.oper_cost；只作派生，不虚构总资产。",
+      "derived_fields": {
+        "gross_profit_ttm": {
+          "formula": "revenue_ttm-cogs_ttm",
+          "required_fields": [
+            "revenue_ttm",
+            "cogs_ttm"
+          ],
+          "raw_cogs_source": "income.oper_cost"
+        }
+      }
+    },
+    {
+      "id": "net_margin_ttm",
+      "version": "1.0.0",
+      "name": "TTM合并净利率",
+      "family": "profitability",
+      "factor_role": "alpha",
+      "formula": "net_income_ttm/revenue_ttm",
+      "required_fields": [
+        "net_income_ttm",
+        "revenue_ttm"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "novy-marx-2013",
+          "title": "The Other Side of Value，作者稿",
+          "url": "https://mysimon.rochester.edu/novy-marx/research/OSoV.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "盈利水平、毛利润和价值的研究线索；利润率及本地更新周期是改写，不继承美股多空结果。"
+        }
+      ],
+      "status": "implemented-unvalidated",
+      "implementation": {
+        "operator": "ratio",
+        "status": "implemented-unvalidated",
+        "evidence": [
+          "src/quant_research/factors/features.py",
+          "tests/test_factor_features.py"
+        ],
+        "validation_scope": "仅首批算子的合成输入计算与因果时间测试通过；不表示实际输入版本、IC、组合或投资有效性通过。"
+      },
+      "parameters": {
+        "numerator": "net_income_ttm",
+        "denominator": "revenue_ttm"
+      },
+      "batch": "initial-daily-income",
+      "blocked_by": [],
+      "research_note": "net_income_ttm来自income.n_income；parent_profit_ttm来自n_income_attr_p，二者不得互换。"
+    },
+    {
+      "id": "revenue_growth_yoy",
+      "version": "1.0.0",
+      "name": "TTM营业收入同比变化",
+      "family": "profitability",
+      "factor_role": "alpha",
+      "formula": "revenue_ttm/revenue_ttm_lag4q-1",
+      "required_fields": [
+        "revenue_ttm",
+        "revenue_ttm_lag4q"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "growth_yoy",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "revenue_ttm"
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "parent_profit_change_to_sales",
+      "version": "1.0.0",
+      "name": "TTM归母利润变化相对收入",
+      "family": "profitability",
+      "factor_role": "alpha",
+      "formula": "(parent_profit_ttm-parent_profit_ttm_lag4q)/positive(revenue_ttm_lag4q)",
+      "required_fields": [
+        "parent_profit_ttm",
+        "parent_profit_ttm_lag4q",
+        "revenue_ttm_lag4q"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "own-factor-hypotheses",
+          "title": "本研究自主候选定义",
+          "url": null,
+          "kind": "own-hypothesis",
+          "relationship": "hypothesis-inspiration",
+          "note": "自主可证伪定义，暂无已验证投资效果；若与论文相近，按改写和独立版本登记。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "change_scaled",
+        "status": "pending"
+      },
+      "parameters": {},
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "自主有符号盈利改善定义，不以负利润百分比为分母，不等于H1首次公告SUE。"
+    },
+    {
+      "id": "gross_profit_growth_yoy",
+      "version": "1.0.0",
+      "name": "TTM毛利润同比变化",
+      "family": "profitability",
+      "factor_role": "alpha",
+      "formula": "gross_profit_ttm/gross_profit_ttm_lag4q-1",
+      "required_fields": [
+        "gross_profit_ttm",
+        "gross_profit_ttm_lag4q"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "novy-marx-2013",
+          "title": "The Other Side of Value，作者稿",
+          "url": "https://mysimon.rochester.edu/novy-marx/research/OSoV.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "盈利水平、毛利润和价值的研究线索；利润率及本地更新周期是改写，不继承美股多空结果。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "growth_yoy",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "gross_profit_ttm"
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "仅对上年同口径毛利润为正计算；其他情形缺失，不择优换分母。"
+    },
+    {
+      "id": "earnings_stability_8q",
+      "version": "1.0.0",
+      "name": "八季归母利润相对波动",
+      "family": "profitability",
+      "factor_role": "alpha",
+      "formula": "std(parent_profit_quarter,8)/abs(mean(parent_profit_quarter,8))",
+      "required_fields": [
+        "parent_profit_quarter"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "own-factor-hypotheses",
+          "title": "本研究自主候选定义",
+          "url": null,
+          "kind": "own-hypothesis",
+          "relationship": "hypothesis-inspiration",
+          "note": "自主可证伪定义，暂无已验证投资效果；若与论文相近，按改写和独立版本登记。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "quarterly_cv",
+        "status": "pending"
+      },
+      "parameters": {
+        "quarters": 8
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "loss_frequency_8q",
+      "version": "1.0.0",
+      "name": "八季归母亏损频率",
+      "family": "profitability",
+      "factor_role": "alpha",
+      "formula": "mean(parent_profit_quarter<0,8)",
+      "required_fields": [
+        "parent_profit_quarter"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "own-factor-hypotheses",
+          "title": "本研究自主候选定义",
+          "url": null,
+          "kind": "own-hypothesis",
+          "relationship": "hypothesis-inspiration",
+          "note": "自主可证伪定义，暂无已验证投资效果；若与论文相近，按改写和独立版本登记。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "loss_frequency",
+        "status": "pending"
+      },
+      "parameters": {
+        "quarters": 8
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "rd_to_sales_ttm",
+      "version": "1.0.0",
+      "name": "TTM研发费用收入比",
+      "family": "profitability",
+      "factor_role": "alpha",
+      "formula": "rd_expense_ttm/revenue_ttm",
+      "required_fields": [
+        "rd_expense_ttm",
+        "revenue_ttm"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "ratio",
+        "status": "pending"
+      },
+      "parameters": {
+        "numerator": "rd_expense_ttm",
+        "denominator": "revenue_ttm"
+      },
+      "batch": null,
+      "blocked_by": [
+        "income.rd_exp历史缺失不可静默补零，须先审计确认覆盖和适用性"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "gross_profit_to_assets",
+      "version": "1.0.0",
+      "name": "TTM毛利润资产比",
+      "family": "asset-profitability",
+      "factor_role": "alpha",
+      "formula": "gross_profit_ttm/total_assets",
+      "required_fields": [
+        "gross_profit_ttm",
+        "total_assets"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "novy-marx-2013",
+          "title": "The Other Side of Value，作者稿",
+          "url": "https://mysimon.rochester.edu/novy-marx/research/OSoV.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "盈利水平、毛利润和价值的研究线索；利润率及本地更新周期是改写，不继承美股多空结果。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "ratio",
+        "status": "pending"
+      },
+      "parameters": {
+        "numerator": "gross_profit_ttm",
+        "denominator": "total_assets"
+      },
+      "batch": null,
+      "blocked_by": [
+        "可信历史原始资产负债表及可见日/更正链尚未补齐"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "operating_profit_to_assets",
+      "version": "1.0.0",
+      "name": "TTM营业利润资产比",
+      "family": "asset-profitability",
+      "factor_role": "alpha",
+      "formula": "operating_profit_ttm/total_assets",
+      "required_fields": [
+        "operating_profit_ttm",
+        "total_assets"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "novy-marx-2013",
+          "title": "The Other Side of Value，作者稿",
+          "url": "https://mysimon.rochester.edu/novy-marx/research/OSoV.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "盈利水平、毛利润和价值的研究线索；利润率及本地更新周期是改写，不继承美股多空结果。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "ratio",
+        "status": "pending"
+      },
+      "parameters": {
+        "numerator": "operating_profit_ttm",
+        "denominator": "total_assets"
+      },
+      "batch": null,
+      "blocked_by": [
+        "可信历史原始资产负债表及可见日/更正链尚未补齐"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "roe_ttm",
+      "version": "1.0.0",
+      "name": "TTM归母利润平均母公司权益比",
+      "family": "asset-profitability",
+      "factor_role": "alpha",
+      "formula": "parent_profit_ttm/average_parent_equity",
+      "required_fields": [
+        "parent_profit_ttm",
+        "average_parent_equity"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "novy-marx-2013",
+          "title": "The Other Side of Value，作者稿",
+          "url": "https://mysimon.rochester.edu/novy-marx/research/OSoV.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "盈利水平、毛利润和价值的研究线索；利润率及本地更新周期是改写，不继承美股多空结果。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "ratio",
+        "status": "pending"
+      },
+      "parameters": {
+        "numerator": "parent_profit_ttm",
+        "denominator": "average_parent_equity"
+      },
+      "batch": null,
+      "blocked_by": [
+        "可信历史原始资产负债表及可见日/更正链尚未补齐"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "roa_ttm",
+      "version": "1.0.0",
+      "name": "TTM合并净利润平均资产比",
+      "family": "asset-profitability",
+      "factor_role": "alpha",
+      "formula": "net_income_ttm/average_total_assets",
+      "required_fields": [
+        "net_income_ttm",
+        "average_total_assets"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "novy-marx-2013",
+          "title": "The Other Side of Value，作者稿",
+          "url": "https://mysimon.rochester.edu/novy-marx/research/OSoV.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "盈利水平、毛利润和价值的研究线索；利润率及本地更新周期是改写，不继承美股多空结果。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "ratio",
+        "status": "pending"
+      },
+      "parameters": {
+        "numerator": "net_income_ttm",
+        "denominator": "average_total_assets"
+      },
+      "batch": null,
+      "blocked_by": [
+        "可信历史原始资产负债表及可见日/更正链尚未补齐"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "cashflow_yield_ttm",
+      "version": "1.0.0",
+      "name": "TTM经营现金流收益率",
+      "family": "cashflow-quality",
+      "factor_role": "alpha",
+      "formula": "operating_cashflow_ttm/total_market_cap",
+      "required_fields": [
+        "operating_cashflow_ttm",
+        "total_market_cap"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "ratio",
+        "status": "pending"
+      },
+      "parameters": {
+        "numerator": "operating_cashflow_ttm",
+        "denominator": "total_market_cap"
+      },
+      "batch": null,
+      "blocked_by": [
+        "可信历史原始现金流表及累计/TTM、更正链尚未恢复"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "free_cashflow_yield_ttm",
+      "version": "1.0.0",
+      "name": "TTM自由现金流收益率",
+      "family": "cashflow-quality",
+      "factor_role": "alpha",
+      "formula": "free_cashflow_ttm/total_market_cap",
+      "required_fields": [
+        "free_cashflow_ttm",
+        "total_market_cap"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "ratio",
+        "status": "pending"
+      },
+      "parameters": {
+        "numerator": "free_cashflow_ttm",
+        "denominator": "total_market_cap"
+      },
+      "batch": null,
+      "blocked_by": [
+        "可信历史原始现金流表及累计/TTM、更正链尚未恢复"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "cash_conversion_ttm",
+      "version": "1.0.0",
+      "name": "TTM经营现金流净利润比",
+      "family": "cashflow-quality",
+      "factor_role": "alpha",
+      "formula": "operating_cashflow_ttm/net_income_ttm",
+      "required_fields": [
+        "operating_cashflow_ttm",
+        "net_income_ttm"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "ratio",
+        "status": "pending"
+      },
+      "parameters": {
+        "numerator": "operating_cashflow_ttm",
+        "denominator": "net_income_ttm"
+      },
+      "batch": null,
+      "blocked_by": [
+        "可信历史原始现金流表及累计/TTM、更正链尚未恢复"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "accruals_to_assets",
+      "version": "1.0.0",
+      "name": "现金口径应计资产比",
+      "family": "cashflow-quality",
+      "factor_role": "alpha",
+      "formula": "net_income_minus_cashflow_ttm/average_total_assets",
+      "required_fields": [
+        "net_income_minus_cashflow_ttm",
+        "average_total_assets"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "ratio",
+        "status": "pending"
+      },
+      "parameters": {
+        "numerator": "net_income_minus_cashflow_ttm",
+        "denominator": "average_total_assets"
+      },
+      "batch": null,
+      "blocked_by": [
+        "可信历史原始现金流表及累计/TTM、更正链尚未恢复"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "asset_growth_yoy",
+      "version": "1.0.0",
+      "name": "总资产同比增长",
+      "family": "investment",
+      "factor_role": "alpha",
+      "formula": "total_assets/total_assets_lag4q-1",
+      "required_fields": [
+        "total_assets",
+        "total_assets_lag4q"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "growth_yoy",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "total_assets"
+      },
+      "batch": null,
+      "blocked_by": [
+        "可信历史原始资产负债表及更正链未补齐"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "liabilities_to_assets",
+      "version": "1.0.0",
+      "name": "负债资产比",
+      "family": "balance-sheet",
+      "factor_role": [
+        "alpha",
+        "risk"
+      ],
+      "formula": "total_liabilities/total_assets",
+      "required_fields": [
+        "total_liabilities",
+        "total_assets"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "ratio",
+        "status": "pending"
+      },
+      "parameters": {
+        "numerator": "total_liabilities",
+        "denominator": "total_assets"
+      },
+      "batch": null,
+      "blocked_by": [
+        "可信原始资产负债表未补齐，缺债务分项不得补零"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "net_debt_to_equity",
+      "version": "1.0.0",
+      "name": "净有息负债权益比",
+      "family": "balance-sheet",
+      "factor_role": [
+        "alpha",
+        "risk"
+      ],
+      "formula": "net_interest_debt/parent_equity",
+      "required_fields": [
+        "net_interest_debt",
+        "parent_equity"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "ratio",
+        "status": "pending"
+      },
+      "parameters": {
+        "numerator": "net_interest_debt",
+        "denominator": "parent_equity"
+      },
+      "batch": null,
+      "blocked_by": [
+        "可信原始资产负债表未补齐，缺债务分项不得补零"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "cash_to_assets",
+      "version": "1.0.0",
+      "name": "现金资产比",
+      "family": "balance-sheet",
+      "factor_role": [
+        "alpha",
+        "risk"
+      ],
+      "formula": "cash/total_assets",
+      "required_fields": [
+        "cash",
+        "total_assets"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "ratio",
+        "status": "pending"
+      },
+      "parameters": {
+        "numerator": "cash",
+        "denominator": "total_assets"
+      },
+      "batch": null,
+      "blocked_by": [
+        "可信原始资产负债表未补齐，缺债务分项不得补零"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "capex_to_assets",
+      "version": "1.0.0",
+      "name": "TTM资本开支资产比",
+      "family": "investment",
+      "factor_role": "alpha",
+      "formula": "capex_ttm/average_total_assets",
+      "required_fields": [
+        "capex_ttm",
+        "average_total_assets"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后的当时公开财务和市场截面",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；财务采用max(ann_date,f_ann_date)，只取已可见版本；输入子项的最大可见时点",
+        "earliest_execution": "严格晚于所有财务和市值输入available_at的可交易时段",
+        "missing_policy": "同日优先类型冲突阻断，不回退旧值；缺TTM子项、未验明版本或非法分母保留缺失与原因",
+        "financial_basis": "中期TTM=当期累计+前一年报-去年同期累计，三项均当时可见；年报直接全年值；不以供应商历史PE/PB代替",
+        "scope": "合并报表，n_income_attr_p与n_income分开，市值分母为对应公司总股本口径",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "ratio",
+        "status": "pending"
+      },
+      "parameters": {
+        "numerator": "capex_ttm",
+        "denominator": "average_total_assets"
+      },
+      "batch": null,
+      "blocked_by": [
+        "可信原始现金流与资产负债表未补齐"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "analyst_revision_1m",
+      "version": "1.0.0",
+      "name": "一月分析师盈利预期修订",
+      "family": "expectations",
+      "factor_role": "alpha",
+      "formula": "median_FY1_EPS[t]-median_FY1_EPS[t-1month], fiscal-year-aligned",
+      "required_fields": [
+        "analyst_forecast_versions",
+        "forecast_fiscal_year",
+        "forecast_published_at"
+      ],
+      "availability": {
+        "observation": "observation_date时已公开事件及当时有效条款",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；公告公开时点和条款生效时点分开，字段实际可见时点取所需最大值",
+        "earliest_execution": "严格晚于available_at；不得以公告日内未知时点进行同收盘成交",
+        "missing_policy": "原始公告、版本、退出或事件覆盖不全则阻断，不用当前状态回填历史",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "da-liu-schaumburg-2014",
+          "title": "A Closer Look at the Short-Term Return Reversal",
+          "url": "https://academicweb.nd.edu/~zda/Reversal.pdf",
+          "kind": "primary-paper",
+          "relationship": "hypothesis-inspiration",
+          "note": "价格反转与消息区分的线索；未用行业残差冒充论文分析师修订残差。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "analyst_revision",
+        "status": "pending"
+      },
+      "parameters": {
+        "months": 1
+      },
+      "batch": null,
+      "blocked_by": [
+        "逐报告真实公开日与原始分析师预测版本缺失；业绩预告不等于分析师预期"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "analyst_dispersion",
+      "version": "1.0.0",
+      "name": "分析师盈利预期分歧",
+      "family": "expectations",
+      "factor_role": "alpha",
+      "formula": "std(FY1_EPS)/abs(mean(FY1_EPS))",
+      "required_fields": [
+        "analyst_forecast_versions",
+        "forecast_fiscal_year",
+        "forecast_published_at"
+      ],
+      "availability": {
+        "observation": "observation_date时已公开事件及当时有效条款",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；公告公开时点和条款生效时点分开，字段实际可见时点取所需最大值",
+        "earliest_execution": "严格晚于available_at；不得以公告日内未知时点进行同收盘成交",
+        "missing_policy": "原始公告、版本、退出或事件覆盖不全则阻断，不用当前状态回填历史",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "analyst_dispersion",
+        "status": "pending"
+      },
+      "parameters": {},
+      "batch": null,
+      "blocked_by": [
+        "历史分析师覆盖、去重与原始版本未取得"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "analyst_up_revision_breadth",
+      "version": "1.0.0",
+      "name": "分析师上调比例",
+      "family": "expectations",
+      "factor_role": "alpha",
+      "formula": "up_revising_analysts/analysts_with_prior_matched_forecast",
+      "required_fields": [
+        "analyst_forecast_versions",
+        "analyst_id",
+        "forecast_published_at"
+      ],
+      "availability": {
+        "observation": "observation_date时已公开事件及当时有效条款",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；公告公开时点和条款生效时点分开，字段实际可见时点取所需最大值",
+        "earliest_execution": "严格晚于available_at；不得以公告日内未知时点进行同收盘成交",
+        "missing_policy": "原始公告、版本、退出或事件覆盖不全则阻断，不用当前状态回填历史",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "analyst_revision_breadth",
+        "status": "pending"
+      },
+      "parameters": {
+        "months": 1
+      },
+      "batch": null,
+      "blocked_by": [
+        "逐分析师预测历史与覆盖口径缺失"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "net_share_issuance_12m",
+      "version": "1.0.0",
+      "name": "过去12个月净发行比例",
+      "family": "corporate-supply",
+      "factor_role": "alpha",
+      "formula": "split_adjusted_total_shares[t]/split_adjusted_total_shares[t-12months]-1",
+      "required_fields": [
+        "share_capital_events",
+        "event_available_at"
+      ],
+      "availability": {
+        "observation": "observation_date时已公开事件及当时有效条款",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；公告公开时点和条款生效时点分开，字段实际可见时点取所需最大值",
+        "earliest_execution": "严格晚于available_at；不得以公告日内未知时点进行同收盘成交",
+        "missing_policy": "原始公告、版本、退出或事件覆盖不全则阻断，不用当前状态回填历史",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "net_share_issuance",
+        "status": "pending"
+      },
+      "parameters": {
+        "months": 12
+      },
+      "batch": null,
+      "blocked_by": [
+        "完整发行、回购、拆送股与可见日事件链尚未按研究范围核验"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "repurchase_yield_12m",
+      "version": "1.0.0",
+      "name": "已实施回购市值比",
+      "family": "corporate-supply",
+      "factor_role": "alpha",
+      "formula": "sum(executed_buyback_amount,12months)/total_market_cap",
+      "required_fields": [
+        "executed_buyback_amount",
+        "buyback_published_at",
+        "total_market_cap"
+      ],
+      "availability": {
+        "observation": "observation_date时已公开事件及当时有效条款",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；公告公开时点和条款生效时点分开，字段实际可见时点取所需最大值",
+        "earliest_execution": "严格晚于available_at；不得以公告日内未知时点进行同收盘成交",
+        "missing_policy": "原始公告、版本、退出或事件覆盖不全则阻断，不用当前状态回填历史",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "repurchase_yield",
+        "status": "pending"
+      },
+      "parameters": {
+        "months": 12
+      },
+      "batch": null,
+      "blocked_by": [
+        "历史实际实施回购与撤回/终止公告版本缺失"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "insider_net_purchase_12m",
+      "version": "1.0.0",
+      "name": "内部人已公告净买入市值比",
+      "family": "corporate-supply",
+      "factor_role": "alpha",
+      "formula": "sum(public_insider_buy_amount-public_insider_sell_amount,12months)/total_market_cap",
+      "required_fields": [
+        "insider_trades",
+        "insider_published_at",
+        "total_market_cap"
+      ],
+      "availability": {
+        "observation": "observation_date时已公开事件及当时有效条款",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；公告公开时点和条款生效时点分开，字段实际可见时点取所需最大值",
+        "earliest_execution": "严格晚于available_at；不得以公告日内未知时点进行同收盘成交",
+        "missing_policy": "原始公告、版本、退出或事件覆盖不全则阻断，不用当前状态回填历史",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "hou-qiao-zhang-2024",
+          "title": "Finding Anomalies in China，2024年8月作者稿",
+          "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "取经济类别与公开定义为线索；本地窗口、纯多头及成本合同另行验证，不继承论文173信号多空组合业绩。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "insider_net_purchase",
+        "status": "pending"
+      },
+      "parameters": {
+        "months": 12
+      },
+      "batch": null,
+      "blocked_by": [
+        "内部人交易原始披露、主体去重及更正覆盖缺失"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "net_index_demand",
+      "version": "1.0.0",
+      "name": "指数迁移净被动需求比例",
+      "family": "event-demand",
+      "factor_role": "alpha",
+      "formula": "sum(index_tracking_AUM*announced_weight_change)/circulating_market_cap",
+      "required_fields": [
+        "index_announcements",
+        "historical_tracking_AUM",
+        "announced_weight_changes",
+        "circulating_market_cap"
+      ],
+      "availability": {
+        "observation": "observation_date时已公开事件及当时有效条款",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；公告公开时点和条款生效时点分开，字段实际可见时点取所需最大值",
+        "earliest_execution": "严格晚于available_at；不得以公告日内未知时点进行同收盘成交",
+        "missing_policy": "原始公告、版本、退出或事件覆盖不全则阻断，不用当前状态回填历史",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "unknown",
+      "sources": [
+        {
+          "source_id": "own-factor-hypotheses",
+          "title": "本研究自主候选定义",
+          "url": null,
+          "kind": "own-hypothesis",
+          "relationship": "hypothesis-inspiration",
+          "note": "自主可证伪定义，暂无已验证投资效果；若与论文相近，按改写和独立版本登记。"
+        }
+      ],
+      "status": "data-blocked",
+      "implementation": {
+        "operator": "net_index_demand",
+        "status": "pending"
+      },
+      "parameters": {},
+      "batch": null,
+      "blocked_by": [
+        "跨指数迁移、原公告可见日及历史跟踪资金未恢复；调出不等于净卖压"
+      ],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "log_total_market_cap",
+      "version": "1.0.0",
+      "name": "总市值对数",
+      "family": "market-context",
+      "factor_role": "context",
+      "formula": "log(positive(total_market_cap))",
+      "required_fields": [
+        "total_market_cap"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "not-applicable",
+      "sources": [
+        {
+          "source_id": "liu-stambaugh-yuan-2019",
+          "title": "Size and Value in China",
+          "url": "https://hub.hku.hk/bitstream/10722/273695/1/content.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "中国价值、规模和异常控制的研究线索；采用本地已可见TTM字段，不声称逐字复制原文口径。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "log",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "total_market_cap"
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "log_circulating_market_cap",
+      "version": "1.0.0",
+      "name": "流通市值对数",
+      "family": "market-context",
+      "factor_role": "context",
+      "formula": "log(positive(circulating_market_cap))",
+      "required_fields": [
+        "circulating_market_cap"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "not-applicable",
+      "sources": [
+        {
+          "source_id": "liu-stambaugh-yuan-2019",
+          "title": "Size and Value in China",
+          "url": "https://hub.hku.hk/bitstream/10722/273695/1/content.pdf",
+          "kind": "primary-paper",
+          "relationship": "adaptation",
+          "note": "中国价值、规模和异常控制的研究线索；采用本地已可见TTM字段，不声称逐字复制原文口径。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "log",
+        "status": "pending"
+      },
+      "parameters": {
+        "field": "circulating_market_cap"
+      },
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    },
+    {
+      "id": "listing_age_sessions",
+      "version": "1.0.0",
+      "name": "已上市交易日数",
+      "family": "market-context",
+      "factor_role": "context",
+      "formula": "trading_session_index[t]-trading_session_index[listing_date]",
+      "required_fields": [
+        "listing_date",
+        "trading_calendar"
+      ],
+      "availability": {
+        "observation": "observation_date收盘后可见的数据截面；不混用h1执行日lag行",
+        "available_at": "回看窗口所有所需输入实际可见时点的最大值（不只取最后行）；收盘价量至少在对应交易日收盘后。",
+        "earliest_execution": "严格晚于available_at的可交易时段；具体账户遵守T+1、停牌与涨跌停",
+        "missing_policy": "按完整交易日历对齐；缺行不缩短窗口，历史不足或非法分母保留缺失及原因",
+        "return_basis": "因果总收益序列用于历史收益；原始CNY价格与真实股数用于成交和容量",
+        "return_field_semantics": "total_return_close是因果总收益指数点位；简单日收益为pct_change(total_return_close)，不得对指数点位直接取标准差。"
+      },
+      "expected_direction": "not-applicable",
+      "sources": [
+        {
+          "source_id": "own-factor-hypotheses",
+          "title": "本研究自主候选定义",
+          "url": null,
+          "kind": "own-hypothesis",
+          "relationship": "hypothesis-inspiration",
+          "note": "自主可证伪定义，暂无已验证投资效果；若与论文相近，按改写和独立版本登记。"
+        }
+      ],
+      "status": "registered",
+      "implementation": {
+        "operator": "listing_age",
+        "status": "pending"
+      },
+      "parameters": {},
+      "batch": null,
+      "blocked_by": [],
+      "research_note": "只登记定义与来源；没有查看本轮IC、收益或选择权重。"
+    }
+  ]
+}

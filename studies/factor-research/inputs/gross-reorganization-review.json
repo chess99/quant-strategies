@@ -1,0 +1,796 @@
+{
+  "schema_version": 1,
+  "study_id": "factor-research",
+  "review_date": "2026-11-16",
+  "evidence_scope": "六个固定供应商资本化候选的官方原件角色与日期审查；无标签、IC、账户或投资收益。",
+  "status": "source-evidence-only-not-runtime-overrides",
+  "scope": {
+    "raw_event_keys": [
+      [
+        "SH600399",
+        "2018-12-27"
+      ],
+      [
+        "SZ002326",
+        "2019-09-30"
+      ],
+      [
+        "SZ300116",
+        "2020-04-01"
+      ],
+      [
+        "SH601777",
+        "2020-12-23"
+      ],
+      [
+        "SZ000980",
+        "2021-12-15"
+      ],
+      [
+        "SZ002217",
+        "2024-12-31"
+      ]
+    ],
+    "source_selection": "按已知条款/日期缺口找官方原件，不依据任何收益筛选。"
+  },
+  "policy": {
+    "raw_null_cash": "保留全部供应商cash_div/cash_div_tax空值，不默认填0。",
+    "third_party_capitalization": "仅识别精确原始事件键；发行人增股不等于普通股东权益，不为这些事件制造普通动作。",
+    "conditional_rights": "记录主体资格、实际份额及日期，不能继承H1冻结账户证明。",
+    "timing": "pub、record、管理人登记、普通账户过户及可交易日分开；预计或completed_by不是逐户实际日。",
+    "prices": "不以个人倍率或理论除权公式制造真实报价。",
+    "other_events": "本文件不声明同一发行人同日或其他日期不存在其他分配。"
+  },
+  "source_documents": [
+    {
+      "document_id": "1205682049",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2018-12-21/1205682049.PDF",
+      "source_publication_date": "2018-12-21",
+      "document_signed_on": "2018-12-21",
+      "title": "关于重整计划资本公积金转增股本事项实施的公告",
+      "announcement_number": "临2018-080",
+      "page_count": 4,
+      "original_sha256": "7bb5fb7ab80693c98fae965b30be813994c68d405f79291a778433c665799068",
+      "date_precision": "日；不推断盘中发布时间",
+      "quality_grade": "A-original-document"
+    },
+    {
+      "document_id": "1205696122",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2018-12-28/1205696122.PDF",
+      "source_publication_date": "2018-12-28",
+      "document_signed_on": "2018-12-28",
+      "title": "关于重整计划执行完毕的公告",
+      "announcement_number": "临2018-084",
+      "page_count": 3,
+      "original_sha256": "5b0562472a4de8a28a04f519330ceda380934a49de18a5e7dca7ab677fb744c2",
+      "date_precision": "日；不推断盘中发布时间",
+      "quality_grade": "A-original-document"
+    },
+    {
+      "document_id": "1206944067",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2019-09-24/1206944067.PDF",
+      "source_publication_date": "2019-09-24",
+      "document_signed_on": "2019-09-24",
+      "title": "关于以资本公积金定向转增股本的实施公告",
+      "announcement_number": "2019-061",
+      "page_count": 5,
+      "original_sha256": "e55d958fc8de6141db8ce1513f08e1c1c6ac0a3b131092b2aab0a44b0f0e62f4",
+      "date_precision": "日；不推断盘中发布时间",
+      "quality_grade": "A-original-document"
+    },
+    {
+      "document_id": "1207404907",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2020-03-25/1207404907.PDF",
+      "source_publication_date": "2020-03-25",
+      "document_signed_on": "2020-03-25",
+      "title": "关于重整计划中资本公积转增股本事项实施的公告",
+      "announcement_number": "2020-038",
+      "page_count": 6,
+      "original_sha256": "d11a36f193226cc2f214cfd737d4212e6065c11c51bede2cb6844e4f1707b60d",
+      "date_precision": "日；不推断盘中发布时间",
+      "quality_grade": "A-original-document"
+    },
+    {
+      "document_id": "1207441633",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2020-03-31/1207441633.PDF",
+      "source_publication_date": "2020-03-31",
+      "document_signed_on": "2020-03-31",
+      "title": "关于重整计划中资本公积转增股本实施的风险提示性公告",
+      "announcement_number": "2020-043",
+      "page_count": 2,
+      "original_sha256": "61842af264b0e071976d62cb3943b85ea3e88c7939ce276c8b6d0fe5ee99d1da",
+      "date_precision": "日；不推断盘中发布时间",
+      "quality_grade": "A-original-document"
+    },
+    {
+      "document_id": "1207796088",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2020-05-13/1207796088.PDF",
+      "source_publication_date": "2020-05-13",
+      "document_signed_on": "2020-05-13",
+      "title": "关于股东权益变动的提示性公告",
+      "announcement_number": "2020-075",
+      "page_count": 7,
+      "original_sha256": "7a9924868e4528222bc513ad1ff3fb7c6703ee92483d36b5d0a9b22ae77bb7bb",
+      "date_precision": "日；不推断盘中发布时间",
+      "quality_grade": "A-original-document"
+    },
+    {
+      "document_id": "1207811490",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2020-05-14/1207811490.PDF",
+      "source_publication_date": "2020-05-14",
+      "document_signed_on": "2020-05-14",
+      "title": "关于中小股东转增登记事项的补充公告",
+      "announcement_number": "2020-077",
+      "page_count": 1,
+      "original_sha256": "fd84bef328a976a752ff1f394ff89a5241cf7e111a3f1c231e861007c35afe7e",
+      "date_precision": "日；不推断盘中发布时间",
+      "quality_grade": "A-original-document"
+    },
+    {
+      "document_id": "1207901290",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2020-06-05/1207901290.PDF",
+      "source_publication_date": "2020-06-05",
+      "document_signed_on": "2020-06-05",
+      "title": "关于资本公积金转增股份过户涉及信用担保账户的公告",
+      "announcement_number": "2020-089",
+      "page_count": 4,
+      "original_sha256": "188c4fec6f01b78cdf73d7aa4609cfa104e4a3d62145730fec41ee1e3829d663",
+      "date_precision": "日；不推断盘中发布时间",
+      "quality_grade": "A-original-document"
+    },
+    {
+      "document_id": "1208911473",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2020-12-16/1208911473.PDF",
+      "source_publication_date": "2020-12-16",
+      "document_signed_on": "2020-12-16",
+      "title": "关于重整计划资本公积金转增股本事项实施的公告",
+      "announcement_number": "临2020-135",
+      "page_count": 6,
+      "original_sha256": "263a831244eb5af85dd726ac371b73c56b4f8d3e3ce7bb8965063e75018c8e58",
+      "date_precision": "日；不推断盘中发布时间",
+      "quality_grade": "A-original-document"
+    },
+    {
+      "document_id": "1211847799",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2021-12-09/1211847799.PDF",
+      "source_publication_date": "2021-12-09",
+      "document_signed_on": "2021-12-08",
+      "title": "关于重整计划中资本公积金转增股本事项实施的公告",
+      "announcement_number": "2021-171",
+      "page_count": 5,
+      "original_sha256": "c2a398f063b2dd06a43ff938bffc9492ae31afae6cd30ebff6752254b1f8c8af",
+      "date_precision": "日；不推断盘中发布时间",
+      "quality_grade": "A-original-document"
+    },
+    {
+      "document_id": "1211847800",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2021-12-09/1211847800.PDF",
+      "source_publication_date": "2021-12-09",
+      "document_signed_on": "2021-12-08",
+      "title": "关于公司资本公积金转增股本后股票价格不实施除权的公告",
+      "announcement_number": "2021-172",
+      "page_count": 7,
+      "original_sha256": "ec9d28e56f8a58da4aa6fad91e7b59c859bdd7120879f779fed0c478a1fe947e",
+      "date_precision": "日；不推断盘中发布时间",
+      "quality_grade": "A-original-document"
+    },
+    {
+      "document_id": "1222130353",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2024-12-25/1222130353.PDF",
+      "source_publication_date": "2024-12-25",
+      "document_signed_on": "2024-12-24",
+      "title": "关于重整计划资本公积金转增股本事项实施的公告",
+      "announcement_number": "2024-091",
+      "page_count": 10,
+      "original_sha256": "76f75e2a4cd072a2ce58dcf4461bc8869719b82c1e23f59ccf73fddfa33f6a88",
+      "date_precision": "日；不推断盘中发布时间",
+      "quality_grade": "A-original-document"
+    },
+    {
+      "document_id": "1222183125",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2024-12-31/1222183125.PDF",
+      "source_publication_date": "2024-12-31",
+      "document_signed_on": "2024-12-30",
+      "title": "关于重整计划资本公积金转增股本事项进展暨公司股票复牌的提示性公告",
+      "announcement_number": "2024-096",
+      "page_count": 2,
+      "original_sha256": "27fd0841cd91c3ded77f76a4ee3730b2bc8700e01e3931ec4d95df3a353088a1",
+      "date_precision": "日；不推断盘中发布时间",
+      "quality_grade": "A-original-document"
+    }
+  ],
+  "events": [
+    {
+      "symbol": "SH600399",
+      "issuer_at_event": "抚顺特殊钢股份有限公司",
+      "vendor_event_date": "2018-12-27",
+      "classification": "third-party-capitalization",
+      "status": "documentary-role-review-not-runtime-action-approval",
+      "raw_vendor_signatures": [
+        {
+          "ts_code": "600399.SH",
+          "end_date": "20181106",
+          "ann_date": "20181122",
+          "div_proc": "实施",
+          "stk_div": 0.517,
+          "stk_bo_rate": null,
+          "stk_co_rate": 0.517,
+          "cash_div": null,
+          "cash_div_tax": null,
+          "record_date": "20181226",
+          "ex_date": "20181227",
+          "pay_date": null,
+          "div_listdate": "20181228",
+          "imp_ann_date": "20181221"
+        }
+      ],
+      "source_document_ids": [
+        "1205682049",
+        "1205696122"
+      ],
+      "raw_cash_null_preserved": true,
+      "runtime_action": null,
+      "issuer_capitalization": {
+        "new_shares_per_10": "5.17",
+        "total_new_shares": 672100000
+      },
+      "ordinary_holder": {
+        "scope": "原普通二级市场持有人，不作为债权人、竞价受让方或管理人",
+        "ordinary_new_share_increment": "0",
+        "ordinary_old_share_quantity_changed": false,
+        "cash_per_share": null,
+        "cash_status": "保留供应商空值；原件第3页另明确本次不涉及现金红利，不据空值制造现金动作"
+      },
+      "dates": {
+        "record_date": "2018-12-26",
+        "vendor_ex_date": "2018-12-27",
+        "official_ex_date": null,
+        "issuer_new_share_listing_date": "2018-12-28",
+        "ordinary_share_available_date": null,
+        "resumption_date": "2018-12-28",
+        "capitalization_registration_scheduled_completion": "2018-12-27"
+      },
+      "evidence": [
+        {
+          "document_id": "1205682049",
+          "pages_1based": [
+            1,
+            2
+          ],
+          "verified_fact": "全部转增股份不向原股东分配，分别用于清偿债务、管理人预留及竞价变现。"
+        },
+        {
+          "document_id": "1205682049",
+          "pages_1based": [
+            2,
+            3
+          ],
+          "verified_fact": "登记日12月26日；新增股上市日12月28日；普通原流通股数量不变；本次不涉及现金红利。"
+        },
+        {
+          "document_id": "1205682049",
+          "pages_1based": [
+            4
+          ],
+          "verified_fact": "公告安排12月27日完成转增登记、12月28日复牌，不把该安排当普通股东收股。"
+        },
+        {
+          "document_id": "1205696122",
+          "pages_1based": [
+            1,
+            2
+          ],
+          "verified_fact": "12月26日已提交执行报告，12月27日收到法院确认执行完毕裁定。"
+        }
+      ],
+      "integration": {
+        "ordinary_action_policy": "仅按精确原始键识别非普通股东资本化，不将1.517记为个人股份倍率，不生成普通分配动作。",
+        "price_policy": "保留真实原价；公告参考价2.38元不替代成交或估值报价。",
+        "gaps": [
+          "官方实施公告未把12月27日单独命名为普通股东除权日；保留供应商日期，不据相邻日期发明普通事件。"
+        ]
+      },
+      "date_evidence": {
+        "resumption_date": {
+          "evidence_kind": "scheduled",
+          "source_document_id": "1205682049",
+          "pages_1based": [
+            4
+          ],
+          "note": "实施公告安排日期；本文件未用逐日真实成交或后续停复牌记录验证实际复牌日。"
+        }
+      }
+    },
+    {
+      "symbol": "SZ002326",
+      "issuer_at_event": "浙江永太科技股份有限公司",
+      "vendor_event_date": "2019-09-30",
+      "classification": "conditional-ordinary-directed-capital-distribution",
+      "status": "documentary-role-review-not-runtime-action-approval",
+      "raw_vendor_signatures": [
+        {
+          "ts_code": "002326.SZ",
+          "end_date": "20190720",
+          "ann_date": "20190806",
+          "div_proc": "实施",
+          "stk_div": 0.1206188,
+          "stk_bo_rate": null,
+          "stk_co_rate": 0.1206188,
+          "cash_div": null,
+          "cash_div_tax": null,
+          "record_date": "20190927",
+          "ex_date": "20190930",
+          "pay_date": null,
+          "div_listdate": "20190930",
+          "imp_ann_date": "20190924"
+        }
+      ],
+      "source_document_ids": [
+        "1206944067"
+      ],
+      "raw_cash_null_preserved": true,
+      "runtime_action": null,
+      "issuer_capitalization": {
+        "eligible_old_shares": 510148027,
+        "total_old_shares": 817463027,
+        "total_new_shares": 61533442,
+        "published_global_share_change_ratio": "0.075274",
+        "published_eligible_new_shares_per_10": "1.206188"
+      },
+      "ordinary_holder": {
+        "scope": "登记日收市持有公司股票且不是三名排除控股股东的持有人",
+        "excluded_holders": [
+          "王莺妹",
+          "何人宝",
+          "浙江永太控股有限公司"
+        ],
+        "new_shares_per_10_for_eligible_holder": "1.206188",
+        "proportional_share_multiplier_for_eligible_holder": "1.1206188",
+        "ordinary_old_share_quantity_changed": false,
+        "cash_per_share": null,
+        "cash_status": "原件为单独定向转增方案；本次审查未将供应商空现金改写为0，也不把此前年度现金分红重复计到本日。",
+        "eligibility_basis": "按2019-09-27收市登记身份确定。三名控股股东承诺登记日前含登记日不变更持股；这是主体资格条件，不改写为H1来源排除窗。",
+        "fractional_allocation": "不足1股按尾数大小排序派1股，同尾系统随机；比例单位标签不声称恢复个户实际碎股。"
+      },
+      "dates": {
+        "record_date": "2019-09-27",
+        "official_ex_date": "2019-09-30",
+        "ordinary_share_registration_date": "2019-09-30",
+        "ordinary_unrestricted_share_first_trading_date": "2019-09-30",
+        "ordinary_share_available_date": "2019-09-30"
+      },
+      "evidence": [
+        {
+          "document_id": "1206944067",
+          "pages_1based": [
+            1,
+            3
+          ],
+          "verified_fact": "合格其他股东每10股转增1.206188股；发行人全局增加比例约0.075274，二者不能混用。"
+        },
+        {
+          "document_id": "1206944067",
+          "pages_1based": [
+            3,
+            4
+          ],
+          "verified_fact": "本次资本公积定向转增与此前年度利润分配分开实施；明确三名排除股东及登记、除权、到账、起始交易日期。"
+        },
+        {
+          "document_id": "1206944067",
+          "pages_1based": [
+            4
+          ],
+          "verified_fact": "原三名控股股东增股为0，其他股东新增61533442股；记载个户碎股分配方式。"
+        }
+      ],
+      "integration": {
+        "ordinary_action_policy": "保留有条件普通权益证据，不作为无条件全体股东倍率覆盖；现labels仅支持来源排除窗，主体资格须显式新增模型。",
+        "price_policy": "市场除权公式使用发行人全局增股比例；不能用个人1.1206188机械反推原始成交价或统一流通股单位。",
+        "gaps": [
+          "主体资格须绑定普通非关联持有人模型，不能继承H1冻结账户证明。",
+          "本审查保留现金空值，未批准完整现金/股份动作。"
+        ]
+      }
+    },
+    {
+      "symbol": "SZ300116",
+      "issuer_at_event": "陕西坚瑞沃能股份有限公司",
+      "vendor_event_date": "2020-04-01",
+      "classification": "conditional-ordinary-right-with-delayed-account-transfer",
+      "status": "documentary-role-review-not-runtime-action-approval",
+      "raw_vendor_signatures": [
+        {
+          "ts_code": "300116.SZ",
+          "end_date": "20191212",
+          "ann_date": "20191230",
+          "div_proc": "实施",
+          "stk_div": 0.85,
+          "stk_bo_rate": null,
+          "stk_co_rate": 0.85,
+          "cash_div": null,
+          "cash_div_tax": null,
+          "record_date": "20200331",
+          "ex_date": "20200401",
+          "pay_date": null,
+          "div_listdate": null,
+          "imp_ann_date": "20200325"
+        }
+      ],
+      "source_document_ids": [
+        "1207404907",
+        "1207441633",
+        "1207796088",
+        "1207811490",
+        "1207901290"
+      ],
+      "raw_cash_null_preserved": true,
+      "runtime_action": null,
+      "issuer_capitalization": {
+        "new_shares_per_10": "8.5",
+        "total_new_shares": 2067645880,
+        "new_shares_for_eligible_ordinary_holders": 77489238,
+        "new_shares_for_reorganization_investors": 1733668895,
+        "new_shares_originally_planned_for_cancellation": 256487747
+      },
+      "ordinary_holder": {
+        "scope": "2020-03-31收市登记、非三名排除主体的股东；普通证券账户与融资融券信用担保账户须区分",
+        "excluded_holders": [
+          "李瑶",
+          "郭鸿宝",
+          "宁波坚瑞新能源投资合伙企业（有限合伙）"
+        ],
+        "new_shares_per_10_for_eligible_holder": "0.5",
+        "proportional_share_multiplier_for_eligible_holder": "1.05",
+        "cash_per_share": null,
+        "cash_status": "保留供应商空值，未从资本化名目自动推0。",
+        "eligibility_basis": "以3月31日收市登记股数为准，之后买入者不取得该次权益。信用担保账户新增股暂留管理人，需两融了结并另行申请过户。"
+      },
+      "no_ex_rights": true,
+      "dates": {
+        "record_date": "2020-03-31",
+        "manager_share_registration_date": "2020-03-31",
+        "vendor_ex_date": "2020-04-01",
+        "official_ex_date": null,
+        "economic_effective_date": null,
+        "court_transfer_assistance_notice_date": "2020-05-12",
+        "ordinary_account_actual_registration_date": null,
+        "ordinary_share_available_date": null,
+        "ordinary_accounts_completed_by_date": "2020-06-05",
+        "completed_by_source_publication_date": "2020-06-05"
+      },
+      "timing_evidence": [
+        {
+          "source_document_id": "1207404907",
+          "source_publication_date": "2020-03-25",
+          "kind": "forecast",
+          "description": "原预计登记日后五个交易日内过户；不得用预计期限推实际上市或可卖日。"
+        },
+        {
+          "source_document_id": "1207441633",
+          "source_publication_date": "2020-03-31",
+          "kind": "delay-confirmed",
+          "description": "投资款未按约到位，原预计过户延期，改为按剩余投资款实际支付时间办理。"
+        },
+        {
+          "source_document_id": "1207796088",
+          "source_publication_date": "2020-05-13",
+          "kind": "forecast",
+          "description": "已办理法院协助及转增过户手续，预计次日登记至普通股东账户；不是5月14日实际完成证明。"
+        },
+        {
+          "source_document_id": "1207811490",
+          "source_publication_date": "2020-05-14",
+          "kind": "revised-forecast",
+          "description": "6.4万余股东分批过户，预计最晚下周二；该预计日不提升为统一实际到账日。"
+        },
+        {
+          "source_document_id": "1207901290",
+          "source_publication_date": "2020-06-05",
+          "kind": "completion-by-date",
+          "description": "确认除信用担保账户外，合格普通账户已过户；没有逐户确切到账或可交易日。"
+        }
+      ],
+      "evidence": [
+        {
+          "document_id": "1207404907",
+          "pages_1based": [
+            1,
+            3
+          ],
+          "verified_fact": "公司总转增每10股8.5股，合格普通股东仅每10股0.5股，且明确不除权。"
+        },
+        {
+          "document_id": "1207441633",
+          "pages_1based": [
+            1,
+            2
+          ],
+          "verified_fact": "3月31日管理人登记与普通股东后续分配分开，明确原预计转增过户延期。"
+        },
+        {
+          "document_id": "1207796088",
+          "pages_1based": [
+            1,
+            2,
+            3,
+            6
+          ],
+          "verified_fact": "投资款4月29日到位，已办理相关过户手续；中小股东次日登记仍为预计，备查文件包括中登证券过户登记确认书。"
+        },
+        {
+          "document_id": "1207811490",
+          "pages_1based": [
+            1
+          ],
+          "verified_fact": "明确普通股东分批过户及信用担保账户障碍，最晚下周二仍为预计。"
+        },
+        {
+          "document_id": "1207901290",
+          "pages_1based": [
+            1,
+            2
+          ],
+          "verified_fact": "5月12日法院协助通知；截至公告普通非信用账户已全部过户，信用担保账户继续暂存管理人。"
+        }
+      ],
+      "integration": {
+        "ordinary_action_policy": "不把供应商4月1日硬造为官方除权日，不将发行人1.85用于个人，不批准统一日期的普通股份动作。",
+        "date_policy": "登记资格、管理人持股、普通账户过户及可卖日分开。completed_by是上界证据，不能冒充逐户实际日。",
+        "gaps": [
+          "无统一普通账户实际登记/可交易日；逐户转增不可能由预计公告恢复。",
+          "无除权且延迟分配的经济权益何时进入毛持有标签，需独立显式输入模型。",
+          "主体资格、账户种类及空现金尚未形成完整运行合同。"
+        ]
+      }
+    },
+    {
+      "symbol": "SH601777",
+      "issuer_at_event": "力帆实业（集团）股份有限公司",
+      "vendor_event_date": "2020-12-23",
+      "classification": "third-party-capitalization",
+      "status": "documentary-role-review-not-runtime-action-approval",
+      "raw_vendor_signatures": [
+        {
+          "ts_code": "601777.SH",
+          "end_date": "20201110",
+          "ann_date": "20201126",
+          "div_proc": "实施",
+          "stk_div": 2.49969516,
+          "stk_bo_rate": null,
+          "stk_co_rate": 2.49969516,
+          "cash_div": null,
+          "cash_div_tax": null,
+          "record_date": "20201222",
+          "ex_date": "20201223",
+          "pay_date": null,
+          "div_listdate": "20201224",
+          "imp_ann_date": "20201216"
+        }
+      ],
+      "source_document_ids": [
+        "1208911473"
+      ],
+      "raw_cash_null_preserved": true,
+      "runtime_action": null,
+      "issuer_capitalization": {
+        "eligible_issue_base": "1285826279 unrestricted old shares",
+        "new_shares_per_10": "24.99695156",
+        "total_new_shares": 3214173721
+      },
+      "ordinary_holder": {
+        "scope": "非重整投资人、非债权人、非待回购股权激励对象的普通二级市场持有人",
+        "ordinary_new_share_increment": "0",
+        "ordinary_old_share_quantity_changed": false,
+        "cash_per_share": null,
+        "cash_status": "供应商空值保留；原件另明示本次不涉及现金红利，不生成普通现金/股份分配。"
+      },
+      "dates": {
+        "record_date": "2020-12-22",
+        "official_ex_date": "2020-12-23",
+        "issuer_new_share_listing_date": "2020-12-24",
+        "ordinary_share_available_date": null,
+        "resumption_date": "2020-12-23"
+      },
+      "evidence": [
+        {
+          "document_id": "1208911473",
+          "pages_1based": [
+            1,
+            3
+          ],
+          "verified_fact": "全部新股向重整投资人及债权人分配，不向原股东分配。"
+        },
+        {
+          "document_id": "1208911473",
+          "pages_1based": [
+            3,
+            4
+          ],
+          "verified_fact": "明确登记、除权、上市日期及原普通流通股数量不变；本次不涉及现金红利。"
+        }
+      ],
+      "integration": {
+        "ordinary_action_policy": "精确识别该供应商资本化键，不给个人乘3.499695156或3.49969516；不改其他分配。",
+        "price_policy": "使用真实原价，不以特殊参考价公式或个人倍率倒填成交价。",
+        "gaps": []
+      },
+      "date_evidence": {
+        "resumption_date": {
+          "evidence_kind": "scheduled",
+          "source_document_id": "1208911473",
+          "pages_1based": [
+            5
+          ],
+          "note": "实施公告安排日期；本文件未用逐日真实成交或后续停复牌记录验证实际复牌日。"
+        }
+      }
+    },
+    {
+      "symbol": "SZ000980",
+      "issuer_at_event": "众泰汽车股份有限公司",
+      "vendor_event_date": "2021-12-15",
+      "classification": "third-party-capitalization",
+      "status": "documentary-role-review-not-runtime-action-approval",
+      "raw_vendor_signatures": [
+        {
+          "ts_code": "000980.SZ",
+          "end_date": "20211023",
+          "ann_date": "20211110",
+          "div_proc": "实施",
+          "stk_div": 1.5,
+          "stk_bo_rate": null,
+          "stk_co_rate": 1.5,
+          "cash_div": null,
+          "cash_div_tax": null,
+          "record_date": "20211214",
+          "ex_date": "20211215",
+          "pay_date": null,
+          "div_listdate": "20211215",
+          "imp_ann_date": "20211209"
+        }
+      ],
+      "source_document_ids": [
+        "1211847799",
+        "1211847800"
+      ],
+      "raw_cash_null_preserved": true,
+      "runtime_action": null,
+      "issuer_capitalization": {
+        "new_shares_per_10": "15",
+        "total_new_shares": 3041506932
+      },
+      "ordinary_holder": {
+        "scope": "非重整投资人、非财务投资人、非债权人的原普通二级市场持有人",
+        "ordinary_new_share_increment": "0",
+        "ordinary_old_share_quantity_changed": false,
+        "cash_per_share": null,
+        "cash_status": "保留供应商空值；本审查只排除将本次发行人增股误记为普通持有人权益，不用未列现金推0。"
+      },
+      "no_ex_rights": true,
+      "dates": {
+        "record_date": "2021-12-14",
+        "manager_share_registration_date": "2021-12-14",
+        "vendor_ex_date": "2021-12-15",
+        "official_ex_date": null,
+        "issuer_new_share_listing_date": "2021-12-15",
+        "ordinary_share_available_date": null
+      },
+      "evidence": [
+        {
+          "document_id": "1211847799",
+          "pages_1based": [
+            1,
+            2,
+            3
+          ],
+          "verified_fact": "新股全部供债权人及重整/财务投资人，先登记管理人；不向原股东分配，明示不除权。"
+        },
+        {
+          "document_id": "1211847800",
+          "pages_1based": [
+            2,
+            4
+          ],
+          "verified_fact": "明确原股东持有股票数量不变；总股本增加不等于原普通股东增股。"
+        }
+      ],
+      "integration": {
+        "ordinary_action_policy": "仅按原始精确键排除普通分配；不将2.5记为个人倍率，不创建现金为0的伪普通动作。",
+        "price_policy": "官方明确不除权，保留原价；供应商所谓ex_date不提升为真实价格除权。",
+        "gaps": []
+      }
+    },
+    {
+      "symbol": "SZ002217",
+      "issuer_at_event": "合力泰科技股份有限公司",
+      "vendor_event_date": "2024-12-31",
+      "classification": "third-party-capitalization",
+      "status": "documentary-role-review-not-runtime-action-approval",
+      "raw_vendor_signatures": [
+        {
+          "ts_code": "002217.SZ",
+          "end_date": "20241207",
+          "ann_date": "20241224",
+          "div_proc": "实施",
+          "stk_div": 1.4,
+          "stk_bo_rate": null,
+          "stk_co_rate": 1.4,
+          "cash_div": null,
+          "cash_div_tax": null,
+          "record_date": "20241230",
+          "ex_date": "20241231",
+          "pay_date": null,
+          "div_listdate": "20241231",
+          "imp_ann_date": "20241225"
+        }
+      ],
+      "source_document_ids": [
+        "1222130353",
+        "1222183125"
+      ],
+      "raw_cash_null_preserved": true,
+      "runtime_action": null,
+      "issuer_capitalization": {
+        "new_shares_per_10": "14",
+        "total_new_shares": 4362982708
+      },
+      "ordinary_holder": {
+        "scope": "非重整投资人、非债权人的原普通二级市场持有人",
+        "ordinary_new_share_increment": "0",
+        "ordinary_old_share_quantity_changed": false,
+        "cash_per_share": null,
+        "cash_status": "供应商空值保留；原件第7页另明示本次不涉及现金红利，不据空值生成普通分配。"
+      },
+      "dates": {
+        "record_date": "2024-12-30",
+        "issuer_new_share_listing_date": "2024-12-31",
+        "vendor_ex_date": "2024-12-31",
+        "official_ex_date": null,
+        "ordinary_share_available_date": null,
+        "capitalization_completed_by_date": "2024-12-30",
+        "resumption_date": "2024-12-31"
+      },
+      "evidence": [
+        {
+          "document_id": "1222130353",
+          "pages_1based": [
+            3
+          ],
+          "verified_fact": "新股不向原股东分配，旧股数量不因重整减少；分别供重整投资人及偿债。"
+        },
+        {
+          "document_id": "1222130353",
+          "pages_1based": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "verified_fact": "登记日、发行人增股上市日、纯资本化无现金红利以及12月30日停牌安排分开记载。"
+        },
+        {
+          "document_id": "1222183125",
+          "pages_1based": [
+            1,
+            2
+          ],
+          "verified_fact": "实际转增已完成且全部入管理人；12月31日复牌，依据实际参考条件不调整开盘参考价。"
+        }
+      ],
+      "integration": {
+        "ordinary_action_policy": "仅按原始精确键排除普通分配，不给个人乘2.4，不改变同日其他可能分配。",
+        "price_policy": "本次实际不调整开盘参考价，不等于一般情形下的每股2.4倍拆分；使用原始报价。",
+        "gaps": []
+      }
+    }
+  ],
+  "summary": {
+    "event_count": 6,
+    "third_party_capitalization_events": 4,
+    "conditional_ordinary_events": 2,
+    "runtime_action_approved": 0,
+    "main_remaining_gap": "002326主体资格及空现金；300116非标准延迟权益、逐户到账与账户类型，须显式模型后才进入运行。"
+  },
+  "runtime_projection_approved": false
+}

@@ -47,3 +47,7 @@ Amihud仅引用现有研究作对照，不在本轮继续扩展增强链。静�
 - 专项验证：`.venv/bin/python -m pytest studies/personal-active-quant/tests -q`。
 
 研究范围与通用规则见[研究协议](protocol.json)。
+
+## 后续研究
+
+[2026-11-15文献与可交易性筛选](follow-up/2026-11-15-literature-screening.md)复核了已有高收益线索及多信号、条件反转和结构性事件的原始研究。优先复核Amihud旧账户，再研究少量互补信号的低换手组合；本次未计算新收益、未冻结新参数，上一轮结果与资金预算保留。

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "study_id": "amihud-strict-matrix",
-  "status": "main-36-passed-execution-four-passed-two-source-blocked",
+  "status": "all-50-registered-investment-specifications-completed",
   "completed_reference_cases": 2,
-  "new_matrix_runs_started": 42,
+  "new_matrix_runs_started": 48,
   "maximum_cases": 50,
   "stages": [
     {
@@ -22,23 +22,26 @@
     {
       "id": "execution-sensitivity",
       "count": 6,
-      "status": "six-attempted-four-passed-two-input-blocked",
-      "passed": 4,
+      "status": "all-six-passed",
+      "passed": 6,
       "attempted": 6,
-      "input_failed": 2
+      "input_failed": 0
     },
     {
       "id": "capacity",
       "count": 6,
-      "status": "not-started"
+      "status": "all-six-passed",
+      "passed": 6,
+      "attempted": 6,
+      "input_failed": 0
     }
   ],
   "capital_approved": false,
   "previously_archived_default_accounts": 4,
   "completed_reference_cases_note": "其中2个税0账户计入本50的existing-zero-tax-reference；另2个税20默认账户已由主36包装逐表精确回归，不重复计为新增矩阵规格。",
-  "new_matrix_accounts_passed": 40,
+  "new_matrix_accounts_passed": 48,
   "default_zero_delay_exact_regression": "strict-default-regression.json",
-  "new_matrix_input_failed": 2,
+  "new_matrix_input_failed": 0,
   "source_repair_keys": [
     "SZ000023@2019-08-16",
     "SH600636@2022-06-29",
@@ -46,5 +49,8 @@
     "SZ002599@2019-08-02"
   ],
   "completed_accounting_sensitivity_cases": 9,
-  "accounting_sensitivity_primary_cases": 3
+  "accounting_sensitivity_primary_cases": 3,
+  "completed_registered_investment_cases": 50,
+  "complete_matrix_archive": "results/2026-11-16__strict-execution-matrix",
+  "capital_decision": "do-not-adopt-current-two-trading-specifications"
 }

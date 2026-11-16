@@ -9,6 +9,7 @@ from collections import defaultdict
 from decimal import Decimal, InvalidOperation, ROUND_FLOOR, ROUND_CEILING, localcontext
 import json
 from pathlib import Path
+import re
 
 import numpy as np
 import pandas as pd
@@ -43,8 +44,17 @@ def _read(folder, name, required=True):
     precise = ("ratio", "uncredited_fractional_shares_decimal", "stock_bonus_rate_decimal", "capital_conversion_rate_decimal",
                "bonus_shares_exact_decimal", "bonus_uncredited_fraction_decimal", "capital_shares_exact_decimal",
                "capital_uncredited_fraction_decimal", "unit_multiplier_decimal", "unit_shares_exact_decimal",
-               "unit_rounding_delta_decimal", "unit_available_exact_decimal", "unit_available_rounding_delta_decimal")
-    frame = pd.read_csv(paths[0], dtype={field: "string" for field in precise})
+               "unit_rounding_delta_decimal", "unit_available_exact_decimal", "unit_available_rounding_delta_decimal",
+               "income_tax_reserve_rate_decimal", "proportional_shares_decimal",
+               "rounding_difference_shares_decimal", "tax_reserve_cny_decimal")
+    types = {field: "string" for field in precise}
+    options = {}
+    if name in {"share_credit_inputs", "share_credits"}:
+        options["float_precision"] = "round_trip"
+        types.update({field: "string" for field in ("event_id", "quantity_numerator", "quantity_denominator",
+            "eligible_shares", "proportional_whole_shares", "proportional_remainder_numerator",
+            "proportional_remainder_denominator", "credited_shares")})
+    frame = pd.read_csv(paths[0], dtype=types, **options)
     for column in frame:
         if column.endswith("_date"):
             original = frame[column]
@@ -193,7 +203,8 @@ def _prelisting_permitted(receipt):
             and receipt["new_shares_before"] == 0)
 
 
-def _source_prices(raw_bars, holdings, trades, parameters, check, tolerance, lifecycle=None, actions=None, calendar=None, source_actions=None):
+def _source_prices(raw_bars, holdings, trades, parameters, check, tolerance, lifecycle=None, actions=None, calendar=None, source_actions=None,
+                   share_credits=None):
     if raw_bars is None:
         return dict(status="unavailable", reason="no independent raw bars supplied; exported marks are ledger evidence only")
     raw = (pd.read_parquet(raw_bars) if str(raw_bars).endswith(".parquet") else pd.read_csv(raw_bars)) if isinstance(raw_bars, (str, Path)) else pd.DataFrame(raw_bars).copy()
@@ -316,12 +327,56 @@ def _source_prices(raw_bars, holdings, trades, parameters, check, tolerance, lif
                   and action["unit_rounding_valuation_price_source"] == source
                   and abs(action["unit_rounding_valuation_price"] - mark) <= tolerance)
     carried = pd.Series([(row.symbol, row.trade_date) in carried_keys for row in marks.itertuples(index=False)], index=marks.index, dtype=bool)
-    return dict(status="verified" if (valid | carried).all() else "partial", checked_holding_rows=int(valid.sum()),
+    result = dict(status="verified" if (valid | carried).all() else "partial", checked_holding_rows=int(valid.sum()),
                 checked_trade_rows=len(fills), checked_lifecycle_rows=lifecycle_count,
                 checked_lifecycle_prelisting_rows=prelisting_count, checked_carried_reference_holding_rows=int(carried.sum()),
                 unverified_carried_mark_rows=int((~(valid | carried)).sum()),
                 checked_component_pressure_rows=component_count,
                 limitation="pre-listing references are reconstructed non-trade marks; other carried stale marks are not independently source-verified")
+    if share_credits is not None:
+        result["checked_share_credit_rows"] = _share_credit_prices(raw, holdings, actions, share_credits, check, tolerance, lifecycle)
+    return result
+
+
+def _share_credit_prices(raw, holdings, actions, credits, check, tolerance, lifecycle=None):
+    """到账交易前mark只读取当日原始open或严格早于到账日的已知close。"""
+    known_in_day, count = {}, 0
+    if lifecycle is not None:
+        for receipt in lifecycle.to_dict("records"):
+            known_in_day[(receipt["executed_date"], receipt["new_symbol"])] = receipt["fractional_valuation_price"]
+    for receipt in credits.sort_values(["executed_date", "event_id"]).to_dict("records"):
+        if _share_credit_integer(receipt["eligible_shares"]) == 0:
+            continue
+        symbol, day = receipt["symbol"], receipt["executed_date"]
+        current = raw[raw.symbol.eq(symbol) & raw.trade_date.eq(day)]
+        opening = current.open.iloc[0] if len(current) else np.nan
+        reference, source = opening, "raw-open"
+        if pd.isna(opening) or not np.isfinite(opening) or opening <= 0:
+            if receipt["shares_before"] > 0:
+                prior = holdings[holdings.symbol.eq(symbol) & holdings.trade_date.lt(day)].sort_values("trade_date")
+                reference = known_in_day.get((day, symbol), float(prior.close.iloc[-1]) if len(prior) else np.nan)
+                if (day, symbol) not in known_in_day and actions is not None:
+                    for action in actions[actions.symbol.eq(symbol) & actions.trade_date.eq(day)].itertuples(index=False):
+                        reference = (reference - action.cash_per_share) / action.share_multiplier
+                source = "carried-position-price"
+            else:
+                prior = raw[raw.symbol.eq(symbol) & raw.trade_date.lt(day)
+                    & np.isfinite(raw.close) & raw.close.gt(0)].sort_values("trade_date")
+                reference = float(prior.close.iloc[-1]) if len(prior) else np.nan
+                if len(prior) and actions is not None:
+                    effective = actions.ex_date if "ex_date" in actions else actions.trade_date
+                    between = actions[actions.symbol.eq(symbol) & effective.gt(prior.trade_date.iloc[-1])
+                        & effective.le(day)]
+                    if len(between):
+                        reference = np.nan  # 无原仓估值承接时，不猜跨普通行动的报价单位。
+                source = "prior-observed-close"
+        check("share-credit-source-price", pd.notna(reference) and np.isfinite(reference) and reference > 0
+              and receipt["valuation_price_source"] == source
+              and abs(receipt["valuation_price"] - reference) <= tolerance)
+        if receipt["shares_after"] > 0:
+            known_in_day[(day, symbol)] = receipt["last_price_after"]
+        count += 1
+    return count
 
 
 def _etf_entitlement_tables(tables, dates):
@@ -429,7 +484,132 @@ def _component_quantities(action, registered):
     return result
 
 
-def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tolerance, lifecycle=None, source_actions=None):
+SHARE_CREDIT_INPUT_FIELDS = (
+    "event_id", "kind", "symbol", "record_date", "definitive_terms_publication_date", "credit_date",
+    "share_available_date", "quantity_numerator", "quantity_denominator", "eligibility_role",
+    "recognition_policy", "settlement_basis", "quantity_rounding", "income_tax_reserve_rate_decimal",
+    "income_tax_reserve_basis", "market_price_scale", "share_unit_scale", "recipient_transfer_fee_cny",
+    "source_ref", "nav_recognition_date", "nav_receivable_before_credit")
+
+
+def _share_credit_decimal(value):
+    try:
+        if isinstance(value, (bool, np.bool_)):
+            raise ValueError("boolean share-credit number")
+        result = Decimal(str(value))
+        if not result.is_finite():
+            raise ValueError("nonfinite share-credit number")
+        return result
+    except InvalidOperation as error:
+        raise ValueError("invalid share-credit decimal") from error
+
+
+def _share_credit_integer(value, *, positive=False):
+    result = _share_credit_decimal(value)
+    if result != result.to_integral_value() or result < (1 if positive else 0):
+        raise ValueError("invalid share-credit integer")
+    return int(result)
+
+
+def _share_credit_rows(inputs, credits, holdings, claims, dates, check, audit, tolerance):
+    """直接以登记日持仓和整数整除复算，不导入执行器或其数量契约。"""
+    fields = ("executed_date", "eligible_shares", "proportional_whole_shares", "proportional_remainder_numerator",
+        "proportional_remainder_denominator", "proportional_shares_decimal", "credited_shares",
+        "rounding_difference_shares_decimal", "valuation_price", "valuation_price_source", "tax_base_cny",
+        "tax_reserve_cny", "tax_reserve_cny_decimal", "cash_reserve_debit_date", "one_share_value_boundary_cny",
+        "shares_before", "shares_after", "available_shares_before", "available_shares_after",
+        "average_cost_before", "average_cost_after", "last_price_before", "last_price_after", "status")
+    _require(inputs, SHARE_CREDIT_INPUT_FIELDS, "share_credit_inputs")
+    _require(credits, (*SHARE_CREDIT_INPUT_FIELDS, *fields), "share_credits")
+    check("share-credit-event-coverage", not inputs.event_id.duplicated().any()
+          and not credits.event_id.duplicated().any() and set(inputs.event_id) == set(credits.event_id))
+    # 这种权益只在到账日形成股份；任何股利/税应收仍须由原现金行动独立解释。
+    check("share-credit-no-prior-nav-receivable", not claims.claim_kind.astype(str).str.contains(
+        "share.credit|compensation", case=False, regex=True).any())
+    records, audit["share_credit_events_checked"] = [], 0
+    for event in inputs.sort_values(["credit_date", "event_id"]).to_dict("records"):
+        numerator = _share_credit_integer(event["quantity_numerator"], positive=True)
+        denominator = _share_credit_integer(event["quantity_denominator"], positive=True)
+        rate = _share_credit_decimal(event["income_tax_reserve_rate_decimal"])
+        valid_dates = (pd.notna(event["record_date"]) and pd.notna(event["credit_date"])
+            and pd.notna(event["definitive_terms_publication_date"]) and pd.notna(event["share_available_date"])
+            and event["record_date"] in dates and event["credit_date"] in dates
+            and event["record_date"] < event["credit_date"]
+            and event["definitive_terms_publication_date"] < event["credit_date"]
+            and event["share_available_date"] > event["credit_date"])
+        contract = (isinstance(event["event_id"], str) and bool(event["event_id"].strip())
+            and event["kind"] == "non-dilutive-compensation-transfer"
+            and isinstance(event["symbol"], str) and bool(re.fullmatch(r"(?:SH|SZ)\d{6}", event["symbol"]))
+            and event["eligibility_role"] == "ordinary-market-holder-not-excluded-compensation-obligor"
+            and event["recognition_policy"] == "credit-date-only-no-prior-nav-receivable"
+            and event["settlement_basis"] == "announced-schedule-not-proven-individual-settlement"
+            and event["income_tax_reserve_basis"] == "credited-shares-times-credit-date-predecision-market-mark"
+            and event["nav_recognition_date"] == event["credit_date"]
+            and event["quantity_rounding"] in {"floor", "ceil"} and rate in {Decimal(0), Decimal('.20')}
+            and _share_credit_decimal(event["market_price_scale"]) == 1
+            and _share_credit_decimal(event["share_unit_scale"]) == 1
+            and _share_credit_decimal(event["recipient_transfer_fee_cny"]) == 0
+            and isinstance(event["nav_receivable_before_credit"], (bool, np.bool_))
+            and not event["nav_receivable_before_credit"]
+            and isinstance(event["source_ref"], str) and event["source_ref"].startswith("https://")
+            and not {"ex_date", "share_multiplier", "cash_per_share", "stock_bonus_rate"}.intersection(inputs)
+            and valid_dates)
+        check("share-credit-contract", contract, event_id=event["event_id"])
+        matching = credits[credits.event_id.eq(event["event_id"])]
+        if len(matching) != 1:
+            continue
+        receipt = matching.iloc[0].to_dict()
+        for field in ("eligible_shares", "proportional_whole_shares", "proportional_remainder_numerator",
+                      "proportional_remainder_denominator", "credited_shares"):
+            receipt[field] = _share_credit_integer(receipt[field])
+        check("share-credit-input-binding", all(receipt[field] == event[field] for field in SHARE_CREDIT_INPUT_FIELDS))
+        for row in (event, receipt):
+            for field in ("income_tax_reserve_rate", "tax_reserve_rate_decimal"):
+                if field in row:
+                    check("share-credit-input-binding", _share_credit_decimal(row[field]) == rate)
+        check("share-credit-execution-date", receipt["executed_date"] == event["credit_date"])
+        selected = holdings[holdings.trade_date.eq(event["record_date"]) & holdings.symbol.eq(event["symbol"])]
+        eligible = _share_credit_integer(selected.shares.sum())
+        # 登记日买入尚不可卖的股份照样具有资格；以后卖光不消灭该资格。
+        check("share-credit-record-entitlement", receipt["eligible_shares"] == eligible)
+        whole, remainder = divmod(eligible * numerator, denominator)
+        credited = whole + int(event["quantity_rounding"] == "ceil" and bool(remainder))
+        with localcontext() as context:
+            context.prec = 50
+            exact = Decimal(eligible * numerator) / Decimal(denominator)
+            difference = Decimal(credited) - exact
+        check("share-credit-quantity", receipt["proportional_whole_shares"] == whole
+              and receipt["proportional_remainder_numerator"] == remainder
+              and receipt["proportional_remainder_denominator"] == denominator
+              and _share_credit_decimal(receipt["proportional_shares_decimal"]) == exact
+              and receipt["credited_shares"] == credited
+              and _share_credit_decimal(receipt["rounding_difference_shares_decimal"]) == difference
+              and abs(difference) < 1)
+        source, price = receipt["valuation_price_source"], receipt["valuation_price"]
+        valid_mark = pd.notna(price) and np.isfinite(price) and price > 0
+        check("share-credit-valuation-source", (eligible > 0 and valid_mark and source in {
+            "raw-open", "carried-position-price", "prior-observed-close"})
+            or (eligible == 0 and pd.isna(price) and source == "not-needed"))
+        with localcontext() as context:
+            context.prec = 50
+            base = Decimal(credited) * _share_credit_decimal(price) if eligible and valid_mark else Decimal(0)
+            reserve = base * rate
+        check("share-credit-tax-reserve", abs(receipt["tax_base_cny"] - float(base)) <= tolerance
+              and abs(receipt["tax_reserve_cny"] - float(reserve)) <= tolerance
+              and _share_credit_decimal(receipt["tax_reserve_cny_decimal"]) == reserve)
+        check("share-credit-cash-debit-date", receipt["cash_reserve_debit_date"] == event["credit_date"] if reserve > 0
+              else pd.isna(receipt["cash_reserve_debit_date"]))
+        check("share-credit-rounding-boundary", abs(receipt["one_share_value_boundary_cny"]
+              - (price if remainder and valid_mark else 0.)) <= tolerance)
+        check("share-credit-status", receipt["status"] == ("credited" if eligible else "no-entitlement"))
+        receipt.update(_credited=credited, _reserve=float(reserve), _event=event)
+        records.append(receipt)
+        audit["share_credit_events_checked"] += 1
+    return records
+
+
+def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tolerance, lifecycle=None, source_actions=None,
+                 share_credit_inputs=None, share_credits=None):
     cash, holdings, claims, actions = (tables[name] for name in FULL)
     dates = pd.DatetimeIndex(equity.trade_date)
     _require(cash, ["trade_date", "event", "symbol", "amount", "cash_after"], "cash")
@@ -558,6 +738,23 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
                 expected_moves[(paid, claim["symbol"], "stock_bonus_tax")] -= claim["tax_amount"]
         active = (dates >= claim["ex_date"]) & (True if pd.isna(paid) else dates < paid)
         outstanding[active] += claim["amount"]
+    credit_active = share_credit_inputs is not None and share_credits is not None
+    credit_changes = defaultdict(list)
+    if credit_active:
+        _require(holdings, ["average_cost", "available_shares"], "share-credit holdings")
+        for receipt in _share_credit_rows(share_credit_inputs, share_credits, holdings, claims, dates, check, audit, tolerance):
+            event = receipt["_event"]
+            credit_changes[event["credit_date"]].append(receipt)
+            if receipt["_reserve"] > 0:
+                tag = "share_credit_tax_reserve:" + event["event_id"]
+                expected_moves[(event["credit_date"], event["symbol"], tag)] -= receipt["_reserve"]
+                cash_rows = cash[cash.trade_date.eq(event["credit_date"])]
+                reserve_rows = cash_rows[cash_rows.event.eq(tag) & cash_rows.symbol.eq(event["symbol"])]
+                trade_rows = cash_rows[cash_rows.event.isin(["buy", "sell"])]
+                payment_rows = cash_rows[cash_rows.event.isin(["dividend_payment", "dividend_tax", "stock_bonus_tax"])]
+                check("share-credit-cash-predecision", len(reserve_rows) == 1
+                      and (trade_rows.empty or reserve_rows.index.max() < trade_rows.index.min())
+                      and (payment_rows.empty or reserve_rows.index.min() > payment_rows.index.max()))
     actual_moves = cash.loc[~opening].groupby(["trade_date", "symbol", "event"], dropna=False).amount.sum().to_dict()
     check("cash-event-coverage", set(actual_moves) == set(expected_moves))
     check("cash-trade-and-tax-flows", all(abs(actual_moves.get(key, np.nan) - value) <= tolerance for key, value in expected_moves.items()))
@@ -624,7 +821,7 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
                 available[symbol] = unit["available_credited"] - delta
                 audit["etf_unit_rounding_events_checked"] += 1
             positions[symbol] += delta
-            if etf_unit_active and positions[symbol] > 0:
+            if (etf_unit_active or credit_active) and positions[symbol] > 0:
                 average_costs[symbol] = average_costs[symbol] * before / positions[symbol]
             release = getattr(action, "share_available_date", pd.NaT)
             if parameters.get("asset_type", "stock") == "stock" and delta > 0 and pd.notna(release) and release > day:
@@ -679,12 +876,53 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
             audit["uncredited_fractional_value_cny"] += loss
             audit["fractional_value_upper_bound_cny"] += bound
             positions[old_symbol], available[old_symbol] = 0., 0.
+            if credit_active:
+                retained_cost = average_costs[new_symbol] * new + average_costs[old_symbol] * old * float(Decimal(issued) / exact)
+                average_costs[old_symbol] = 0.
+                average_costs[new_symbol] = retained_cost / (new + issued) if new + issued else 0.
             positions[new_symbol] += issued
             if receipt["share_available_date"] > day:
                 locks[new_symbol].append((receipt["share_available_date"], issued))
             else:
                 available[new_symbol] = available.get(new_symbol, 0.) + issued
             new_after_exchanges[new_symbol] = positions[new_symbol]
+        credit_marks = {receipt["new_symbol"]: receipt["fractional_valuation_price"] for receipt in exchange_changes[day]}
+        for receipt in credit_changes[day]:
+            symbol, delta = receipt["_event"]["symbol"], receipt["_credited"]
+            before, can_sell = positions[symbol], available.get(symbol, 0.)
+            after = before + delta
+            before_cost = average_costs[symbol] if before else 0.
+            after_cost = before_cost * before / after if after else 0.
+            check("share-credit-share-conservation", abs(receipt["shares_before"] - before) <= tolerance
+                  and abs(receipt["shares_after"] - after) <= tolerance)
+            check("share-credit-lock", abs(receipt["available_shares_before"] - can_sell) <= tolerance
+                  and abs(receipt["available_shares_after"] - can_sell) <= tolerance)
+            check("share-credit-cost-conservation", abs(receipt["average_cost_before"] - before_cost) <= tolerance
+                  and abs(receipt["average_cost_after"] - after_cost) <= tolerance
+                  and abs(receipt["average_cost_before"] * before - receipt["average_cost_after"] * after) <= tolerance)
+            # 在存量持仓上只增股，不除权；新建的零成本股份以到账前已知mark估值。
+            if before:
+                earlier = holdings[holdings.symbol.eq(symbol) & holdings.trade_date.lt(day)].sort_values("trade_date")
+                reference = credit_marks.get(symbol, float(earlier.close.iloc[-1]) if len(earlier) else np.nan)
+                if symbol not in credit_marks:
+                    for action, _ in action_changes[day]:
+                        if action.symbol == symbol:
+                            reference = (reference - action.cash_per_share) / action.share_multiplier
+                check("share-credit-price-unscaled", np.isfinite(reference)
+                      and abs(receipt["last_price_before"] - reference) <= tolerance
+                      and abs(receipt["last_price_after"] - reference) <= tolerance)
+                if receipt["valuation_price_source"] == "carried-position-price":
+                    check("share-credit-carried-price", np.isfinite(reference)
+                          and abs(receipt["valuation_price"] - reference) <= tolerance)
+            else:
+                check("share-credit-price-unscaled", pd.isna(receipt["last_price_before"])
+                      and ((delta > 0 and abs(receipt["last_price_after"] - receipt["valuation_price"]) <= tolerance)
+                           or (delta == 0 and pd.isna(receipt["last_price_after"]))))
+            positions[symbol], average_costs[symbol] = after, after_cost
+            if after:
+                credit_marks[symbol] = receipt["last_price_after"]
+            if delta:
+                locks[symbol].append((receipt["_event"]["share_available_date"], delta))
         for trade in changes[day]:
             symbol, quantity = trade.symbol, trade.filled_shares
             before, can_sell = positions[symbol], available.get(symbol, 0.)
@@ -699,8 +937,10 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
                           and abs(can_sell - before) <= tolerance)
                 positions[symbol] -= quantity
                 available[symbol] = can_sell - quantity
+                if credit_active and positions[symbol] == 0:
+                    average_costs[symbol] = 0.
             else:
-                if etf_unit_active:
+                if etf_unit_active or credit_active:
                     average_costs[symbol] = (average_costs[symbol] * before + trade.gross_value + trade.total_fee) / (before + quantity)
                 positions[symbol] += quantity  # 当日买入不增加可卖数；下一交易日才解锁。
         actual = holdings_by_day.get(day, {})
@@ -710,11 +950,14 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
                       and abs(held.available_shares - available.get(held.symbol, 0.)) <= tolerance)
                 if etf_unit_active:
                     check("etf-unit-cost-conservation", abs(held.average_cost - average_costs[held.symbol]) <= tolerance)
+                if credit_active:
+                    check("share-credit-holding-cost", abs(held.average_cost - average_costs[held.symbol]) <= tolerance)
         for receipt in exchange_changes[day]:
             new_symbol = receipt["new_symbol"]
             bought = sum(t.filled_shares for t in changes[day] if t.symbol == new_symbol and t.side == "buy")
             sold = sum(t.filled_shares for t in changes[day] if t.symbol == new_symbol and t.side == "sell")
-            closing = new_after_exchanges[new_symbol] + bought - sold
+            credited = sum(receipt["_credited"] for receipt in credit_changes[day] if receipt["_event"]["symbol"] == new_symbol)
+            closing = new_after_exchanges[new_symbol] + credited + bought - sold
             check("lifecycle-closing-shares", receipt["new_shares_bought_after_conversion"] == bought
                   and receipt["new_shares_sold_after_conversion"] == sold
                   and abs(receipt["new_shares_end_of_day"] - closing) <= tolerance
@@ -758,6 +1001,12 @@ def validate_account(directory, *, parameters=None, expected_metrics=None, raw_b
             raise ValueError("equity-value")
         tables = {name: _read(folder, name, required=False) for name in FULL}
         lifecycle = _read(folder, "lifecycle", required=False) if parameters["asset_type"] == "stock" else None
+        share_credit_inputs = _read(folder, "share_credit_inputs", required=False)
+        share_credits = _read(folder, "share_credits", required=False)
+        credit_present = share_credit_inputs is not None or share_credits is not None
+        if credit_present:
+            check("share-credit-tables", share_credit_inputs is not None and share_credits is not None)
+            check("share-credit-asset-type", parameters["asset_type"] == "stock")
         full = all(frame is not None for frame in tables.values())
         audit["scope"] = "full-ledger" if full else "metrics-only"
         check("required-full-ledger", full or not require_full)
@@ -772,13 +1021,16 @@ def validate_account(directory, *, parameters=None, expected_metrics=None, raw_b
             _require(equity, ["cash", "positions_value", "receivables"], "equity")
             if parameters["asset_type"] == "etf":
                 tables = _etf_entitlement_tables(tables, pd.DatetimeIndex(equity.trade_date))
-            values, holdings = _full_ledger(tables, equity, trades, initial, parameters, check, audit, tolerance, lifecycle, source_actions)
+            values, holdings = _full_ledger(tables, equity, trades, initial, parameters, check, audit, tolerance, lifecycle, source_actions,
+                                          share_credit_inputs, share_credits)
         else:
             audit["not_checked"] = ["cash-ledger", "share-ledger", "record-entitlements", "claims", "account-identity",
                                     "lifecycle-share-conservation", "lifecycle-availability", "component-fractional-pressure"]
+            if credit_present:
+                audit["not_checked"].append("share-credit-conservation")
         audit["independent_price_check"] = _source_prices(raw_bars, holdings, trades, parameters, check, tolerance,
                                                         lifecycle if full else None, tables["actions"] if full else None,
-                                                        equity.trade_date, source_actions)
+                                                        equity.trade_date, source_actions, share_credits if full else None)
         if not np.isfinite(values).all() or (values <= 0).any():
             raise ValueError("reconstructed-value")
         returns = values / np.r_[initial, values[:-1]] - 1

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "study_id": "amihud-strict-execution-matrix",
+  "platform": "local-python",
+  "archived_at": "2026-11-16",
+  "status": "registered-historical-execution-research",
+  "capital_approved": false,
+  "period": {
+    "start": "2015-01-05",
+    "end": "2026-10-23"
+  },
+  "registered_stages": [
+    "main-cost-phases"
+  ],
+  "independent_accounts": 36,
+  "protocol_sha256": "49b5f7212553ca8dd5e91c9ff3d5d54428cc2a089738d58ad3daca86e0c06e4e",
+  "metrics": "account-summary.csv",
+  "report": "report.md",
+  "provenance": "execution-provenance.json",
+  "raw_hashes": "raw-sha256.json",
+  "earlier_runtime_source_declaration": "studies/amihud-liquidity-premium/strict-controlled-run-source-declaration.json",
+  "inputs": [
+    {
+      "dataset": "price_liquidity_panel",
+      "provider": "local-public-source-assembly",
+      "date_range": {
+        "start": "2014-01-02",
+        "end": "2026-10-23"
+      },
+      "row_count": 8838604,
+      "quality_grade": "C"
+    },
+    {
+      "dataset": "stock_raw_execution_quotes",
+      "provider": "raw execution quotes and dated market state",
+      "date_range": {
+        "start": "2014-09-29",
+        "end": "2026-10-23"
+      },
+      "row_count": 8214422,
+      "symbol_count": 3407
+    },
+    {
+      "dataset": "reviewed_cash_and_share_actions",
+      "provider": "reconciled cash/share actions and explicitly reviewed official terms",
+      "row_count": 28551
+    },
+    {
+      "dataset": "non_dilutive_compensation_share_credits",
+      "provider": "exact official source plus explicitly registered accounting assumptions",
+      "row_count": 1
+    }
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/amihud-liquidity-premium/summarize_matrix.py",
+      "studies/amihud-liquidity-premium/summarize_controls.py",
+      "studies/amihud-liquidity-premium/risk_diagnostics.py",
+      "studies/amihud-liquidity-premium/strict-matrix-protocol.json",
+      "studies/amihud-liquidity-premium/run_matrix.py",
+      "studies/amihud-liquidity-premium/run_strict_cases.py"
+    ]
+  }
+}

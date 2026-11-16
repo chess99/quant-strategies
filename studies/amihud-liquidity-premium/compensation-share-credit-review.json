@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "study_id": "amihud-600785-nondilutive-compensation",
+  "changes_strategy_rules": false,
+  "source_facts": {
+    "symbol": "SH600785",
+    "vendor_binding": {
+      "request": {
+        "api_name": "dividend",
+        "params": {
+          "ts_code": "600785.SH"
+        },
+        "fields": ""
+      },
+      "request_sha256": "0d1be343807543bd0e5fac55ef56bc30ad0259b777d8d5603336cd0a5fffa189",
+      "cache_sha256": "80a5605fa45ead6b46d2b1d63bd20994ee45e9c0ba06ea485a74a41af69cfa54",
+      "cache_status": "success",
+      "cache_row_count": 91,
+      "cache_row_index_zero_based": 48,
+      "cache_row_number_one_based": 49,
+      "raw_row": {
+        "ts_code": "600785.SH",
+        "end_date": "20170223",
+        "ann_date": "20170218",
+        "div_proc": "实施",
+        "stk_div": 0.0013769,
+        "stk_bo_rate": 0.0013769,
+        "stk_co_rate": null,
+        "cash_div": 0,
+        "cash_div_tax": 0,
+        "record_date": "20170223",
+        "ex_date": null,
+        "pay_date": null,
+        "div_listdate": "20171109",
+        "imp_ann_date": "20171031"
+      },
+      "raw_row_sha256": "25087d9a935cf3acd08895f39411b9f9d22df0e50143c6cb6059bf39f146c65a",
+      "raw_row_hash_serialization": "UTF-8 json.dumps(raw_row,sort_keys=True,ensure_ascii=False,default=str); default separators; no trailing newline",
+      "coverage": {
+        "provider_cap": "unknown",
+        "safe_row_threshold": 100,
+        "complete_history_proven": false,
+        "official_documented_cap": 2000
+      }
+    },
+    "documents": [
+      {
+        "file": "600785-1204098635.PDF",
+        "url": "https://static.cninfo.com.cn/finalpage/2017-10-31/1204098635.PDF",
+        "title": "关于发行股份购买资产业绩承诺补偿股份赠与实施公告",
+        "announcement_number": "2017-058",
+        "published_on": "2017-10-31",
+        "signed_on": "2017-10-30",
+        "source_grade": "A-official-disclosure-original",
+        "pages": 4,
+        "locator": "第1页重要内容提示及一；第2页一至四；第3页四至五；第4页五至七",
+        "verification": "已读取4页完整提取文本，并逐页查看渲染PNG。官方原件与东方财富镜像逐字节SHA相同。",
+        "sha256": "06b71c180c29d8f0b46009ba7f030f26e88ff462e1577197a0a58f2905719953"
+      },
+      {
+        "file": "600785-1203091518.PDF",
+        "url": "https://static.cninfo.com.cn/finalpage/2017-02-18/1203091518.PDF",
+        "title": "关于拟回购注销公司发行股份及支付现金购买资产部分股份的公告",
+        "announcement_number": "2017-008",
+        "published_on": "2017-02-18",
+        "signed_on": "2017-02-17",
+        "sha256": "9343bf5f9598538d423b1aa54163cbb3865d76ba6fcb1b4af9e16c0cf2f5ec6b",
+        "source_grade": "A-official-disclosure-original",
+        "pages": 6,
+        "locator": "第4页四（285613及两补偿方数量）、第5页七（附条件转赠公式与2/23登记日）、第6页八（变动前股本及限售说明）",
+        "verification": "完整6页文本已复读，关键第4至6页渲染已查看。"
+      },
+      {
+        "file": "600785-1203091516.PDF",
+        "url": "https://static.cninfo.com.cn/finalpage/2017-02-18/1203091516.PDF",
+        "title": "关于召开2017年第一次临时股东大会的通知",
+        "announcement_number": "2017-010",
+        "published_on": "2017-02-18",
+        "source_grade": "A-official-disclosure-original",
+        "pages": 5,
+        "locator": "第1页重要内容提示；第3页四会议出席对象/股权登记日表",
+        "verification": "已读取5页完整提取文本；未进行渲染复核，仅作为事前公告日期和身份旁证。",
+        "sha256": "c981363622a6c51b8c246750408382b8d5c27f066e051e1200c78d754e4ea4f1"
+      },
+      {
+        "file": "600785-1203097892.PDF",
+        "url": "https://static.cninfo.com.cn/finalpage/2017-02-22/1203097892.PDF",
+        "title": "非公开发行限售股上市流通公告",
+        "announcement_number": "2017-011",
+        "published_on": "2017-02-22",
+        "signed_on": "2017-02-21",
+        "sha256": "322a23f2fc560fa834f00a39920f7eb1dee8561b43f797418a7ae82071e0d196",
+        "source_grade": "A-official-disclosure-original",
+        "pages": 3,
+        "locator": "第1页限售18200000股及2/27上市；第2页二至五（股份未变、补偿仍待股东大会）；第3页持有人与股本表",
+        "verification": "完整3页文本已读，关键第2至3页渲染已查看。"
+      },
+      {
+        "file": "600785-1203135199.PDF",
+        "url": "https://static.cninfo.com.cn/finalpage/2017-03-07/1203135199.PDF",
+        "title": "2017年第一次临时股东大会决议公告",
+        "announcement_number": "2017-013",
+        "published_on": "2017-03-07",
+        "signed_on": "2017-03-06",
+        "sha256": "1163fd8c031d407b93931c49a52ace9f1c5710db69c760434df9352547556a59",
+        "source_grade": "A-official-disclosure-original",
+        "pages": 4,
+        "locator": "第1页重要内容提示与会议日期；第2页议案1不通过；第3页议案3通过；第4页律师确认及签署日",
+        "verification": "完整4页文本已读，关键第1至3页渲染已查看。"
+      }
+    ],
+    "record_date": "2017-02-23",
+    "beneficiaries": "除原发行对象银川市东桥家电有限公司、梁庆、王春华之外的其他在册股东",
+    "quantity_numerator": 285613,
+    "quantity_denominator": 207431280,
+    "shares_created": false,
+    "total_issued_share_capital_changes": false,
+    "scheduled_credit_date": "2017-11-08",
+    "scheduled_listing_rule": "到账后次一交易日",
+    "derived_available_date": "2017-11-09",
+    "derived_available_date_basis": "官方次一交易日规则与既有A股账户完整交易日历核对；原TS日期同值",
+    "tax_and_fees": {
+      "source_locator": "2017-058第4页六（完整原文见600785-1204098635.txt第4页六）",
+      "short_original_excerpts": [
+        "印花税由业绩补偿方承担",
+        "税费全部由上市公司承担"
+      ],
+      "factual_paraphrase": "本次参照协议转让经非交易过户；具体登记收费以中登上海为准。赠与涉及印花税由补偿方承担；原应由获赠投资者承担的过户手续费等税费全部由上市公司承担。",
+      "ordinary_stock_dividend_withholding_rate": null,
+      "personal_income_tax_treatment_explicitly_stated": false
+    },
+    "donor_cash_repaid_to_issuer_not_investor_cash": {
+      "for_2013_cny": "85683.90",
+      "for_2016_cny": "49982.28",
+      "recipient": "上市公司",
+      "status": "2017-058第2页确认公司已收到，不是给获赠投资者的每股现金红利"
+    },
+    "source_timeline": [
+      {
+        "published_on": "2017-02-18",
+        "document": "600785-1203091518.PDF",
+        "event_date": "2017-02-17",
+        "known_facts": {
+          "compensation_numerator": 285613,
+          "donor_quantities": [
+            240172,
+            45441
+          ],
+          "formula_published": true,
+          "record_date_announced": "2017-02-23",
+          "capital_table_before_change": {
+            "total_issued": 225631280,
+            "restricted": 18200000,
+            "unrestricted": 207431280
+          }
+        },
+        "locators": [
+          "第4页四",
+          "第5页七",
+          "第6页八"
+        ],
+        "conditions": "当时董事会已批准拟以1元回购注销，仍待股东大会；仅在回购议案未通过时无偿划转给2/23登记日在册且非原发行对象的股东。",
+        "exact_ratio_status": "285613/(登记日总股本-登记日原发行对象持有股份数)为已公开的条件式公式。207431280当时明确出现于股本表，使用该值可算出与最终一致的候选比率；但该数未被直接标为赠与分母，且原文没有证明原发行对象在2/23没有另持或新增可流通股份，因此不将其追认成2/18已无条件确认的最终分母。",
+        "not_yet_known": [
+          "2/23个人登记日最终持股",
+          "3/6回购表决结果",
+          "最终过户排程",
+          "最终个人碎股分配"
+        ]
+      },
+      {
+        "published_on": "2017-02-22",
+        "document": "600785-1203097892.PDF",
+        "event_date": "2017-02-21",
+        "known_facts": {
+          "restricted_original_issued_shares": 18200000,
+          "original_shares_listing_date": "2017-02-27",
+          "total_issued_still": 225631280,
+          "unrestricted_before_unlock": 207431280
+        },
+        "locators": [
+          "第1页重要内容提示",
+          "第2页二至五",
+          "第3页股本表"
+        ],
+        "conditions": "截至该公告日股份与总股本未变，原发行股锁定期内不得转让；补偿事项仍待股东大会通过后实施。该说明不能单独证明原发行对象2/23没有另外买入可流通股份。"
+      },
+      {
+        "event_date": "2017-02-23",
+        "known_event": "登记日收市锁定受益资格和持股数量；尚不能把3/6否决回购视作已发生。",
+        "condition_remaining": "当日转赠仍取决于后续股东大会否决回购；不将10/31公布的最终赠与分母和碎股方式倒记为2/23已确认分配。"
+      },
+      {
+        "published_on": "2017-03-07",
+        "document": "600785-1203135199.PDF",
+        "event_date": "2017-03-06",
+        "known_facts": {
+          "buyback_cancellation_rejected": true,
+          "management_authorized_for_gift_followup": true,
+          "record_date_reaffirmed": "2017-02-23"
+        },
+        "locators": [
+          "第1页重要内容提示",
+          "第2页议案1",
+          "第3页议案3"
+        ],
+        "condition_resolution": "未通过回购的替代赠与触发条件已在3/6会议发生，并由3/7公告公开；不能倒用为2/23已无条件赠与。",
+        "still_pending": "具体转赠日期须与中登沟通安排后实施并提前公告；该文件没有新增最终分母、碎股分配或到账日。",
+        "timing_limit": "没有精确上网时分，不能把3/7公告内容用于3/6盘中或收市NAV。"
+      },
+      {
+        "published_on": "2017-10-31",
+        "document": "600785-1204098635.PDF",
+        "event_date": "2017-10-30",
+        "known_facts": {
+          "exact_denominator_explicitly_labeled_for_gift": 207431280,
+          "compensation_numerator_reaffirmed": 285613,
+          "scheduled_credit_date": "2017-11-08",
+          "scheduled_sale_availability": "到账后次一交易日",
+          "fractional_allocation_method_disclosed": true
+        },
+        "locators": [
+          "第1页重要内容提示及一",
+          "第2页公式、二至四",
+          "第3页四碎股"
+        ],
+        "interpretation": "这是本次最早直接取得明确赠与分母207431280和完整结算排程的官方原件；不能据此说补偿总额或条件式比率直到此日才公开。"
+      },
+      {
+        "event_date": "2017-11-08",
+        "document": "600785-1204098635.PDF",
+        "known_event": "按10/31事前已公开排程的股份到账日。",
+        "completion_evidence_limit": "原件为实施排程，尚未取得独立到账完成证明。"
+      },
+      {
+        "event_date": "2017-11-09",
+        "known_event": "与原TS div_listdate一致的上市日；官方原件直接表述为到账后次一交易日。"
+      }
+    ],
+    "source_uncertainties": [
+      "原件没有明确除权/除息日，也没有明确不除权或参考价调整条款。原TS ex_date空值保持。",
+      "原件仅安排2017-11-08到账/次一交易日上市；尚未取得独立完成公告或逐户过户确认。",
+      "零碎股分配涉及全体在册名册与小数排序，若并列还随机；仅已知6400股无法确定最终8股还是9股。",
+      "原件没有专门写明个人所得税适用或是否按股息红利送股处理，不能推定为0税或普通送股股利税。",
+      "原TS现金0不改；补偿方已向上市公司转回其历史分红不应成为投资者现金流。"
+    ],
+    "early_ratio_knowledge_boundary": {
+      "compensation_numerator_published_on": "2017-02-18",
+      "conditional_gift_formula_published_on": "2017-02-18",
+      "matching_capital_table_value_207431280_published_on": "2017-02-18",
+      "exact_gift_denominator_directly_labeled_in_inspected_original_on": "2017-10-31",
+      "gift_fallback_condition_event_date": "2017-03-06",
+      "gift_fallback_condition_publication_date": "2017-03-07",
+      "gift_fallback_condition_was_resolved_by_record_date": false,
+      "all_conditions_and_individual_final_award_unconditionally_known_on": null,
+      "scheduled_credit_date_first_verified_public_on": "2017-10-31",
+      "fractional_method_first_verified_public_on": "2017-10-31"
+    }
+  },
+  "model_assumptions": {
+    "status": "implemented-and-default-none-regressed-before-first-entitled-replay",
+    "account_role": "ordinary-market-holder-not-excluded-compensation-obligor",
+    "recognition_policy": "credit-date-only-no-prior-nav-receivable",
+    "settlement_basis": "announced-schedule-not-proven-individual-settlement",
+    "quantity_rounding_primary": "floor",
+    "quantity_rounding_sensitivity": "ceil",
+    "income_tax_reserve_rates": [
+      0.0,
+      0.2
+    ],
+    "income_tax_reserve_basis": "credited-shares-times-credit-date-predecision-market-mark",
+    "market_price_scale": 1,
+    "share_unit_scale": 1,
+    "recipient_nontrading_transfer_fee_cny": 0,
+    "source_values_mutated": false,
+    "no_pre_2015_scope_exclusion": true,
+    "primary_tax_reserve_scenario_selection": "floor-reserve20",
+    "source_does_not_mandate_nav_recognition_policy": true,
+    "uncertainty_scenarios_are_not_legal_tax_or_return_bounds": true,
+    "accounting_scenarios": [
+      {
+        "id": "floor-reserve20",
+        "quantity_rounding": "floor",
+        "income_tax_reserve_rate": 0.2,
+        "role": "pre-fixed-primary"
+      },
+      {
+        "id": "floor-reserve0",
+        "quantity_rounding": "floor",
+        "income_tax_reserve_rate": 0.0,
+        "role": "accounting-sensitivity"
+      },
+      {
+        "id": "ceil-reserve20",
+        "quantity_rounding": "ceil",
+        "income_tax_reserve_rate": 0.2,
+        "role": "accounting-sensitivity"
+      },
+      {
+        "id": "ceil-reserve0",
+        "quantity_rounding": "ceil",
+        "income_tax_reserve_rate": 0.0,
+        "role": "accounting-sensitivity"
+      }
+    ],
+    "scope": "only three actual entitled baseline phase10 cost cases; no signal or full-grid expansion",
+    "default_none_equivalence": "share-credit-default-equivalence.json"
+  },
+  "affected_registered_case_ids": [
+    "baseline__phase-10__slip-15bp__capital-1000000__cash-tax-20__delay-0__adv-1pct",
+    "baseline__phase-10__slip-30bp__capital-1000000__cash-tax-20__delay-0__adv-1pct",
+    "baseline__phase-10__slip-50bp__capital-1000000__cash-tax-20__delay-0__adv-1pct"
+  ]
+}

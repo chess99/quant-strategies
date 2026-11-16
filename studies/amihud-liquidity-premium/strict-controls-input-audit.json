@@ -1,327 +1,134 @@
 {
   "study_id": "amihud-strict-controls",
-  "status": "first-pass-input-audit",
-  "execution_implementation_commit": "97fbfb2",
+  "status": "latest-actual-attempt-per-registered-case",
   "registered_cases": 17,
-  "completed_first_pass": 17,
-  "passed_accounts": 1,
+  "completed_case_ids": 17,
+  "passed_accounts": 7,
+  "complete_publishable_groups": [
+    "M"
+  ],
+  "heterogeneous_corrective_input_revisions": true,
+  "coverage_note": "各ID最后真实尝试，部分旧失败已补来源但尚未重跑；只发布全部原seed均合格的M组，未发布其它组通过子集统计。",
   "blocking_event_keys": [
-    "SH600238@undated",
-    "SH600519@2015-07-17",
-    "SH600735@2015-05-07",
-    "SH601169@2015-07-17",
-    "SH603056@2019-06-28",
-    "SZ000035@2016-05-27",
-    "SZ000557@undated",
-    "SZ000748@2015-05-15",
-    "SZ000859@2015-05-12",
-    "SZ002043@2016-04-28",
-    "SZ002059@2015-05-14",
-    "SZ002220@2017-04-24",
-    "SZ002435@2019-06-18",
-    "SZ002499@2018-07-19",
-    "SZ002502@2018-07-24",
-    "SZ002770@2017-06-15",
-    "SZ002955@2020-06-05"
+    "SH600371@2020-07-08",
+    "SH600742@2018-06-08",
+    "SH603056@2020-07-07",
+    "SH603088@2022-05-31",
+    "SH603300@2019-10-15",
+    "SZ000594@2015-07-13",
+    "SZ000736@2019-06-27",
+    "SZ000812@2018-05-09",
+    "SZ002680@2017-06-13"
   ],
   "cases": [
     {
-      "case_id": "control-f__seed-0",
-      "layer": "F",
+      "case_id": "control-u__seed-0",
+      "layer": "U",
       "seed": 0,
       "status": "input-failed",
       "reason": "EntitlementInputError",
       "blocking_event_keys": [
-        "SZ000859@2015-05-12"
+        "SH600742@2018-06-08"
       ],
       "native_input_failure": {
-        "symbol": "SZ000859",
-        "ex_date": "2015-05-12",
-        "record_date": "2015-05-11",
+        "symbol": "SH600742",
+        "ex_date": "2018-06-08",
+        "record_date": "2018-06-07",
         "source_ref": "eastmoney/sharebonus",
-        "reason_code": "corporate-action-manual-review"
+        "reason_code": "bonus-tax-par-value-missing"
       },
       "held_action_conflicts": [
         {
-          "symbol": "SZ000859",
-          "ex_date": "2015-05-12",
-          "record_date": "2015-05-11",
-          "holding_date": "2015-05-11",
-          "held_shares": 8500.0,
+          "symbol": "SH600742",
+          "ex_date": "2018-06-08",
+          "record_date": "2018-06-07",
+          "holding_date": "2018-06-07",
+          "held_shares": 7500.0,
           "reasons": [
-            "missing-share-available-date",
-            "record-date-missing-or-invalid",
-            "share-availability-missing-or-invalid",
-            "share-components-missing-or-conflicting",
-            "vendor-unknown-or-invalid-terms"
+            "bonus-tax-basis-missing"
           ],
           "blocks_confirmation": true
         }
-      ]
+      ],
+      "lifecycle_conflicts": []
     },
     {
-      "case_id": "control-f__seed-1",
-      "layer": "F",
+      "case_id": "control-u__seed-1",
+      "layer": "U",
       "seed": 1,
       "status": "input-failed",
       "reason": "EntitlementInputError",
       "blocking_event_keys": [
-        "SH600735@2015-05-07"
+        "SZ000736@2019-06-27"
       ],
       "native_input_failure": {
-        "symbol": "SH600735",
-        "ex_date": "2015-05-07",
-        "record_date": "2015-05-06",
+        "symbol": "SZ000736",
+        "ex_date": "2019-06-27",
+        "record_date": "2019-06-26",
         "source_ref": "eastmoney/sharebonus",
-        "reason_code": "corporate-action-manual-review"
+        "reason_code": "bonus-tax-par-value-missing"
       },
       "held_action_conflicts": [
         {
-          "symbol": "SH600735",
-          "ex_date": "2015-05-07",
-          "record_date": "2015-05-06",
-          "holding_date": "2015-05-06",
-          "held_shares": 6200.0,
+          "symbol": "SZ000736",
+          "ex_date": "2019-06-27",
+          "record_date": "2019-06-26",
+          "holding_date": "2019-06-26",
+          "held_shares": 15000.0,
           "reasons": [
-            "missing-share-available-date",
-            "record-date-missing-or-invalid",
-            "share-availability-missing-or-invalid",
-            "share-components-missing-or-conflicting",
-            "vendor-unknown-or-invalid-terms"
+            "bonus-tax-basis-missing"
           ],
           "blocks_confirmation": true
         }
-      ]
+      ],
+      "lifecycle_conflicts": []
     },
     {
-      "case_id": "control-f__seed-2",
-      "layer": "F",
+      "case_id": "control-u__seed-2",
+      "layer": "U",
       "seed": 2,
       "status": "input-failed",
-      "reason": "EntitlementInputError",
+      "reason": "actual-held-path-input-unresolved",
       "blocking_event_keys": [
-        "SZ002220@2017-04-24"
+        "SZ000594@2015-07-13"
       ],
-      "native_input_failure": {
-        "symbol": "SZ002220",
-        "ex_date": "2017-04-24",
-        "record_date": "2017-04-21",
-        "source_ref": "tushare-compatible/dividend/002220.SZ/2017-04-24/20161231",
-        "reason_code": "corporate-action-manual-review"
-      },
-      "held_action_conflicts": [
+      "native_input_failure": null,
+      "held_action_conflicts": [],
+      "lifecycle_conflicts": [
         {
-          "symbol": "SZ002220",
-          "ex_date": "2017-04-24",
-          "record_date": "2017-04-21",
-          "holding_date": "2017-04-21",
-          "held_shares": 9000.0,
-          "reasons": [
-            "unmatched-vendor-action"
-          ],
-          "blocks_confirmation": true
-        }
-      ]
-    },
-    {
-      "case_id": "control-m__seed-10",
-      "layer": "M",
-      "seed": 10,
-      "status": "input-failed",
-      "reason": "EntitlementInputError",
-      "blocking_event_keys": [
-        "SH600238@undated",
-        "SZ002499@2018-07-19"
-      ],
-      "native_input_failure": {
-        "symbol": "SZ002499",
-        "ex_date": "2018-07-19",
-        "record_date": "2018-07-18",
-        "source_ref": "tushare-compatible/dividend/002499.SZ/2018-07-19/20171231",
-        "reason_code": "corporate-action-manual-review"
-      },
-      "held_action_conflicts": [
-        {
-          "symbol": "SH600238",
-          "ex_date": null,
+          "symbol": "SZ000594",
+          "last_quote_date": "2015-07-10",
+          "event_date": "2015-07-13",
+          "canonical_symbol": "SZ000594",
+          "lifecycle_status": "delisted",
+          "lifecycle_quality": "A",
+          "lifecycle_source": "akshare/sz_delisted@2026-10-24",
+          "resolution_status": "unresolved",
+          "required_evidence": "official cash exit / share exchange / code continuity / delisting settlement",
+          "kind": null,
+          "new_symbol": null,
+          "exchange_date": null,
+          "share_available_date": null,
+          "ratio": null,
+          "ratio_decimal": null,
+          "source_ref": null,
+          "source_publication_date": null,
           "record_date": null,
-          "holding_date": "2017-02-09",
-          "held_shares": 12500.0,
-          "reasons": [
-            "vendor-invalid-ex-date"
-          ],
-          "blocks_confirmation": true
-        },
-        {
-          "symbol": "SZ002499",
-          "ex_date": "2018-07-19",
-          "record_date": "2018-07-18",
-          "holding_date": "2018-07-18",
-          "held_shares": 8300.0,
-          "reasons": [
-            "unmatched-vendor-action"
-          ],
-          "blocks_confirmation": true
-        }
-      ]
-    },
-    {
-      "case_id": "control-m__seed-11",
-      "layer": "M",
-      "seed": 11,
-      "status": "input-failed",
-      "reason": "EntitlementInputError",
-      "blocking_event_keys": [
-        "SZ002059@2015-05-14"
-      ],
-      "native_input_failure": {
-        "symbol": "SZ002059",
-        "ex_date": "2015-05-14",
-        "record_date": "2015-05-13",
-        "source_ref": "eastmoney/sharebonus",
-        "reason_code": "corporate-action-manual-review"
-      },
-      "held_action_conflicts": [
-        {
-          "symbol": "SZ002059",
-          "ex_date": "2015-05-14",
-          "record_date": "2015-05-13",
-          "holding_date": "2015-05-13",
-          "held_shares": 7100.0,
-          "reasons": [
-            "missing-share-available-date",
-            "record-date-missing-or-invalid",
-            "share-availability-missing-or-invalid",
-            "share-components-missing-or-conflicting",
-            "vendor-unknown-or-invalid-terms"
-          ],
-          "blocks_confirmation": true
-        }
-      ]
-    },
-    {
-      "case_id": "control-m__seed-12",
-      "layer": "M",
-      "seed": 12,
-      "status": "input-failed",
-      "reason": "EntitlementInputError",
-      "blocking_event_keys": [
-        "SH600238@undated",
-        "SZ000557@undated",
-        "SZ002770@2017-06-15"
-      ],
-      "native_input_failure": {
-        "symbol": "SZ002770",
-        "ex_date": "2017-06-15",
-        "record_date": "2017-06-14",
-        "source_ref": "tushare-compatible/dividend/002770.SZ/2017-06-15/20161231",
-        "reason_code": "corporate-action-manual-review"
-      },
-      "held_action_conflicts": [
-        {
-          "symbol": "SZ000557",
-          "ex_date": null,
-          "record_date": null,
-          "holding_date": "2016-11-09",
-          "held_shares": 26200.0,
-          "reasons": [
-            "vendor-invalid-ex-date"
-          ],
-          "blocks_confirmation": true
-        },
-        {
-          "symbol": "SH600238",
-          "ex_date": null,
-          "record_date": null,
-          "holding_date": "2015-07-02",
-          "held_shares": 11700.0,
-          "reasons": [
-            "vendor-invalid-ex-date"
-          ],
-          "blocks_confirmation": true
-        },
-        {
-          "symbol": "SZ002770",
-          "ex_date": "2017-06-15",
-          "record_date": "2017-06-14",
-          "holding_date": "2017-06-14",
-          "held_shares": 12500.0,
-          "reasons": [
-            "unmatched-vendor-action"
-          ],
-          "blocks_confirmation": true
-        }
-      ]
-    },
-    {
-      "case_id": "control-m__seed-13",
-      "layer": "M",
-      "seed": 13,
-      "status": "input-failed",
-      "reason": "EntitlementInputError",
-      "blocking_event_keys": [
-        "SZ002502@2018-07-24"
-      ],
-      "native_input_failure": {
-        "symbol": "SZ002502",
-        "ex_date": "2018-07-24",
-        "record_date": "2018-07-23",
-        "source_ref": "tushare-compatible/dividend/002502.SZ/2018-07-24/20171231",
-        "reason_code": "corporate-action-manual-review"
-      },
-      "held_action_conflicts": [
-        {
-          "symbol": "SZ002502",
-          "ex_date": "2018-07-24",
-          "record_date": "2018-07-23",
-          "holding_date": "2018-07-23",
-          "held_shares": 13200.0,
-          "reasons": [
-            "unmatched-vendor-action"
-          ],
-          "blocks_confirmation": true
-        }
-      ]
-    },
-    {
-      "case_id": "control-m__seed-14",
-      "layer": "M",
-      "seed": 14,
-      "status": "input-failed",
-      "reason": "EntitlementInputError",
-      "blocking_event_keys": [
-        "SH600238@undated",
-        "SZ002435@2019-06-18"
-      ],
-      "native_input_failure": {
-        "symbol": "SZ002435",
-        "ex_date": "2019-06-18",
-        "record_date": "2019-06-17",
-        "source_ref": "tushare-compatible/dividend/002435.SZ/2019-06-18/20181231",
-        "reason_code": "corporate-action-manual-review"
-      },
-      "held_action_conflicts": [
-        {
-          "symbol": "SH600238",
-          "ex_date": null,
-          "record_date": null,
-          "holding_date": "2017-02-09",
-          "held_shares": 16100.0,
-          "reasons": [
-            "vendor-invalid-ex-date"
-          ],
-          "blocks_confirmation": true
-        },
-        {
-          "symbol": "SZ002435",
-          "ex_date": "2019-06-18",
-          "record_date": "2019-06-17",
-          "holding_date": "2019-06-17",
-          "held_shares": 18600.0,
-          "reasons": [
-            "unmatched-vendor-action"
-          ],
-          "blocks_confirmation": true
+          "fractional_policy": null,
+          "conversion_id": null,
+          "last_tradable_date": null,
+          "old_suspension_start": null,
+          "old_suspension_source_ref": null,
+          "old_suspension_source_publication_date": null,
+          "lifecycle_review_evidence": null,
+          "raw_resolution_status": null,
+          "pre_listing_valuation_policy": null,
+          "holding_date": "2015-07-10",
+          "held_shares": 69200.0,
+          "material_evidence": "daily-holdings-after-cached-boundary",
+          "blocks_confirmation": true,
+          "execution_audit_status": "legacy-lifecycle-audit",
+          "execution_errors": []
         }
       ]
     },
@@ -332,32 +139,29 @@
       "status": "input-failed",
       "reason": "EntitlementInputError",
       "blocking_event_keys": [
-        "SZ000859@2015-05-12"
+        "SZ002680@2017-06-13"
       ],
       "native_input_failure": {
-        "symbol": "SZ000859",
-        "ex_date": "2015-05-12",
-        "record_date": "2015-05-11",
-        "source_ref": "eastmoney/sharebonus",
+        "symbol": "SZ002680",
+        "ex_date": "2017-06-13",
+        "record_date": "2017-06-12",
+        "source_ref": "tushare-compatible/dividend/002680.SZ/2017-06-13/20161231",
         "reason_code": "corporate-action-manual-review"
       },
       "held_action_conflicts": [
         {
-          "symbol": "SZ000859",
-          "ex_date": "2015-05-12",
-          "record_date": "2015-05-11",
-          "holding_date": "2015-05-11",
-          "held_shares": 13100.0,
+          "symbol": "SZ002680",
+          "ex_date": "2017-06-13",
+          "record_date": "2017-06-12",
+          "holding_date": "2017-06-12",
+          "held_shares": 14200.0,
           "reasons": [
-            "missing-share-available-date",
-            "record-date-missing-or-invalid",
-            "share-availability-missing-or-invalid",
-            "share-components-missing-or-conflicting",
-            "vendor-unknown-or-invalid-terms"
+            "unmatched-vendor-action"
           ],
           "blocks_confirmation": true
         }
-      ]
+      ],
+      "lifecycle_conflicts": []
     },
     {
       "case_id": "control-s__seed-1",
@@ -366,28 +170,33 @@
       "status": "input-failed",
       "reason": "EntitlementInputError",
       "blocking_event_keys": [
-        "SZ002043@2016-04-28"
+        "SH603300@2019-10-15"
       ],
       "native_input_failure": {
-        "symbol": "SZ002043",
-        "ex_date": "2016-04-28",
-        "record_date": "2016-04-27",
+        "symbol": "SH603300",
+        "ex_date": "2019-10-15",
+        "record_date": "2019-10-14",
         "source_ref": "eastmoney/sharebonus",
-        "reason_code": "bonus-tax-par-value-missing"
+        "reason_code": "corporate-action-manual-review"
       },
       "held_action_conflicts": [
         {
-          "symbol": "SZ002043",
-          "ex_date": "2016-04-28",
-          "record_date": "2016-04-27",
-          "holding_date": "2016-04-27",
-          "held_shares": 9900.0,
+          "symbol": "SH603300",
+          "ex_date": "2019-10-15",
+          "record_date": "2019-10-14",
+          "holding_date": "2019-10-14",
+          "held_shares": 13700.0,
           "reasons": [
-            "bonus-tax-basis-missing"
+            "missing-share-available-date",
+            "record-date-missing-or-invalid",
+            "share-availability-missing-or-invalid",
+            "share-components-missing-or-conflicting",
+            "vendor-unknown-or-invalid-terms"
           ],
           "blocks_confirmation": true
         }
-      ]
+      ],
+      "lifecycle_conflicts": []
     },
     {
       "case_id": "control-s__seed-2",
@@ -396,28 +205,29 @@
       "status": "input-failed",
       "reason": "EntitlementInputError",
       "blocking_event_keys": [
-        "SH603056@2019-06-28"
+        "SH603056@2020-07-07"
       ],
       "native_input_failure": {
         "symbol": "SH603056",
-        "ex_date": "2019-06-28",
-        "record_date": "2019-06-27",
-        "source_ref": "tushare-compatible/dividend/603056.SH/2019-06-28/20181231",
+        "ex_date": "2020-07-07",
+        "record_date": "2020-07-06",
+        "source_ref": "tushare-compatible/dividend/603056.SH/2020-07-07/20191231",
         "reason_code": "corporate-action-manual-review"
       },
       "held_action_conflicts": [
         {
           "symbol": "SH603056",
-          "ex_date": "2019-06-28",
-          "record_date": "2019-06-27",
-          "holding_date": "2019-06-27",
-          "held_shares": 3500.0,
+          "ex_date": "2020-07-07",
+          "record_date": "2020-07-06",
+          "holding_date": "2020-07-06",
+          "held_shares": 3400.0,
           "reasons": [
             "unmatched-vendor-action"
           ],
           "blocks_confirmation": true
         }
-      ]
+      ],
+      "lifecycle_conflicts": []
     },
     {
       "case_id": "control-t__seed-0",
@@ -426,38 +236,38 @@
       "status": "input-failed",
       "reason": "EntitlementInputError",
       "blocking_event_keys": [
-        "SZ000859@2015-05-12"
+        "SZ002680@2017-06-13"
       ],
       "native_input_failure": {
-        "symbol": "SZ000859",
-        "ex_date": "2015-05-12",
-        "record_date": "2015-05-11",
-        "source_ref": "eastmoney/sharebonus",
+        "symbol": "SZ002680",
+        "ex_date": "2017-06-13",
+        "record_date": "2017-06-12",
+        "source_ref": "tushare-compatible/dividend/002680.SZ/2017-06-13/20161231",
         "reason_code": "corporate-action-manual-review"
       },
       "held_action_conflicts": [
         {
-          "symbol": "SZ000859",
-          "ex_date": "2015-05-12",
-          "record_date": "2015-05-11",
-          "holding_date": "2015-05-11",
-          "held_shares": 13300.0,
+          "symbol": "SZ002680",
+          "ex_date": "2017-06-13",
+          "record_date": "2017-06-12",
+          "holding_date": "2017-06-12",
+          "held_shares": 14000.0,
           "reasons": [
-            "missing-share-available-date",
-            "record-date-missing-or-invalid",
-            "share-availability-missing-or-invalid",
-            "share-components-missing-or-conflicting",
-            "vendor-unknown-or-invalid-terms"
+            "unmatched-vendor-action"
           ],
           "blocks_confirmation": true
         }
-      ]
+      ],
+      "lifecycle_conflicts": []
     },
     {
       "case_id": "control-t__seed-1",
       "layer": "T",
       "seed": 1,
-      "status": "passed-private-account"
+      "status": "passed-private-account",
+      "independent_ledger_passed": true,
+      "execution_provenance_kind": "controlled-launch-reference",
+      "execution_commit": "4d8b535"
     },
     {
       "case_id": "control-t__seed-2",
@@ -466,138 +276,145 @@
       "status": "input-failed",
       "reason": "EntitlementInputError",
       "blocking_event_keys": [
-        "SZ002955@2020-06-05"
+        "SH600371@2020-07-08"
       ],
       "native_input_failure": {
-        "symbol": "SZ002955",
-        "ex_date": "2020-06-05",
-        "record_date": "2020-06-04",
-        "source_ref": "eastmoney/sharebonus",
-        "reason_code": "corporate-action-manual-review"
-      },
-      "held_action_conflicts": [
-        {
-          "symbol": "SZ002955",
-          "ex_date": "2020-06-05",
-          "record_date": "2020-06-04",
-          "holding_date": "2020-06-04",
-          "held_shares": 1400.0,
-          "reasons": [
-            "missing-share-available-date",
-            "record-date-missing-or-invalid",
-            "share-availability-missing-or-invalid",
-            "share-components-missing-or-conflicting",
-            "vendor-unknown-or-invalid-terms"
-          ],
-          "blocks_confirmation": true
-        }
-      ]
-    },
-    {
-      "case_id": "control-u__seed-0",
-      "layer": "U",
-      "seed": 0,
-      "status": "input-failed",
-      "reason": "EntitlementInputError",
-      "blocking_event_keys": [
-        "SZ000035@2016-05-27"
-      ],
-      "native_input_failure": {
-        "symbol": "SZ000035",
-        "ex_date": "2016-05-27",
-        "record_date": "2016-05-26",
-        "source_ref": "eastmoney/sharebonus",
-        "reason_code": "corporate-action-manual-review"
-      },
-      "held_action_conflicts": [
-        {
-          "symbol": "SZ000035",
-          "ex_date": "2016-05-27",
-          "record_date": "2016-05-26",
-          "holding_date": "2016-05-26",
-          "held_shares": 8200.0,
-          "reasons": [
-            "missing-share-available-date",
-            "record-date-missing-or-invalid",
-            "share-availability-missing-or-invalid",
-            "share-components-missing-or-conflicting",
-            "vendor-unknown-or-invalid-terms"
-          ],
-          "blocks_confirmation": true
-        }
-      ]
-    },
-    {
-      "case_id": "control-u__seed-1",
-      "layer": "U",
-      "seed": 1,
-      "status": "input-failed",
-      "reason": "EntitlementInputError",
-      "blocking_event_keys": [
-        "SZ000748@2015-05-15"
-      ],
-      "native_input_failure": {
-        "symbol": "SZ000748",
-        "ex_date": "2015-05-15",
-        "record_date": "2015-05-14",
-        "source_ref": "tushare-compatible/dividend/000748.SZ/2015-05-15/20141231",
-        "reason_code": "corporate-action-manual-review"
-      },
-      "held_action_conflicts": [
-        {
-          "symbol": "SZ000748",
-          "ex_date": "2015-05-15",
-          "record_date": "2015-05-14",
-          "holding_date": "2015-05-14",
-          "held_shares": 2800.0,
-          "reasons": [
-            "unmatched-vendor-action"
-          ],
-          "blocks_confirmation": true
-        }
-      ]
-    },
-    {
-      "case_id": "control-u__seed-2",
-      "layer": "U",
-      "seed": 2,
-      "status": "input-failed",
-      "reason": "EntitlementInputError",
-      "blocking_event_keys": [
-        "SH600519@2015-07-17",
-        "SH601169@2015-07-17"
-      ],
-      "native_input_failure": {
-        "symbol": "SH600519",
-        "ex_date": "2015-07-17",
-        "record_date": "2015-07-16",
+        "symbol": "SH600371",
+        "ex_date": "2020-07-08",
+        "record_date": "2020-07-07",
         "source_ref": "eastmoney/sharebonus",
         "reason_code": "bonus-tax-par-value-missing"
       },
       "held_action_conflicts": [
         {
-          "symbol": "SH600519",
-          "ex_date": "2015-07-17",
-          "record_date": "2015-07-16",
-          "holding_date": "2015-07-16",
-          "held_shares": 300.0,
-          "reasons": [
-            "bonus-tax-basis-missing"
-          ],
-          "blocks_confirmation": true
-        },
-        {
-          "symbol": "SH601169",
-          "ex_date": "2015-07-17",
-          "record_date": "2015-07-16",
-          "holding_date": "2015-07-16",
-          "held_shares": 6600.0,
+          "symbol": "SH600371",
+          "ex_date": "2020-07-08",
+          "record_date": "2020-07-07",
+          "holding_date": "2020-07-07",
+          "held_shares": 5100.0,
           "reasons": [
             "bonus-tax-basis-missing"
           ],
           "blocks_confirmation": true
         }
-      ]
+      ],
+      "lifecycle_conflicts": []
+    },
+    {
+      "case_id": "control-f__seed-0",
+      "layer": "F",
+      "seed": 0,
+      "status": "passed-private-account",
+      "independent_ledger_passed": true,
+      "execution_provenance_kind": "controlled-launch-reference",
+      "execution_commit": "4d8b535"
+    },
+    {
+      "case_id": "control-f__seed-1",
+      "layer": "F",
+      "seed": 1,
+      "status": "input-failed",
+      "reason": "EntitlementInputError",
+      "blocking_event_keys": [
+        "SH603088@2022-05-31"
+      ],
+      "native_input_failure": {
+        "symbol": "SH603088",
+        "ex_date": "2022-05-31",
+        "record_date": "2022-05-30",
+        "source_ref": "eastmoney/sharebonus",
+        "reason_code": "bonus-tax-par-value-missing"
+      },
+      "held_action_conflicts": [
+        {
+          "symbol": "SH603088",
+          "ex_date": "2022-05-31",
+          "record_date": "2022-05-30",
+          "holding_date": "2022-05-30",
+          "held_shares": 27000.0,
+          "reasons": [
+            "bonus-tax-basis-missing"
+          ],
+          "blocks_confirmation": true
+        }
+      ],
+      "lifecycle_conflicts": []
+    },
+    {
+      "case_id": "control-f__seed-2",
+      "layer": "F",
+      "seed": 2,
+      "status": "input-failed",
+      "reason": "EntitlementInputError",
+      "blocking_event_keys": [
+        "SZ000812@2018-05-09"
+      ],
+      "native_input_failure": {
+        "symbol": "SZ000812",
+        "ex_date": "2018-05-09",
+        "record_date": "2018-05-08",
+        "source_ref": "eastmoney/sharebonus",
+        "reason_code": "bonus-tax-par-value-missing"
+      },
+      "held_action_conflicts": [
+        {
+          "symbol": "SZ000812",
+          "ex_date": "2018-05-09",
+          "record_date": "2018-05-08",
+          "holding_date": "2018-05-08",
+          "held_shares": 9900.0,
+          "reasons": [
+            "bonus-tax-basis-missing"
+          ],
+          "blocks_confirmation": true
+        }
+      ],
+      "lifecycle_conflicts": []
+    },
+    {
+      "case_id": "control-m__seed-10",
+      "layer": "M",
+      "seed": 10,
+      "status": "passed-private-account",
+      "independent_ledger_passed": true,
+      "execution_provenance_kind": "individually-emitted-runtime-hashes",
+      "execution_commit": "6ec58d9"
+    },
+    {
+      "case_id": "control-m__seed-11",
+      "layer": "M",
+      "seed": 11,
+      "status": "passed-private-account",
+      "independent_ledger_passed": true,
+      "execution_provenance_kind": "controlled-launch-reference",
+      "execution_commit": "2514a38"
+    },
+    {
+      "case_id": "control-m__seed-12",
+      "layer": "M",
+      "seed": 12,
+      "status": "passed-private-account",
+      "independent_ledger_passed": true,
+      "execution_provenance_kind": "controlled-launch-reference",
+      "execution_commit": "2514a38"
+    },
+    {
+      "case_id": "control-m__seed-13",
+      "layer": "M",
+      "seed": 13,
+      "status": "passed-private-account",
+      "independent_ledger_passed": true,
+      "execution_provenance_kind": "controlled-launch-reference",
+      "execution_commit": "2514a38"
+    },
+    {
+      "case_id": "control-m__seed-14",
+      "layer": "M",
+      "seed": 14,
+      "status": "passed-private-account",
+      "independent_ledger_passed": true,
+      "execution_provenance_kind": "controlled-launch-reference",
+      "execution_commit": "2514a38"
     }
   ],
   "failed_wealth_exported": false,
@@ -608,7 +425,9 @@
     "files": [
       "studies/amihud-liquidity-premium/run_matrix.py",
       "studies/amihud-liquidity-premium/strict_controls.py",
-      "studies/amihud-liquidity-premium/strict-controls-protocol.json"
+      "studies/amihud-liquidity-premium/strict-controls-protocol.json",
+      "studies/amihud-liquidity-premium/strict-control-action-review.json",
+      "studies/amihud-liquidity-premium/strict-old-history-scope-review.json"
     ]
   }
 }

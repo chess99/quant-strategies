@@ -1,0 +1,77 @@
+{
+  "groups": {
+    "U": {
+      "required_case_ids": [
+        "control-u__seed-0",
+        "control-u__seed-1",
+        "control-u__seed-2"
+      ],
+      "required_count": 3,
+      "passed_count": 0,
+      "missing_case_ids": [
+        "control-u__seed-0",
+        "control-u__seed-1",
+        "control-u__seed-2"
+      ],
+      "publishable": false
+    },
+    "S": {
+      "required_case_ids": [
+        "control-s__seed-0",
+        "control-s__seed-1",
+        "control-s__seed-2"
+      ],
+      "required_count": 3,
+      "passed_count": 0,
+      "missing_case_ids": [
+        "control-s__seed-0",
+        "control-s__seed-1",
+        "control-s__seed-2"
+      ],
+      "publishable": false
+    },
+    "T": {
+      "required_case_ids": [
+        "control-t__seed-0",
+        "control-t__seed-1",
+        "control-t__seed-2"
+      ],
+      "required_count": 3,
+      "passed_count": 1,
+      "missing_case_ids": [
+        "control-t__seed-0",
+        "control-t__seed-2"
+      ],
+      "publishable": false
+    },
+    "F": {
+      "required_case_ids": [
+        "control-f__seed-0",
+        "control-f__seed-1",
+        "control-f__seed-2"
+      ],
+      "required_count": 3,
+      "passed_count": 1,
+      "missing_case_ids": [
+        "control-f__seed-1",
+        "control-f__seed-2"
+      ],
+      "publishable": false
+    },
+    "M": {
+      "required_case_ids": [
+        "control-m__seed-10",
+        "control-m__seed-11",
+        "control-m__seed-12",
+        "control-m__seed-13",
+        "control-m__seed-14"
+      ],
+      "required_count": 5,
+      "passed_count": 5,
+      "missing_case_ids": [],
+      "publishable": true
+    }
+  },
+  "rule": "only complete predeclared seed groups; missing groups publish input coverage and reasons only",
+  "partial_seed_averages_published": false
+}

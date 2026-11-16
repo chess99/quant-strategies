@@ -30,10 +30,11 @@
     "strategies/joinquant/amihud-liquidity-premium/baseline.py": "347e38c6f823dd2aad9dacae02abf96278aedbaab743ab623ab55dc0bbbda038",
     "strategies/joinquant/amihud-liquidity-premium/variants/low_touch.py": "9c14aa359735131efbc44506c817c501a8a6ac93ffe0d8469d3a834ea572d53e",
     "studies/amihud-liquidity-premium/local_backtest.py": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93",
-    "studies/personal-active-quant/account.py": "9bf2a362e6686458457c9a6f0f22a281f8bb113a57b82a020725e24ad8f383d1",
+    "studies/personal-active-quant/account.py": "ce5d71f4b9b7ecce3256104cf05ebf0f89d55ff744fb1ee36dfcc7cf66442e31",
     "studies/personal-active-quant/h1_market.py": "6e95cfe728a720f24a9558c35044c5b860827043a4a12b54c467985e0bb09c7c",
-    "studies/personal-active-quant/h1_validate.py": "1491b7aa3f2df3276c2b6a003331dc1307ccc560c4652750d632420ce72f3807",
-    "src/quant_research/backtest.py": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007"
+    "studies/personal-active-quant/h1_validate.py": "6442f44d7bfdb1cc5eb8d5a95b178911d50b9fdee20c04393f2fcb6924b953d5",
+    "src/quant_research/backtest.py": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007",
+    "src/quant_research/share_credits.py": "906e86cfcf7536b26d8491cba4a248ea2b34a16ca186bda0799c603c6cbd312d"
   },
   "execution_delay": {
     "allowed": [
@@ -691,5 +692,18 @@
     "comparison": "报告实际风险/水下/阶段；市场ETF和三资产参考不替代同规模流动性对照。",
     "source_changes": "不改原三信号及成熟总源。必要输入/实现修复先定位影响，同投资实验重跑并记录实际载入源，不伪写旧SHA。"
   },
-  "progress_entry": "strict-matrix-progress.json"
+  "progress_entry": "strict-matrix-progress.json",
+  "accounting_model_extension": {
+    "feature": "optional non-dilutive compensation share-credit input",
+    "default_none_equivalence": "share-credit-default-equivalence.json",
+    "investment_rules_changed": false,
+    "existing_wealth_relabelled_as_new_engine": false,
+    "scenario_scope": "only three actual entitled baseline phase10 cost cases",
+    "primary": "floor-reserve20",
+    "sensitivities": [
+      "floor-reserve0",
+      "ceil-reserve20",
+      "ceil-reserve0"
+    ]
+  }
 }

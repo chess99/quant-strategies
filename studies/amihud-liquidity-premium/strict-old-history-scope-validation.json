@@ -1,0 +1,54 @@
+{
+  "study_id": "amihud-exact-old-entitlement-scope-validation",
+  "status": "passed-input-bindings-not-account-wealth",
+  "removed_exact_old_candidates": 2,
+  "preserved_other_candidates": 3,
+  "actions_unchanged": true,
+  "source_values_mutated": false,
+  "account_wealth_computed": false,
+  "review_sha256": "53fa6fa24b404b507ff2f6065fdf6d461c2cd1097b1180af9805626ba65a737e",
+  "scope_audit": {
+    "initial_state": "all-cash-no-initial-shares-or-receivables",
+    "account_start": "2015-01-05",
+    "reviewed_exact_rows": [
+      {
+        "id": "600238-1998-dividend-old-share-entitlement",
+        "raw_row_sha256": "fb470c77707c6fbc9fe3a3970656104d1d46e0b5d15739e038a3c01e646b4f45",
+        "symbol": "SH600238",
+        "request_sha256": "8985b24fa1e6d8985281756448f41a952d8136e4a610db245f7442e6ca9e558b",
+        "cache_sha256": "31b9ed55d9ba215acdef90b66916f40fde1694f3618ab11389068cee13570444",
+        "cache_row_index_zero_based": 73,
+        "qualification_upper_bound": "1999-11-22"
+      },
+      {
+        "id": "000557-2008-directed-capital-for-debt",
+        "raw_row_sha256": "336ab1ef4c1f158be2a316b54229d92d8fd789f530491829e82bd87f88e44640",
+        "symbol": "SZ000557",
+        "request_sha256": "f5a8eed981acba1785e6a19b53a34d263cf6f1fe3542d7ebd43285970e019113",
+        "cache_sha256": "89c5227f5e1ef1c8ea5830a9bd846624e88356538bf7d93a4f2145446135c3a2",
+        "cache_row_index_zero_based": 54,
+        "qualification_upper_bound": "2009-01-16"
+      }
+    ],
+    "source_values_mutated": false,
+    "ex_record_pay_dates_restored": false,
+    "unknown_cash_filled": false,
+    "issuer_wide_unknowns_ignored": false,
+    "note": "仅排除2015后新买入不取得的两条精确旧资格；并非全部历史现金已结清。"
+  },
+  "source_sha256": {
+    "studies/amihud-liquidity-premium/old_history_scope.py": "41893a6136b54f09d4a2c6904f6e6e4c7c6c06f606dc738035656523e12102c8",
+    "studies/amihud-liquidity-premium/strict-old-history-scope-review.json": "53fa6fa24b404b507ff2f6065fdf6d461c2cd1097b1180af9805626ba65a737e",
+    "studies/personal-active-quant/h1_tushare.py": "9b44a36f4d983fd82501a8bdec0959a939dc3de72e9fe619333dee7066833b8a",
+    "studies/personal-active-quant/h1_market.py": "6e95cfe728a720f24a9558c35044c5b860827043a4a12b54c467985e0bb09c7c"
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/amihud-liquidity-premium/old_history_scope.py",
+      "studies/amihud-liquidity-premium/strict-old-history-scope-review.json",
+      "studies/personal-active-quant/h1_tushare.py",
+      "studies/personal-active-quant/h1_market.py"
+    ]
+  }
+}

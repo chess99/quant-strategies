@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "study_id": "amihud-compensation-accounting-sensitivity",
+  "platform": "local-python",
+  "archived_at": "2026-11-16",
+  "status": "predeclared-accounting-sensitivity",
+  "capital_approved": false,
+  "period": {
+    "start": "2015-01-05",
+    "end": "2026-10-23"
+  },
+  "affected_case_ids": [
+    "baseline__phase-10__slip-15bp__capital-1000000__cash-tax-20__delay-0__adv-1pct",
+    "baseline__phase-10__slip-30bp__capital-1000000__cash-tax-20__delay-0__adv-1pct",
+    "baseline__phase-10__slip-50bp__capital-1000000__cash-tax-20__delay-0__adv-1pct"
+  ],
+  "accounting_scenarios": [
+    "floor-reserve20",
+    "floor-reserve0",
+    "ceil-reserve20",
+    "ceil-reserve0"
+  ],
+  "independent_accounts": 12,
+  "primary_accounts_reference": "studies/amihud-liquidity-premium/results/2026-11-16__strict-execution-matrix",
+  "report": "report.md",
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/amihud-liquidity-premium/summarize_share_credits.py",
+      "studies/amihud-liquidity-premium/summarize_matrix.py",
+      "studies/amihud-liquidity-premium/share_credit_contract.py",
+      "studies/amihud-liquidity-premium/project_compensation.py",
+      "studies/amihud-liquidity-premium/compensation-share-credit-review.json"
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "plan_id": "historical800-four-economic-factors-two-statement-collection",
+  "registered_on": "2026-11-16",
+  "status": "registered-before-collection",
+  "purpose": "为固定资产增长、GP/A、经营现金流收益率及应计质量收集原始财务版本，不计算因子成绩或策略。",
+  "symbols_source": "studies/personal-active-quant/inputs/h1-review.json",
+  "symbols_sha256": "e4537f195203628344ecedbbed27fa29b1ef17cc5820b3a288a0009b7a9a0051",
+  "symbol_count": 1403,
+  "accepted_initial_model_input_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+  "start": "20130101",
+  "end": "20261023",
+  "apis": [
+    "balancesheet",
+    "cashflow"
+  ],
+  "report_types": [
+    "1",
+    "4",
+    "5"
+  ],
+  "initial_logical_requests": 8418,
+  "max_logical_requests": 10000,
+  "workers": 4,
+  "minimum_http_interval_seconds": 1.1,
+  "max_attempts": 3,
+  "fields": {
+    "balancesheet": [
+      "ts_code",
+      "ann_date",
+      "f_ann_date",
+      "end_date",
+      "report_type",
+      "comp_type",
+      "update_flag",
+      "total_assets"
+    ],
+    "cashflow": [
+      "ts_code",
+      "ann_date",
+      "f_ann_date",
+      "end_date",
+      "report_type",
+      "comp_type",
+      "update_flag",
+      "n_cashflow_act",
+      "net_profit"
+    ]
+  },
+  "auxiliary_field_purpose": {
+    "net_profit": "仅核对合并现金流附注与既有income.n_income的口径一致性，不新增一个投资因子。"
+  },
+  "request_date_policy": "start/end是API请求范围，不等于真实可见日或全部原始披露覆盖；后续按ann/f_ann及原件独立执行本地asof闸门。",
+  "truncation_policy": "保留潜在截断父响应，按自然日中点拆为无重叠两子窗；单日仍截断保留未解；唯一请求图最多10000节点，含原8418根与全部子窗。",
+  "failure_policy": "权限或provider错误立即停派及唤醒等待线程；身份/格式/非法日期也停派。已在途响应可安全收尾；不自动重启。",
+  "retry_policy": "沿既有安全客户端，仅429/5xx/网络瞬态每次fetch最多3次；全4线程与重试共用1.1秒发起间隔。人工后续resume作为新运行记录，不隐藏先前故障。",
+  "cache_policy": "独立忽略目录，公开请求内容哈希作为缓存键；保留空、重复和冲突行，不填0、不修改原16输入。",
+  "spending": "仅免费及现有已授权订阅，不采购或升级权限。",
+  "original_vintage_certified": false,
+  "computed_ic": false,
+  "computed_strategy_returns": false
+}

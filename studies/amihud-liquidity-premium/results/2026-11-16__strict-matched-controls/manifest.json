@@ -1,0 +1,138 @@
+{
+  "study_id": "amihud-strict-matched-controls",
+  "strategy_id": "amihud-liquidity-premium",
+  "platform": "local-python",
+  "archived_at": "2026-11-16",
+  "status": "complete-predeclared-matched-group-retrospective-reference",
+  "capital_approved": false,
+  "period": {
+    "start": "2015-01-05",
+    "end": "2026-10-23"
+  },
+  "initial_capital_cny": 1000000,
+  "matched_seed_ids": [
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "independent_tradable_accounts": 5,
+  "all_registered_matched_accounts_passed": true,
+  "partial_seed_averages_published": false,
+  "baseline_reference": "../2026-11-16__strict-phase0-account/baseline__cash-tax-20/manifest.json",
+  "cases": [
+    {
+      "case_id": "control-m__seed-10",
+      "seed": 10,
+      "annualized_return": 0.09334009917737629,
+      "maximum_drawdown": 0.5873479216132796,
+      "sharpe": 0.47488590430219324,
+      "annualized_volatility": 0.2597919532156913,
+      "annualized_turnover": 26.758974541593236,
+      "longest_underwater_trading_days": 2284,
+      "average_cash_ratio": 0.11362203587629204,
+      "calendar_cagr": 0.0905096521473081
+    },
+    {
+      "case_id": "control-m__seed-11",
+      "seed": 11,
+      "annualized_return": 0.1382853654784404,
+      "maximum_drawdown": 0.5078355061295295,
+      "sharpe": 0.6525331110896744,
+      "annualized_volatility": 0.24493908317697385,
+      "annualized_turnover": 26.257612817646244,
+      "longest_underwater_trading_days": 1319,
+      "average_cash_ratio": 0.14718574615888652,
+      "calendar_cagr": 0.13401074545484204
+    },
+    {
+      "case_id": "control-m__seed-12",
+      "seed": 12,
+      "annualized_return": 0.16755575460986782,
+      "maximum_drawdown": 0.6072542223316602,
+      "sharpe": 0.760301883426311,
+      "annualized_volatility": 0.242999563058065,
+      "annualized_turnover": 25.008925612177077,
+      "longest_underwater_trading_days": 1568,
+      "average_cash_ratio": 0.18404898905616704,
+      "calendar_cagr": 0.16231367989877343
+    },
+    {
+      "case_id": "control-m__seed-13",
+      "seed": 13,
+      "annualized_return": 0.04085088151108951,
+      "maximum_drawdown": 0.6638140266922625,
+      "sharpe": 0.28779524796577755,
+      "annualized_volatility": 0.24128928981911282,
+      "annualized_turnover": 23.295367873878046,
+      "longest_underwater_trading_days": 2575,
+      "average_cash_ratio": 0.22553932092843879,
+      "calendar_cagr": 0.03964103537583186
+    },
+    {
+      "case_id": "control-m__seed-14",
+      "seed": 14,
+      "annualized_return": 0.11522419594260569,
+      "maximum_drawdown": 0.5740079398884168,
+      "sharpe": 0.5309426093079949,
+      "annualized_volatility": 0.2803156713780703,
+      "annualized_turnover": 28.888318601467756,
+      "longest_underwater_trading_days": 2301,
+      "average_cash_ratio": 0.06325450343760967,
+      "calendar_cagr": 0.1116969327496411
+    }
+  ],
+  "report": "report.md",
+  "group_publication_gates": "group-publication-gates.json",
+  "source_declaration": "../../strict-controlled-run-source-declaration.json",
+  "summary_method_sha256": "963938b245b66c08c43eb81109aeca908730ce61385265d7991eac14a3bea97c",
+  "evidence_kind": "retrospective-size-and-amount-matching-not-all-risk-neutral-alpha-or-forward-performance",
+  "inputs": [
+    {
+      "dataset": "price_liquidity_panel",
+      "provider": "local-public-source-assembly",
+      "date_range": {
+        "start": "2014-01-02",
+        "end": "2026-10-23"
+      },
+      "row_count": 8838604,
+      "quality_grade": "C"
+    },
+    {
+      "dataset": "stock_raw_execution_quotes",
+      "provider": "raw execution quotes and dated market state",
+      "date_range": {
+        "start": "2014-09-29",
+        "end": "2026-10-23"
+      },
+      "row_count": 8214422,
+      "symbol_count": 3407
+    },
+    {
+      "dataset": "reviewed_cash_and_share_actions",
+      "provider": "reconciled cash/share actions and explicitly reviewed official terms",
+      "row_count": 28551
+    }
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/amihud-liquidity-premium/run_matrix.py",
+      "studies/amihud-liquidity-premium/run_strict_cases.py",
+      "studies/amihud-liquidity-premium/strict_replay.py",
+      "studies/amihud-liquidity-premium/strict_controls.py",
+      "studies/amihud-liquidity-premium/old_history_scope.py",
+      "studies/amihud-liquidity-premium/summarize_controls.py",
+      "studies/amihud-liquidity-premium/strict-controls-protocol.json",
+      "studies/amihud-liquidity-premium/strict-control-action-review.json",
+      "studies/amihud-liquidity-premium/strict-old-history-scope-review.json",
+      "studies/personal-active-quant/account.py",
+      "studies/personal-active-quant/h1_market.py",
+      "studies/personal-active-quant/h1_validate.py",
+      "strategies/joinquant/amihud-liquidity-premium/baseline.py",
+      "studies/amihud-liquidity-premium/risk_diagnostics.py"
+    ]
+  },
+  "risk_diagnostic_method_sha256": "650d61bf23f43eac153b3992a22e49d867702aebc7d422cc713710b5c9c16aa9"
+}

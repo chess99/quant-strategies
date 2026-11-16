@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "status": "complete-request-grid-partial-source-input-diagnostic",
+  "run_signature": "ee27461adf20f1a13af817f431fb76062d56a88a9029050f4360aa32b2056a54",
+  "started_at_utc": "2026-11-16T12:45:24.509944+00:00",
+  "finished_at_utc": "2026-11-16T12:50:49.110415+00:00",
+  "requested_symbols": 1403,
+  "observations": 107,
+  "input_rows": 150121,
+  "factor_rows": 600484,
+  "lineage_rows": 1175242,
+  "historical_member_rows": 85618,
+  "historical_ordinary_rows": 85566,
+  "unsupported_instrument_rows": 107,
+  "observation_grid": {
+    "first": "2018-01-05T00:00:00",
+    "last": "2026-10-08T00:00:00",
+    "anchor": "2014-01-02",
+    "stride_sessions": 20,
+    "needed_warmup_start": "2016-12-26T00:00:00",
+    "source_end": "2026-10-23T00:00:00"
+  },
+  "versions": {
+    "source_sha256": {
+      "studies/factor-research/build_economic_panel.py": "88dbab75bd042923f8221615e454f10260272030a2bc085041dae202fad11e08",
+      "src/quant_research/factors/economic.py": "452084f7786a36502b432170e91d57c5f53a5c7d62f6e8826e5e1375c1479356",
+      "src/quant_research/factors/financial.py": "a6891990f74d034d97f0701daa7b9bcf33808e3f9ef4ff6ffed8d8472cf67ba7",
+      "src/quant_research/factors/features.py": "e070fe23b2cf6b0a996375c6cb1f7043eddc2e7400b4f7eba5fd29cfd45e6ada"
+    },
+    "initial_summary_sha256": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+    "initial_acceptance_sha256": "2a3c32d2ed12c008b7de17afb389c162ea7eea674ec511fcf996fec48dd5b89c",
+    "initial_run_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+    "collection_windows_sha256": "d62fbd332416cc6c569a6d826b707574fdb650a770b65a091d3d99de8e971ebd",
+    "collection_response_inventory_sha256": "fb93ce7e616b9f2c69a9f606d760753fa35be21af35571b7d3fa451dd7d69c4c",
+    "correction_notices_sha256": "f1fe5a7da54d767119eab28331e307c8969431a71c7eea62f0b6aecf816d8646",
+    "contracts": {
+      "studies/factor-research/economic-input-contract.json": "67f508c6d929cda904641b6aa684014a27aae6d50f88c87bad95238bc5811968",
+      "studies/factor-research/next-economic-collection-plan.json": "5eaf62cb3ce6cc4fa08957a9138782ba72d114b07e88d9acf48d281415b50a22",
+      "studies/factor-research/inputs/economic-correction-notices.json": "692144bfe63e4cdd4570a8e92d078496de7f14b61743a093a668cece5d816159"
+    }
+  },
+  "request_coverage": {
+    "by_api_report_type": {
+      "balancesheet:1": {
+        "returned_rows": 43232,
+        "success": 568,
+        "http_error": 1,
+        "unattempted": 834
+      },
+      "balancesheet:4": {
+        "returned_rows": 12142,
+        "success": 568,
+        "unattempted": 835
+      },
+      "balancesheet:5": {
+        "returned_rows": 765,
+        "empty": 373,
+        "success": 195,
+        "unattempted": 835
+      },
+      "cashflow:1": {
+        "returned_rows": 39138,
+        "success": 568,
+        "unattempted": 835
+      },
+      "cashflow:4": {
+        "returned_rows": 25027,
+        "success": 568,
+        "unattempted": 835
+      },
+      "cashflow:5": {
+        "returned_rows": 237,
+        "empty": 437,
+        "success": 131,
+        "unattempted": 835
+      }
+    },
+    "complete_six_request_symbols": 568,
+    "uncollected_symbols": 835,
+    "complete_six_by_exchange": {
+      "SZ": 568
+    },
+    "uncollected_by_exchange": {
+      "SH": 745,
+      "SZ": 90
+    },
+    "legacy_cashflow_range_nonconforming_responses": 1704,
+    "response_inventory_sha256": "fb93ce7e616b9f2c69a9f606d760753fa35be21af35571b7d3fa451dd7d69c4c",
+    "complete_financial_versions_certified": false
+  },
+  "input_field_status_counts": {
+    "total_assets": {
+      "unrecoverable_disclosed_period": 85017,
+      "missing_statement_history": 4924,
+      "unsupported_company_type": 2577,
+      "ok": 57600,
+      "conflicting_versions": 3
+    },
+    "total_assets_lag4q": {
+      "missing_component": 85541,
+      "missing_statement_history": 4924,
+      "unrecoverable_disclosed_period": 8,
+      "unsupported_company_type": 2493,
+      "ok": 57151,
+      "conflicting_versions": 4
+    },
+    "average_total_assets": {
+      "unrecoverable_disclosed_period": 84987,
+      "missing_statement_history": 4924,
+      "unsupported_company_type": 2618,
+      "ok": 57056,
+      "missing_component": 529,
+      "conflicting_versions": 7
+    },
+    "operating_cashflow_ttm": {
+      "unrecoverable_disclosed_period": 85162,
+      "missing_statement_history": 4924,
+      "unsupported_company_type": 2523,
+      "ok": 57201,
+      "missing_component": 285,
+      "conflicting_versions": 26
+    },
+    "net_income_ttm": {
+      "unsupported_company_type": 9951,
+      "ok": 132069,
+      "missing_component": 1553,
+      "unrecoverable_disclosed_period": 386,
+      "missing_income_history": 4924,
+      "missing_field": 1207,
+      "conflicting_versions": 8,
+      "inconsistent_report_periods": 23
+    },
+    "gross_profit_ttm": {
+      "unsupported_company_type": 9951,
+      "ok": 131645,
+      "conflicting_versions": 66,
+      "missing_field": 1685,
+      "missing_component": 1441,
+      "unrecoverable_disclosed_period": 386,
+      "missing_income_history": 4924,
+      "inconsistent_report_periods": 23
+    },
+    "net_income_minus_cashflow_ttm": {
+      "unsupported_company_type": 9961,
+      "unrecoverable_disclosed_period": 77876,
+      "missing_statement_history": 4924,
+      "ok": 57045,
+      "missing_component": 285,
+      "conflicting_versions": 28,
+      "inconsistent_report_periods": 2
+    },
+    "total_market_cap": {
+      "ok": 133069,
+      "invalid_market_cap": 17052
+    }
+  },
+  "factor_status_counts": {
+    "accruals_to_assets": {
+      "unsupported_company_type": 9983,
+      "unrecoverable_disclosed_period": 77777,
+      "missing_statement_history": 4908,
+      "unsupported_instrument_units": 107,
+      "ok": 56838,
+      "missing_component": 471,
+      "conflicting_versions": 35,
+      "inconsistent_report_periods": 2
+    },
+    "asset_growth_yoy": {
+      "unrecoverable_disclosed_period": 84896,
+      "missing_statement_history": 4908,
+      "unsupported_instrument_units": 107,
+      "unsupported_company_type": 2618,
+      "ok": 57056,
+      "missing_component": 529,
+      "conflicting_versions": 7
+    },
+    "cashflow_yield_ttm": {
+      "unrecoverable_disclosed_period": 85071,
+      "invalid_market_cap": 9127,
+      "unsupported_instrument_units": 107,
+      "unsupported_company_type": 2523,
+      "ok": 53186,
+      "missing_component": 81,
+      "conflicting_versions": 26
+    },
+    "gross_profit_to_assets": {
+      "unsupported_company_type": 9951,
+      "unrecoverable_disclosed_period": 77651,
+      "missing_statement_history": 4908,
+      "unsupported_instrument_units": 107,
+      "ok": 56982,
+      "missing_field": 214,
+      "conflicting_versions": 33,
+      "missing_component": 252,
+      "inconsistent_report_periods": 23
+    }
+  },
+  "stratified_factor_status_counts": {
+    "incomplete_or_uncollected_requests": {
+      "accruals_to_assets": {
+        "unsupported_company_type": 7273,
+        "unrecoverable_disclosed_period": 77550,
+        "missing_statement_history": 4415,
+        "unsupported_instrument_units": 107
+      },
+      "asset_growth_yoy": {
+        "unrecoverable_disclosed_period": 84823,
+        "missing_statement_history": 4415,
+        "unsupported_instrument_units": 107
+      },
+      "cashflow_yield_ttm": {
+        "unrecoverable_disclosed_period": 84823,
+        "invalid_market_cap": 4415,
+        "unsupported_instrument_units": 107
+      },
+      "gross_profit_to_assets": {
+        "unsupported_company_type": 7273,
+        "unrecoverable_disclosed_period": 77550,
+        "missing_statement_history": 4415,
+        "unsupported_instrument_units": 107
+      }
+    },
+    "historical_ordinary_members": {
+      "accruals_to_assets": {
+        "unsupported_company_type": 8200,
+        "unrecoverable_disclosed_period": 44861,
+        "ok": 32461,
+        "missing_component": 44
+      },
+      "asset_growth_yoy": {
+        "unrecoverable_disclosed_period": 50937,
+        "unsupported_company_type": 2061,
+        "ok": 32533,
+        "missing_component": 35
+      },
+      "cashflow_yield_ttm": {
+        "unrecoverable_disclosed_period": 50944,
+        "unsupported_company_type": 2029,
+        "ok": 31542,
+        "invalid_market_cap": 1031,
+        "missing_component": 20
+      },
+      "gross_profit_to_assets": {
+        "unsupported_company_type": 8200,
+        "unrecoverable_disclosed_period": 44854,
+        "ok": 32375,
+        "missing_field": 103,
+        "missing_component": 17,
+        "conflicting_versions": 17
+      }
+    },
+    "exchange_SH": {
+      "accruals_to_assets": {
+        "unsupported_company_type": 7273,
+        "unrecoverable_disclosed_period": 68718,
+        "missing_statement_history": 3617,
+        "unsupported_instrument_units": 107
+      },
+      "asset_growth_yoy": {
+        "unrecoverable_disclosed_period": 75991,
+        "missing_statement_history": 3617,
+        "unsupported_instrument_units": 107
+      },
+      "cashflow_yield_ttm": {
+        "unrecoverable_disclosed_period": 75991,
+        "invalid_market_cap": 3617,
+        "unsupported_instrument_units": 107
+      },
+      "gross_profit_to_assets": {
+        "unsupported_company_type": 7273,
+        "unrecoverable_disclosed_period": 68718,
+        "missing_statement_history": 3617,
+        "unsupported_instrument_units": 107
+      }
+    },
+    "six_requests_observed": {
+      "accruals_to_assets": {
+        "unsupported_company_type": 2710,
+        "ok": 56838,
+        "unrecoverable_disclosed_period": 227,
+        "missing_component": 471,
+        "missing_statement_history": 493,
+        "conflicting_versions": 35,
+        "inconsistent_report_periods": 2
+      },
+      "asset_growth_yoy": {
+        "unsupported_company_type": 2618,
+        "ok": 57056,
+        "unrecoverable_disclosed_period": 73,
+        "missing_component": 529,
+        "missing_statement_history": 493,
+        "conflicting_versions": 7
+      },
+      "cashflow_yield_ttm": {
+        "unsupported_company_type": 2523,
+        "ok": 53186,
+        "unrecoverable_disclosed_period": 248,
+        "invalid_market_cap": 4712,
+        "missing_component": 81,
+        "conflicting_versions": 26
+      },
+      "gross_profit_to_assets": {
+        "unsupported_company_type": 2678,
+        "ok": 56982,
+        "missing_field": 214,
+        "conflicting_versions": 33,
+        "unrecoverable_disclosed_period": 101,
+        "missing_component": 252,
+        "missing_statement_history": 493,
+        "inconsistent_report_periods": 23
+      }
+    },
+    "exchange_SZ": {
+      "accruals_to_assets": {
+        "unsupported_company_type": 2710,
+        "ok": 56838,
+        "unrecoverable_disclosed_period": 9059,
+        "missing_component": 471,
+        "missing_statement_history": 1291,
+        "conflicting_versions": 35,
+        "inconsistent_report_periods": 2
+      },
+      "asset_growth_yoy": {
+        "unsupported_company_type": 2618,
+        "ok": 57056,
+        "unrecoverable_disclosed_period": 8905,
+        "missing_component": 529,
+        "missing_statement_history": 1291,
+        "conflicting_versions": 7
+      },
+      "cashflow_yield_ttm": {
+        "unsupported_company_type": 2523,
+        "ok": 53186,
+        "unrecoverable_disclosed_period": 9080,
+        "invalid_market_cap": 5510,
+        "missing_component": 81,
+        "conflicting_versions": 26
+      },
+      "gross_profit_to_assets": {
+        "unsupported_company_type": 2678,
+        "ok": 56982,
+        "missing_field": 214,
+        "conflicting_versions": 33,
+        "unrecoverable_disclosed_period": 8933,
+        "missing_component": 252,
+        "missing_statement_history": 1291,
+        "inconsistent_report_periods": 23
+      }
+    }
+  },
+  "full_financial_history_certified": false,
+  "statistics_released": false,
+  "computed_ic": false,
+  "computed_models": false,
+  "computed_strategy_returns": false,
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/build_economic_panel.py",
+      "src/quant_research/factors/economic.py",
+      "src/quant_research/factors/financial.py",
+      "src/quant_research/factors/features.py"
+    ]
+  },
+  "limitations": [
+    "Full requested grid is preserved; uncollected securities are acquisition gaps, not random missing economics.",
+    "Legacy cashflow requests exceeded newly supplied range guard; actual rows retained as observed evidence only.",
+    "Successful or empty responses do not certify complete periods or issuer disclosure vintages.",
+    "Income known-disclosure/status metadata and explicit asset-correction barriers remain active.",
+    "This is a partial-source input diagnostic, with no released IC, model or strategy statistics."
+  ]
+}

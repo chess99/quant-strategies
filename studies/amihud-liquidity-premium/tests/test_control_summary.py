@@ -40,6 +40,24 @@ def test_contrasts_preserve_all_paired_seeds_and_mean_is_explicit_diagnostic():
     assert differences["size__seed-mean-diagnostic"].eq(0).all()
 
 
+def test_only_complete_predeclared_groups_publish_without_cherry_picking_passed_seeds():
+    statuses = {case: "passed-private-account" for cases in SUMMARY.registered_groups().values() for case in cases}
+    statuses["control-u__seed-2"] = "input-failed"
+    statuses["control-m__seed-14"] = "input-failed"
+    groups = SUMMARY.publication_groups(statuses)
+    assert not groups["U"]["publishable"] and not groups["M"]["publishable"]
+    assert groups["U"]["passed_count"] == 2 and groups["M"]["passed_count"] == 4
+    assert groups["F"]["publishable"]
+    months = pd.DataFrame({"A": [.01] * 24, **{case: [0.] * 24 for case, status in statuses.items()
+        if status == "passed-private-account"}})
+    partial = SUMMARY.contrast_months(months)
+    assert not any(column.startswith(("size__", "size-amount-matched")) for column in partial)
+    assert sum(column.startswith("amihud-ranking") for column in partial) == 4
+    months["control-m__seed-14"] = 0.
+    completed = SUMMARY.contrast_months(months)
+    assert sum(column.startswith("size-amount-matched") for column in completed) == 6
+
+
 def test_block_inference_refuses_missing_or_too_short_financial_history():
     with pytest.raises(ValueError, match="complete"):
         SUMMARY.synchronous_block_intervals(pd.DataFrame(dict(x=[np.nan] * 24)))

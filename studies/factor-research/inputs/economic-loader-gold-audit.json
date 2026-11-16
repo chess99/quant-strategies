@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "review_id": "economic-loader-scoped-gold-and-independent-contract-review",
+  "reviewed_at_utc": "2026-11-16T09:05:57.930096+00:00",
+  "status": "passed-scoped-loader-contract-not-vintage-or-return-certification",
+  "结论": "当前被审模块在有限真实两期、10个观察日及所列合成负控上通过；没有发现新增确定阻断。真实完整TTM、lag4q、四因子金额及全域版本覆盖未获认证。",
+  "source": {
+    "kind": "local-reference",
+    "reviewed_files": [
+      {
+        "path": "src/quant_research/factors/economic.py",
+        "sha256": "452084f7786a36502b432170e91d57c5f53a5c7d62f6e8826e5e1375c1479356"
+      },
+      {
+        "path": "tests/test_factor_economic.py",
+        "sha256": "e589244c120a2c380852f1cac2a9903ba65676f38e05b893301f3a342085c728"
+      },
+      {
+        "path": "src/quant_research/factors/financial.py",
+        "sha256": "a6891990f74d034d97f0701daa7b9bcf33808e3f9ef4ff6ffed8d8472cf67ba7"
+      },
+      {
+        "path": "tests/test_factor_financial.py",
+        "sha256": "3abf203204058d5579b2a1c290b4d75e65f5f08d2c241bf3deeff29f4cc809ca"
+      },
+      {
+        "path": "studies/factor-research/inputs/next-economic-gold-audit.json",
+        "sha256": "3cf3924ce58573d58648c2582ffa970762334d5d65ce451d7889b1d1fc6431bc"
+      },
+      {
+        "path": "studies/factor-research/inputs/economic-correction-notices.json",
+        "sha256": "692144bfe63e4cdd4570a8e92d078496de7f14b61743a093a668cece5d816159"
+      }
+    ],
+    "gold_source_documents": [
+      {
+        "document_id": "1205318927",
+        "url": "https://static.cninfo.com.cn/finalpage/2018-08-24/1205318927.PDF",
+        "sha256": "e1ee02219ad1db3a3998dd5b6c09540cd9f194225fd482fa616de6aa2947c86d"
+      },
+      {
+        "document_id": "1205535950",
+        "url": "https://static.cninfo.com.cn/finalpage/2018-10-26/1205535950.PDF",
+        "sha256": "6b8a2bd4d8688850cf3950eb7e55927d1d099ebd8e2e64f24cb4b25026aa2528"
+      },
+      {
+        "document_id": "1205667281",
+        "url": "https://static.cninfo.com.cn/finalpage/2018-12-13/1205667281.PDF",
+        "sha256": "c1f05532d594e14a1978c85a12d75f4fe2279b875c66e4bf13405c9e5b2dac9a"
+      },
+      {
+        "document_id": "1206570724",
+        "url": "https://static.cninfo.com.cn/finalpage/2019-08-24/1206570724.PDF",
+        "sha256": "7dd714fd1ddd7621140342272c3806f05d05f6f7a2d5b814d1e91ff872e0ae55"
+      },
+      {
+        "document_id": "1207034814",
+        "url": "https://static.cninfo.com.cn/finalpage/2019-10-30/1207034814.PDF",
+        "sha256": "95bf273d1da9d9a8b87593ddd7898ac213953958555df531cfb25c84a4f54137"
+      }
+    ],
+    "source_review_scope": "沿用已提交有限gold的原件金额与公开日核验；本次不声称重新渲染全部PDF，也未新增金融API请求。",
+    "vendor_response_fingerprints": [
+      {
+        "api_name": "balancesheet",
+        "report_type": "5",
+        "sha256": "0e9f277c1b2cd2c3f21d643ba390a031560f988dbb555ca5848f721c16045d9e",
+        "rows_used": 4
+      },
+      {
+        "api_name": "cashflow",
+        "report_type": "4",
+        "sha256": "da24990b38a50d1b3b2feb120338fcec25c1df33694b031348b980b225ea0aab",
+        "rows_used": 2
+      },
+      {
+        "api_name": "cashflow",
+        "report_type": "5",
+        "sha256": "c1966d208cc0086678277b65902b45078797a635c118b1eaba1c9dfafd0cbd4a",
+        "rows_used": 0
+      }
+    ],
+    "vendor_row_identities": [
+      {
+        "statement": "balancesheet",
+        "end_date": "20180930",
+        "ann_date": "20181026",
+        "f_ann_date": "20181026",
+        "report_type": "5",
+        "update_flag": "1",
+        "raw_row_sha256": "a67fc9e6688b6d196d1b2132206db0d0c67a12e1cbe1cb66489eca94409a0244"
+      },
+      {
+        "statement": "balancesheet",
+        "end_date": "20180930",
+        "ann_date": "20181026",
+        "f_ann_date": "20181026",
+        "report_type": "5",
+        "update_flag": "0",
+        "raw_row_sha256": "e8b3b3c69fbf0243712a2473d10d41fd91639f6dbfce50c4d0a9c84110a05d73"
+      },
+      {
+        "statement": "balancesheet",
+        "end_date": "20180630",
+        "ann_date": "20180824",
+        "f_ann_date": "20180824",
+        "report_type": "5",
+        "update_flag": "0",
+        "raw_row_sha256": "b0248bc31903378320a179c71012580f130fbb3560fcb23b6f2854d5ed3786da"
+      },
+      {
+        "statement": "balancesheet",
+        "end_date": "20180630",
+        "ann_date": "20180824",
+        "f_ann_date": "20180824",
+        "report_type": "5",
+        "update_flag": "1",
+        "raw_row_sha256": "cb5865e1bd87e4c6a17a50df982babcc4461597c746af988249bae49fb7563b6"
+      },
+      {
+        "statement": "cashflow",
+        "end_date": "20180930",
+        "ann_date": "20191030",
+        "f_ann_date": "20191030",
+        "report_type": "4",
+        "update_flag": "0",
+        "raw_row_sha256": "d1cdb7cf100b61b4cc87713597d8e41e1a167a956550cbb48b7a1a75a95d398c"
+      },
+      {
+        "statement": "cashflow",
+        "end_date": "20180630",
+        "ann_date": "20190824",
+        "f_ann_date": "20190824",
+        "report_type": "4",
+        "update_flag": "0",
+        "raw_row_sha256": "4def80069f96e1ab7c35d1b59e95d26a6c2c9702d990958c720281c9f4b20629"
+      }
+    ]
+  },
+  "real_gold_microcheck": {
+    "symbol": "SH601985",
+    "report_periods": [
+      "20180630",
+      "20180930"
+    ],
+    "observation_dates": [
+      "2018-08-23",
+      "2018-08-24",
+      "2018-10-25",
+      "2018-10-26",
+      "2018-12-12",
+      "2018-12-13",
+      "2019-08-23",
+      "2019-08-24",
+      "2019-10-29",
+      "2019-10-30"
+    ],
+    "observation_dates_count": 10,
+    "statement_scope": "合并comp_type1，金额CNY元；只输入两期BS5四条重复行、CF4两条后年比较行。",
+    "scenarios": [
+      "两期合并输入，未加更正",
+      "两期合并输入，加两条timing-only资产更正",
+      "分别只含一个报告期，以核两期更正与各自CF4公开日"
+    ],
+    "cashflow_type5_empty_confirmed": true,
+    "official_original_cashflow_values_injected": false,
+    "derived_corrected_assets_injected": false,
+    "correction_notice_amounts_present": false,
+    "notice_count": 2,
+    "joint_observation_checks": [
+      {
+        "observation_date": "2018-08-23",
+        "assets_without_correction_value_cny": null,
+        "assets_without_correction_status": "missing_statement_history",
+        "assets_with_timing_only_correction_status": "missing_statement_history",
+        "cashflow_ttm_status": "missing_statement_history",
+        "lag4q_assets_status": "missing_statement_history",
+        "all_four_factor_values_missing": true
+      },
+      {
+        "observation_date": "2018-08-24",
+        "assets_without_correction_value_cny": "314192995747.76",
+        "assets_without_correction_status": "ok",
+        "assets_with_timing_only_correction_status": "ok",
+        "cashflow_ttm_status": "unrecoverable_disclosed_period",
+        "lag4q_assets_status": "missing_component",
+        "all_four_factor_values_missing": true
+      },
+      {
+        "observation_date": "2018-10-25",
+        "assets_without_correction_value_cny": "314192995747.76",
+        "assets_without_correction_status": "ok",
+        "assets_with_timing_only_correction_status": "ok",
+        "cashflow_ttm_status": "unrecoverable_disclosed_period",
+        "lag4q_assets_status": "missing_component",
+        "all_four_factor_values_missing": true
+      },
+      {
+        "observation_date": "2018-10-26",
+        "assets_without_correction_value_cny": "319596161402.91",
+        "assets_without_correction_status": "ok",
+        "assets_with_timing_only_correction_status": "ok",
+        "cashflow_ttm_status": "unrecoverable_disclosed_period",
+        "lag4q_assets_status": "missing_component",
+        "all_four_factor_values_missing": true
+      },
+      {
+        "observation_date": "2018-12-12",
+        "assets_without_correction_value_cny": "319596161402.91",
+        "assets_without_correction_status": "ok",
+        "assets_with_timing_only_correction_status": "ok",
+        "cashflow_ttm_status": "unrecoverable_disclosed_period",
+        "lag4q_assets_status": "missing_component",
+        "all_four_factor_values_missing": true
+      },
+      {
+        "observation_date": "2018-12-13",
+        "assets_without_correction_value_cny": "319596161402.91",
+        "assets_without_correction_status": "ok",
+        "assets_with_timing_only_correction_status": "unrecoverable_disclosed_period",
+        "cashflow_ttm_status": "unrecoverable_disclosed_period",
+        "lag4q_assets_status": "missing_component",
+        "all_four_factor_values_missing": true
+      },
+      {
+        "observation_date": "2019-08-23",
+        "assets_without_correction_value_cny": "319596161402.91",
+        "assets_without_correction_status": "ok",
+        "assets_with_timing_only_correction_status": "unrecoverable_disclosed_period",
+        "cashflow_ttm_status": "unrecoverable_disclosed_period",
+        "lag4q_assets_status": "missing_component",
+        "all_four_factor_values_missing": true
+      },
+      {
+        "observation_date": "2019-08-24",
+        "assets_without_correction_value_cny": "319596161402.91",
+        "assets_without_correction_status": "ok",
+        "assets_with_timing_only_correction_status": "unrecoverable_disclosed_period",
+        "cashflow_ttm_status": "unrecoverable_disclosed_period",
+        "lag4q_assets_status": "missing_component",
+        "all_four_factor_values_missing": true
+      },
+      {
+        "observation_date": "2019-10-29",
+        "assets_without_correction_value_cny": "319596161402.91",
+        "assets_without_correction_status": "ok",
+        "assets_with_timing_only_correction_status": "unrecoverable_disclosed_period",
+        "cashflow_ttm_status": "unrecoverable_disclosed_period",
+        "lag4q_assets_status": "missing_component",
+        "all_four_factor_values_missing": true
+      },
+      {
+        "observation_date": "2019-10-30",
+        "assets_without_correction_value_cny": "319596161402.91",
+        "assets_without_correction_status": "ok",
+        "assets_with_timing_only_correction_status": "unrecoverable_disclosed_period",
+        "cashflow_ttm_status": "missing_component",
+        "lag4q_assets_status": "missing_component",
+        "all_four_factor_values_missing": true
+      }
+    ],
+    "period_isolated_checks": [
+      {
+        "report_period": "20180630",
+        "original_asset_publication_date": "2018-08-24",
+        "cashflow_type4_own_publication_date": "2019-08-24",
+        "cashflow_type4_value_cny": "10685673193.45",
+        "type4_not_visible_at_original_day": true,
+        "type4_current_component_visible_on_own_day": true,
+        "ttm_remains_missing_after_component_becomes_visible": true,
+        "old_assets_blocked_by_timing_only_notice": true
+      },
+      {
+        "report_period": "20180930",
+        "original_asset_publication_date": "2018-10-26",
+        "cashflow_type4_own_publication_date": "2019-10-30",
+        "cashflow_type4_value_cny": "18510722755.69",
+        "type4_not_visible_at_original_day": true,
+        "type4_current_component_visible_on_own_day": true,
+        "ttm_remains_missing_after_component_becomes_visible": true,
+        "old_assets_blocked_by_timing_only_notice": true
+      }
+    ],
+    "cfo_ttm_missing_not_zero_filled": true,
+    "real_complete_ttm_certified": false,
+    "real_lag4q_certified": false,
+    "real_four_factor_amounts_certified": false
+  },
+  "independent_increment_checks": [
+    {
+      "id": "prior-notice-prior_annual",
+      "passed": true,
+      "说明": "较早披露屏障带来源与身份；未来恢复日和金额改变不污染当时值、状态或来源链。"
+    },
+    {
+      "id": "prior-notice-prior_same_quarter",
+      "passed": true,
+      "说明": "较早披露屏障带来源与身份；未来恢复日和金额改变不污染当时值、状态或来源链。"
+    },
+    {
+      "id": "same-period-republication-blocks-old-body",
+      "passed": true,
+      "说明": "同报告期新公告已知而金额未恢复时不沿用旧正文；新正文公开后才恢复1300。"
+    },
+    {
+      "id": "formula-visibility-missing-after-equal-decision",
+      "passed": true,
+      "说明": "即便金额状态被标ok，缺可见时间或晚于决策1ns仍阻断；恰等于决策可用，无关现金流收益率不受影响。"
+    },
+    {
+      "id": "nullable-f-ann-and-optional-income-identity",
+      "passed": true,
+      "说明": "四种缺f_ann表示沿用显式ann；income可选ts_code为空时不引入身份冲突或布尔歧义。"
+    },
+    {
+      "id": "missing-market-cap-vs-missing-metadata",
+      "passed": true,
+      "说明": "没有市值和已有金额缺状态元数据分列原因，不把两者改成可用。"
+    },
+    {
+      "id": "negative-annual-cashflow-retained",
+      "passed": true,
+      "说明": "合成年报直接使用全年负CFO -50，现金流收益率 -0.025；没有裁为0。"
+    }
+  ],
+  "verification": {
+    "related_test_command": ".venv/bin/python -m pytest -q tests/test_factor_economic.py tests/test_factor_financial.py",
+    "related_tests_passed": 88,
+    "economic_tests_passed": 23,
+    "existing_income_tests_passed": 65,
+    "manual_read_scope": "完整economic实现、完整economic测试、复用financial日期/身份/来源/披露屏障函数；重点复核prior组件lineage、同报告期新公告屏障、公式可见时点及nullable元数据。",
+    "source_fingerprints_stable_during_review": true,
+    "independent_increment_groups_passed": 7,
+    "new_financial_api_calls": 0,
+    "new_purchase_performed": false,
+    "computed_ic": false,
+    "computed_strategy_returns": false,
+    "first16_inputs_or_algorithms_modified": false,
+    "reviewed_runtime_modules_modified_by_reviewer": false,
+    "related_tests_result": "88 passed in 0.91s"
+  },
+  "limits": [
+    "真实输入只含601985的2018H1/Q3两个报告期；10观察日覆盖公开前后与更正前后，不代表其他发行人、其他季度或全版本通过。",
+    "CF5原值未由供应商返回；未把官方PDF原CFO伪造为API5，也未把2019年CF4来源日期前移至2018。",
+    "更正只有日期、影响字段与来源；未注入原gold中由在建工程调整推导的修订资产数。",
+    "真实缺上一年同季资产及CF TTM所需旧年度/同期组件；本次确认缺失和屏障保留，不认证真实完整TTM、lag4q或四因子金额。",
+    "合成负控可核给定输入合同与公式，不能证明供应商保存了完整原始版本，也不能解除批次覆盖、版本或统计释放门。",
+    "未读取或计算新四因子IC、学习模型或策略收益；本审计不构成投资采用结论。"
+  ]
+}

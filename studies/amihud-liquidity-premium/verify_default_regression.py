@@ -45,7 +45,10 @@ def compare(archive, current, *, execution_commit=None):
         recalculated = (float(last["total_value"]) / actual["parameters"]["initial_cash"]) ** (365.25 / days) - 1.
         if calendar_cagr != recalculated:
             raise ValueError("derived calendar CAGR changed")
-    recorded = actual.get("inputs", {}).get("source_sha256", {})
+    recorded = dict(actual.get("execution_source_sha256", {}))
+    legacy_inputs = actual.get("inputs")
+    if isinstance(legacy_inputs, dict):
+        recorded.update(legacy_inputs.get("source_sha256", {}))
     sources = {}
     if execution_commit is not None:
         for relative in actual.get("source", {}).get("files", []):

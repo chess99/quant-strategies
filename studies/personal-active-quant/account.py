@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 from quant_research.backtest import CostModel, performance_metrics
+from quant_research.share_credits import normalize_events as normalize_share_credit_events, calculate_credit
 
 
 # 上交所2019-04-10科创板投教第7问：最低200股，余额不足200须一次卖出。
@@ -48,6 +49,34 @@ class LifecycleInputError(ValueError):
             exchange_date=None if pd.isna(day) else day.date().isoformat(),
             conversion_id=event.get("conversion_id"), source_ref=event.get("source_ref"), reason_code=reason_code)
         super().__init__(message + ": " + str(self.audit["symbol"]) + " " + str(self.audit["exchange_date"]))
+
+
+class ShareCreditInputError(ValueError):
+    """独立非稀释股份信用的资格、估值或模型预留失败。"""
+
+    def __init__(self, event, reason_code, message):
+        def day(value):
+            value = pd.to_datetime(value, errors="coerce")
+            return None if pd.isna(value) else value.date().isoformat()
+        self.audit = dict(event_id=event.get("event_id"), symbol=event.get("symbol"),
+            record_date=day(event.get("record_date")), credit_date=day(event.get("credit_date")),
+            source_ref=event.get("source_ref"), reason_code=reason_code)
+        super().__init__(message + ": " + str(self.audit["symbol"]))
+
+
+SHARE_CREDIT_INPUT_COLUMNS = ["event_id", "kind", "symbol", "record_date", "definitive_terms_publication_date",
+    "credit_date", "share_available_date", "quantity_numerator", "quantity_denominator", "eligibility_role",
+    "recognition_policy", "settlement_basis", "quantity_rounding", "income_tax_reserve_rate_decimal",
+    "income_tax_reserve_basis", "market_price_scale", "share_unit_scale", "recipient_transfer_fee_cny",
+    "source_ref", "nav_recognition_date", "nav_receivable_before_credit"]
+
+SHARE_CREDIT_LEDGER_COLUMNS = SHARE_CREDIT_INPUT_COLUMNS + ["executed_date", "eligible_shares",
+    "proportional_whole_shares", "proportional_remainder_numerator", "proportional_remainder_denominator",
+    "proportional_shares_decimal", "credited_shares", "rounding_difference_shares_decimal",
+    "valuation_price", "valuation_price_source", "tax_base_cny", "tax_reserve_cny", "tax_reserve_cny_decimal",
+    "cash_reserve_debit_date", "one_share_value_boundary_cny", "shares_before", "shares_after",
+    "available_shares_before", "available_shares_after", "average_cost_before", "average_cost_after",
+    "last_price_before", "last_price_after", "status"]
 
 
 LIFECYCLE_COLUMNS = ["conversion_id", "kind", "symbol", "new_symbol", "exchange_date", "executed_date",
@@ -218,7 +247,8 @@ def _prepare_actions(actions, asset_type="etf"):
 def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_000_000.,
                 commission=.0003, min_commission=5., slippage=.001, max_adv=.005,
                 retry_days=2, cash_rate=0., asset_type="etf", cash_dividend_tax=None,
-                stock_bonus_tax=None, lifecycle_events=None, policy_step=None, policy_symbols=None):
+                stock_bonus_tax=None, lifecycle_events=None, policy_step=None, policy_symbols=None,
+                share_credit_events=None):
     """返回 equity/orders/trades/cash/holdings/actions/receivables/plans/metrics。
 
     target_schedule 是含 execution_date、observation_date、weights(dict) 的行表。
@@ -252,6 +282,9 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
     声明 policy_symbols。每天已知权益及支付处理后调用一次；view 只给前收NAV、实时
     cash()/positions()/open_value()、开盘 quote() 及原生 order_target()。quote 不含当日
     收盘价或完整日量；动态计划的保留/重定价由调用方负责，撮合与权益仍走本账户。
+    share_credit_events是可选的第三方存量股份补偿；None维持既有全部输出。登记日收盘
+    只存资格，公告排程信用日才入模型股份并锁至可卖日；不提前记NAV应收、不缩放旧价
+    或行情股数单位。floor/ceil及0/20%市场值预留为显式会计假设，非真实税/派股断言。
     """
     if cash_dividend_tax is None:
         cash_dividend_tax = .20 if asset_type == "stock" else 0.
@@ -270,6 +303,11 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
     dates = pd.DatetimeIndex(pd.to_datetime(list(calendar))).normalize()
     if dates.empty or dates.has_duplicates or not dates.is_monotonic_increasing:
         raise ValueError("calendar must be nonempty, unique and increasing")
+    credit_rows = normalize_share_credit_events(share_credit_events, dates)
+    if credit_rows and asset_type != "stock":
+        raise ValueError("non-dilutive compensation share credits are stock-only")
+    has_share_credits = bool(credit_rows)
+    credit_inputs = pd.DataFrame(credit_rows, columns=SHARE_CREDIT_INPUT_COLUMNS)
     frame = pd.DataFrame(bars)
     if {"symbol", "trade_date", "open", "close", "volume"}.difference(frame):
         raise ValueError("raw bars must include symbol/trade_date/open/close/volume")
@@ -355,6 +393,7 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
         return result
     action_sessions = event_sessions(events, "ex_date")
     exchange_sessions = event_sessions(exchanges, "exchange_date")
+    credit_sessions = event_sessions(credit_inputs, "credit_date") if has_share_credits else {}
     cash = float(initial_cash)
     positions, receivables, applied, ever_held, registrations = {}, [], set(), set(), {}
     record_days = {}
@@ -368,6 +407,10 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                              amount=cash, cash_after=cash))
     plan, previous_date, previous_total = None, None, cash
     lifecycle_logs, applied_exchanges = [], set()
+    credit_logs, credit_registrations, credit_record_days = [], {}, {}
+    if has_share_credits:
+        for event in credit_inputs.itertuples(index=False):
+            credit_record_days.setdefault(event.record_date, []).append((event.event_id, event.symbol))
 
     def cash_move(date, event, symbol, amount):
         nonlocal cash
@@ -526,6 +569,9 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
             position["exchange_locks"] = [(release, quantity) for release, quantity in position.get("exchange_locks", []) if release > date]
             position["available"] = (position["shares"] - position.get("locked_shares", 0)
                                      - sum(quantity for _, quantity in position["exchange_locks"]))
+            if has_share_credits:
+                position["share_credit_locks"] = [(release, quantity) for release, quantity in position.get("share_credit_locks", []) if release > date]
+                position["available"] -= sum(quantity for _, quantity in position["share_credit_locks"])
         for event_index, event in action_sessions.get(index, ()):
             if event_index in applied:
                 continue
@@ -803,6 +849,64 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                 if claim["claim_kind"] == "cash_dividend" and claim["tax_amount"]:
                     cash_move(date, "dividend_tax", claim["symbol"], -claim["tax_amount"])
                 claim["paid_date"] = date
+        for _, event in credit_sessions.get(index, ()):
+            symbol = event.symbol
+            if event.record_date < dates[0]:
+                eligible = 0
+            elif event.event_id in credit_registrations:
+                eligible = credit_registrations[event.event_id]
+            else:
+                raise ShareCreditInputError(event, "missing-record-snapshot", "share credit requires record-date closing shares")
+            position = positions.get(symbol)
+            before_shares = 0 if position is None else position["shares"]
+            before_available = 0 if position is None else position["available"]
+            before_cost = 0. if position is None else position["average_cost"]
+            before_price = np.nan if position is None else position["last_price"]
+            mark, mark_source = None, "not-needed"
+            if eligible:
+                mark = bar(date, symbol).get("open", np.nan)
+                mark_source = "raw-open"
+                if not _valid(mark) and _valid(before_price):
+                    mark, mark_source = before_price, "carried-position-price"
+                if not _valid(mark):
+                    prior = frame.loc[frame.symbol.eq(symbol) & frame.trade_date.lt(date), ["trade_date", "close"]]
+                    prior = prior.loc[prior.close.map(_valid)].sort_values("trade_date")
+                    if len(prior):
+                        prior_date, mark = prior.iloc[-1][["trade_date", "close"]]
+                        # 无原仓估值可承接时，不猜跨普通除权的旧报价单位。
+                        intervening = events[events.symbol.eq(symbol) & events.ex_date.gt(prior_date) & events.ex_date.le(date)]
+                        if len(intervening):
+                            raise ShareCreditInputError(event, "prior-mark-unit-unresolved", "share credit prior mark crosses an ordinary action")
+                        mark_source = "prior-observed-close"
+                if not _valid(mark):
+                    raise ShareCreditInputError(event, "credit-mark-missing", "share credit has no usable known mark")
+            terms = calculate_credit(int(eligible), int(event.quantity_numerator), int(event.quantity_denominator),
+                rounding=event.quantity_rounding, mark_price=mark,
+                tax_reserve_rate=event.income_tax_reserve_rate_decimal)
+            reserve, quantity = terms["tax_reserve_cny"], terms["credited_shares"]
+            if reserve > cash + 1e-9:
+                raise ShareCreditInputError(event, "insufficient-cash-for-model-reserve", "share credit model reserve requires available cash")
+            if quantity:
+                position = positions.setdefault(symbol, dict(shares=0, available=0, average_cost=0., last_price=float(mark)))
+                old_cost = position["average_cost"] * position["shares"]
+                position["shares"] += quantity
+                position["average_cost"] = old_cost / position["shares"]
+                position.setdefault("share_credit_locks", []).append((event.share_available_date, quantity))
+                ever_held.add(symbol)
+            debit_date = pd.NaT
+            if reserve:
+                cash_move(date, "share_credit_tax_reserve:" + event.event_id, symbol, -reserve)
+                debit_date = date
+            after = positions.get(symbol)
+            terms.pop("tax_reserve_rate_decimal", None)
+            terms.pop("rounding_and_tax_are_model_assumptions", None)
+            credit_logs.append(dict(event.to_dict(), executed_date=date, **terms,
+                valuation_price_source=mark_source, cash_reserve_debit_date=debit_date,
+                shares_before=before_shares, shares_after=0 if after is None else after["shares"],
+                available_shares_before=before_available, available_shares_after=0 if after is None else after["available"],
+                average_cost_before=before_cost, average_cost_after=0. if after is None else after["average_cost"],
+                last_price_before=before_price, last_price_after=np.nan if after is None else after["last_price"],
+                status="credited" if eligible else "no-entitlement"))
         if policy_step is not None:
             policy_step(date, policy_view(date, used))
         if date in scheduled:
@@ -862,6 +966,9 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
         for event_index, symbol in record_days.get(date, []):
             registered = positions.get(symbol, {})
             registrations[event_index] = (registered.get("shares", 0), registered.get("last_price", np.nan))
+        if has_share_credits:
+            for event_id, symbol in credit_record_days.get(date, []):
+                credit_registrations[event_id] = positions.get(symbol, {}).get("shares", 0)
         total, held, unpaid = value(date, "close")
         logs["equity"].append(dict(trade_date=date, cash=cash, positions_value=held,
                                    receivables=unpaid, total_value=total, cash_ratio=cash / total,
@@ -904,6 +1011,9 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
     result["receivables"] = pd.DataFrame(receivables, columns=claim_columns)
     if asset_type == "stock":
         result["lifecycle"] = pd.DataFrame(lifecycle_logs, columns=LIFECYCLE_COLUMNS)
+    if has_share_credits:
+        result["share_credit_inputs"] = credit_inputs
+        result["share_credits"] = pd.DataFrame(credit_logs, columns=SHARE_CREDIT_LEDGER_COLUMNS)
     result["metrics"] = performance_metrics(result["equity"], result["trades"], trading_days=250)
     result["metrics"]["annualized_turnover"] = result["metrics"]["turnover"] * 250 / len(dates)
     result["metrics"]["turnover_definition"] = "two-sided gross traded value / average NAV"
@@ -916,4 +1026,7 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
         result["metrics"]["accounting"] += (
             "; sourced-face-value stock-bonus tax reserve " + format(stock_bonus_tax, ".6g")
             + "; bonus tax cash on explicit date or share listing; conversion excluded")
+    if has_share_credits:
+        result["metrics"]["accounting"] += (
+            "; non-dilutive compensation shares; credit-date recognition; input-declared whole-share and market-value reserve scenarios")
     return result

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "experiment_family": "four-economic-factors",
+  "registered_on": "2026-11-16",
+  "status": "input-semantics-implemented-statistics-not-released",
+  "catalog_path": "catalog.json",
+  "catalog_sha256": "8b6c7a24daad3be083eb745aaf065bf0adf7807895a14968c18185899480902a",
+  "factor_ids": [
+    "asset_growth_yoy",
+    "gross_profit_to_assets",
+    "cashflow_yield_ttm",
+    "accruals_to_assets"
+  ],
+  "scope": {
+    "universe": "explicit historical800 source1403; no current-survivor or capital-size filter",
+    "financial_company_type": "consolidated industrial comp_type1; others retain unsupported cells",
+    "first16_data_or_algorithms_modified": false,
+    "vintage_certified": false,
+    "ic_or_return_statistics_allowed": false
+  },
+  "fields": {
+    "total_assets": "latest common formally disclosed standard quarter balance level; not a TTM sum",
+    "total_assets_lag4q": "exact same calendar quarter in previous year, version available at observation",
+    "average_total_assets": "mean of current and lag4q positive asset levels",
+    "operating_cashflow_ttm": "annual itself; interim=currentYTD+priorFY-priorSameQuarterYTD; negative values retained",
+    "net_income_minus_cashflow_ttm": "accepted consolidated income.n_income TTM minus consolidated CFO TTM; not parent-only income"
+  },
+  "time_contract": {
+    "decision_at": "observation date next00:00 Asia/Shanghai; date-only publications visible at end of their publication day",
+    "fiscal_alignment": "current=max standard period known from balancesheet/cashflow versions or original timing notices and accepted income snapshot; no mixing old income/new assets or stale CFO",
+    "publication": "max ann_date/f_ann_date, absent f_ann uses supplied ann, no date guessing",
+    "original_disclosure_barrier": "known original announcement without recoverable body blocks that period rather than falling back",
+    "same_period_republication": "later known announcement blocks an older body until the new body is visible",
+    "revision_priority": "within same public day explicit type4 before1/5; same-priority field disagreement is a conflict; after known revision a later restored type5 original does not replace known amended amounts",
+    "known_correction_barriers": "timing-only and field-specific; known invalidated original is not retained until a new accepted1/4 body is available; no derived amounts injected",
+    "dependency_availability": "each formula uses maximum of only its own required inputs, with complete timestamps and status=ok",
+    "missing": "retain every requested symbol/date/field and reasons; never fill unknown money with0"
+  },
+  "known_notices": "inputs/economic-correction-notices.json",
+  "implementation": "src/quant_research/factors/economic.py",
+  "synthetic_tests": "tests/test_factor_economic.py",
+  "release_gate": [
+    "complete bounded collection request graph or explicitly accepted subtrack coverage",
+    "field-specific source/version/conflict/asof audit and independent check",
+    "freeze main horizon, priors, comparisons and complete strategy mapping before economic decision-driving outer statistics"
+  ],
+  "history_visibility": "Market history including2023-2026 has been used. New factor statistics not yet inspected; this is retrospective development, not restored untouched history.",
+  "implementation_sha256": "452084f7786a36502b432170e91d57c5f53a5c7d62f6e8826e5e1375c1479356",
+  "matched_comparison_rule": "Future economic increment tests must use identical cohorts,horizons,rebalancing,risk and costs; changing horizon requires a newly registered old16 control at that horizon, not comparison to its previous5.59%."
+}

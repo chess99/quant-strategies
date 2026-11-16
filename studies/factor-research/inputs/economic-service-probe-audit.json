@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "study_id": "economic-service-contract-feasibility",
+  "audit_date": "2026-11-16",
+  "source": {
+    "kind": "local-reference",
+    "entrypoints": [
+      "studies/factor-research/probe_economic_annual_contract.py",
+      "studies/factor-research/probe_economic_default_pages.py"
+    ]
+  },
+  "existing_subscription_used": true,
+  "new_purchase_performed": false,
+  "credentials_persisted": false,
+  "manual_contract": "studies/factor-research/economic-service-contract-differences.md",
+  "strict_annual": {
+    "registered_requests": 7,
+    "first_page_entity_rows": 7,
+    "first_page_http_status": 200,
+    "first_page_provider_code": 0,
+    "status": "page_metadata_conflict",
+    "source": "upstream",
+    "count": 0,
+    "has_more": false,
+    "snapshot_present": false,
+    "old_annual_all8_fields_exact_multiset_equal": true,
+    "transport_recovery_status": "exit1-confirmed;stopped-on-http429-upstream-scheduling-capacity",
+    "request_plan_finished": false,
+    "unique_selectors_attempted": 5,
+    "unattempted_requests": 2,
+    "total_lineage_transport_attempts": 6,
+    "prior_dns_no_response_failures": 1,
+    "http_responses_received": 5,
+    "successful_response_pages": 4,
+    "original_strict_evidence_modified": false,
+    "prior_transport_failure_archived": true,
+    "automatic_retries": false,
+    "automatic_pagination": false,
+    "stop_detail": {
+      "http_status": 429,
+      "provider_code": 429,
+      "actual_source": "application",
+      "cache": "ERROR",
+      "retry_after_seconds": 1,
+      "gateway_limit": 1000,
+      "gateway_remaining": 996,
+      "diagnosis": "upstream scheduling capacity temporarily unavailable; not a proved user quota exhaustion"
+    },
+    "observation_outcomes": [
+      {
+        "request_id": "7315c60450f0ca6c370dca24656a5e8c711f22c8829cab16a0e272d86fd5bb12",
+        "status": "page_metadata_conflict",
+        "row_count": 7,
+        "completeness": "unknown-no-closed-page-proof",
+        "http_status": 200
+      },
+      {
+        "request_id": "0a5b46fe83392e2566815f351fe9ae6246f425879ec7f8a1acae53f76a59f678",
+        "status": "page_metadata_conflict",
+        "row_count": 5,
+        "completeness": "unknown-no-closed-page-proof",
+        "http_status": 200
+      },
+      {
+        "request_id": "a8bce0dab2666a26c3b9e31f3589363b439089004317f5e814e3c78d883a88b5",
+        "status": "page_metadata_conflict",
+        "row_count": 4,
+        "completeness": "unknown-no-closed-page-proof",
+        "http_status": 200
+      },
+      {
+        "request_id": "0280a71411f800376a0084c3c347184c308975a408375f6b51d2b5fc82c41fe4",
+        "status": "observed-empty-page",
+        "row_count": 0,
+        "completeness": "unknown-no-closed-page-proof",
+        "http_status": 200
+      },
+      {
+        "request_id": "74c8c3292e5d7814c8e7fe21a65933554f06674c5b5bd02d007e1bd44acf48e2",
+        "status": "http_error",
+        "row_count": null,
+        "completeness": "unknown-no-closed-page-proof",
+        "http_status": 429
+      }
+    ]
+  },
+  "default_page_observations": [
+    {
+      "request": {
+        "api_name": "cashflow",
+        "params": {
+          "ts_code": "000651.SZ",
+          "report_type": "1",
+          "limit": 1000
+        },
+        "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,n_cashflow_act,net_profit"
+      },
+      "status": "observed-upstream-count-conflict",
+      "http_status": 200,
+      "provider_code": 0,
+      "row_count": 98,
+      "actual_source": "upstream",
+      "cache": "MISS",
+      "snapshot_present": false,
+      "body_metadata": {
+        "top": {},
+        "data": {
+          "count": 0,
+          "has_more": false
+        }
+      },
+      "announcement_before2013_rows": 28,
+      "announcement_after_research_cutoff_rows": 1,
+      "research_window_rows": 69,
+      "research_window_distinct_periods": 55,
+      "completeness": "unknown-default-period-and-page-completeness",
+      "response_body_sha256": "dbc34127b97d27617ab2bebb44822893b07e888ff8428004c00e85d5e18aa1ef",
+      "old_wide_research_window_comparison": {
+        "fields_compared": 9,
+        "duplicates_preserved": true,
+        "new_rows": 69,
+        "old_rows": 69,
+        "new_only_rows": 0,
+        "old_only_rows": 0,
+        "exact_multiset_equal": true
+      }
+    },
+    {
+      "request": {
+        "api_name": "cashflow",
+        "params": {
+          "ts_code": "000651.SZ",
+          "report_type": "4",
+          "limit": 1000
+        },
+        "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,n_cashflow_act,net_profit"
+      },
+      "status": "observed-upstream-count-conflict",
+      "http_status": 200,
+      "provider_code": 0,
+      "row_count": 72,
+      "actual_source": "upstream",
+      "cache": "MISS",
+      "snapshot_present": false,
+      "body_metadata": {
+        "top": {},
+        "data": {
+          "count": 0,
+          "has_more": false
+        }
+      },
+      "announcement_before2013_rows": 23,
+      "announcement_after_research_cutoff_rows": 1,
+      "research_window_rows": 48,
+      "research_window_distinct_periods": 45,
+      "completeness": "unknown-default-period-and-page-completeness",
+      "response_body_sha256": "606401a42ff5470ae1b3d85a66384a553b3da4e42d075a8fcbdb7cc44f82ae53",
+      "old_wide_research_window_comparison": {
+        "fields_compared": 9,
+        "duplicates_preserved": true,
+        "new_rows": 48,
+        "old_rows": 48,
+        "new_only_rows": 0,
+        "old_only_rows": 0,
+        "exact_multiset_equal": true
+      }
+    },
+    {
+      "request": {
+        "api_name": "cashflow",
+        "params": {
+          "ts_code": "000651.SZ",
+          "report_type": "5",
+          "limit": 1000
+        },
+        "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,n_cashflow_act,net_profit"
+      },
+      "status": "observed-empty-page",
+      "http_status": 200,
+      "provider_code": 0,
+      "row_count": 0,
+      "actual_source": "upstream",
+      "cache": "MISS",
+      "snapshot_present": false,
+      "body_metadata": {
+        "top": {},
+        "data": {
+          "count": 0,
+          "has_more": false
+        }
+      },
+      "announcement_before2013_rows": 0,
+      "announcement_after_research_cutoff_rows": 0,
+      "research_window_rows": 0,
+      "research_window_distinct_periods": 0,
+      "completeness": "unknown-default-period-and-page-completeness",
+      "response_body_sha256": "003939dc6aa5efd263f05a821a50a94d84a263415f35790ff046136907880900",
+      "old_wide_research_window_comparison": {
+        "fields_compared": 9,
+        "duplicates_preserved": true,
+        "new_rows": 0,
+        "old_rows": 0,
+        "new_only_rows": 0,
+        "old_only_rows": 0,
+        "exact_multiset_equal": true
+      }
+    },
+    {
+      "request": {
+        "api_name": "cashflow",
+        "params": {
+          "ts_code": "601985.SH",
+          "report_type": "1",
+          "limit": 1000
+        },
+        "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,n_cashflow_act,net_profit"
+      },
+      "status": "observed-upstream-count-conflict",
+      "http_status": 200,
+      "provider_code": 0,
+      "row_count": 89,
+      "actual_source": "upstream",
+      "cache": "MISS",
+      "snapshot_present": false,
+      "body_metadata": {
+        "top": {},
+        "data": {
+          "count": 0,
+          "has_more": false
+        }
+      },
+      "announcement_before2013_rows": 13,
+      "announcement_after_research_cutoff_rows": 1,
+      "research_window_rows": 75,
+      "research_window_distinct_periods": 56,
+      "completeness": "unknown-default-period-and-page-completeness",
+      "response_body_sha256": "5af3d869200b6e9a56b7cfaeabe8b8fd13f87ca908e41b7f664aa196b42bfd9c"
+    },
+    {
+      "request": {
+        "api_name": "cashflow",
+        "params": {
+          "ts_code": "601985.SH",
+          "report_type": "4",
+          "limit": 1000
+        },
+        "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,n_cashflow_act,net_profit"
+      },
+      "status": "observed-upstream-count-conflict",
+      "http_status": 200,
+      "provider_code": 0,
+      "row_count": 56,
+      "actual_source": "upstream",
+      "cache": "MISS",
+      "snapshot_present": false,
+      "body_metadata": {
+        "top": {},
+        "data": {
+          "count": 0,
+          "has_more": false
+        }
+      },
+      "announcement_before2013_rows": 10,
+      "announcement_after_research_cutoff_rows": 1,
+      "research_window_rows": 45,
+      "research_window_distinct_periods": 44,
+      "completeness": "unknown-default-period-and-page-completeness",
+      "response_body_sha256": "646888066ce51bbfe78cde41b16b0da65094bfeaff54af75eadcb7776229ae02"
+    },
+    {
+      "request": {
+        "api_name": "cashflow",
+        "params": {
+          "ts_code": "601985.SH",
+          "report_type": "5",
+          "limit": 1000
+        },
+        "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,n_cashflow_act,net_profit"
+      },
+      "status": "observed-empty-page",
+      "http_status": 200,
+      "provider_code": 0,
+      "row_count": 0,
+      "actual_source": "upstream",
+      "cache": "MISS",
+      "snapshot_present": false,
+      "body_metadata": {
+        "top": {},
+        "data": {
+          "count": 0,
+          "has_more": false
+        }
+      },
+      "announcement_before2013_rows": 0,
+      "announcement_after_research_cutoff_rows": 0,
+      "research_window_rows": 0,
+      "research_window_distinct_periods": 0,
+      "completeness": "unknown-default-period-and-page-completeness",
+      "response_body_sha256": "01b663845d55c890a681fcede171e6574a30854b0d3825a598051aae35b44156"
+    }
+  ],
+  "default_page_conclusion": {
+    "request_plan_finished": true,
+    "http_responses": 6,
+    "nonempty_pages": 4,
+    "empty_pages": 2,
+    "observed_rows": 315,
+    "default_date_range_certified": false,
+    "full_financial_history_certified": false,
+    "original_vintage_certified": false,
+    "automatic_retries": false,
+    "automatic_pagination": false,
+    "legal_request_shape_feasible": true,
+    "study_components_supplement_recommended": true,
+    "version_and_missingness_audit_still_required": true
+  },
+  "old_collection_census": {
+    "completed_requests": 3408,
+    "completed_six_request_securities": 568,
+    "complete_securities_by_exchange": {
+      "SZ": 568,
+      "SH": 0
+    },
+    "remaining_securities": 835,
+    "remaining_securities_by_exchange": {
+      "SH": 745,
+      "SZ": 90
+    },
+    "observed_rows": 120541,
+    "prefix_is_representative": false,
+    "legacy_cashflow_date_ranges_meet_newly_obtained_contract": false
+  },
+  "computed_ic": false,
+  "computed_strategy_returns": false,
+  "first16_inputs_modified": false,
+  "interpretation": "Endpoint acceptance and observed entity stability support bounded component supplementation. No short-page, count0, empty response or finite matched sample certifies global financial history or all original versions."
+}

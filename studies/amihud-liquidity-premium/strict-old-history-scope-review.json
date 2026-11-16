@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "scope": "two-exact-undated-vendor-rows-pre-2015-entitlement-scope-only",
+  "changes_strategy_rules": false,
+  "mutates_vendor_source": false,
+  "entries": [
+    {
+      "id": "600238-1998-dividend-old-share-entitlement",
+      "vendor_binding": {
+        "request": {
+          "api_name": "dividend",
+          "params": {
+            "ts_code": "600238.SH"
+          },
+          "fields": ""
+        },
+        "cache_sha256": "31b9ed55d9ba215acdef90b66916f40fde1694f3618ab11389068cee13570444",
+        "cache_status": "success",
+        "cache_row_count": 74,
+        "cache_row_index_zero_based": 73,
+        "raw_row": {
+          "ts_code": "600238.SH",
+          "end_date": "19981231",
+          "ann_date": "19990927",
+          "div_proc": "实施",
+          "stk_div": 0,
+          "stk_bo_rate": null,
+          "stk_co_rate": null,
+          "cash_div": 0.2,
+          "cash_div_tax": 0.2,
+          "record_date": null,
+          "ex_date": null,
+          "pay_date": null,
+          "div_listdate": null,
+          "imp_ann_date": "19991102"
+        },
+        "raw_row_sha256": "fb470c77707c6fbc9fe3a3970656104d1d46e0b5d15739e038a3c01e646b4f45",
+        "raw_row_hash_serialization": "UTF-8 json.dumps(raw_row,sort_keys=True,ensure_ascii=False,default=str); default separators; no trailing newline",
+        "coverage": {
+          "provider_cap": "unknown",
+          "safe_row_threshold": 100,
+          "complete_history_proven": false,
+          "official_documented_cap": 2000
+        },
+        "request_sha256": "8985b24fa1e6d8985281756448f41a952d8136e4a610db245f7442e6ca9e558b"
+      },
+      "documents": [
+        {
+          "file": "600238-sina-old-report1.html",
+          "url": "https://finance.sina.com.cn/stock/company/sh/600238/9_1.shtml",
+          "title": "1999海南椰岛股份有限公司年度报告摘要（发行人原文的新浪旧版转载）",
+          "source_grade": "B-issuer-report-text-mirror",
+          "sha256": "14e324ad8e52a5066ad6ea4c9f95e02f76353a198512b8c98e6d3de28d9747da",
+          "locator": "（五）董事会报告/4董事会日常工作情况（3）；会计报表附注/四会计报表主要项目注释/19未分配利润；11应付股利；审计报告签署段",
+          "actual_publication_date": null,
+          "displayed_announcement_date": "1999-12-31",
+          "displayed_announcement_date_accepted": false,
+          "audit_signed_on": "2000-03-05",
+          "verification": "相关董事会分配、旧股本、财务追溯调整、应付股利、报告身份和审计日期段已完整读取；转载页面非官方原载，保留B级。"
+        },
+        {
+          "file": "600238-171547.html",
+          "url": "https://static.cninfo.com.cn/finalpage/1999-09-20/171547.html",
+          "title": "海南椰岛股份有限公司招股说明书概要",
+          "source_grade": "A-official-disclosure-text",
+          "sha256": "86e7832352146fe7cbe72ff0eb9d8bceec4419b5f033dffd5ab035353c609e71",
+          "locator": "七股利分配政策/2发行后首次分配时间及3历年分配；八发行人情况/成立股本",
+          "published_on": "1999-09-20",
+          "verification": "官方页面相关完整章节已读取；仅证明同一1998年度每股0.20元预案和旧股本/新老利润安排，不单独据此称已实施。"
+        }
+      ],
+      "identity_evidence": [
+        "原TS行报告期19981231、毛现金0.2；1999年度发行人报告同记1998年度每股0.20元，与官方1999招股概要的同年预案相同。",
+        "原TS ann_date=19990927与报告记1999-09-26董事会提交1998年度分配的次日相邻；imp_ann_date=19991102与1999-11-01年度大会相邻。日期相邻仅旁证，不将任一日冒充原件披露日。",
+        "报告附注明确分配基数为旧总股本116,000,000股、应付现金合计23,200,000元；发行新增50,000,000股另列。"
+      ],
+      "established_facts": {
+        "reporting_period": "1998-12-31",
+        "declared_cash_per_old_share_cny": "0.20",
+        "eligible_old_share_base": 116000000,
+        "declared_cash_total_cny": "23200000.00",
+        "cash_distribution_started_on": "1999-11-22",
+        "eligibility_fixed_no_later_than_upper_bound": "1999-11-22",
+        "upper_bound_kind": "inferred only from explicit old-share base and contemporaneous implementation start; not a recovered record/ex date",
+        "all_cash_payments_completed_on": null,
+        "beneficiary_scope": "fixed historical old-share dividend claim; post-2015 new share purchases do not create this old claim"
+      },
+      "remaining_unknowns": [
+        "登记日、除息日、逐户支付日未由本证据恢复，原TS空值原样保留；1999-11-22是开始实施，不是已证实除息日或全部支付完成日。",
+        "原报另列期末应付股利27,270,724.50元及欠海口国资股利，故不能将本证据概括成全部旧现金于1999年结清；范围判断只证明新买入股份不取得旧资格。",
+        "转载页面公告日期栏目1999-12-31早于正文2000-03-05审计签署，不作真实公开日期；此证据不认证全域原始vintage。"
+      ],
+      "account_scope": {
+        "proposal_status": "accepted-exact-row-only",
+        "account_start": "2015-01-05",
+        "required_account_initial_state": "all cash; no pre-start shares or receivables",
+        "eligible_account_acquisition_on_or_after": "2015-01-05",
+        "only_effect": "Remove only this exact raw row attribution as an undated historical-rights blocker for post-start new purchases.",
+        "source_values_mutated": false,
+        "ex_date_restored": false,
+        "record_date_restored": false,
+        "unknown_cash_filled": false,
+        "issuer_wide_unknowns_ignored": false,
+        "other_issuer_events_affected": false
+      },
+      "qualification_upper_bound": "1999-11-22"
+    },
+    {
+      "id": "000557-2008-directed-capital-for-debt",
+      "vendor_binding": {
+        "request": {
+          "api_name": "dividend",
+          "params": {
+            "ts_code": "000557.SZ"
+          },
+          "fields": ""
+        },
+        "cache_sha256": "89c5227f5e1ef1c8ea5830a9bd846624e88356538bf7d93a4f2145446135c3a2",
+        "cache_status": "success",
+        "cache_row_count": 82,
+        "cache_row_index_zero_based": 54,
+        "raw_row": {
+          "ts_code": "000557.SZ",
+          "end_date": "20080930",
+          "ann_date": "20081204",
+          "div_proc": "实施",
+          "stk_div": 0,
+          "stk_bo_rate": null,
+          "stk_co_rate": null,
+          "cash_div": null,
+          "cash_div_tax": null,
+          "record_date": null,
+          "ex_date": null,
+          "pay_date": null,
+          "div_listdate": "20081217",
+          "imp_ann_date": "20081213"
+        },
+        "raw_row_sha256": "336ab1ef4c1f158be2a316b54229d92d8fd789f530491829e82bd87f88e44640",
+        "raw_row_hash_serialization": "UTF-8 json.dumps(raw_row,sort_keys=True,ensure_ascii=False,default=str); default separators; no trailing newline",
+        "coverage": {
+          "provider_cap": "unknown",
+          "safe_row_threshold": 100,
+          "complete_history_proven": false,
+          "official_documented_cap": 2000
+        },
+        "request_sha256": "f5a8eed981acba1785e6a19b53a34d263cf6f1fe3542d7ebd43285970e019113"
+      },
+      "documents": [
+        {
+          "file": "000557-47289248.PDF",
+          "url": "https://static.cninfo.com.cn/finalpage/2008-12-13/47289248.PDF",
+          "title": "广夏（银川）实业股份有限公司董事局资本公积金定向转增股本实施暨以股抵债后续工作安排的公告",
+          "source_grade": "A-official-issuer-original",
+          "sha256": "ceb9e15ba24489a4b3a173bea93e37d7e08a89cf62566964a58ce79b2a32c2cc",
+          "locator": "物理第1页方案/资本公积基准及实施日期，第2页流通股不变与特定债权人表",
+          "published_on": "2008-12-13",
+          "pages": [
+            1,
+            2
+          ],
+          "verification": "完整三页文字已读取；第1页已渲染并视觉核对，完整相关页与表格无歧义。"
+        },
+        {
+          "file": "000557-48446057.PDF",
+          "url": "https://static.cninfo.com.cn/finalpage/2009-01-17/48446057.PDF",
+          "title": "广夏（银川）实业股份有限公司董事局以股抵债工作完成情况的公告",
+          "source_grade": "A-official-issuer-original",
+          "sha256": "864626ba76225139f2e9e04960f72b562fc71e439c66ec02ad6a26950bb64faa",
+          "locator": "物理第1页2008-12-17入账；第2页2009-01-16过户完成与股份表",
+          "published_on": "2009-01-17",
+          "pages": [
+            1,
+            2
+          ],
+          "verification": "完整三页文字已读取；第1、2页已渲染并视觉核对。"
+        },
+        {
+          "file": "000557-1200907023.PDF",
+          "url": "https://static.cninfo.com.cn/finalpage/2015-04-25/1200907023.PDF",
+          "title": "北京市金杜律师事务所关于广夏定向回购及发行股份并支付现金购买资产暨关联交易之法律意见书",
+          "source_grade": "A-official-filing-historical-crosscheck",
+          "sha256": "b24470a0bb52c3de57a032bc8733e7af59d541c6489e5e4e530dafb9c5568796",
+          "locator": "物理第30页历史沿革的2008定向转增段",
+          "published_on": "2015-04-25",
+          "pages": [
+            30
+          ],
+          "verification": "仅历史沿革相关完整页已读取、渲染和视觉核对；不是将2015本次重组与2008事件合并。"
+        }
+      ],
+      "identity_evidence": [
+        "原TS end_date=20080930与实施原件经审计资本公积基准2008-09-30一致；imp_ann_date=20081213与实施原件公布日一致；div_listdate=20081217与特定账户入账日一致。",
+        "原TS ann_date=20081204与完成公告回指的2008-12-04股东大会决议披露一致；该大会于2008-12-03召开。",
+        "实施及完成两原件均对应81,126,370股定向转增、银川培鑫及8债权人；不是面向所有普通持股人的现金分红或按持股比例普遍送转。"
+      ],
+      "established_facts": {
+        "capital_reserve_asof": "2008-09-30",
+        "directed_new_shares": 81126370,
+        "initial_credit_beneficiary": "银川培鑫投资有限责任公司",
+        "directed_credit_on": "2008-12-17",
+        "directed_credit_completed_no_later_than": "2009-01-16",
+        "creditor_transfer_completed_on": "2009-01-16",
+        "creditor_beneficiary_count": 8,
+        "unrestricted_ordinary_shares_before": 599636122,
+        "unrestricted_ordinary_shares_after": 599636122,
+        "beneficiary_scope": "directed recipient and named creditors; no general dividend entitlement for 2015 market purchases"
+      },
+      "remaining_unknowns": [
+        "原TS ex_date/record_date/pay_date/cash_div仍为null，不填0、不把特定转增入账日写成普通股除权日。",
+        "2008定向抵债与2015重整/发行属于不同事件；本范围判断不解除后者的未知或执行审查。",
+        "原件12个月锁定与债务解除条款不用于伪造2015上市或交易安排。"
+      ],
+      "account_scope": {
+        "proposal_status": "accepted-exact-row-only",
+        "account_start": "2015-01-05",
+        "required_account_initial_state": "all cash; no pre-start shares or receivables",
+        "eligible_account_acquisition_on_or_after": "2015-01-05",
+        "only_effect": "Remove only this exact raw row attribution as an undated historical-rights blocker for post-start new purchases.",
+        "source_values_mutated": false,
+        "ex_date_restored": false,
+        "record_date_restored": false,
+        "unknown_cash_filled": false,
+        "issuer_wide_unknowns_ignored": false,
+        "other_issuer_events_affected": false
+      },
+      "qualification_upper_bound": "2009-01-16"
+    }
+  ],
+  "limitations": [
+    "候选须经独立整合复核后才应用；缓存SHA、原行SHA与完整字段均须精确匹配，失配不能放宽到整个证券。",
+    "仅在账户初始全现金且没有期初股票/旧应收权益、股份均为2015年后新买入时适用；其他账户或研究窗口不得沿用本结论。",
+    "保留所有原始现金、登记、除权和支付未知；这里只调整实际路径上这两条旧资格不适用造成的阻断归属，不新增可执行公司行动。"
+  ],
+  "status": "accepted-exact-old-rights-scope-only",
+  "account_start": "2015-01-05",
+  "account_initial_state": "all-cash-no-initial-shares-or-receivables",
+  "integration_review": "逐份核对原件指纹、精确缓存/原行和旧资格范围；1999年开始分配不等于全部股息已结清，2015后新买入不产生该旧权利。原始未知日期和现金保持原样。"
+}

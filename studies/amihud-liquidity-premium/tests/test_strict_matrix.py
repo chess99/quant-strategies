@@ -106,10 +106,38 @@ def test_default_regression_compares_uncompressed_bytes_and_all_metrics(tmp_path
     for name in ("archive", "current"):
         folder = tmp_path / name; (folder / "raw").mkdir(parents=True)
         (folder / "manifest.json").write_text(json.dumps(dict(status="passed-private-account",
-            parameters={"cash": 1}, metrics={"nav": 2})))
+            parameters={"cash": 1}, metrics={"nav": 2}, inputs=[],
+            execution_source_sha256={"synthetic.py": "a" * 64})))
         (folder / "raw/equity.csv.gz").write_bytes(gzip.compress(b"date,nav\n2024-01-01,2\n", mtime=1 if name == "archive" else 2))
     result = module.compare(tmp_path / "archive", tmp_path / "current")
     assert result["compared_tables"] == 1 and result["tables"][0]["exact_bytes_equal"]
     (tmp_path / "current/raw/equity.csv.gz").write_bytes(gzip.compress(b"date,nav\n2024-01-01,3\n"))
     with pytest.raises(ValueError, match="table changed"):
         module.compare(tmp_path / "archive", tmp_path / "current")
+
+
+def test_old_history_scope_is_explicit_opt_in_and_carries_exact_review_hash(matrix, monkeypatch, tmp_path):
+    inputs = SimpleNamespace(metadata={})
+    monkeypatch.setattr(matrix.RUNNER.LEGACY, "forbid_network", lambda: None)
+    monkeypatch.setattr(matrix.RUNNER, "prepare_inputs", lambda *args, **kwargs: inputs)
+    monkeypatch.setattr(matrix, "ROOT", tmp_path)
+    monkeypatch.setattr(matrix, "wrapper_source_hashes", lambda: {"controlled": "source"})
+    primary = tmp_path / "primary.json"; primary.write_text(json.dumps(dict(entries=[])))
+    monkeypatch.setattr(matrix.PROJECTION, "DEFAULT_REVIEW", primary)
+    def project(candidate, *args):
+        candidate.metadata["additional_canonical_keys"] = []
+    monkeypatch.setattr(matrix.PROJECTION, "project", project)
+    observed = []
+    def scope(candidate, review, cache, originals, *, initial_state):
+        observed.append((candidate, review, initial_state))
+        candidate.metadata["old_entitlement_scope"] = {}
+    monkeypatch.setattr(matrix.OLD_SCOPE, "apply", scope)
+    matrix._initialize(None, tmp_path / "ts", tmp_path / "base.json", None)
+    assert not observed and matrix._OLD_SCOPE_REVIEW_PATH is None
+    review = tmp_path / "scope.json"; review.write_text(json.dumps(dict(scope="two-exact-rows")))
+    monkeypatch.chdir(tmp_path)
+    matrix._initialize(None, tmp_path / "ts", tmp_path / "base.json", None,
+        old_history_scope_review=Path("scope.json"))
+    assert len(observed) == 1 and observed[0][2] == matrix.OLD_SCOPE.ALL_CASH_SCOPE
+    assert matrix._OLD_SCOPE_REVIEW_PATH == review
+    assert inputs.metadata["old_entitlement_scope"]["review_sha256"] == matrix.RUNNER.sha256_file(review)

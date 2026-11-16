@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "experiment_id": "economic-four-fixed-prefix-development",
+  "status": "frozen-before-prefix-statistics",
+  "registered_on": "2026-11-16",
+  "active_stage": "prefix-training-development",
+  "scope": {
+    "symbols": 568,
+    "universe": "原历史800固定1403中的已采568证券前缀；按观察日历史成员和普通证券资格",
+    "capital_is_discovery_filter": false,
+    "deployment": false,
+    "evidence_scope": "retrospective-development-not-unseen-confirmation"
+  },
+  "acceptance": {
+    "path": "studies/factor-research/inputs/economic-prefix-acceptance.json",
+    "sha256": "5ac9d409d4e332542b868bbbae6969cecd44704fb5304bb7908c725a4a74bb5a"
+  },
+  "catalog": {
+    "path": "studies/factor-research/catalog.json",
+    "sha256": "8b6c7a24daad3be083eb745aaf065bf0adf7807895a14968c18185899480902a",
+    "effective_definition_policy": "公式沿原目录；四项方向在本批预先固定，不修改原目录data-blocked和unknown历史记录。"
+  },
+  "factors": [
+    {
+      "id": "asset_growth_yoy",
+      "direction": "negative",
+      "family": "investment"
+    },
+    {
+      "id": "gross_profit_to_assets",
+      "direction": "positive",
+      "family": "asset-profitability"
+    },
+    {
+      "id": "cashflow_yield_ttm",
+      "direction": "positive",
+      "family": "cashflow-quality"
+    },
+    {
+      "id": "accruals_to_assets",
+      "direction": "negative",
+      "family": "cashflow-quality"
+    }
+  ],
+  "old_control_factor_ids": [
+    "amount_level_20",
+    "amount_cv_20",
+    "turnover_level_20",
+    "turnover_cv_20",
+    "amihud_20",
+    "return_20",
+    "return_63",
+    "return_252",
+    "momentum_252_skip20",
+    "volatility_63",
+    "earnings_yield_ttm",
+    "sales_yield_ttm",
+    "operating_profit_yield_ttm",
+    "operating_margin_ttm",
+    "gross_margin_ttm",
+    "net_margin_ttm"
+  ],
+  "timing": {
+    "forecast_start": "2018-01-02",
+    "forecast_end": "2020-12-31",
+    "horizon_sessions": 20,
+    "observation_stride_sessions": 20,
+    "observation_anchor": "2014-01-02",
+    "label_end_strictly_before": "2021-01-01T00:00:00+08:00",
+    "decision_at": "next00:00 Asia/Shanghai",
+    "timezone": "Asia/Shanghai"
+  },
+  "cohorts": {
+    "own": "各因子在固定前缀的历史普通成员基础池保留完整请求格；有限、可见X单独配对成熟Y。",
+    "common20": "基础池内旧16与新4全部有限可见的交集，先于读取Y构造；所有条件分析共用，缺Y不重排或扩大X。"
+  },
+  "trials": [
+    {
+      "key": "asset_growth_yoy__h20__raw__own",
+      "factor_id": "asset_growth_yoy",
+      "horizon_sessions": 20,
+      "style": "raw",
+      "cohort": "own"
+    },
+    {
+      "key": "asset_growth_yoy__h20__industry-size-adjusted__own",
+      "factor_id": "asset_growth_yoy",
+      "horizon_sessions": 20,
+      "style": "industry-size-adjusted",
+      "cohort": "own"
+    },
+    {
+      "key": "asset_growth_yoy__h20__raw__common20",
+      "factor_id": "asset_growth_yoy",
+      "horizon_sessions": 20,
+      "style": "raw",
+      "cohort": "common20"
+    },
+    {
+      "key": "asset_growth_yoy__h20__industry-size-adjusted__common20",
+      "factor_id": "asset_growth_yoy",
+      "horizon_sessions": 20,
+      "style": "industry-size-adjusted",
+      "cohort": "common20"
+    },
+    {
+      "key": "gross_profit_to_assets__h20__raw__own",
+      "factor_id": "gross_profit_to_assets",
+      "horizon_sessions": 20,
+      "style": "raw",
+      "cohort": "own"
+    },
+    {
+      "key": "gross_profit_to_assets__h20__industry-size-adjusted__own",
+      "factor_id": "gross_profit_to_assets",
+      "horizon_sessions": 20,
+      "style": "industry-size-adjusted",
+      "cohort": "own"
+    },
+    {
+      "key": "gross_profit_to_assets__h20__raw__common20",
+      "factor_id": "gross_profit_to_assets",
+      "horizon_sessions": 20,
+      "style": "raw",
+      "cohort": "common20"
+    },
+    {
+      "key": "gross_profit_to_assets__h20__industry-size-adjusted__common20",
+      "factor_id": "gross_profit_to_assets",
+      "horizon_sessions": 20,
+      "style": "industry-size-adjusted",
+      "cohort": "common20"
+    },
+    {
+      "key": "cashflow_yield_ttm__h20__raw__own",
+      "factor_id": "cashflow_yield_ttm",
+      "horizon_sessions": 20,
+      "style": "raw",
+      "cohort": "own"
+    },
+    {
+      "key": "cashflow_yield_ttm__h20__industry-size-adjusted__own",
+      "factor_id": "cashflow_yield_ttm",
+      "horizon_sessions": 20,
+      "style": "industry-size-adjusted",
+      "cohort": "own"
+    },
+    {
+      "key": "cashflow_yield_ttm__h20__raw__common20",
+      "factor_id": "cashflow_yield_ttm",
+      "horizon_sessions": 20,
+      "style": "raw",
+      "cohort": "common20"
+    },
+    {
+      "key": "cashflow_yield_ttm__h20__industry-size-adjusted__common20",
+      "factor_id": "cashflow_yield_ttm",
+      "horizon_sessions": 20,
+      "style": "industry-size-adjusted",
+      "cohort": "common20"
+    },
+    {
+      "key": "accruals_to_assets__h20__raw__own",
+      "factor_id": "accruals_to_assets",
+      "horizon_sessions": 20,
+      "style": "raw",
+      "cohort": "own"
+    },
+    {
+      "key": "accruals_to_assets__h20__industry-size-adjusted__own",
+      "factor_id": "accruals_to_assets",
+      "horizon_sessions": 20,
+      "style": "industry-size-adjusted",
+      "cohort": "own"
+    },
+    {
+      "key": "accruals_to_assets__h20__raw__common20",
+      "factor_id": "accruals_to_assets",
+      "horizon_sessions": 20,
+      "style": "raw",
+      "cohort": "common20"
+    },
+    {
+      "key": "accruals_to_assets__h20__industry-size-adjusted__common20",
+      "factor_id": "accruals_to_assets",
+      "horizon_sessions": 20,
+      "style": "industry-size-adjusted",
+      "cohort": "common20"
+    },
+    {
+      "key": "asset_growth_yoy__h20__old16-industry-size-conditional__common20",
+      "factor_id": "asset_growth_yoy",
+      "horizon_sessions": 20,
+      "style": "old16-industry-size-conditional",
+      "cohort": "common20"
+    },
+    {
+      "key": "gross_profit_to_assets__h20__old16-industry-size-conditional__common20",
+      "factor_id": "gross_profit_to_assets",
+      "horizon_sessions": 20,
+      "style": "old16-industry-size-conditional",
+      "cohort": "common20"
+    },
+    {
+      "key": "cashflow_yield_ttm__h20__old16-industry-size-conditional__common20",
+      "factor_id": "cashflow_yield_ttm",
+      "horizon_sessions": 20,
+      "style": "old16-industry-size-conditional",
+      "cohort": "common20"
+    },
+    {
+      "key": "accruals_to_assets__h20__old16-industry-size-conditional__common20",
+      "factor_id": "accruals_to_assets",
+      "horizon_sessions": 20,
+      "style": "old16-industry-size-conditional",
+      "cohort": "common20"
+    }
+  ],
+  "stages": [
+    {
+      "id": "prefix-training-development",
+      "state": "not-run",
+      "scope": "固定568；2018—2020成熟标签"
+    },
+    {
+      "id": "full-training-development",
+      "state": "not-run",
+      "scope": "完整范围验收后另行执行；训练20格"
+    },
+    {
+      "id": "full-outer-retrospective",
+      "state": "not-run",
+      "scope": "完整选择/模型/策略冻结后另行执行；已见2023—2026历史汇总20格"
+    }
+  ],
+  "statistics": {
+    "minimum_pairs": 50,
+    "minimum_residual_df": 20,
+    "primary_block_observations": 3,
+    "sensitivity_block_observations": 6,
+    "bootstrap_replications": 2000,
+    "seed": 20261116,
+    "p_value": "two-sided centered circular block bootstrap with +1 correction",
+    "confidence_interval": "uncentered block mean IC percentiles2.5/97.5; complete date grid with NaN positions retained",
+    "groups": "raw有限配对样本五组；同值不拆分；毛标签均值不代表净策略"
+  },
+  "conditional": {
+    "controls": "intercept + paired-cross-section average percentile ranks of all old16 + industry one-hot dropping lexical first + standardized log positive total_market_cap",
+    "residuals": "OLS least-squares projection of rankedX/Y; Pearson residual correlation without reranking",
+    "identification": "报告矩阵列数、有效rank、rank-deficient及n-rank；伪逆不证明系数全部可识别。X/Y被控制空间解释时IC未定义。",
+    "prediction_input": false
+  },
+  "multiplicity": {
+    "total_primary_hypotheses": 60,
+    "status": "pending-full-sixty-ledger",
+    "correction": "Benjamini-Yekutieli across complete registered60 primary-block hypotheses after all stages have values/states",
+    "current_by_q": null,
+    "pending_p_values_imputed": false,
+    "interpretation": "当前raw p和CI仅开发诊断，不能用于删因子、选赢家或声称全搜索校正；全部负结果与未执行格保留。"
+  },
+  "release": {
+    "compute_models": false,
+    "select_model_champion": false,
+    "training_model_performance": false,
+    "strategy_returns": false,
+    "capital_decision": false,
+    "outer_targets": false
+  },
+  "frozen_algorithm_sources": {
+    "studies/factor-research/evaluate_economic_factors.py": "4c3fecc319fb880071f380570c2f7c1d685d64f5b41164c4188d8aa80c096236",
+    "src/quant_research/factors/economic_diagnostics.py": "9ee0b144e6429640855506f43ee278749ed926e3233eb3958d0aed89f742d30f",
+    "src/quant_research/factors/diagnostics.py": "1f1e887b79894020b93a20548a7422d2590cf33c8a2e2965f636dc171049b30e",
+    "src/quant_research/result_export.py": "a05119f5f6cc28820c0e283cd493431db049442c6ed5079a0900eaeaadbd5770"
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/evaluate_economic_factors.py",
+      "src/quant_research/factors/economic_diagnostics.py",
+      "src/quant_research/factors/diagnostics.py",
+      "src/quant_research/result_export.py"
+    ]
+  },
+  "freeze": {
+    "frozen_at_utc": "2026-11-16T13:32:41.092057+00:00",
+    "real_prefix_target_statistics_consumed": false,
+    "source_and_input_review": "固定前缀、时点/版本屏障、60格ledger、条件矩阵rank/DF、实际X-only及合成导出检查完成。"
+  },
+  "post_freeze_implementation_repairs": [
+    {
+      "kind": "parquet-filter-timezone-scalar-compatibility",
+      "before_prefix_ic_statistics": true,
+      "investment_parameters_changed": false,
+      "failed_step": "mature target logical filtering",
+      "cause": "Arrow label_end uses timestamp[ns,tz=Asia/Shanghai] while original scalar used timestamp[s,tz=+08:00]",
+      "repair": "canonicalize the same cutoff to namedAsia/Shanghai and nanoseconds",
+      "unchanged_cutoff": "2021-01-01T00:00:00+08:00",
+      "old_source_sha256": "b4e9a06166f161056b0ca1c41a4546c42002bf4bf7f569b74728fd52547cefbe",
+      "new_source_sha256": "4c3fecc319fb880071f380570c2f7c1d685d64f5b41164c4188d8aa80c096236",
+      "erroneous_statistics_exported": false
+    }
+  ]
+}

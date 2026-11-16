@@ -19,6 +19,7 @@ import sys
 import tempfile
 
 import pandas as pd
+import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 
@@ -30,7 +31,7 @@ if str(ROOT / "src") not in sys.path:
 
 from quant_research.data.store import ResearchDataStore, sha256_file
 from quant_research.paths import data_path
-from quant_research.result_export import write_local_result_manifest, public_metadata
+from quant_research.result_export import write_local_result_manifest, public_metadata, input_summary
 
 
 def _load(name, path):
@@ -108,6 +109,7 @@ class CaseInputs:
     unresolved_actions: list
     lifecycle_events: pd.DataFrame
     metadata: dict
+    share_credit_events: object = None
 
 
 def canonical_projection(actions, candidates, audit):
@@ -332,6 +334,7 @@ def prepare_inputs(store, cache_dir, action_audit, *, qlib_root=None, bars_cache
         bars.loc[mask, ["paused", "buy_blocked", "sell_blocked"]] = True
     calendar = market.calendar[(market.calendar >= pd.Timestamp(start)) & (market.calendar <= pd.Timestamp(end))]
     metadata = dict(period=[start, end], signal_symbols=len(market.symbols), execution_symbols=len(execution_symbols),
+        execution_environment=dict(python=sys.version.split()[0], pandas=pd.__version__, numpy=np.__version__),
         raw_bar_rows=len(bars), raw_bars_memory_bytes=int(bars.memory_usage(index=True, deep=True).sum()),
         empty_quote_placeholders_removed=bars.attrs.get("empty_quote_placeholders_removed", 0),
         signal_panel_rows=market.manifest["row_count"], action_rows=len(actions),
@@ -344,7 +347,8 @@ def prepare_inputs(store, cache_dir, action_audit, *, qlib_root=None, bars_cache
         source_sha256={path.relative_to(ROOT).as_posix(): sha256_file(path) for path in
             (Path(__file__), HERE / "strict_replay.py", HERE / "local_backtest.py",
              ROOT / "studies/personal-active-quant/account.py", ROOT / "studies/personal-active-quant/h1_market.py",
-             ROOT / "studies/personal-active-quant/h1_tushare.py",
+             ROOT / "studies/personal-active-quant/h1_tushare.py", ROOT / "studies/personal-active-quant/h1_validate.py",
+             ROOT / "src/quant_research/share_credits.py",
              STRICT.RESEARCH.source_path("baseline"), STRICT.RESEARCH.source_path("low_touch"))},
         input_manifest_sha256={name: sha256_file(store.manifest_path(name)) for name in
             ("price_liquidity_panel", "corporate_actions", "security_master", "daily_market_state")},
@@ -354,8 +358,36 @@ def prepare_inputs(store, cache_dir, action_audit, *, qlib_root=None, bars_cache
 
 def _event_keys(rows):
     return sorted({row["symbol"] + "@" + (ACTION_AUDIT.day(row.get("ex_date"))
-        or ACTION_AUDIT.day(row.get("exchange_date")) or ACTION_AUDIT.day(row.get("event_date")) or "undated")
+        or ACTION_AUDIT.day(row.get("exchange_date")) or ACTION_AUDIT.day(row.get("credit_date"))
+        or ACTION_AUDIT.day(row.get("event_date")) or "undated")
         for row in rows})
+
+
+def execution_provenance(inputs):
+    """来源审计不放进会被摘要化的inputs；只保留明确白名单与数据集范围。"""
+    metadata = inputs.metadata
+    source_hashes = dict(metadata.get("source_sha256", {}))
+    source_hashes.update(metadata.get("execution_wrapper_source_sha256", {}))
+    keep = ("input_manifest_sha256", "action_audit_sha256", "additional_execution_action_reviews",
+        "additional_execution_action_review_sha256", "additional_projection_source", "additional_projection_sha256",
+        "canonical_projected_keys", "old_entitlement_scope", "empty_quote_placeholders_removed",
+        "source_input_acceptance", "source_grade", "compensation_share_credit", "execution_environment")
+    audit = {key: deepcopy(metadata[key]) for key in keep if key in metadata}
+    signal = getattr(inputs.market, "manifest", {})
+    quotes = dict(provider="raw execution quotes and dated market state", row_count=len(inputs.bars),
+        symbol_count=int(inputs.bars.symbol.nunique()), date_range=dict(
+            start=str(pd.Timestamp(inputs.bars.trade_date.min()).date()),
+            end=str(pd.Timestamp(inputs.bars.trade_date.max()).date())))
+    actions = dict(provider="reconciled cash/share actions and explicitly reviewed official terms",
+        row_count=len(inputs.actions))
+    summaries = [input_summary("price_liquidity_panel", signal or dict(provider="caller-supplied controlled signal cross",
+            symbol_count=len(inputs.market.symbols))), input_summary("stock_raw_execution_quotes", quotes),
+            input_summary("reviewed_cash_and_share_actions", actions)]
+    credits = getattr(inputs, "share_credit_events", None)
+    if credits is not None and len(credits):
+        summaries.append(input_summary("non_dilutive_compensation_share_credits", dict(
+            provider="exact official source plus explicitly registered accounting assumptions", row_count=len(credits))))
+    return dict(execution_source_sha256=source_hashes, execution_input_audit=audit, inputs=summaries)
 
 
 def run_case(inputs, variant, output, *, phase=0, cash_dividend_tax=0., initial_cash=1_000_000.,
@@ -374,7 +406,8 @@ def run_case(inputs, variant, output, *, phase=0, cash_dividend_tax=0., initial_
     parameters = dict(PARAMETERS, cash_dividend_tax=float(cash_dividend_tax), initial_cash=float(initial_cash),
                       slippage=float(slippage_bps) / 10_000., max_adv=float(max_adv))
     identity = dict(variant=variant, phase=phase, execution_delay_sessions=execution_delay_sessions,
-                    policy_identity=policy_identity)
+                    policy_identity=policy_identity,
+                    accounting_input_scenario=inputs.metadata.get("compensation_share_credit", {}).get("accounting_scenario"))
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     prior_manifest = output / "manifest.json"
@@ -382,7 +415,7 @@ def run_case(inputs, variant, output, *, phase=0, cash_dividend_tax=0., initial_
         prior = json.loads(prior_manifest.read_text())
         prior_identity = dict(variant=prior.get("variant"), phase=prior.get("phase"),
             execution_delay_sessions=prior.get("execution_delay_sessions", 0),
-            policy_identity=prior.get("policy_identity"))
+            policy_identity=prior.get("policy_identity"), accounting_input_scenario=prior.get("accounting_input_scenario"))
         if prior.get("parameters") != parameters or prior_identity != identity:
             raise ValueError("different experiments require separate output directories")
     # 同规格失败重跑不留下此前财富文件，目录仅为本runner拥有的稳定用例目录。
@@ -406,13 +439,25 @@ def run_case(inputs, variant, output, *, phase=0, cash_dividend_tax=0., initial_
     if len(documented):
         documented = documented[documented.resolution_status.eq("documented-share-exchange")]
     try:
+        credit_options = {}
+        credits = getattr(inputs, "share_credit_events", None)
+        if inputs.metadata.get("compensation_share_credit", {}).get("required_execution_ledger"):
+            if credits is None or len(credits) == 0:
+                raise STRICT.ACCOUNT.ShareCreditInputError(dict(symbol="SH600785"),
+                    "mandatory-share-credit-input-missing", "required share-credit source was not routed to the account")
+        if credits is not None and len(credits):
+            credit_options["share_credit_events"] = credits
         account = STRICT.ACCOUNT.run_account(inputs.bars, inputs.calendar, [], actions=inputs.actions,
-            lifecycle_events=documented, policy_step=step, policy_symbols=inputs.market.symbols, **parameters)
+            lifecycle_events=documented, policy_step=step, policy_symbols=inputs.market.symbols, **parameters, **credit_options)
+        if credit_options and not {"share_credit_inputs", "share_credits"}.issubset(account):
+            raise STRICT.ACCOUNT.ShareCreditInputError(dict(symbol="SH600785"),
+                "mandatory-share-credit-ledger-missing", "account omitted the required independent credit ledger")
     except (STRICT.ACCOUNT.EntitlementInputError, STRICT.ACCOUNT.LifecycleInputError,
-            STRICT.StrictReplayInputError) as error:
+            STRICT.ACCOUNT.ShareCreditInputError, STRICT.StrictReplayInputError) as error:
         witness = pd.DataFrame(prefix, columns=["trade_date", "symbol", "shares"])
         native = dict(error.audit)
         cutoff = (ACTION_AUDIT.day(native.get("ex_date")) or ACTION_AUDIT.day(native.get("exchange_date"))
+                  or ACTION_AUDIT.day(native.get("credit_date"))
                   or ACTION_AUDIT.day(policy.last_date))
         observed_candidates = [candidate for candidate in inputs.unresolved_actions
             if ACTION_AUDIT.day(candidate.get("ex_date")) is None
@@ -443,7 +488,10 @@ def run_case(inputs, variant, output, *, phase=0, cash_dividend_tax=0., initial_
         _json(output / "failure.json", status)
         return status
     with tempfile.TemporaryDirectory(prefix="amihud-complete-ledger-") as folder:
-        for name in ("equity", "trades", "cash", "holdings", "actions", "receivables", "lifecycle"):
+        names = ["equity", "trades", "cash", "holdings", "actions", "receivables", "lifecycle"]
+        if credit_options:
+            names += ["share_credit_inputs", "share_credits"]
+        for name in names:
             account[name].to_csv(Path(folder) / (name + ".csv"), index=False)
         validation = STRICT.VALIDATE.validate_account(folder, parameters=parameters, raw_bars=inputs.bars,
             expected_metrics=account["metrics"], require_full=True)
@@ -467,8 +515,10 @@ def run_case(inputs, variant, output, *, phase=0, cash_dividend_tax=0., initial_
         held_symbols=account["holdings"].symbol.nunique(), executed_quote_issues=0))
     status = dict(status="passed-private-account", **identity, parameters=parameters,
         metrics=account["metrics"], inputs=inputs.metadata, published=False)
-    write_local_result_manifest(output, status, source_paths=[Path(__file__), HERE / "strict_replay.py",
-        ROOT / "studies/personal-active-quant/account.py", STRICT.RESEARCH.source_path(variant),
+    exported = dict(status, **execution_provenance(inputs))
+    write_local_result_manifest(output, exported, source_paths=[Path(__file__), HERE / "strict_replay.py",
+        ROOT / "studies/personal-active-quant/account.py", ROOT / "studies/personal-active-quant/h1_validate.py",
+        ROOT / "src/quant_research/share_credits.py", STRICT.RESEARCH.source_path(variant),
         *extra_source_paths], repo_root=ROOT)
     return status
 

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "scope": "additional-known-key-cash-source-supplements",
+  "changes_strategy_rules": false,
+  "entries": [
+    {
+      "event_key": "SZ000023@2019-08-16",
+      "trigger": "原phase20两版三费用账户登记2019-08-15实权触发的未匹配现金行动。",
+      "document": {
+        "file": "000023-1206506294.pdf",
+        "title": "2018年度分红派息实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2019-08-09/1206506294.PDF",
+        "published_on": "2019-08-09",
+        "sha256": "0cc61ceadf97d2dc12185df1a50aa8e9679b25b183a145d82fe9b0a96b0bf625",
+        "pages": [
+          1,
+          2
+        ],
+        "verification": "完整三页全文已读取；物理第1、2页已渲染并逐页视觉核对。"
+      },
+      "excerpts": [
+        "每10旧股派0.60元毛现金，明确不送红股、不资本公积转增。",
+        "登记2019-08-15；除息及普通流通股现金发放2019-08-16。"
+      ],
+      "terms": {
+        "cash_per_share": 0.06,
+        "share_multiplier": 1.0,
+        "record_date": "2019-08-15",
+        "pay_date": "2019-08-16",
+        "share_available_date": null,
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "个人持有期及实际扣款仍以既有固定税模型近似；不由TS未匹配记录推断无现金。"
+    },
+    {
+      "event_key": "SH600636@2022-06-29",
+      "trigger": "原phase20两版三费用账户在现金补源后继续登记2022-06-28实权触发的未匹配现金行动。",
+      "document": {
+        "file": "600636-1213777129.pdf",
+        "title": "国新文化控股股份有限公司2021年年度权益分派实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2022-06-22/1213777129.PDF",
+        "published_on": "2022-06-22",
+        "sha256": "9cc9d4c7cd08e99ec1557ae24099f52e85ae3596b04d53348f0c8e9c898deea0",
+        "pages": [
+          1,
+          2
+        ],
+        "verification": "完整四页全文已读取；物理第1、2页已渲染并逐页视觉核对。"
+      },
+      "excerpts": [
+        "普通登记股东每股派0.04元毛现金；回购专户1,812,233股不参加分配，账户不是该回购专户。",
+        "登记2022-06-28；除息及现金发放2022-06-29，明确不送红股、不资本公积转增。",
+        "0.0398元为按总股本摊薄的参考除息计算量，不是普通账户每股现金权益。"
+      ],
+      "terms": {
+        "cash_per_share": 0.04,
+        "share_multiplier": 1.0,
+        "record_date": "2022-06-28",
+        "pay_date": "2022-06-29",
+        "share_available_date": null,
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "个人持有期及实际扣款仍以既有固定税模型近似；不改变原始价格或参考除息价格。"
+    }
+  ]
+}

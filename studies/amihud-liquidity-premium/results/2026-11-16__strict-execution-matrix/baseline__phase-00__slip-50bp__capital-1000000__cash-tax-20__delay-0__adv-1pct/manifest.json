@@ -1,0 +1,74 @@
+{
+  "status": "passed-private-account",
+  "variant": "baseline",
+  "phase": 0,
+  "execution_delay_sessions": 0,
+  "policy_identity": null,
+  "parameters": {
+    "initial_cash": 1000000.0,
+    "commission": 0.0003,
+    "min_commission": 5.0,
+    "slippage": 0.005,
+    "max_adv": 0.01,
+    "cash_rate": 0.0,
+    "asset_type": "stock",
+    "cash_dividend_tax": 0.2,
+    "stock_bonus_tax": 0.2
+  },
+  "metrics": {
+    "total_return": 2.844492099698054,
+    "annualized_return": 0.12459841957843953,
+    "maximum_drawdown": 0.45326424752357,
+    "sharpe": 0.6041916028985808,
+    "annualized_volatility": 0.24393613822767923,
+    "turnover": 294.1057110300028,
+    "average_cash_ratio": 0.18575589130586084,
+    "maximum_cash_ratio": 0.9983456139787467,
+    "longest_underwater_trading_days": 1019,
+    "yearly_returns": {
+      "2015": 1.0038256106069827,
+      "2016": 0.09172445273475005,
+      "2017": -0.0025949432656022786,
+      "2018": -0.3558767998956176,
+      "2019": 0.3720247980552651,
+      "2020": -0.14134725849339191,
+      "2021": 0.22986873162180488,
+      "2022": 0.16729352576793,
+      "2023": 0.14917376848054076,
+      "2024": 0.0412816181303457,
+      "2025": 0.4738607818419074,
+      "2026": -0.08294205651088005
+    },
+    "annualized_turnover": 25.64577180240694,
+    "turnover_definition": "two-sided gross traded value / average NAV",
+    "accounting": "raw-price; ex-date receivable; pay-date cash; zero cash rate by default; historical transaction taxes; conservative fixed-rate dividend tax reserve 0.2; sourced-face-value stock-bonus tax reserve 0.2; bonus tax cash on explicit date or share listing; conversion excluded"
+  },
+  "published": false,
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/amihud-liquidity-premium/run_strict_cases.py",
+      "studies/amihud-liquidity-premium/strict_replay.py",
+      "studies/personal-active-quant/account.py",
+      "strategies/joinquant/amihud-liquidity-premium/baseline.py",
+      "studies/amihud-liquidity-premium/strict-matrix-protocol.json",
+      "studies/amihud-liquidity-premium/run_matrix.py",
+      "studies/factor-research/project_amihud_execution_actions.py",
+      "studies/amihud-liquidity-premium/strict-control-action-review.json",
+      "studies/amihud-liquidity-premium/old_history_scope.py",
+      "studies/amihud-liquidity-premium/strict-old-history-scope-review.json"
+    ]
+  },
+  "archived_raw_sha256": {
+    "raw/actions.csv.gz": "ef29cc2f89cf4f573af5351465c6acd1b178897375c4a78b5aec8360249b0425",
+    "raw/cash.csv.gz": "3d75c6a6fb2bc7f9a1c8db04be4a7ef13e6e7bb6bfe321bd526858298037cddb",
+    "raw/equity.csv.gz": "6d15871a5c9f757486ede091794107241575328aad80a2146b579a81b5ebfd25",
+    "raw/holdings.csv.gz": "fcb5b2f633733f2cb8375193ce6c3b8e1ef1fd2e9f81734c3f54fc716e930941",
+    "raw/lifecycle.csv.gz": "00f77e583c328435f50ca13d237d074048244b43389ea3f48f3588412dfaf1af",
+    "raw/orders.csv.gz": "bbc85d0b5c8ee6eeb70e0cfe16c428c9212c98f77832d93fcb276b3cf3b06551",
+    "raw/plans.csv.gz": "34c60acf0e4e2f8d38fd113d8f99144b239437778facbbaf3e013ed5b5c50ea8",
+    "raw/receivables.csv.gz": "331e3465b62d728f6e55857bfcd1e7dc45c05261e2e9156fde22d1eb48306201",
+    "raw/signals.csv.gz": "cfba78b8cd4c91f3a70a351e130da14aedb03c9d8f817a7698f829c93fae6cf1",
+    "raw/trades.csv.gz": "0ca7fa41998018c65fc36e9318d5e66c40bbe4fb8b8ef4cb4de0b1f50317b07c"
+  }
+}

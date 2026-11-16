@@ -1,0 +1,3288 @@
+[
+  {
+    "trial_id": "prefix-training-development__asset_growth_yoy__h20__raw__own",
+    "requested_cells": 13548,
+    "visible_features": 12819,
+    "feature_status": {
+      "ok": 12819,
+      "unsupported_company_type": 717,
+      "missing_component": 12
+    },
+    "label_status": {
+      "ok": 12782,
+      "blocked": 414,
+      "not_matured": 352
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 335
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 334
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 324
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 324
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 329
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 333
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 335
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 337
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 347
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 355
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 351
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 350
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 347
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 345
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 346
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 348
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 340
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 339
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 341
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 331
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 331
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 328
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 328
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 331
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 329
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 329
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__asset_growth_yoy__h20__industry-size-adjusted__own",
+    "requested_cells": 13548,
+    "visible_features": 12819,
+    "feature_status": {
+      "ok": 12819,
+      "unsupported_company_type": 717,
+      "missing_component": 12
+    },
+    "label_status": {
+      "ok": 12782,
+      "blocked": 414,
+      "not_matured": 352
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 335
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 334
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 324
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 324
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 329
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 333
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 335
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 337
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 347
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 355
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 351
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 350
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 347
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 345
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 346
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 348
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 340
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 339
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 341
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 331
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 331
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 328
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 328
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 331
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 329
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 329
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__asset_growth_yoy__h20__raw__common20",
+    "requested_cells": 9400,
+    "visible_features": 9400,
+    "feature_status": {
+      "ok": 9400
+    },
+    "label_status": {
+      "ok": 9061,
+      "not_matured": 295,
+      "blocked": 44
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 203
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 209
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 212
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 208
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 205
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 226
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 228
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 229
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 235
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 245
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 248
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 256
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 258
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 265
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 272
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 282
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 284
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 276
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 292
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 294
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__asset_growth_yoy__h20__industry-size-adjusted__common20",
+    "requested_cells": 9400,
+    "visible_features": 9400,
+    "feature_status": {
+      "ok": 9400
+    },
+    "label_status": {
+      "ok": 9061,
+      "not_matured": 295,
+      "blocked": 44
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 203
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 209
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 212
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 208
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 205
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 226
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 228
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 229
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 235
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 245
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 248
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 256
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 258
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 265
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 272
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 282
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 284
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 276
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 292
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 294
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__gross_profit_to_assets__h20__raw__own",
+    "requested_cells": 13548,
+    "visible_features": 12734,
+    "feature_status": {
+      "ok": 12734,
+      "unsupported_company_type": 767,
+      "missing_field": 33,
+      "missing_component": 9,
+      "conflicting_versions": 5
+    },
+    "label_status": {
+      "ok": 12782,
+      "blocked": 414,
+      "not_matured": 352
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 322
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 323
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 332
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 332
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 321
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 321
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 329
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 332
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 332
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 334
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 344
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 352
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 348
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 347
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 344
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 342
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 344
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 346
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 337
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 336
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 337
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 339
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 330
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 330
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 320
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__gross_profit_to_assets__h20__industry-size-adjusted__own",
+    "requested_cells": 13548,
+    "visible_features": 12734,
+    "feature_status": {
+      "ok": 12734,
+      "unsupported_company_type": 767,
+      "missing_field": 33,
+      "missing_component": 9,
+      "conflicting_versions": 5
+    },
+    "label_status": {
+      "ok": 12782,
+      "blocked": 414,
+      "not_matured": 352
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 322
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 323
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 332
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 332
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 321
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 321
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 329
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 332
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 332
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 334
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 344
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 352
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 348
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 347
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 344
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 342
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 344
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 346
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 337
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 336
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 337
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 339
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 330
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 330
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 320
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__gross_profit_to_assets__h20__raw__common20",
+    "requested_cells": 9400,
+    "visible_features": 9400,
+    "feature_status": {
+      "ok": 9400
+    },
+    "label_status": {
+      "ok": 9061,
+      "not_matured": 295,
+      "blocked": 44
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 203
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 209
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 212
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 208
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 205
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 226
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 228
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 229
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 235
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 245
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 248
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 256
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 258
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 265
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 272
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 282
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 284
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 276
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 292
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 294
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__gross_profit_to_assets__h20__industry-size-adjusted__common20",
+    "requested_cells": 9400,
+    "visible_features": 9400,
+    "feature_status": {
+      "ok": 9400
+    },
+    "label_status": {
+      "ok": 9061,
+      "not_matured": 295,
+      "blocked": 44
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 203
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 209
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 212
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 208
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 205
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 226
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 228
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 229
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 235
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 245
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 248
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 256
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 258
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 265
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 272
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 282
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 284
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 276
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 292
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 294
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__cashflow_yield_ttm__h20__raw__own",
+    "requested_cells": 13548,
+    "visible_features": 12050,
+    "feature_status": {
+      "ok": 12050,
+      "invalid_market_cap": 797,
+      "unsupported_company_type": 693,
+      "missing_component": 6,
+      "unrecoverable_disclosed_period": 2
+    },
+    "label_status": {
+      "ok": 12782,
+      "blocked": 414,
+      "not_matured": 352
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 302
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 304
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 310
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 308
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 300
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 302
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 308
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 311
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 312
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 314
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 319
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 324
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 321
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 320
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 322
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 324
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 324
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 324
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 319
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 319
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 317
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 316
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 312
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 317
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 317
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 317
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 317
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 319
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 319
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__cashflow_yield_ttm__h20__industry-size-adjusted__own",
+    "requested_cells": 13548,
+    "visible_features": 12050,
+    "feature_status": {
+      "ok": 12050,
+      "invalid_market_cap": 797,
+      "unsupported_company_type": 693,
+      "missing_component": 6,
+      "unrecoverable_disclosed_period": 2
+    },
+    "label_status": {
+      "ok": 12782,
+      "blocked": 414,
+      "not_matured": 352
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 302
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 304
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 310
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 308
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 300
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 302
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 308
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 311
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 312
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 314
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 319
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 324
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 321
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 320
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 322
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 324
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 324
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 324
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 325
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 319
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 319
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 317
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 316
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 312
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 317
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 317
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 317
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 317
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 319
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 319
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__cashflow_yield_ttm__h20__raw__common20",
+    "requested_cells": 9400,
+    "visible_features": 9400,
+    "feature_status": {
+      "ok": 9400
+    },
+    "label_status": {
+      "ok": 9061,
+      "not_matured": 295,
+      "blocked": 44
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 203
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 209
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 212
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 208
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 205
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 226
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 228
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 229
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 235
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 245
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 248
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 256
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 258
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 265
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 272
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 282
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 284
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 276
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 292
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 294
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__cashflow_yield_ttm__h20__industry-size-adjusted__common20",
+    "requested_cells": 9400,
+    "visible_features": 9400,
+    "feature_status": {
+      "ok": 9400
+    },
+    "label_status": {
+      "ok": 9061,
+      "not_matured": 295,
+      "blocked": 44
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 203
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 209
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 212
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 208
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 205
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 226
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 228
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 229
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 235
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 245
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 248
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 256
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 258
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 265
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 272
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 282
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 284
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 276
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 292
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 294
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__accruals_to_assets__h20__raw__own",
+    "requested_cells": 13548,
+    "visible_features": 12758,
+    "feature_status": {
+      "ok": 12758,
+      "unsupported_company_type": 767,
+      "missing_component": 21,
+      "unrecoverable_disclosed_period": 2
+    },
+    "label_status": {
+      "ok": 12782,
+      "blocked": 414,
+      "not_matured": 352
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 323
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 324
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 333
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 332
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 321
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 321
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 331
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 334
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 336
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 345
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 353
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 349
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 348
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 345
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 343
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 345
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 347
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 337
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 337
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 339
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 337
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 340
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 330
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 330
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 321
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 328
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 328
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__accruals_to_assets__h20__industry-size-adjusted__own",
+    "requested_cells": 13548,
+    "visible_features": 12758,
+    "feature_status": {
+      "ok": 12758,
+      "unsupported_company_type": 767,
+      "missing_component": 21,
+      "unrecoverable_disclosed_period": 2
+    },
+    "label_status": {
+      "ok": 12782,
+      "blocked": 414,
+      "not_matured": 352
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 323
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 324
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 333
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 332
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 321
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 321
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 331
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 334
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 336
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 345
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 353
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 349
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 348
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 345
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 343
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 345
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 347
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 337
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 337
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 339
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 337
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 338
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 340
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 330
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 330
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 327
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 321
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 326
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 328
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 328
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__accruals_to_assets__h20__raw__common20",
+    "requested_cells": 9400,
+    "visible_features": 9400,
+    "feature_status": {
+      "ok": 9400
+    },
+    "label_status": {
+      "ok": 9061,
+      "not_matured": 295,
+      "blocked": 44
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 203
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 209
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 212
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 208
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 205
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 226
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 228
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 229
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 235
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 245
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 248
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 256
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 258
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 265
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 272
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 282
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 284
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 276
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 292
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 294
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__accruals_to_assets__h20__industry-size-adjusted__common20",
+    "requested_cells": 9400,
+    "visible_features": 9400,
+    "feature_status": {
+      "ok": 9400
+    },
+    "label_status": {
+      "ok": 9061,
+      "not_matured": 295,
+      "blocked": 44
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 203
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 209
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 212
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 208
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 205
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 226
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 228
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 229
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 235
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 245
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 248
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 256
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 258
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 265
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 272
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 282
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 284
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 276
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 292
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 294
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__asset_growth_yoy__h20__old16-industry-size-conditional__common20",
+    "requested_cells": 9400,
+    "visible_features": 9400,
+    "feature_status": {
+      "ok": 9400
+    },
+    "label_status": {
+      "ok": 9061,
+      "not_matured": 295,
+      "blocked": 44
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 203
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 209
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 212
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 208
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 205
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 226
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 228
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 229
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 235
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 245
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 248
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 256
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 258
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 265
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 272
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 282
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 284
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 276
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 292
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 294
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__gross_profit_to_assets__h20__old16-industry-size-conditional__common20",
+    "requested_cells": 9400,
+    "visible_features": 9400,
+    "feature_status": {
+      "ok": 9400
+    },
+    "label_status": {
+      "ok": 9061,
+      "not_matured": 295,
+      "blocked": 44
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 203
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 209
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 212
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 208
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 205
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 226
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 228
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 229
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 235
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 245
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 248
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 256
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 258
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 265
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 272
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 282
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 284
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 276
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 292
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 294
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__cashflow_yield_ttm__h20__old16-industry-size-conditional__common20",
+    "requested_cells": 9400,
+    "visible_features": 9400,
+    "feature_status": {
+      "ok": 9400
+    },
+    "label_status": {
+      "ok": 9061,
+      "not_matured": 295,
+      "blocked": 44
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 203
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 209
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 212
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 208
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 205
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 226
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 228
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 229
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 235
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 245
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 248
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 256
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 258
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 265
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 272
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 282
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 284
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 276
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 292
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 294
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  },
+  {
+    "trial_id": "prefix-training-development__accruals_to_assets__h20__old16-industry-size-conditional__common20",
+    "requested_cells": 9400,
+    "visible_features": 9400,
+    "feature_status": {
+      "ok": 9400
+    },
+    "label_status": {
+      "ok": 9061,
+      "not_matured": 295,
+      "blocked": 44
+    },
+    "paired_count_by_date": [
+      {
+        "forecast_date": "2018-01-05T00:00:00",
+        "n_pairs": 203
+      },
+      {
+        "forecast_date": "2018-02-02T00:00:00",
+        "n_pairs": 209
+      },
+      {
+        "forecast_date": "2018-03-09T00:00:00",
+        "n_pairs": 212
+      },
+      {
+        "forecast_date": "2018-04-10T00:00:00",
+        "n_pairs": 208
+      },
+      {
+        "forecast_date": "2018-05-10T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-06-07T00:00:00",
+        "n_pairs": 205
+      },
+      {
+        "forecast_date": "2018-07-06T00:00:00",
+        "n_pairs": 206
+      },
+      {
+        "forecast_date": "2018-08-03T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-08-31T00:00:00",
+        "n_pairs": 215
+      },
+      {
+        "forecast_date": "2018-10-08T00:00:00",
+        "n_pairs": 226
+      },
+      {
+        "forecast_date": "2018-11-05T00:00:00",
+        "n_pairs": 228
+      },
+      {
+        "forecast_date": "2018-12-03T00:00:00",
+        "n_pairs": 229
+      },
+      {
+        "forecast_date": "2019-01-02T00:00:00",
+        "n_pairs": 235
+      },
+      {
+        "forecast_date": "2019-01-30T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-03-06T00:00:00",
+        "n_pairs": 242
+      },
+      {
+        "forecast_date": "2019-04-03T00:00:00",
+        "n_pairs": 245
+      },
+      {
+        "forecast_date": "2019-05-07T00:00:00",
+        "n_pairs": 248
+      },
+      {
+        "forecast_date": "2019-06-04T00:00:00",
+        "n_pairs": 256
+      },
+      {
+        "forecast_date": "2019-07-03T00:00:00",
+        "n_pairs": 258
+      },
+      {
+        "forecast_date": "2019-07-31T00:00:00",
+        "n_pairs": 265
+      },
+      {
+        "forecast_date": "2019-08-28T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-09-26T00:00:00",
+        "n_pairs": 272
+      },
+      {
+        "forecast_date": "2019-10-31T00:00:00",
+        "n_pairs": 269
+      },
+      {
+        "forecast_date": "2019-11-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2019-12-26T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-02-03T00:00:00",
+        "n_pairs": 282
+      },
+      {
+        "forecast_date": "2020-03-02T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-03-30T00:00:00",
+        "n_pairs": 284
+      },
+      {
+        "forecast_date": "2020-04-28T00:00:00",
+        "n_pairs": 281
+      },
+      {
+        "forecast_date": "2020-05-29T00:00:00",
+        "n_pairs": 276
+      },
+      {
+        "forecast_date": "2020-06-30T00:00:00",
+        "n_pairs": 283
+      },
+      {
+        "forecast_date": "2020-07-28T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-08-25T00:00:00",
+        "n_pairs": 285
+      },
+      {
+        "forecast_date": "2020-09-22T00:00:00",
+        "n_pairs": 286
+      },
+      {
+        "forecast_date": "2020-10-28T00:00:00",
+        "n_pairs": 292
+      },
+      {
+        "forecast_date": "2020-11-25T00:00:00",
+        "n_pairs": 294
+      },
+      {
+        "forecast_date": "2020-12-23T00:00:00",
+        "n_pairs": 0
+      }
+    ]
+  }
+]

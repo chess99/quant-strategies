@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "study_id": "amihud-strict-matrix",
-  "status": "main-default-regression-passed-other-cases-pending",
+  "status": "main-36-passed-execution-four-passed-two-source-blocked",
   "completed_reference_cases": 2,
-  "new_matrix_runs_started": 2,
+  "new_matrix_runs_started": 42,
   "maximum_cases": 50,
   "stages": [
     {
@@ -14,13 +14,18 @@
     {
       "id": "main-cost-phases",
       "count": 36,
-      "status": "2-of-36-passed",
-      "passed": 2
+      "status": "all-36-passed",
+      "passed": 36,
+      "attempted": 36,
+      "input_failed": 0
     },
     {
       "id": "execution-sensitivity",
       "count": 6,
-      "status": "not-started"
+      "status": "six-attempted-four-passed-two-input-blocked",
+      "passed": 4,
+      "attempted": 6,
+      "input_failed": 2
     },
     {
       "id": "capacity",
@@ -30,7 +35,16 @@
   ],
   "capital_approved": false,
   "previously_archived_default_accounts": 4,
-  "completed_reference_cases_note": "其中2个税0账户计入本50的existing-zero-tax-reference；另2个税20默认账户将由主36包装逐表回归，未算新矩阵完成。",
-  "new_matrix_accounts_passed": 2,
-  "default_zero_delay_exact_regression": "strict-default-regression.json"
+  "completed_reference_cases_note": "其中2个税0账户计入本50的existing-zero-tax-reference；另2个税20默认账户已由主36包装逐表精确回归，不重复计为新增矩阵规格。",
+  "new_matrix_accounts_passed": 40,
+  "default_zero_delay_exact_regression": "strict-default-regression.json",
+  "new_matrix_input_failed": 2,
+  "source_repair_keys": [
+    "SZ000023@2019-08-16",
+    "SH600636@2022-06-29",
+    "SZ002749@2018-10-09",
+    "SZ002599@2019-08-02"
+  ],
+  "completed_accounting_sensitivity_cases": 9,
+  "accounting_sensitivity_primary_cases": 3
 }

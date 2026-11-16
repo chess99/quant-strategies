@@ -146,7 +146,7 @@
         "studies/factor-research/results/2026-11-16__initial16-longonly__outer-account/report.md",
         "studies/factor-research/results/2026-11-16__initial16-longonly__outer-account/case-metrics.csv"
       ],
-      "current_limit": "首批16的38账户全部通过持有权益/生命周期/成交及独立全账本，并独立复算全部收益/风险/费用/资本路径。Amihud四phase0及两ETF参考已归档，新增50压力/容量组及17规模/成交额控制仍推进；控制首轮1通过16输入失败，17实权键不作为收益负结果，正补官方源。"
+      "current_limit": "首批16的38账户已全部独立复算；Amihud完整M5及phase0三成本已归档。1f31b4e股份到账/碎股税预留敏感性已冻结，当前主36已有22合格，剩余主格与9会计敏感性真实运行；执行6、容量6按原门后续，其他控制组保留明确输入缺口。"
     },
     {
       "id": "S7",
@@ -161,10 +161,10 @@
   ],
   "next_actions": [
     "首批16本轮已完成：先读已归档report.md和decision.md，不重复运行旧输入错误或把训练/IC当最终成果。38账户全部过验账且独立重算，当前简单/学习均不配置资金；所有外层已消费，不能恢复未见身份。",
-    "优先继续Amihud。repo_audit负责已冻结50压力/容量组及17分层/匹配控制，默认两例20张CSV+指标逐项回归通过。17控制首轮1账过、16账因17权益键失败；15带日期键官方证据已由audit/papers核齐，另600238/000557两undated旧记录由papers核历史完成/资格。先精确补源再同ID重跑，失败只记原因，不依据唯一通过seed做判断，不调原选股规则。 组级可分轨：M全部5seed过审才发布A−M；U/S/T/F各原3seed齐全才发布本组/层间比较。U seed2的000594退市后OTC/清算来源尚未恢复，不造0/旧价结算，也不因输入缺口移除issuer；不完整组仅报告覆盖和原因，不阻塞已完整预定组。",
+    "Amihud完整M5已验账归档e548bfb，先读匹配报告：A19.51%与M4.09%—16.76%，仓位/风险不相同、早期和停牌现金路径贡献大。phase0三成本完整，不能只取15bp默认相位投资。1f31b4e已补37键及600785非稀释股份到账模型，None默认20表严格等价；当前主36已有22合格，repo_audit继续普通剩15与赠股主3，随后9会计敏感性；主36全过后原6延迟/参与率、6容量按门执行。U的000594 OTC/清算仍缺，不删发行人或报通过子集。",
     "Amihud两undated的TS全史cache均success、非截断：600238旧1998报告期/1999实施公告现金.2；000557旧2008定向转增抵债。问题是实施条目缺ex_date，不需要盲目重抓API。只在原件证明2015前事件或具体资格后，按精确raw行与cache指纹处置，不能全issuer丢弃未知或虚造ex/0。",
-    "next_research_structural负责新两表collector/plan/tests（collect_economic_inputs.py、next-economic-collection-plan.json、test_factor_economic_collection.py）。16接口探测与601985两期有限金额/日期gold已通过；固定历史800的1403证券、20130101—20261023、balancesheet/cashflow各1/4/5共8418根请求，最多10000逻辑请求，4并发/全局1.1秒/最多3尝试，既有订阅无新增费用。先查agent/controller是否已运行，勿重复启动；权限失败停止该收集，empty/冲突不置零。",
-    "新两表覆盖和字段级原始版本/实际ann时点验收后，独立登记资产增长、GP/A、现金流收益率、应计质量四个经济候选的主预测期、先验方向、成本与组合增量实验；不回头改首批16已冻结数据，不把已读历史重包装为未见样本。不用容量作为因子发现前置筛选，策略成形后才多资金档独立回放。",
+    "两份手册与实际响应已核，读economic-service-contract-differences.md及inputs/economic-service-probe-audit.json。合法无日期单公司固定6页全HTTP200；四非空count0无snapshot、两空，000651研究窗全部9字段/重复次数与旧页相同。年度样例5/7选择器已尝试，最后429为上游调度容量不可用（网关仍996/1000）；保留DNS失败历史，停止重试，未查2页不妨碍已完成独立默认页轨。旧宽图不恢复。structural登记剩835×6合法有界组件补集，不声称短页/空页完整，也不以延长间隔宣称解决服务容量。",
+    "6d28b70已真实物化完整1403×107=150121输入行、600484因子格、1175242lineage；全部224062个ok因子格及9821文件独立读盘重算/时点通过。当前仅568深圳证券有两表请求，835未采明确分层；不是新IC或策略结果。先独立复核/补集覆盖及版本验收，再冻结四经济候选主期/先验、同样本旧16对照和交易规则；保持首批16不变及已见历史身份，策略后再测容量。",
     "补首批16必要的解释性因子分期/条件证据时，保留全定义、共同覆盖及全部负结果；目标函数、符号、窗口或先验发生变化必须另行登记并承认旧历史已见。不围绕同16输入无限调参或堆模型。"
   ],
   "pending_artifacts": [
@@ -232,7 +232,7 @@
     },
     "amihud_strict": {
       "private_output": "data/quant-research/experiments/amihud-strict-cases/frozen-primary",
-      "status": "phase0-and-etf-archived;17-controls-source-repair;50-stress-capacity-pending",
+      "status": "completeM5-archived;phase0-three-costs-valid;remaining30-phase-cases-source-replay",
       "entry": "studies/amihud-liquidity-premium/run_strict_cases.py",
       "resume": "Contact next_research_repo_audit/current controller; frozen-primary input and valid manifests are authoritative. Prior empty-placeholder wealth withdrawn. Full3409 dividend collection completed; no duplicate live request.",
       "action_projection": ".venv/bin/python studies/factor-research/project_amihud_execution_actions.py",
@@ -252,7 +252,21 @@
       "matrix_protocol": "studies/amihud-liquidity-premium/strict-matrix-protocol.json",
       "control_input_audit": "studies/amihud-liquidity-premium/strict-controls-input-audit.json",
       "default_regression": "20 decompressed CSV tables and original metrics exactly match published phase0; no new algorithm in default path",
-      "control_group_publication_gate": "M fixed5 seeds all accepted before A-minus-M; U/S/T/F each fixed3 all accepted before group or adjacent-layer comparison. No valid-seed subset mean. U seed2 OTC/delisting input is unresolved; exact old-receivable scopes keep their original unknowns and do not alter selection. Limits revised before reading any control comparison statistics."
+      "control_group_publication_gate": "M fixed5 seeds all accepted before A-minus-M; U/S/T/F each fixed3 all accepted before group or adjacent-layer comparison. No valid-seed subset mean. U seed2 OTC/delisting input is unresolved; exact old-receivable scopes keep their original unknowns and do not alter selection. Limits revised before reading any control comparison statistics.",
+      "matched_result": "studies/amihud-liquidity-premium/results/2026-11-16__strict-matched-controls/report.md",
+      "matched_group_complete": true,
+      "cash_stale_risk": "A includes long suspended holdings and whole-policy buy block: reported volatility partly smoothed;30/50% single-instant stale-holding stresses are risk diagnostics, no fabricated liquidation.",
+      "phase0_baseline_cagr_15_30_50bp": [
+        0.19507198027531,
+        0.1664,
+        0.1246
+      ],
+      "phase0_baseline_sharpe_15_30_50bp": [
+        0.94954,
+        0.789,
+        0.604
+      ],
+      "third_party_entitlement": "SH600785@20170223 is real2017 conditional compensation, not pre2015 scope or ordinary split. Independent model contract prepared: floor +20% credit-market-value reserve main; other3 accounting sensitivities only affected phase10 three costs; actual1/3-source uncertainties retained. account/validator optionalNone integration delegated after default regression; no price/unit dilation."
     },
     "s5_execution": {
       "status": "complete38-independent-reconciled;current-specifications-rejected",
@@ -278,7 +292,7 @@
       "all7_prediction_artifacts_identical_after_accounting_input_correction": true
     },
     "next_economic_batch": {
-      "status": "finite-gold-accepted;bounded-collection-implementation-and-start-assigned",
+      "status": "default-page-feasible-full-grid-diagnostic-complete;bounded835-supplement-to-register",
       "evidence": "studies/factor-research/next-economic-batch-feasibility.md",
       "probe_audit": "studies/factor-research/inputs/next-economic-probe-audit.json",
       "factors": [
@@ -289,10 +303,120 @@
       ],
       "ownership": "next_research_structural owns isolated collector/plan/tests; check actual controller before restarting.",
       "spending": "no new purchase needed from present evidence",
-      "next": "After finite gold field/time acceptance, register two-table1/4/5 historical symbol collection; use existing subscription, keep explicit actual-ann asof, duplicate conflicts and missing originals. Do not alter first16 frozen inputs or claim unseen history.",
+      "next": "Register legal bounded835x6 single-security no-date pages, retain count0 warning/unknown history and actual upstream capacity failures; immutable old graph. Accept source/component/version coverage, then preregister economic increment statistics and strategy comparison.",
       "gold_audit": "studies/factor-research/inputs/next-economic-gold-audit.json",
       "collection_roots": 8418,
-      "logical_request_limit": 10000
+      "logical_request_limit": 10000,
+      "collector": "studies/factor-research/collect_economic_inputs.py",
+      "collection_plan": "studies/factor-research/next-economic-collection-plan.json",
+      "collection_directory": "data/quant-research/experiments/factor-research/next-economic-collection",
+      "last_terminal_handle": {
+        "agent": "/root/next_research_structural",
+        "session_id": 5503,
+        "pid": 9926,
+        "state": "exit1-confirmed"
+      },
+      "completed_roots": 3408,
+      "total_roots": 8418,
+      "stop_reason": "third HTTP429 in cooperative run after compliant30/60sec backoff;Retry-After1sec/provider429;no permission code",
+      "input_module": "src/quant_research/factors/economic.py",
+      "input_contract": "studies/factor-research/economic-input-contract.json",
+      "input_gold_audit": "studies/factor-research/inputs/economic-loader-gold-audit.json",
+      "statistics_released": false,
+      "collection_operating": {
+        "effective_workers": 1,
+        "request_interval_seconds": 8.0,
+        "cooperative_rate_limit": true
+      },
+      "current_runtime": {
+        "agent": "/root",
+        "session_id": 24447,
+        "pid": 35756,
+        "state": "exit1-confirmed",
+        "controller": "data/quant-research/experiments/factor-research/next-economic-collection/controller.json"
+      },
+      "resumed_failed_request": "300257.SZ balancesheet5: one retry empty; old429/3 attempts archived; no new root or plan hash",
+      "last_completed_roots_before_current_run": 3392,
+      "rate_limit_policy": "explicit cooperative mode:1 worker8sec; respect Retry-After plus30/60sec for first2 rate limits; third HTTP429 in this run stops; no automatic new run; unchanged8418-root/10000-node graph",
+      "request_scope_complete": false,
+      "additional_existing_data_request": "User confirmed gift unavailable and provided two local service manuals; both relevant sections inspected. No gift URL, key or new spending request pending.",
+      "service_contract": "studies/factor-research/economic-service-contract-differences.md",
+      "collected_securities": 568,
+      "collected_securities_exchange": {
+        "SZ": 568,
+        "SH": 0
+      },
+      "remaining_securities": 835,
+      "remaining_securities_exchange": {
+        "SH": 745,
+        "SZ": 90
+      },
+      "observed_statement_rows": 120541,
+      "collection_graph_policy": "Original wide graph retained as evidence, not resumed; cashflow date ranges must meet newly obtained370-day contract. Legal date-optional pages require separate bounded registration; no coverage certification from a short page.",
+      "annual_contract_probe": {
+        "source": "studies/factor-research/probe_economic_annual_contract.py",
+        "registered_requests": 7,
+        "first_selector": "000651.SZ balancesheet1 announcement2018",
+        "status": "bounded-annual-probe-stopped-on-upstream-scheduling-capacity429",
+        "observed_rows": 7,
+        "http_status": 200,
+        "provider_code": 0,
+        "actual_source": "upstream",
+        "count": 0,
+        "has_more": false,
+        "snapshot_present": false,
+        "old_annual_subset_exact_multiset_match": true,
+        "full_financial_history_certified": false,
+        "strict_session_id": 52808,
+        "strict_process_state": "exit1-confirmed",
+        "first_observation_session_id": 13994,
+        "first_observation_process_state": "exit1-confirmed-no-http-response",
+        "local_dns_confirmed_failed": true,
+        "network_restored_independently": true,
+        "automatic_retries": false,
+        "automatic_pagination": false,
+        "transport_recovery_session_id": 9845,
+        "transport_recovery_process_state": "exit1-confirmed",
+        "total_lineage_transport_attempts": 6,
+        "unique_selectors_attempted": 5,
+        "successful_response_pages": 4,
+        "unattempted_requests": 2,
+        "last_http_status": 429,
+        "last_provider_code": 429,
+        "last_actual_source": "application",
+        "last_cache": "ERROR",
+        "retry_after_seconds": 1,
+        "last_diagnosis": "upstream scheduling capacity temporarily unavailable;gateway996/1000 remains",
+        "original_strict_evidence_modified": false,
+        "prior_dns_failure_history_preserved": true,
+        "followup": "No further automatic retry or forced seven-page completion; default-page six-sample track completed independently."
+      },
+      "default_page_probe": {
+        "source": "studies/factor-research/probe_economic_default_pages.py",
+        "registered_requests": 6,
+        "status": "six-fixed-default-pages-observed",
+        "session_id": 43282,
+        "process_state": "exit0-confirmed",
+        "http_responses": 6,
+        "nonempty_pages": 4,
+        "empty_pages": 2,
+        "upstream_count_conflicts": 4,
+        "full_financial_history_certified": false,
+        "default_date_range_certified": false,
+        "automatic_retries": false,
+        "automatic_pagination": false,
+        "old000651_research_window_all9_fields_multiset_match": true,
+        "returned_rows": {
+          "000651.SZ:1": 98,
+          "000651.SZ:4": 72,
+          "000651.SZ:5": 0,
+          "601985.SH:1": 89,
+          "601985.SH:4": 56,
+          "601985.SH:5": 0
+        },
+        "after_research_cutoff_rows": 4
+      },
+      "service_probe_audit": "studies/factor-research/inputs/economic-service-probe-audit.json"
     },
     "initial16_net": {
       "status": "completed-no-funding",
@@ -303,6 +427,68 @@
       "reproduce": ".venv/bin/python studies/factor-research/run_account_matrix.py",
       "archive": ".venv/bin/python studies/factor-research/summarize_strategy_accounts.py --output studies/factor-research/results/2026-11-16__initial16-longonly__outer-account",
       "global_goal_completed": false
+    },
+    "economic_input_engine": {
+      "status": "implemented-and-finite-independent-input-review-passed;not-real-panel-acceptance",
+      "source": "src/quant_research/factors/economic.py",
+      "tests": "tests/test_factor_economic.py",
+      "synthetic_cases": 23,
+      "independent_scope": "two601985 periods/10 dates plus independent boundary controls; real fullTTM/lag4q and full1403 coverage not certified",
+      "known_correction_notices": "studies/factor-research/inputs/economic-correction-notices.json",
+      "first16_immutable": true,
+      "next": "Finish/resume collection with existing checkpoint; project exact types1/4/5 without stale or future fallback, materialize complete grid and independently accept before new factor/model statistics.",
+      "independent_audit": "studies/factor-research/inputs/economic-loader-gold-audit.json",
+      "implementation_sha256": "452084f7786a36502b432170e91d57c5f53a5c7d62f6e8826e5e1375c1479356",
+      "verification": "23 new economic tests plus65 existing financial tests passed; current implementation SHA bound to independent538ff8e finite input audit; complete default suite1228 passed before ongoing separate share-credit integration."
+    },
+    "amihud_current_matrix": {
+      "source_freeze_commit": "1f31b4e",
+      "main_cases": 36,
+      "main_passed_at_checkpoint": 22,
+      "ordinary_recovery": {
+        "agent": "/root/next_research_repo_audit",
+        "session_id": 66956,
+        "state": "running-reported-by-owner",
+        "count": 15,
+        "passed_in_current_run": 2,
+        "progress": "data/quant-research/experiments/amihud-strict-cases/registered-matrix/main/run-progress.json"
+      },
+      "share_credit_primary": {
+        "agent": "/root/next_research_repo_audit",
+        "session_id": 15151,
+        "state": "running-reported-by-owner",
+        "count": 3,
+        "passed_in_current_run": 2,
+        "progress": "data/quant-research/experiments/amihud-strict-cases/registered-matrix/main/accounting-progress-floor-reserve20.json"
+      },
+      "accounting_sensitivity_cases": 9,
+      "execution_cases_after_main": 6,
+      "capacity_cases_after_main": 6,
+      "funding_approved": false,
+      "resume_rule": "Ask owner for true terminal state; never poll its exec handles from root. Published result groups must be complete; no passing subset selection."
+    },
+    "economic_partial_panel": {
+      "source_commit": "6d28b70",
+      "source": "studies/factor-research/build_economic_panel.py",
+      "audit": "studies/factor-research/inputs/economic-panel-coverage.json",
+      "private_output": "data/quant-research/experiments/factor-research/economic-panel",
+      "run_signature": "ee27461adf20f1a13af817f431fb76062d56a88a9029050f4360aa32b2056a54",
+      "requested_securities": 1403,
+      "observations": 107,
+      "input_rows": 150121,
+      "factor_cells": 600484,
+      "lineage_rows": 1175242,
+      "raw_statement_rows": 120541,
+      "ok_factor_cells": 224062,
+      "checked_partition_files": 9821,
+      "status": "complete-request-grid-partial-source-input-diagnostic",
+      "statistics_released": false,
+      "full_financial_history_certified": false,
+      "complete_six_request_securities": 568,
+      "uncollected_securities": 835,
+      "offline_process_state": "exit0-confirmed-by-owner",
+      "next": "Read-only independent source/time review; integrate bounded new supplement as distinct source layer, never rewrite legacy collection graph.",
+      "independent_review": "Two independent disk reconstructions passed all9821 parquet hashes and224062 ok factor formulas/dependency times; all8418 legacy selectors checked against original date scope. Partial-source/full-vintage limitations retained."
     }
   },
   "research_history_visibility": [
@@ -429,7 +615,8 @@
       "2024": "ridge:0.01",
       "2025": "ridge:1",
       "2026": "ridge:0.1"
-    }
+    },
+    "economic_input_progress": "Full1403x107 partial-source economic grid completed and independently disk-recomputed; bounded service probes support date-optional supplementation, actual upstream-capacity429 retained. New IC/models/strategy returns not released."
   },
   "bounded_execution_scope": {
     "initial_batch": "16 registered representatives, complete own/common diagnostics and planned simple/learned combinations followed by strategy/cost/capacity decision; four activity factors do not complete it.",

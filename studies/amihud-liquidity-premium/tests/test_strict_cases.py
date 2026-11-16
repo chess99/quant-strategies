@@ -135,6 +135,21 @@ def test_passed_synthetic_case_exports_only_after_full_path_and_independent_vali
     assert json.loads((folder / "execution-audit.json").read_text())["blocking_action_events"] == []
 
 
+def test_success_manifest_preserves_executed_source_hashes_beyond_input_summary_normalization(module, tmp_path):
+    inputs = toy(module)
+    inputs.metadata.update(source_sha256={"studies/amihud-liquidity-premium/strict_replay.py": "a" * 64},
+        execution_wrapper_source_sha256={"studies/amihud-liquidity-premium/run_matrix.py": "b" * 64},
+        input_manifest_sha256={"price_liquidity_panel": "c" * 64},
+        additional_execution_action_reviews=[dict(source="studies/amihud-liquidity-premium/strict-control-action-review.json", sha256="d" * 64)])
+    module.run_case(inputs, "baseline", tmp_path / "passed")
+    manifest = json.loads((tmp_path / "passed/manifest.json").read_text())
+    assert manifest["execution_source_sha256"]["studies/amihud-liquidity-premium/strict_replay.py"] == "a" * 64
+    assert manifest["execution_source_sha256"]["studies/amihud-liquidity-premium/run_matrix.py"] == "b" * 64
+    assert manifest["execution_input_audit"]["input_manifest_sha256"]["price_liquidity_panel"] == "c" * 64
+    assert manifest["execution_input_audit"]["additional_execution_action_reviews"][0]["sha256"] == "d" * 64
+    assert isinstance(manifest["inputs"], list) and {row["dataset"] for row in manifest["inputs"]} >= {"price_liquidity_panel", "stock_raw_execution_quotes"}
+
+
 def test_uncovered_actual_holding_cannot_disappear_or_publish_wealth(module, tmp_path):
     inputs = toy(module)
     first = inputs.market.policies.load_models()["baseline"].build_plan(inputs.market.base, 1_000_000.)["names"][0]

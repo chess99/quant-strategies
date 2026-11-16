@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "scope_id": "fixed568-observed-economic-prefix",
+  "status": "accepted-observed-supplier-prefix-for-training-development-only",
+  "economic_input": {
+    "dataset": "economic-panel",
+    "run_signature": "ee27461adf20f1a13af817f431fb76062d56a88a9029050f4360aa32b2056a54",
+    "summary_sha256": "4acfb07780e27503060fd93012f3ab3c89fe20fe43e19c5b5c02c961a6033b5e",
+    "public_audit": "studies/factor-research/inputs/economic-panel-coverage.json",
+    "public_audit_sha256": "56f7a44eb276088070d98ee4797039f089c14540d8947bd53237388a34e20d6a"
+  },
+  "initial_input": {
+    "dataset": "initial-panel",
+    "run_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+    "summary_sha256": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+    "acceptance_path": "studies/factor-research/inputs/initial-panel-acceptance.json",
+    "acceptance_sha256": "2a3c32d2ed12c008b7de17afb389c162ea7eea674ec511fcf996fec48dd5b89c"
+  },
+  "legacy_collection": {
+    "dataset": "next-economic-collection",
+    "root_requests": 8418,
+    "request_windows_sha256": "d62fbd332416cc6c569a6d826b707574fdb650a770b65a091d3d99de8e971ebd",
+    "response_inventory_sha256": "fb93ce7e616b9f2c69a9f606d760753fa35be21af35571b7d3fa451dd7d69c4c",
+    "bound_responses": 3409,
+    "successful_or_empty_roots": 3408,
+    "complete_six_symbol_count": 568,
+    "complete_symbols_sha256": "0dc0db9f42beef1641891155dcb1fb989f3c086f7a41cdaf7d32abcdbed60015"
+  },
+  "universe": {
+    "registry_path": "studies/personal-active-quant/inputs/h1-review.json",
+    "registry_sha256": "e4537f195203628344ecedbbed27fa29b1ef17cc5820b3a288a0009b7a9a0051",
+    "full_requested_symbols": 1403,
+    "prefix_symbols": 568,
+    "prefix_exchange_counts": {
+      "SZ": 568
+    },
+    "uncollected_symbols": 835,
+    "uncollected_exchange_counts": {
+      "SH": 745,
+      "SZ": 90
+    },
+    "selection": "原固定请求顺序中六个表/类型请求均成功或空的568证券；未使用收益、市值或当前存活筛选。"
+  },
+  "time_scope": {
+    "forecast_start": "2018-01-02",
+    "forecast_end": "2020-12-31",
+    "horizon_sessions": 20,
+    "label_end_strictly_before": "2021-01-01T00:00:00+08:00"
+  },
+  "input_evidence": {
+    "partition_hashes_checked": 9821,
+    "full_symbol_date_grid": 150121,
+    "eligible_formula_time_checks": 224062,
+    "raw_statement_rows_retained": 120541,
+    "implementation_tests": 31,
+    "independent_review": "全分区哈希、完整网格、已可用公式和依赖时点通过；真实金额原件审查限于列明gold范围。"
+  },
+  "source_audits": {
+    "studies/factor-research/inputs/economic-loader-gold-audit.json": "54d0344cdc72464c8530cfe36c934e6a9fe6ffe12732c51b8413274f48d4f013",
+    "studies/factor-research/inputs/next-economic-gold-audit.json": "3cf3924ce58573d58648c2582ffa970762334d5d65ce451d7889b1d1fc6431bc",
+    "studies/factor-research/inputs/economic-correction-notices.json": "692144bfe63e4cdd4570a8e92d078496de7f14b61743a093a668cece5d816159",
+    "studies/factor-research/economic-input-contract.json": "67f508c6d929cda904641b6aa684014a27aae6d50f88c87bad95238bc5811968"
+  },
+  "acceptance_tier": "observed supplier versions; history completeness unknown",
+  "full_pit_certified": false,
+  "complete_history_certified": false,
+  "retained_barriers": [
+    "所有字段级非ok、同优先版本冲突及真实可见时点均保留，不补零、不回退旧披露期。",
+    "复用income已验known_disclosed_period和状态；继续应用原披露与已知更正时间屏障。",
+    "超370天旧CF响应仅作为已观察实体行，不认证该请求期间完整；空响应不证明没有历史版本。"
+  ],
+  "limitations": [
+    "固定前缀全部为深圳证券，带交易所、代码、上市年代和行业偏差；不外推全A。",
+    "行业和规模调整不能证明已消除获取偏差；未采835继续保留来源缺口。",
+    "2018—2020为已见市场历史的开发性分析；不作为独立验证、资金采用或部署依据。"
+  ],
+  "allowed": [
+    "固定前缀的训练期因子及条件信息诊断",
+    "预登记模型管道工程，另行执行时不选冠军且不报告训练内性能"
+  ],
+  "excluded": [
+    "2021年后新标签消费",
+    "全A收益或资金结论",
+    "策略账户收益",
+    "模型冠军选择",
+    "聚宽部署"
+  ],
+  "development_predictor_preflight": {
+    "symbols": 568,
+    "observations": 37,
+    "requested_symbol_date_cells": 21016,
+    "historical_ordinary_cells": 13548,
+    "common20_cells": 9400,
+    "new_factor_rows": 84064,
+    "predictor_columns": 20,
+    "first": "2018-01-05",
+    "last": "2020-12-23",
+    "target_tables_read": false,
+    "computed_ic": false,
+    "scope": "actual causal-X schema/grid preflight only; read wrapper rejected labels.parquet"
+  }
+}

@@ -3,7 +3,7 @@
 import importlib.util
 import json
 from pathlib import Path
-from decimal import Decimal, ROUND_FLOOR
+from decimal import Decimal, ROUND_FLOOR, localcontext
 
 import numpy as np
 import pandas as pd
@@ -649,3 +649,363 @@ def test_pure_conversion_or_integer_components_have_no_extra_bonus_tax_pressure(
     audit=module.validate_account(folder,parameters=PARAMS)
     assert audit['all_passed']
     assert audit['component_bonus_tax_rounding_surcharge_cny']==0.
+
+
+CREDIT_DAYS = pd.bdate_range('2024-01-08', periods=5)
+
+
+def share_credit_ledger(folder, *, rounding='floor', rate='.20', sold_before=False,
+                        eligible=True, numerator=3, denominator=100):
+    """手工生成存量股份转移账本；数量只用本测试的整数除法。"""
+    frames, _ = ledger(folder)
+    event = dict(event_id='compensation-1', kind='non-dilutive-compensation-transfer', symbol=SYMBOL,
+        record_date=CREDIT_DAYS[0], definitive_terms_publication_date=CREDIT_DAYS[1], nav_recognition_date=CREDIT_DAYS[2],
+        credit_date=CREDIT_DAYS[2], share_available_date=CREDIT_DAYS[3], quantity_numerator=numerator,
+        quantity_denominator=denominator, eligibility_role='ordinary-market-holder-not-excluded-compensation-obligor',
+        recognition_policy='credit-date-only-no-prior-nav-receivable',
+        settlement_basis='announced-schedule-not-proven-individual-settlement', quantity_rounding=rounding,
+        income_tax_reserve_rate_decimal=rate,
+        income_tax_reserve_basis='credited-shares-times-credit-date-predecision-market-mark',
+        market_price_scale=1, share_unit_scale=1, recipient_transfer_fee_cny=0,
+        source_ref='https://example.org/official-compensation-terms', nav_receivable_before_credit=False)
+    registered = 100 if eligible else 0
+    whole, remainder = divmod(registered*numerator, denominator)
+    credited = whole + int(rounding == 'ceil' and bool(remainder))
+    with localcontext() as context:
+        context.prec = 50
+        exact = Decimal(registered*numerator)/Decimal(denominator)
+        difference = Decimal(credited)-exact
+    mark = 11. if registered else np.nan
+    tax_base = credited*mark if registered else 0.
+    reserve = tax_base*float(rate)
+    cost = 10.0501
+    before = 0 if sold_before or not eligible else 100
+    receipt = dict(event, executed_date=CREDIT_DAYS[2], eligible_shares=registered,
+        proportional_whole_shares=whole, proportional_remainder_numerator=remainder,
+        proportional_remainder_denominator=denominator, proportional_shares_decimal=str(exact),
+        credited_shares=credited, rounding_difference_shares_decimal=str(difference),
+        valuation_price=mark, valuation_price_source='raw-open' if registered else 'not-needed',
+        tax_base_cny=tax_base, tax_reserve_cny=reserve, tax_reserve_cny_decimal=str(Decimal(str(tax_base))*Decimal(rate)),
+        cash_reserve_debit_date=CREDIT_DAYS[2] if reserve else pd.NaT,
+        one_share_value_boundary_cny=mark if remainder else 0., shares_before=before, shares_after=before+credited,
+        available_shares_before=before, available_shares_after=before,
+        average_cost_before=cost if before else 0., average_cost_after=cost*before/(before+credited) if before+credited else 0.,
+        last_price_before=10. if before else np.nan,
+        last_price_after=(10. if before else mark) if before+credited else np.nan,
+        status='credited' if registered else 'no-entitlement')
+    trades = frames['trades'].iloc[:1].copy() if eligible else frames['trades'].iloc[:0].copy()
+    moves = [dict(trade_date=pd.NaT,event='initial_cash',symbol=None,amount=2000.)]
+    if eligible:
+        moves.append(dict(trade_date=CREDIT_DAYS[0],event='buy',symbol=SYMBOL,amount=-1005.01))
+    if sold_before and eligible:
+        sold = frames['trades'].iloc[1].to_dict()
+        sold.update(trade_date=CREDIT_DAYS[1], filled_shares=100,price=10.,gross_value=1000.,
+                    commission=5.,stamp_tax=.5,transfer_fee=.01,total_fee=5.51)
+        trades = pd.concat([trades,pd.DataFrame([sold])],ignore_index=True)
+        moves.append(dict(trade_date=CREDIT_DAYS[1],event='sell',symbol=SYMBOL,amount=994.49))
+    if reserve:
+        moves.append(dict(trade_date=CREDIT_DAYS[2],event='share_credit_tax_reserve:compensation-1',symbol=SYMBOL,amount=-reserve))
+    cash = pd.DataFrame(moves)
+    cash['cash_after'] = cash.amount.cumsum()
+    holdings=[]
+    for i, day in enumerate(CREDIT_DAYS):
+        quantity = (100 if eligible and (not sold_before or i == 0) else 0) + (credited if i >= 2 else 0)
+        if quantity:
+            old = 100 if eligible and not sold_before else 0
+            avg = (cost if i < 2 else cost*old/quantity) if eligible else 0.
+            holdings.append(dict(trade_date=day,symbol=SYMBOL,shares=quantity,
+                available_shares=0 if i==0 else (quantity-credited if i==2 else quantity),average_cost=avg,
+                close=10. if i<2 else 12.,market_value=quantity*(10. if i<2 else 12.),stale_quote=False))
+    held = pd.DataFrame(holdings,columns=['trade_date','symbol','shares','available_shares','average_cost','close','market_value','stale_quote'])
+    balances = 2000.+cash[cash.trade_date.notna()].groupby('trade_date').amount.sum().reindex(CREDIT_DAYS,fill_value=0.).cumsum().to_numpy()
+    marked = held.groupby('trade_date').market_value.sum().reindex(CREDIT_DAYS,fill_value=0.).to_numpy()
+    nav = balances+marked
+    frames.update(trades=trades,cash=cash,holdings=held,
+        actions=frames['actions'].iloc[:0],receivables=frames['receivables'].iloc[:0],
+        equity=pd.DataFrame(dict(trade_date=CREDIT_DAYS,cash=balances,positions_value=marked,receivables=0.,
+            total_value=nav,daily_return=nav/np.r_[2000.,nav[:-1]]-1,cash_ratio=balances/nav)),
+        share_credit_inputs=pd.DataFrame([event]),share_credits=pd.DataFrame([receipt]))
+    for name,frame in frames.items():
+        frame.to_csv(folder/(name+'.csv'),index=False)
+    raw=pd.DataFrame(dict(trade_date=CREDIT_DAYS,symbol=SYMBOL,open=[10.,10.,11.,12.,12.],close=[10.,10.,12.,12.,12.]))
+    return frames, raw
+
+
+def test_share_credit_full_audit_rebuilds_qualification_credit_lock_cost_and_reserve(module,tmp_path):
+    folder=tmp_path/'credit'
+    _,raw=share_credit_ledger(folder)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw,require_full=True)
+    assert audit['all_passed'],audit['issues']
+    assert audit['share_credit_events_checked']==1
+    assert audit['checks']['share-credit-record-entitlement']
+    assert audit['checks']['share-credit-cost-conservation']
+    assert audit['independent_price_check']['checked_share_credit_rows']==1
+
+
+@pytest.mark.parametrize('rounding,rate,sold_before,eligible',[
+    ('floor','0',False,True),('ceil','.20',True,True),('ceil','0',False,True),('floor','.20',False,False)])
+def test_share_credit_model_scenarios_and_sold_registration_rights(module,tmp_path,rounding,rate,sold_before,eligible):
+    folder=tmp_path/'credit'
+    _,raw=share_credit_ledger(folder,rounding=rounding,rate=rate,sold_before=sold_before,eligible=eligible,numerator=1,denominator=60)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw,require_full=True)
+    assert audit['all_passed'],audit['issues']
+
+
+@pytest.mark.parametrize('table,field,value,code',[
+    ('share_credits','eligible_shares',0,'share-credit-record-entitlement'),
+    ('share_credits','credited_shares',4,'share-credit-quantity'),
+    ('share_credits','tax_reserve_cny',0.,'share-credit-tax-reserve'),
+    ('share_credits','available_shares_after',103,'share-credit-lock'),
+    ('share_credits','average_cost_after',10.0501,'share-credit-cost-conservation'),
+    ('share_credits','last_price_after',9.,'share-credit-price-unscaled'),
+    ('share_credits','valuation_price_source','raw-close','share-credit-valuation-source'),
+    ('share_credit_inputs','quantity_numerator',4,'share-credit-input-binding'),
+    ('share_credit_inputs','market_price_scale',.5,'share-credit-contract'),
+    ('share_credit_inputs','nav_receivable_before_credit',True,'share-credit-contract'),
+])
+def test_share_credit_tampering_fails_independent_audit(module,tmp_path,table,field,value,code):
+    folder=tmp_path/'credit'
+    frames,raw=share_credit_ledger(folder)
+    frames[table][field] = frames[table][field].astype(object)
+    frames[table].loc[0,field]=value
+    frames[table].to_csv(folder/(table+'.csv'),index=False)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw,require_full=True)
+    assert not audit['all_passed'] and code in {r['code'] for r in audit['issues']},audit['issues']
+
+
+def test_share_credit_missing_duplicate_and_zero_entitlement_receipts_are_required(module,tmp_path):
+    for missing in ('share_credit_inputs','share_credits'):
+        folder=tmp_path/missing
+        share_credit_ledger(folder,eligible=False)
+        (folder/(missing+'.csv')).unlink()
+        audit=module.validate_account(folder,parameters=PARAMS,require_full=True)
+        assert not audit['all_passed'] and 'share-credit-tables' in {r['code'] for r in audit['issues']}
+    folder=tmp_path/'omitted'
+    frames,_=share_credit_ledger(folder,eligible=False)
+    frames['share_credits'].iloc[:0].to_csv(folder/'share_credits.csv',index=False)
+    audit=module.validate_account(folder,parameters=PARAMS,require_full=True)
+    assert 'share-credit-event-coverage' in {r['code'] for r in audit['issues']}
+    frames['share_credits']=pd.concat([frames['share_credits']]*2,ignore_index=True)
+    frames['share_credits'].to_csv(folder/'share_credits.csv',index=False)
+    audit=module.validate_account(folder,parameters=PARAMS,require_full=True)
+    assert 'share-credit-event-coverage' in {r['code'] for r in audit['issues']}
+
+
+def test_share_credit_raw_mark_excludes_current_close_and_future_quotes(module,tmp_path):
+    folder=tmp_path/'credit'
+    frames,raw=share_credit_ledger(folder)
+    raw.loc[raw.trade_date.gt(CREDIT_DAYS[2]),'open']=123.
+    assert module.validate_account(folder,parameters=PARAMS,raw_bars=raw)['all_passed']
+    frames['share_credits'].loc[0,'valuation_price']=12.
+    frames['share_credits'].to_csv(folder/'share_credits.csv',index=False)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw)
+    assert 'share-credit-source-price' in {r['code'] for r in audit['issues']}
+
+
+def test_share_credit_absence_keeps_existing_audit_shape(module,tmp_path):
+    ledger(tmp_path/'old')
+    audit=module.validate_account(tmp_path/'old',parameters=PARAMS)
+    assert audit['all_passed']
+    assert not any('share_credit' in key for key in audit)
+    assert not any('share-credit' in key for key in audit['checks'])
+    assert 'checked_share_credit_rows' not in audit['independent_price_check']
+
+
+def rewrite_share_credit_frames(folder, frames):
+    """联动改写资产等式，使坏规则不能仅靠总账自洽通过。"""
+    cash=frames['cash']
+    cash['cash_after']=cash.amount.cumsum()
+    balances=2000.+cash[cash.trade_date.notna()].groupby('trade_date').amount.sum().reindex(CREDIT_DAYS,fill_value=0.).cumsum().to_numpy()
+    held=frames['holdings']
+    held['market_value']=held.shares*held.close
+    marked=held.groupby('trade_date').market_value.sum().reindex(CREDIT_DAYS,fill_value=0.).to_numpy()
+    claims=frames['equity'].receivables.to_numpy()
+    nav=balances+marked+claims
+    frames['equity']=frames['equity'].assign(cash=balances,positions_value=marked,total_value=nav,
+        daily_return=nav/np.r_[2000.,nav[:-1]]-1,cash_ratio=balances/nav)
+    for name,frame in frames.items():
+        frame.to_csv(folder/(name+'.csv'),index=False)
+
+
+def test_share_credit_missing_reserve_cannot_hide_in_self_consistent_cash_and_nav(module,tmp_path):
+    folder=tmp_path/'credit'
+    frames,raw=share_credit_ledger(folder)
+    frames['cash']=frames['cash'][~frames['cash'].event.str.startswith('share_credit_tax_reserve:')].copy()
+    rewrite_share_credit_frames(folder,frames)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw)
+    assert 'cash-event-coverage' in {r['code'] for r in audit['issues']}
+
+
+def test_share_credit_no_prior_nav_receivable_and_no_early_shares(module,tmp_path):
+    folder=tmp_path/'credit'
+    frames,raw=share_credit_ledger(folder)
+    frames['equity'].loc[1,'receivables']=33.
+    rewrite_share_credit_frames(folder,frames)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw)
+    assert 'claim-outstanding' in {r['code'] for r in audit['issues']}
+    frames['equity']['receivables']=0.
+    frames['holdings'].loc[1,'shares']=103
+    rewrite_share_credit_frames(folder,frames)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw)
+    assert 'share-ledger' in {r['code'] for r in audit['issues']}
+
+
+def test_share_credit_cannot_sell_new_locked_shares_on_credit_date(module,tmp_path):
+    folder=tmp_path/'credit'
+    frames,raw=share_credit_ledger(folder)
+    trade=frames['trades'].iloc[0].to_dict()
+    trade.update(trade_date=CREDIT_DAYS[2],side='sell',filled_shares=103,price=11.,gross_value=1133.,
+        commission=5.,stamp_tax=.5665,transfer_fee=.01133,total_fee=5.57783)
+    frames['trades']=pd.concat([frames['trades'],pd.DataFrame([trade])],ignore_index=True)
+    frames['cash']=pd.concat([frames['cash'],pd.DataFrame([dict(trade_date=CREDIT_DAYS[2],
+        event='sell',symbol=SYMBOL,amount=1127.42217,cash_after=0.)])],ignore_index=True)
+    frames['holdings']=frames['holdings'][frames['holdings'].trade_date.lt(CREDIT_DAYS[2])].copy()
+    rewrite_share_credit_frames(folder,frames)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw)
+    assert 'sell-available-shares' in {r['code'] for r in audit['issues']}
+
+
+@pytest.mark.parametrize('sold_before,source',[(False,'carried-position-price'),(True,'prior-observed-close')])
+def test_share_credit_missing_open_uses_only_earlier_known_price(module,tmp_path,sold_before,source):
+    folder=tmp_path/'credit'
+    frames,raw=share_credit_ledger(folder,sold_before=sold_before)
+    raw.loc[raw.trade_date.eq(CREDIT_DAYS[2]),'open']=np.nan
+    raw.loc[raw.trade_date.gt(CREDIT_DAYS[2]),'open']=1000.
+    receipt=frames['share_credits']
+    receipt['valuation_price']=10.
+    receipt['valuation_price_source']=source
+    receipt['tax_base_cny']=30.
+    receipt['tax_reserve_cny']=6.
+    receipt['tax_reserve_cny_decimal']='6.00'
+    if sold_before:
+        receipt['last_price_after']=10.
+    frames['cash'].loc[frames['cash'].event.str.startswith('share_credit_tax_reserve:'),'amount']=-6.
+    rewrite_share_credit_frames(folder,frames)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw)
+    assert audit['all_passed'],audit['issues']
+    receipt['valuation_price']=12.
+    receipt['tax_base_cny']=36.
+    receipt['tax_reserve_cny']=7.2
+    receipt['tax_reserve_cny_decimal']='7.20'
+    frames['cash'].loc[frames['cash'].event.str.startswith('share_credit_tax_reserve:'),'amount']=-7.2
+    rewrite_share_credit_frames(folder,frames)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw)
+    assert 'share-credit-source-price' in {r['code'] for r in audit['issues']}
+
+
+def test_share_credit_positive_eligibility_with_zero_rounded_shares_still_needs_mark(module,tmp_path):
+    folder=tmp_path/'credit'
+    frames,raw=share_credit_ledger(folder,numerator=1,denominator=1000,rate='0')
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw)
+    assert audit['all_passed'],audit['issues']
+    frames['share_credits']['valuation_price']=np.nan
+    frames['share_credits']['valuation_price_source']='not-needed'
+    frames['share_credits'].to_csv(folder/'share_credits.csv',index=False)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw)
+    assert 'share-credit-valuation-source' in {r['code'] for r in audit['issues']}
+
+
+def test_share_credit_valuation_decimal_survives_csv_round_trip(module,tmp_path):
+    folder=tmp_path/'credit'
+    frames,raw=share_credit_ledger(folder)
+    mark=11.834319526627219
+    with localcontext() as context:
+        context.prec=50
+        base=Decimal(3)*Decimal(str(mark))
+        reserve=base*Decimal('.20')
+    receipt=frames['share_credits']
+    receipt['valuation_price']=mark
+    receipt['tax_base_cny']=float(base)
+    receipt['tax_reserve_cny']=float(reserve)
+    receipt['tax_reserve_cny_decimal']=str(reserve)
+    frames['cash'].loc[frames['cash'].event.str.startswith('share_credit_tax_reserve:'),'amount']=-float(reserve)
+    raw.loc[raw.trade_date.eq(CREDIT_DAYS[2]),'open']=mark
+    rewrite_share_credit_frames(folder,frames)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw)
+    assert audit['all_passed'],audit['issues']
+
+
+def test_share_credit_cash_reserve_must_precede_same_day_strategy_trades(module,tmp_path):
+    folder=tmp_path/'credit'
+    frames,raw=share_credit_ledger(folder)
+    trade=frames['trades'].iloc[0].to_dict()
+    trade.update(trade_date=CREDIT_DAYS[2],side='sell',filled_shares=100,price=11.,gross_value=1100.,
+        commission=5.,stamp_tax=.55,transfer_fee=.011,total_fee=5.561)
+    frames['trades']=pd.concat([frames['trades'],pd.DataFrame([trade])],ignore_index=True)
+    cash=frames['cash']
+    reserve=cash[cash.event.str.startswith('share_credit_tax_reserve:')]
+    frames['cash']=pd.concat([cash[~cash.event.str.startswith('share_credit_tax_reserve:')],
+        pd.DataFrame([dict(trade_date=CREDIT_DAYS[2],event='sell',symbol=SYMBOL,amount=1094.439,cash_after=0.)]),
+        reserve],ignore_index=True)
+    held=frames['holdings']
+    after=held.trade_date.ge(CREDIT_DAYS[2])
+    held.loc[after,'shares']=3
+    held.loc[after,'available_shares']=np.where(held.loc[after,'trade_date'].eq(CREDIT_DAYS[2]),0,3)
+    rewrite_share_credit_frames(folder,frames)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw)
+    assert 'share-credit-cash-predecision' in {r['code'] for r in audit['issues']}
+
+
+def test_share_credit_integer_division_keeps_large_rationals_and_text_event_ids_exact(module,tmp_path):
+    folder=tmp_path/'credit'
+    frames,raw=share_credit_ledger(folder,numerator=10**24-1,denominator=10**24)
+    for name in ('share_credit_inputs','share_credits'):
+        frames[name]['event_id']='001'
+    frames['cash']['event']=frames['cash'].event.str.replace('compensation-1','001',regex=False)
+    rewrite_share_credit_frames(folder,frames)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw)
+    assert audit['all_passed'],audit['issues']
+    assert module._read(folder,'share_credits').event_id.iloc[0]=='001'
+
+
+def test_share_credit_after_same_day_lifecycle_preserves_converted_mark_and_closing_shares(module,tmp_path):
+    folder=tmp_path/'credit'
+    frames,raw=share_credit_ledger(folder)
+    other='SZ000001'
+    other_trade=frames['trades'].iloc[0].to_dict()
+    other_trade.update(symbol=other,price=5.,gross_value=500.,transfer_fee=.005,total_fee=5.005)
+    frames['trades']=pd.concat([frames['trades'],pd.DataFrame([other_trade])],ignore_index=True)
+    frames['cash']=pd.concat([frames['cash'].iloc[:2],pd.DataFrame([dict(trade_date=CREDIT_DAYS[0],
+        event='buy',symbol=other,amount=-505.005,cash_after=0.)]),frames['cash'].iloc[2:]],ignore_index=True)
+    frames['lifecycle']=pd.DataFrame([dict(conversion_id='converted-before-credit',kind='share-exchange',
+        symbol=other,new_symbol=SYMBOL,exchange_date=CREDIT_DAYS[2],executed_date=CREDIT_DAYS[2],
+        record_date=CREDIT_DAYS[1],source_publication_date=CREDIT_DAYS[0],share_available_date=CREDIT_DAYS[3],
+        ratio='1',old_shares_before=100,old_shares_after=0,new_shares_before=100,new_shares_after=200,
+        new_shares_issued=100,uncredited_fractional_shares=0.,uncredited_fractional_shares_decimal='0',
+        fractional_valuation_price=11.,uncredited_fractional_value_cny=0.,fractional_value_upper_bound_cny=0.,
+        fractional_policy='floor-whole-shares-conservative',source_ref='official/manual-exchange',status='executed',
+        new_shares_bought_after_conversion=0,new_shares_sold_after_conversion=0,new_shares_end_of_day=203)])
+    cost=1005.01+505.005
+    receipt=frames['share_credits']
+    receipt['shares_before']=200
+    receipt['shares_after']=203
+    receipt['average_cost_before']=cost/200
+    receipt['average_cost_after']=cost/203
+    receipt['last_price_before']=11.
+    receipt['last_price_after']=11.
+    held=frames['holdings']
+    later=held.trade_date.ge(CREDIT_DAYS[2])
+    held.loc[later,'shares']=203
+    held.loc[later,'available_shares']=np.where(held.loc[later,'trade_date'].eq(CREDIT_DAYS[2]),100,203)
+    held.loc[later,'average_cost']=cost/203
+    extra=pd.DataFrame([dict(trade_date=day,symbol=other,shares=100,available_shares=0 if i==0 else 100,
+        average_cost=5.05005,close=5.,market_value=500.,stale_quote=False) for i,day in enumerate(CREDIT_DAYS[:2])])
+    frames['holdings']=pd.concat([held,extra],ignore_index=True)
+    rewrite_share_credit_frames(folder,frames)
+    raw=pd.concat([raw,pd.DataFrame(dict(trade_date=CREDIT_DAYS[:2],symbol=other,open=5.,close=5.))],ignore_index=True)
+    audit=module.validate_account(folder,parameters=PARAMS,raw_bars=raw,require_full=True)
+    assert audit['all_passed'],audit['issues']
+    assert audit['checks']['lifecycle-closing-shares']
+    assert audit['checks']['share-credit-price-unscaled']
+
+
+def test_share_credit_new_position_prior_quote_cannot_cross_ordinary_action_units(module):
+    raw=pd.DataFrame([dict(symbol=SYMBOL,trade_date=DAYS[0],open=10.,close=10.),
+        dict(symbol=SYMBOL,trade_date=DAYS[2],open=np.nan,close=100.)])
+    holdings=pd.DataFrame(columns=['symbol','trade_date','close'])
+    actions=pd.DataFrame([dict(symbol=SYMBOL,trade_date=DAYS[1],cash_per_share=0.,share_multiplier=2.)])
+    credits=pd.DataFrame([dict(event_id='crossed-quote',symbol=SYMBOL,executed_date=DAYS[2],eligible_shares=100,
+        shares_before=0,shares_after=3,valuation_price=5.,valuation_price_source='prior-observed-close',last_price_after=5.)])
+    checks={}
+    module._share_credit_prices(raw,holdings,actions,credits,lambda code,passed:checks.update({code:bool(passed)}),1e-6)
+    assert checks['share-credit-source-price'] is False

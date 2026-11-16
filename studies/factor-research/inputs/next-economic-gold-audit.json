@@ -1,0 +1,579 @@
+{
+  "schema_version": 1,
+  "review_id": "cnnc-2018h1-q3-two-statement-scoped-gold",
+  "reviewed_on": "2026-11-16",
+  "status": "passed-scoped-direct-amounts-and-publication-days-with-derived-asset-correction",
+  "symbol": "SH601985",
+  "ts_code": "601985.SH",
+  "scope": {
+    "report_periods": [
+      "20180630",
+      "20180930"
+    ],
+    "fields": [
+      "total_assets",
+      "n_cashflow_act"
+    ],
+    "unit": "CNY yuan",
+    "statement_scope": "consolidated comp_type1",
+    "whole_universe_vintage_certified": false
+  },
+  "conclusion": "两期原始合并总资产精确匹配缓存类型5；原始合并经营现金流可从官方原报恢复，晚一年类型4比较数金额相同但自身公开日不前移。已知资产更正由官方在建工程变化推导，未假称取得修订资产总计直接行或现金流类型5原值。",
+  "source_documents": [
+    {
+      "document_id": "1205318927",
+      "title": "中国核能电力股份有限公司2018年半年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2018-08-24/1205318927.PDF",
+      "publication_date": "2018-08-24",
+      "content_sha256": "e1ee02219ad1db3a3998dd5b6c09540cd9f194225fd482fa616de6aa2947c86d",
+      "pages_one_based": [
+        36,
+        37,
+        43
+      ],
+      "full_relevant_pages_rendered_and_visually_checked": true,
+      "publication_evidence": "沿用既有type5-probe及income-recovery-gold核验的原件公开日；不是2018-08-22批准报送日。"
+    },
+    {
+      "document_id": "1205535950",
+      "title": "中国核能电力股份有限公司2018年第三季度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2018-10-26/1205535950.PDF",
+      "publication_date": "2018-10-26",
+      "content_sha256": "6b8a2bd4d8688850cf3950eb7e55927d1d099ebd8e2e64f24cb4b25026aa2528",
+      "pages_one_based": [
+        10,
+        11,
+        20
+      ],
+      "full_relevant_pages_rendered_and_visually_checked": true,
+      "publication_evidence": "沿用type5-q3-original-review已核巨潮目录announcementId与官方附件日期；不采用2018-10-24签署日。"
+    },
+    {
+      "document_id": "1205667281",
+      "title": "中国核能电力股份有限公司关于会计差错更正的公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2018-12-13/1205667281.PDF",
+      "publication_date": "2018-12-13",
+      "content_sha256": "c1f05532d594e14a1978c85a12d75f4fe2279b875c66e4bf13405c9e5b2dac9a",
+      "pages_one_based": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "full_relevant_pages_rendered_and_visually_checked": true,
+      "publication_evidence": "沿用既有更正公告公开日核验；全文日期2018-12-13，不以2018-12-12董事会日提前。"
+    },
+    {
+      "document_id": "1206570724",
+      "title": "中国核能电力股份有限公司2019年半年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-08-24/1206570724.PDF",
+      "publication_date": "2019-08-24",
+      "content_sha256": "7dd714fd1ddd7621140342272c3806f05d05f6f7a2d5b814d1e91ff872e0ae55",
+      "pages_one_based": [
+        1,
+        46,
+        47,
+        173
+      ],
+      "full_relevant_pages_rendered_and_visually_checked": true,
+      "publication_evidence": "官方dated附件、601985报告首页及新浪公告详情id5584023的公告日期2019-08-24相符；173页批准报送日2019-08-23单列，不提前可见。",
+      "publication_corroboration": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=5584023&stockid=601985"
+    },
+    {
+      "document_id": "1207034814",
+      "title": "中国核能电力股份有限公司2019年第三季度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-10-30/1207034814.PDF",
+      "publication_date": "2019-10-30",
+      "content_sha256": "95bf273d1da9d9a8b87593ddd7898ac213953958555df531cfb25c84a4f54137",
+      "pages_one_based": [
+        19,
+        20
+      ],
+      "full_relevant_pages_rendered_and_visually_checked": true,
+      "publication_evidence": "沿用type5-q3-original-review中已核2019-10-30目录与同一指纹原件。"
+    }
+  ],
+  "original_field_checks": [
+    {
+      "field": "total_assets",
+      "report_period": "20180630",
+      "value_cny": "314192995747.76",
+      "source_document_id": "1205318927",
+      "source_page_one_based": 37,
+      "table": "合并资产负债表",
+      "column": "期末余额",
+      "scope": "合并期末存量，不是母公司或期初资产",
+      "available_at": "2018-08-24T23:59:59.999999999+08:00",
+      "evidence_kind": "direct-official-original-line",
+      "api_comparison": {
+        "api_name": "balancesheet",
+        "requested_report_type": "5",
+        "response_sha256": "0e9f277c1b2cd2c3f21d643ba390a031560f988dbb555ca5848f721c16045d9e",
+        "rows": [
+          {
+            "ts_code": "601985.SH",
+            "end_date": "20180630",
+            "ann_date": "20180824",
+            "f_ann_date": "20180824",
+            "report_type": "5",
+            "comp_type": "1",
+            "update_flag": "0",
+            "value_cny": "314192995747.76"
+          },
+          {
+            "ts_code": "601985.SH",
+            "end_date": "20180630",
+            "ann_date": "20180824",
+            "f_ann_date": "20180824",
+            "report_type": "5",
+            "comp_type": "1",
+            "update_flag": "1",
+            "value_cny": "314192995747.76"
+          }
+        ],
+        "exact_decimal_match": true
+      }
+    },
+    {
+      "field": "n_cashflow_act",
+      "report_period": "20180630",
+      "value_cny": "10685673193.45",
+      "source_document_id": "1205318927",
+      "source_page_one_based": 43,
+      "table": "合并现金流量表",
+      "column": "本期累计发生额，1-6月",
+      "scope": "合并累计流量，不是母公司或单季度",
+      "available_at": "2018-08-24T23:59:59.999999999+08:00",
+      "evidence_kind": "direct-official-original-line",
+      "api_original_row_observed": false,
+      "api_type5_snapshot_status": "empty",
+      "api_type5_response_sha256": "c1966d208cc0086678277b65902b45078797a635c118b1eaba1c9dfafd0cbd4a",
+      "recovery_source": "official-PDF-original-only-not-relabelled-as-vendor-type5"
+    },
+    {
+      "field": "total_assets",
+      "report_period": "20180930",
+      "value_cny": "319596161402.91",
+      "source_document_id": "1205535950",
+      "source_page_one_based": 11,
+      "table": "合并资产负债表",
+      "column": "期末余额",
+      "scope": "合并期末存量，不是母公司或期初资产",
+      "available_at": "2018-10-26T23:59:59.999999999+08:00",
+      "evidence_kind": "direct-official-original-line",
+      "api_comparison": {
+        "api_name": "balancesheet",
+        "requested_report_type": "5",
+        "response_sha256": "0e9f277c1b2cd2c3f21d643ba390a031560f988dbb555ca5848f721c16045d9e",
+        "rows": [
+          {
+            "ts_code": "601985.SH",
+            "end_date": "20180930",
+            "ann_date": "20181026",
+            "f_ann_date": "20181026",
+            "report_type": "5",
+            "comp_type": "1",
+            "update_flag": "1",
+            "value_cny": "319596161402.91"
+          },
+          {
+            "ts_code": "601985.SH",
+            "end_date": "20180930",
+            "ann_date": "20181026",
+            "f_ann_date": "20181026",
+            "report_type": "5",
+            "comp_type": "1",
+            "update_flag": "0",
+            "value_cny": "319596161402.91"
+          }
+        ],
+        "exact_decimal_match": true
+      }
+    },
+    {
+      "field": "n_cashflow_act",
+      "report_period": "20180930",
+      "value_cny": "18510722755.69",
+      "source_document_id": "1205535950",
+      "source_page_one_based": 20,
+      "table": "合并现金流量表",
+      "column": "年初至报告期期末金额，1-9月",
+      "scope": "合并累计流量，不是母公司或单季度",
+      "available_at": "2018-10-26T23:59:59.999999999+08:00",
+      "evidence_kind": "direct-official-original-line",
+      "api_original_row_observed": false,
+      "api_type5_snapshot_status": "empty",
+      "api_type5_response_sha256": "c1966d208cc0086678277b65902b45078797a635c118b1eaba1c9dfafd0cbd4a",
+      "recovery_source": "official-PDF-original-only-not-relabelled-as-vendor-type5"
+    }
+  ],
+  "later_comparative_checks": [
+    {
+      "field": "n_cashflow_act",
+      "report_period": "20180630",
+      "value_cny": "10685673193.45",
+      "source_document_id": "1206570724",
+      "source_pages_one_based": [
+        46,
+        47
+      ],
+      "table": "合并现金流量表",
+      "column": "2018年半年度比较列",
+      "available_at": "2019-08-24T23:59:59.999999999+08:00",
+      "same_amount_as_reviewed_original": true,
+      "api_comparison": {
+        "api_name": "cashflow",
+        "requested_report_type": "4",
+        "response_sha256": "da24990b38a50d1b3b2feb120338fcec25c1df33694b031348b980b225ea0aab",
+        "rows": [
+          {
+            "ts_code": "601985.SH",
+            "end_date": "20180630",
+            "ann_date": "20190824",
+            "f_ann_date": "20190824",
+            "report_type": "4",
+            "comp_type": "1",
+            "update_flag": "0",
+            "value_cny": "10685673193.45"
+          }
+        ],
+        "exact_decimal_match": true
+      },
+      "publication_rule": "金额相同不提前本条type4来源；2018时点应引用独立原报gold，而不是篡改2019记录日期。"
+    },
+    {
+      "field": "n_cashflow_act",
+      "report_period": "20180930",
+      "value_cny": "18510722755.69",
+      "source_document_id": "1207034814",
+      "source_pages_one_based": [
+        19,
+        20
+      ],
+      "table": "合并现金流量表",
+      "column": "2018年前三季度比较列",
+      "available_at": "2019-10-30T23:59:59.999999999+08:00",
+      "same_amount_as_reviewed_original": true,
+      "api_comparison": {
+        "api_name": "cashflow",
+        "requested_report_type": "4",
+        "response_sha256": "da24990b38a50d1b3b2feb120338fcec25c1df33694b031348b980b225ea0aab",
+        "rows": [
+          {
+            "ts_code": "601985.SH",
+            "end_date": "20180930",
+            "ann_date": "20191030",
+            "f_ann_date": "20191030",
+            "report_type": "4",
+            "comp_type": "1",
+            "update_flag": "0",
+            "value_cny": "18510722755.69"
+          }
+        ],
+        "exact_decimal_match": true
+      },
+      "publication_rule": "金额相同不提前本条type4来源；2018时点应引用独立原报gold，而不是篡改2019记录日期。"
+    }
+  ],
+  "known_asset_corrections": [
+    {
+      "field": "total_assets",
+      "report_period": "20180630",
+      "original_value_cny": "314192995747.76",
+      "known_asset_change_cny": "-99626534.27",
+      "derived_corrected_value_cny": "314093369213.49",
+      "available_at": "2018-12-13T23:59:59.999999999+08:00",
+      "evidence_kind": "derived-from-official-listed-asset-component-adjustment-not-a-direct-total-assets-line",
+      "dependency_documents": [
+        "1205318927",
+        "1205667281"
+      ],
+      "correction_page_one_based": 2,
+      "asset_component": "在建工程",
+      "component_before_cny": "111203202336.58",
+      "component_after_cny": "111103575802.31",
+      "original_component_matches_original_report": true,
+      "derivation": "原报资产总计+更正公告所列唯一资产科目在建工程调整；未将未分配利润和少数权益重复计入资产变化。",
+      "direct_revised_total_line_reviewed": false,
+      "matching_vendor_revised_total_row_reviewed": false,
+      "vendor_balancesheet_type4_same_period_rows_observed": 0
+    },
+    {
+      "field": "total_assets",
+      "report_period": "20180930",
+      "original_value_cny": "319596161402.91",
+      "known_asset_change_cny": "-99626534.27",
+      "derived_corrected_value_cny": "319496534868.64",
+      "available_at": "2018-12-13T23:59:59.999999999+08:00",
+      "evidence_kind": "derived-from-official-listed-asset-component-adjustment-not-a-direct-total-assets-line",
+      "dependency_documents": [
+        "1205535950",
+        "1205667281"
+      ],
+      "correction_page_one_based": 2,
+      "asset_component": "在建工程",
+      "component_before_cny": "92032072879.89",
+      "component_after_cny": "91932446345.62",
+      "original_component_matches_original_report": true,
+      "derivation": "原报资产总计+更正公告所列唯一资产科目在建工程调整；未将未分配利润和少数权益重复计入资产变化。",
+      "direct_revised_total_line_reviewed": false,
+      "matching_vendor_revised_total_row_reviewed": false,
+      "vendor_balancesheet_type4_same_period_rows_observed": 0
+    }
+  ],
+  "source_nodes": [
+    {
+      "id": "20180630-assets-original",
+      "field": "total_assets",
+      "period": "20180630",
+      "available_at": "2018-08-24T23:59:59.999999999+08:00",
+      "value_cny": "314192995747.76",
+      "evidence_kind": "official-original",
+      "source_document_ids": [
+        "1205318927"
+      ]
+    },
+    {
+      "id": "20180630-assets-correction-derived",
+      "field": "total_assets",
+      "period": "20180630",
+      "available_at": "2018-12-13T23:59:59.999999999+08:00",
+      "value_cny": "314093369213.49",
+      "evidence_kind": "derived-official-asset-adjustment",
+      "source_document_ids": [
+        "1205318927",
+        "1205667281"
+      ]
+    },
+    {
+      "id": "20180630-cfo-original-PDF",
+      "field": "n_cashflow_act",
+      "period": "20180630",
+      "available_at": "2018-08-24T23:59:59.999999999+08:00",
+      "value_cny": "10685673193.45",
+      "evidence_kind": "official-original",
+      "source_document_ids": [
+        "1205318927"
+      ]
+    },
+    {
+      "id": "20180630-cfo-later-API4",
+      "field": "n_cashflow_act",
+      "period": "20180630",
+      "available_at": "2019-08-24T23:59:59.999999999+08:00",
+      "value_cny": "10685673193.45",
+      "evidence_kind": "later-official-comparative-and-vendor-type4",
+      "source_document_ids": [
+        "1206570724"
+      ]
+    },
+    {
+      "id": "20180930-assets-original",
+      "field": "total_assets",
+      "period": "20180930",
+      "available_at": "2018-10-26T23:59:59.999999999+08:00",
+      "value_cny": "319596161402.91",
+      "evidence_kind": "official-original",
+      "source_document_ids": [
+        "1205535950"
+      ]
+    },
+    {
+      "id": "20180930-assets-correction-derived",
+      "field": "total_assets",
+      "period": "20180930",
+      "available_at": "2018-12-13T23:59:59.999999999+08:00",
+      "value_cny": "319496534868.64",
+      "evidence_kind": "derived-official-asset-adjustment",
+      "source_document_ids": [
+        "1205535950",
+        "1205667281"
+      ]
+    },
+    {
+      "id": "20180930-cfo-original-PDF",
+      "field": "n_cashflow_act",
+      "period": "20180930",
+      "available_at": "2018-10-26T23:59:59.999999999+08:00",
+      "value_cny": "18510722755.69",
+      "evidence_kind": "official-original",
+      "source_document_ids": [
+        "1205535950"
+      ]
+    },
+    {
+      "id": "20180930-cfo-later-API4",
+      "field": "n_cashflow_act",
+      "period": "20180930",
+      "available_at": "2019-10-30T23:59:59.999999999+08:00",
+      "value_cny": "18510722755.69",
+      "evidence_kind": "later-official-comparative-and-vendor-type4",
+      "source_document_ids": [
+        "1207034814"
+      ]
+    }
+  ],
+  "asof_assertions": [
+    {
+      "field": "total_assets",
+      "report_period": "20180630",
+      "as_of": "2018-08-23T23:59:59.999999999+08:00",
+      "expected_source_id": null,
+      "expected_value_cny": null,
+      "scope": "only-reviewed-source-graph-for-this-period"
+    },
+    {
+      "field": "total_assets",
+      "report_period": "20180630",
+      "as_of": "2018-08-24T23:59:59.999999999+08:00",
+      "expected_source_id": "20180630-assets-original",
+      "expected_value_cny": "314192995747.76",
+      "scope": "only-reviewed-source-graph-for-this-period"
+    },
+    {
+      "field": "total_assets",
+      "report_period": "20180630",
+      "as_of": "2018-12-12T23:59:59.999999999+08:00",
+      "expected_source_id": "20180630-assets-original",
+      "expected_value_cny": "314192995747.76",
+      "scope": "only-reviewed-source-graph-for-this-period"
+    },
+    {
+      "field": "total_assets",
+      "report_period": "20180630",
+      "as_of": "2018-12-13T23:59:59.999999999+08:00",
+      "expected_source_id": "20180630-assets-correction-derived",
+      "expected_value_cny": "314093369213.49",
+      "scope": "only-reviewed-source-graph-for-this-period"
+    },
+    {
+      "field": "n_cashflow_act",
+      "report_period": "20180630",
+      "as_of": "2018-08-24T23:59:59.999999999+08:00",
+      "original_PDF_source_allowed": true,
+      "later_API4_source_allowed": false,
+      "expected_value_cny": "10685673193.45",
+      "scope": "source-eligibility-not-an-exhaustive-latest-version-claim"
+    },
+    {
+      "field": "n_cashflow_act",
+      "report_period": "20180630",
+      "as_of": "2019-08-23T23:59:59.999999999+08:00",
+      "original_PDF_source_allowed": true,
+      "later_API4_source_allowed": false,
+      "expected_value_cny": "10685673193.45",
+      "scope": "source-eligibility-not-an-exhaustive-latest-version-claim"
+    },
+    {
+      "field": "n_cashflow_act",
+      "report_period": "20180630",
+      "as_of": "2019-08-24T23:59:59.999999999+08:00",
+      "original_PDF_source_allowed": true,
+      "later_API4_source_allowed": true,
+      "expected_value_cny": "10685673193.45",
+      "scope": "source-eligibility-not-an-exhaustive-latest-version-claim"
+    },
+    {
+      "field": "total_assets",
+      "report_period": "20180930",
+      "as_of": "2018-10-25T23:59:59.999999999+08:00",
+      "expected_source_id": null,
+      "expected_value_cny": null,
+      "scope": "only-reviewed-source-graph-for-this-period"
+    },
+    {
+      "field": "total_assets",
+      "report_period": "20180930",
+      "as_of": "2018-10-26T23:59:59.999999999+08:00",
+      "expected_source_id": "20180930-assets-original",
+      "expected_value_cny": "319596161402.91",
+      "scope": "only-reviewed-source-graph-for-this-period"
+    },
+    {
+      "field": "total_assets",
+      "report_period": "20180930",
+      "as_of": "2018-12-12T23:59:59.999999999+08:00",
+      "expected_source_id": "20180930-assets-original",
+      "expected_value_cny": "319596161402.91",
+      "scope": "only-reviewed-source-graph-for-this-period"
+    },
+    {
+      "field": "total_assets",
+      "report_period": "20180930",
+      "as_of": "2018-12-13T23:59:59.999999999+08:00",
+      "expected_source_id": "20180930-assets-correction-derived",
+      "expected_value_cny": "319496534868.64",
+      "scope": "only-reviewed-source-graph-for-this-period"
+    },
+    {
+      "field": "n_cashflow_act",
+      "report_period": "20180930",
+      "as_of": "2018-10-26T23:59:59.999999999+08:00",
+      "original_PDF_source_allowed": true,
+      "later_API4_source_allowed": false,
+      "expected_value_cny": "18510722755.69",
+      "scope": "source-eligibility-not-an-exhaustive-latest-version-claim"
+    },
+    {
+      "field": "n_cashflow_act",
+      "report_period": "20180930",
+      "as_of": "2019-10-29T23:59:59.999999999+08:00",
+      "original_PDF_source_allowed": true,
+      "later_API4_source_allowed": false,
+      "expected_value_cny": "18510722755.69",
+      "scope": "source-eligibility-not-an-exhaustive-latest-version-claim"
+    },
+    {
+      "field": "n_cashflow_act",
+      "report_period": "20180930",
+      "as_of": "2019-10-30T23:59:59.999999999+08:00",
+      "original_PDF_source_allowed": true,
+      "later_API4_source_allowed": true,
+      "expected_value_cny": "18510722755.69",
+      "scope": "source-eligibility-not-an-exhaustive-latest-version-claim"
+    }
+  ],
+  "time_contract": {
+    "timezone": "Asia/Shanghai",
+    "date_precision": "public-day-only",
+    "availability_rule": "公开日日终，next-natural-day00:00决策；不得用董事会/签署日提前。",
+    "current_period_rule": "known newer reviewed correction supersedes old source for the same period after its public day; these cases do not certify all issuer revisions"
+  },
+  "verification": {
+    "direct_official_line_values_checked": 6,
+    "vendor_row_amount_and_date_matches": 6,
+    "derived_asset_changes_checked": 2,
+    "source_document_fingerprints_checked": 5,
+    "complete_relevant_pages_rendered_and_visually_checked": true,
+    "exact_decimal_arithmetic": true,
+    "asof_cases_checked": 14,
+    "negative_controls_checked": [
+      "asset+0.01",
+      "CFO+0.01",
+      "late_API4_at_original_day",
+      "correction_before_publication"
+    ],
+    "new_financial_API_calls": 0,
+    "new_purchase_performed": false,
+    "runtime_projection_applied": false,
+    "computed_ic": false,
+    "computed_strategy_returns": false,
+    "negative_control_method": "只核本已审图中的精确金额及日期许可断言，不声称已运行新三表装载器或全域回归。"
+  },
+  "unknowns_and_limits": [
+    "本项只认证所列601985两期、两个字段及已审文档节点，未做发行人全公告穷尽搜索，不证明期间没有其他修订或全部版本同合并范围。",
+    "现金流类型5探测为空；两期原值来源为官方PDF，不能将本gold回写成供应商已返回的类型5行。",
+    "总资产修订数是由原始总资产与官方唯一列示资产科目变化相加得到的有据算术；本项未取得修订报表资产总计直接行，所查balance4也无这两期。",
+    "更正公告未列现金流表调整，本项只确认原报与次年比较列的CFO相同，不认证整张现金流表或全部中间版本。",
+    "未核601985两表类型1、其他报告期、TTM三个组件、最早快报/市场定量披露；不将本gold直接推广到其他发行人或解除全域data-blocked。"
+  ],
+  "source": {
+    "kind": "local-reference",
+    "review_references": [
+      "studies/factor-research/inputs/type5-probe-audit.json",
+      "studies/factor-research/inputs/type5-q3-original-review.json",
+      "studies/factor-research/inputs/next-economic-probe-audit.json"
+    ],
+    "input_probe_audit_sha256": "0911beca0ac953a78522e7b51711a5459b65b8e83d68c15f337c74007a4e33d2"
+  }
+}

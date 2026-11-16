@@ -243,3 +243,37 @@ def test_frozen_primary_cases_keep_both_versions_and_all_six_phases(strict):
     assert len(cases) == 12 and len({case["name"] for case in cases}) == 12
     assert {case["variant"] for case in cases} == {"baseline", "low_touch"}
     assert {case["phase"] for case in cases} == {0, 5, 10, 15, 20, 25}
+
+
+@pytest.mark.parametrize("delay", [1, 2])
+def test_plan_delay_defers_orders_but_keeps_original_plan_nav_and_observation(strict, delay):
+    market = SyntheticMarket(sessions=27)
+    policy = strict.FrozenAmihudPolicy(market, execution_delay_sessions=delay)
+    account = strict.ACCOUNT.run_account(market.bars(), market.calendar[21:], [],
+        initial_cash=1_000_000., asset_type="stock", max_adv=.01, slippage=.0015,
+        policy_step=policy, policy_symbols=market.symbols)
+    assert account["trades"].trade_date.min() == market.calendar[21 + delay]
+    assert policy.signals[0]["observation_date"] == market.calendar[20]
+    assert policy.trace[0]["plan_nav"] == 1_000_000.
+    assert policy.trace[delay]["plan_nav"] == 1_000_000.
+    assert len(policy.signals) == 1
+
+
+def test_replacement_plan_resets_delay_and_daily_prepare_still_runs(strict):
+    market = SyntheticMarket(sessions=27)
+    names = market.policies.load_models()["baseline"].build_plan(market.base, 1_000_000.)["names"]
+    market.removed_code, market.removed_from = names[0], market.calendar[21]
+    policy = strict.FrozenAmihudPolicy(market, execution_delay_sessions=2)
+    account = strict.ACCOUNT.run_account(market.bars(), market.calendar[21:], [],
+        initial_cash=1_000_000., asset_type="stock", max_adv=.01, slippage=.0015,
+        policy_step=policy, policy_symbols=market.symbols)
+    # 初始计划21日生成，22日按21日状态替代；重置后24日才首次执行。
+    assert account["trades"].trade_date.min() == market.calendar[24]
+    assert names[0] not in policy.trace[1]["names"]
+    assert policy.trace[1]["first_execution_index"] == 24
+
+
+@pytest.mark.parametrize("delay", [True, -1, 3, 1.5])
+def test_delay_requires_registered_integer(strict, delay):
+    with pytest.raises(ValueError):
+        strict.FrozenAmihudPolicy(SyntheticMarket(sessions=22), execution_delay_sessions=delay)

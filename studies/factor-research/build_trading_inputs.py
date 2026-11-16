@@ -34,6 +34,7 @@ REVIEW_FILES = {
     "dividend": "studies/personal-active-quant/inputs/h1-dividend-review.json",
     "canonical": "studies/factor-research/inputs/amihud-action-audit.json",
     "execution": "studies/factor-research/inputs/amihud-execution-action-review.json",
+    "initial_execution": "studies/factor-research/inputs/initial16-execution-action-review.json",
     "reorganization": "studies/factor-research/inputs/gross-reorganization-review.json",
 }
 BAR_COLUMNS = ("symbol", "trade_date", "open", "close", "volume", "paused", "buy_blocked",
@@ -165,7 +166,7 @@ def materialize_symbol(symbol, market, context, calendar, *, native_actions, gro
 
 
 def project_native_actions(reconciliation, symbols, calendar, *, start, end, original_review,
-                           canonical_review, known_dates=None, complex_keys=None):
+                           canonical_review, known_dates=None, complex_keys=None, execution_reviews=()):
     """沿用既有审查投影；唯一登记日期修复不会消除经济未知或人工标记。"""
     helpers = modules()
     cases, adapter = helpers["cases"], helpers["market"]
@@ -175,8 +176,19 @@ def project_native_actions(reconciliation, symbols, calendar, *, start, end, ori
         complex_keys = complex_known if complex_keys is None else complex_keys
     original = adapter.apply_original_action_evidence(reconciliation, original_review,
         symbols=symbols, start=start, end=end)
+    events=list(canonical_review['events']);keys={row['event_key'] for row in events}
+    for review in execution_reviews:
+        if review.get('changes_strategy_rules') is not False or not isinstance(review.get('entries'),list):
+            raise ValueError('invalid supplemental execution review')
+        for entry in review['entries']:
+            key=entry['event_key'];ex=key.split('@')[1]
+            if key in keys or cases.ACTION_AUDIT.term_problems(entry['terms'],ex) or not entry['document'].get('url'):
+                raise ValueError('duplicate or incomplete supplemental execution review: '+key)
+            events.append(dict(event_key=key,reviewed_terms=entry['terms'],
+                economic_term_status='sufficient-for-this-known-key',original_document_ids=[entry['document']['url']]))
+            keys.add(key)
     selected = set(symbols)
-    canonical = dict(canonical_review, events=[row for row in canonical_review["events"]
+    canonical = dict(canonical_review, events=[row for row in events
         if row["event_key"].split("@")[0] in selected and
         pd.Timestamp(start) <= pd.Timestamp(row["event_key"].split("@")[1]) <= pd.Timestamp(end)])
     actions, unresolved = cases.canonical_projection(original["actions"], original["unresolved_candidates"], canonical)
@@ -242,7 +254,8 @@ def _native_sources(store, master, requested, calendar, *, bar_start, cache):
     reconciliation = adapter.reconcile_corporate_actions(local, report, symbols=execution_symbols,
         start=bar_start, end=END, independent_actions=independent["actions"])
     projected = project_native_actions(reconciliation, execution_symbols, calendar, start=bar_start, end=END,
-        original_review=reviews["original"], canonical_review=reviews["canonical"])
+        original_review=reviews["original"], canonical_review=reviews["canonical"],
+        execution_reviews=[reviews['execution'],reviews['initial_execution']])
     cache_sources, cache_bindings = [], []
     for row in report["cache_sources"]:
         path = Path(cache)/row["cache_file"]

@@ -1,0 +1,126 @@
+{
+  "experiment": "initial16-longonly-walkforward",
+  "status": "complete-registered-account-matrix",
+  "period": {
+    "start": "2023-01-01",
+    "end": "2026-10-23",
+    "history_kind": "time-isolated-retrospective; true forward evidence starts after full rule freeze",
+    "outer_statistics_allowed": true
+  },
+  "account_count": 38,
+  "all_independent_accounts_passed": true,
+  "adoption": false,
+  "decision": "Complete account evidence; capital decision requires separate assessment of all cases.",
+  "contract_sha256": "e1f1c93ce7af6e96185b580cbdc8ff9219ac0c2685a3aea963f344d13ed3fc34",
+  "primary_metrics": {
+    "family-simple": {
+      "total_return": 0.1625927060527943,
+      "annualized_return": 0.04178772856042179,
+      "maximum_drawdown": 0.1405767910377067,
+      "sharpe": 0.3836430920662747,
+      "annualized_volatility": 0.12821388580252885,
+      "turnover": 18.318202179968576,
+      "average_cash_ratio": 0.21427111211990743,
+      "maximum_cash_ratio": 1.0,
+      "longest_underwater_trading_days": 353,
+      "yearly_returns": {
+        "2023": -0.06567241190339679,
+        "2024": 0.10394524753710122,
+        "2025": 0.13469289278944463,
+        "2026": -0.006649413472418986
+      },
+      "annualized_turnover": 4.9777723315132,
+      "turnover_definition": "two-sided gross traded value / average NAV",
+      "accounting": "raw-price; ex-date receivable; pay-date cash; zero cash rate by default; historical transaction taxes; conservative fixed-rate dividend tax reserve 0.2; sourced-face-value stock-bonus tax reserve 0.2; bonus tax cash on explicit date or share listing; conversion excluded"
+    },
+    "validation-selected-learning": {
+      "total_return": 0.2217575565446177,
+      "annualized_return": 0.05593512695434155,
+      "maximum_drawdown": 0.16034169646205054,
+      "sharpe": 0.44323685668391105,
+      "annualized_volatility": 0.1472439648979469,
+      "turnover": 29.02432695604789,
+      "average_cash_ratio": 0.18281066869132415,
+      "maximum_cash_ratio": 1.0,
+      "longest_underwater_trading_days": 192,
+      "yearly_returns": {
+        "2023": 0.04186424750888129,
+        "2024": 0.1290911520091993,
+        "2025": 0.07796058594064381,
+        "2026": -0.036521533321119626
+      },
+      "annualized_turnover": 7.8870453684912745,
+      "turnover_definition": "two-sided gross traded value / average NAV",
+      "accounting": "raw-price; ex-date receivable; pay-date cash; zero cash rate by default; historical transaction taxes; conservative fixed-rate dividend tax reserve 0.2; sourced-face-value stock-bonus tax reserve 0.2; bonus tax cash on explicit date or share listing; conversion excluded"
+    },
+    "market-etf": {
+      "total_return": 0.11933538049816983,
+      "annualized_return": 0.03110860374339408,
+      "maximum_drawdown": 0.23516443832434575,
+      "sharpe": 0.2769648674062394,
+      "annualized_volatility": 0.1522097171950581,
+      "turnover": 4.5379612840183725,
+      "average_cash_ratio": 0.23143882479319317,
+      "maximum_cash_ratio": 1.0,
+      "longest_underwater_trading_days": 352,
+      "yearly_returns": {
+        "2023": -0.12184007018974896,
+        "2024": 0.09393639541184196,
+        "2025": 0.2166995850969522,
+        "2026": -0.04234036309272504
+      },
+      "annualized_turnover": 1.2331416532658621,
+      "turnover_definition": "two-sided gross traded value / average NAV",
+      "accounting": "raw-price; ex-date receivable; pay-date cash; zero cash rate by default"
+    },
+    "three-asset-monthly-reference": {
+      "total_return": 0.3070731460638101,
+      "annualized_return": 0.07548221153476575,
+      "maximum_drawdown": 0.10655678412853309,
+      "sharpe": 0.9254029860710904,
+      "annualized_volatility": 0.08230646954761128,
+      "turnover": 1.9664641677172257,
+      "average_cash_ratio": 0.05614327128856085,
+      "maximum_cash_ratio": 0.06754643018306783,
+      "longest_underwater_trading_days": 174,
+      "yearly_returns": {
+        "2023": 0.003482433903141624,
+        "2024": 0.15838628694653556,
+        "2025": 0.17912264341416861,
+        "2026": -0.04637477477283647
+      },
+      "annualized_turnover": 0.5343652629666373,
+      "turnover_definition": "two-sided gross traded value / average NAV",
+      "accounting": "raw-price; ex-date receivable; pay-date cash; zero cash rate by default"
+    }
+  },
+  "paired_interval": "circular block20/60 sessions;2000 replications;seed20261116; realized account path conditional, no strategy refit",
+  "capital_decision_document": {
+    "path": "decision.md",
+    "sha256": "ed7070ebd1af09b30590a24ccac2dc82756c653ba7da3f3b05079e1186b0dfdd"
+  },
+  "inputs": [
+    {
+      "dataset": "initial16-historical800",
+      "provider": "versioned financial statements and dated public market inputs",
+      "version": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+      "date_range": {
+        "start": "2018-01-01",
+        "end": "2026-10-23"
+      },
+      "symbol_count": 1403,
+      "quality_grade": "B/C-retrospective"
+    }
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/summarize_strategy_accounts.py",
+      "studies/factor-research/run_account_matrix.py",
+      "studies/factor-research/run_strategy_accounts.py",
+      "src/quant_research/factors/rolling.py",
+      "src/quant_research/factors/execution.py",
+      "src/quant_research/factors/portfolio.py"
+    ]
+  }
+}

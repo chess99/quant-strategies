@@ -1,0 +1,51 @@
+{
+  "period": [
+    "2015-01-05",
+    "2026-10-23"
+  ],
+  "signal_symbols": 3409,
+  "execution_symbols": 3409,
+  "raw_bar_rows": 8214422,
+  "empty_quote_placeholders_removed": 234595,
+  "signal_panel_rows": 8838604,
+  "action_rows": 28551,
+  "unresolved_action_candidates": 3130,
+  "requested_ts_issuers": 3696,
+  "ts_cache_status_counts": {
+    "success": 3689,
+    "empty": 4,
+    "potential_truncation": 3
+  },
+  "action_audit_sha256": "eb9c7f4d96260c331488c1be37e6086a5fd3ca5d544039e9e5685695acf8b538",
+  "canonical_projected_keys": 64,
+  "registration_date_qualification": {
+    "restored_event_dates": 366,
+    "economic_terms_or_manual_flags_changed": false,
+    "complex_event_keys_excluded": 17,
+    "rule": "unique implemented vendor date; no existing date conflict; native record-close shares determine rights"
+  },
+  "input_manifest_sha256": {
+    "price_liquidity_panel": "91263d017007651caefac4d58d4e1d6d28d7fb113ce9be485620c4a60f953028",
+    "corporate_actions": "d3c890119896c6b9679e216e6b96eee9689999b159f3bc27f1f475a5b0f85c27",
+    "security_master": "c79ad15e5632434ad5d9f9bc88aca15e717db3e98bb98545df7fb38291d9b17f",
+    "daily_market_state": "de277f3ca2b4386e4bdf59436040357adfce82b8486d66c210de1e92c1a9750a"
+  },
+  "source_grade": "B retrospective; selected specific official corrections",
+  "additional_canonical_keys": [
+    "SH601011@2015-09-28",
+    "SZ000727@2016-06-24",
+    "SZ000795@2016-05-13",
+    "SZ002141@2016-10-24",
+    "SZ002201@2017-06-08",
+    "SZ002220@2015-05-05"
+  ],
+  "additional_execution_action_review_sha256": "3148e8b4c94a8d44580680dbb2177195fd1a40e1d1acf8b5d6819a676d5d5d95",
+  "cash_dividend_tax_assumption": 0.0,
+  "tax_model": "fixed reserve; not holding-period FIFO or actual broker debit timing",
+  "cash_tax_models": [
+    0.0,
+    0.2
+  ],
+  "stock_bonus_tax": 0.2,
+  "source_scope": "known-key source selection and actual path audit; historical pool not reduced"
+}

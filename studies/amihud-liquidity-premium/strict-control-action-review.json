@@ -1,0 +1,585 @@
+{
+  "schema_version": 1,
+  "scope": "specific-official-action-terms-observed-during-registered-strict-controls",
+  "changes_strategy_rules": false,
+  "entries": [
+    {
+      "event_key": "SH600519@2015-07-17",
+      "trigger": "预注册U层seed2登记日实际持股触发的送红股面值税基缺口。",
+      "document": {
+        "file": "600519-1201268407.PDF",
+        "url": "https://static.cninfo.com.cn/finalpage/2015-07-10/1201268407.PDF",
+        "published_on": "2015-07-10",
+        "sha256": "bc57d0f990fbd85a23a9fedb5ee52bf274e8f37ad556dfb4632056e07ae0bd42",
+        "title": "贵州茅台酒股份有限公司2014年度利润分配实施公告",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "verification": "完整实施公告文字已读取；权益、日期、税后金额及股本表的物理第1至4页已渲染并逐页视觉核对。",
+        "publication_date_scope": "按本份巨潮官方目录日期记录可得日；不将文内签署日期自动当作最早披露日。"
+      },
+      "excerpts": [
+        "每旧股毛现金4.374元、送红股0.1股；方案和股本表只列送股，不含资本公积转增。",
+        "登记2015-07-16；除权除息和现金发放2015-07-17；新增无限售条件股份上市2015-07-20。",
+        "事前上市公告物理第2页明确所发股票每股面值1.00元，证券代码600519；第4页再次明确人民币普通股及1.00元面值。",
+        "本次实施公告第2页：QFII按10%扣税，税后现金每股3.92660元；其扣税算术与上述1元面值交叉一致。"
+      ],
+      "terms": {
+        "cash_per_share": 4.374,
+        "share_multiplier": 1.1,
+        "record_date": "2015-07-16",
+        "pay_date": "2015-07-17",
+        "share_available_date": "2015-07-20",
+        "stock_bonus_rate": 0.1,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2001-08-22/53299295.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "tax_basis_crosscheck": {
+        "role": "明确事前A股面值为主证；本次QFII和自然人5%税后金额只作当期算术旁证，不替换研究账户税率或日期。",
+        "announced_cash_cny": "4.374",
+        "announced_stock_bonus_per_share": "0.1",
+        "announced_qfii_tax_rate": "0.10",
+        "announced_qfii_net_cash_per_share_cny": "3.92660",
+        "announced_individual_initial_tax_rate": "0.05",
+        "announced_individual_initial_net_cash_per_share_cny": "4.15030",
+        "implied_bonus_tax_par_cny": "1.000"
+      },
+      "remaining_uncertainty": "两份实施公告均明确2015年自然人初次按5%预扣，并按持有期在转让时补足，不能用当前税制覆盖该历史事实。这里只恢复权益条款及事前明确面值，不将已冻结固定20%预留说成真实FIFO扣税；完整自然人送股税结清日不唯一，bonus_tax_pay_date保持未知。原件零碎股按排序与同尾数随机分配，未认证个户实际CSDC分配。茅台2011年章程仅写人民币标明面值，未给数额，不能据该章程默认1元；采用事前上市原件的明确1元与2015实施公告QFII、个人5%税后金额双重交叉。",
+      "supplementary_documents": [
+        {
+          "file": "600519-53299295.PDF",
+          "url": "https://static.cninfo.com.cn/finalpage/2001-08-22/53299295.PDF",
+          "published_on": "2001-08-22",
+          "sha256": "ea5c3d99b0bd6a09d7bb84b3fe0a347e31c206efad55f568a4483656a65f6bd7",
+          "title": "贵州茅台酒股份有限公司股票上市公告书暨2001年中期财务报告",
+          "pages": [
+            2,
+            4
+          ],
+          "verification": "明确普通A股类别、每股面值及完整相关页已提取、渲染并视觉核对；不依赖章程默认面值。",
+          "publication_date_scope": "按本份巨潮官方目录日期记录可得日；不将文内签署日期自动当作最早披露日。"
+        }
+      ]
+    },
+    {
+      "event_key": "SH600735@2015-05-07",
+      "trigger": "预注册严格控制账户登记日实际持股触发的公司行动条款缺口。",
+      "document": {
+        "file": "600735-1200934917.pdf",
+        "title": "2014年度资本公积转增股本实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2015-04-29/1200934917.PDF",
+        "published_on": "2015-04-29",
+        "sha256": "98ea0eb32dbc42ffd64c85b233786f2c4d2357248c7af4f08c878fa27c048578",
+        "pages": [
+          1,
+          2
+        ],
+        "verification": "完整实施公告全文已读取；所列物理页面已渲染并视觉核对。"
+      },
+      "excerpts": [
+        "每10旧股毛现金0元、送红股0股、资本公积转增5股。",
+        "登记2015-05-06；除权除息2015-05-07。",
+        "新增无限售流通股上市/起始交易日2015-05-08。"
+      ],
+      "terms": {
+        "cash_per_share": 0.0,
+        "share_multiplier": 1.5,
+        "record_date": "2015-05-06",
+        "pay_date": null,
+        "share_available_date": "2015-05-08",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.5,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "源文件中不足1股按尾数排序/同尾数随机派送；本研究账户按已冻结整数股处理，未认证个户CSDC实际分配。自然人实际持有期税率和扣税日不由本条款投影恢复。 零现金及零送股由完整仅资本转增方案确认，不由第三方空值填零。"
+    },
+    {
+      "event_key": "SH601169@2015-07-17",
+      "trigger": "预注册U层seed2登记日实际持股触发的送红股面值税基缺口。",
+      "document": {
+        "file": "601169-1201268525.PDF",
+        "url": "https://static.cninfo.com.cn/finalpage/2015-07-10/1201268525.PDF",
+        "published_on": "2015-07-10",
+        "sha256": "f41769bca3d28089a99dabf61b45b5016bb8e0c3d6d2de4e9e8eea69f2248608",
+        "title": "北京银行股份有限公司2014年度利润分配实施公告",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "verification": "完整实施公告文字已读取；权益、日期、税后金额及股本表的物理第1至4页已渲染并逐页视觉核对。",
+        "publication_date_scope": "按本份巨潮官方目录日期记录可得日；不将文内签署日期自动当作最早披露日。"
+      },
+      "excerpts": [
+        "每10旧股毛现金2.5元、送红股2股；普通股股本表送股2,112,038,290股，公积金转股与其他均为0。",
+        "登记2015-07-16；除权除息和现金发放2015-07-17；新增可流通股上市2015-07-20。",
+        "事前A股招股书物理第3页同时明确股票为人民币普通股A股，每股面值人民币1元；未采用100元优先股面值。",
+        "本次实施公告第3页：QFII按10%扣税，每10股税后现金2.05元；与上述1元面值交叉一致。"
+      ],
+      "terms": {
+        "cash_per_share": 0.25,
+        "share_multiplier": 1.2,
+        "record_date": "2015-07-16",
+        "pay_date": "2015-07-17",
+        "share_available_date": "2015-07-20",
+        "stock_bonus_rate": 0.2,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2007-09-18/31735413.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "tax_basis_crosscheck": {
+        "role": "明确事前A股面值为主证；本次QFII和自然人5%税后金额只作当期算术旁证，不替换研究账户税率或日期。",
+        "announced_cash_cny": "0.25",
+        "announced_stock_bonus_per_share": "0.2",
+        "announced_qfii_tax_rate": "0.10",
+        "announced_qfii_net_cash_per_share_cny": "0.205",
+        "announced_individual_initial_tax_rate": "0.05",
+        "announced_individual_initial_net_cash_per_share_cny": "0.2275",
+        "implied_bonus_tax_par_cny": "1.0"
+      },
+      "remaining_uncertainty": "两份实施公告均明确2015年自然人初次按5%预扣，并按持有期在转让时补足，不能用当前税制覆盖该历史事实。这里只恢复权益条款及事前明确面值，不将已冻结固定20%预留说成真实FIFO扣税；完整自然人送股税结清日不唯一，bonus_tax_pay_date保持未知。原件零碎股按排序与同尾数随机分配，未认证个户实际CSDC分配。北京银行2014章程虽明文每股1元，末页限定H股挂牌生效，不能称该稿已生效；未据该稿独立取值，改用事前A股招股书明确面值，并由本次普通股实施公告税后算术交叉。",
+      "supplementary_documents": [
+        {
+          "file": "601169-31735413.PDF",
+          "url": "https://static.cninfo.com.cn/finalpage/2007-09-18/31735413.PDF",
+          "published_on": "2007-09-18",
+          "sha256": "1eb7eda92da709040866eb393b46345e0b8a6153abf0ba14d6d4563198d78698",
+          "title": "北京银行股份有限公司首次公开发行股票招股说明书",
+          "pages": [
+            3
+          ],
+          "verification": "明确普通A股类别、每股面值及完整相关页已提取、渲染并视觉核对；不依赖章程默认面值。",
+          "publication_date_scope": "按本份巨潮官方目录日期记录可得日；不将文内签署日期自动当作最早披露日。"
+        }
+      ]
+    },
+    {
+      "event_key": "SH603056@2019-06-28",
+      "trigger": "预注册严格控制账户登记日实际持股触发的公司行动条款缺口。",
+      "document": {
+        "file": "603056-1206375260.pdf",
+        "title": "2018年年度权益分派实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2019-06-21/1206375260.PDF",
+        "published_on": "2019-06-21",
+        "sha256": "4d5d086e50a476c277b0eb4350a2ec1ae56c865088f0e144d8a1a7a64ccadad7",
+        "pages": [
+          1,
+          2
+        ],
+        "verification": "完整实施公告全文已读取；所列物理页面已渲染并视觉核对。"
+      },
+      "excerpts": [
+        "每10旧股毛现金2.19元、送红股0股、资本公积转增0股。",
+        "登记2019-06-27；除权除息2019-06-28。",
+        "委托中国结算向普通流通股股东发放现金日2019-06-28；采用税前毛额，税由账户独立处理。"
+      ],
+      "terms": {
+        "cash_per_share": 0.219,
+        "share_multiplier": 1.0,
+        "record_date": "2019-06-27",
+        "pay_date": "2019-06-28",
+        "share_available_date": null,
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "源文件中不足1股按尾数排序/同尾数随机派送；本研究账户按已冻结整数股处理，未认证个户CSDC实际分配。自然人实际持有期税率和扣税日不由本条款投影恢复。 完整实施方案仅列现金，与本地无送转倍率一致。"
+    },
+    {
+      "event_key": "SZ000035@2016-05-27",
+      "trigger": "预注册严格控制账户登记日实际持股触发的公司行动条款缺口。",
+      "document": {
+        "file": "000035-1202333168.pdf",
+        "title": "2015年年度权益分派实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2016-05-21/1202333168.PDF",
+        "published_on": "2016-05-21",
+        "sha256": "0d18d13a52c3a7791fb6196ddee8851ae1ddcae4592efc03c0d310eb82bef372",
+        "pages": [
+          1,
+          2
+        ],
+        "verification": "完整实施公告全文已读取；所列物理页面已渲染并视觉核对。"
+      },
+      "excerpts": [
+        "每10旧股毛现金0元、送红股0股、资本公积转增10股。",
+        "登记2016-05-26；除权除息2016-05-27。",
+        "新增无限售流通股上市/起始交易日2016-05-27。",
+        "因未分配利润为负数，2015年度不进行利润分配，仅每10股资本转增10股。"
+      ],
+      "terms": {
+        "cash_per_share": 0.0,
+        "share_multiplier": 2.0,
+        "record_date": "2016-05-26",
+        "pay_date": null,
+        "share_available_date": "2016-05-27",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 1.0,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "源文件中不足1股按尾数排序/同尾数随机派送；本研究账户按已冻结整数股处理，未认证个户CSDC实际分配。自然人实际持有期税率和扣税日不由本条款投影恢复。 零现金及零送股由完整仅资本转增方案确认，不由第三方空值填零。"
+    },
+    {
+      "event_key": "SZ000748@2015-05-15",
+      "trigger": "预注册严格控制账户登记日实际持股触发的公司行动条款缺口。",
+      "document": {
+        "file": "000748-1200978492.pdf",
+        "title": "2014年年度权益分派实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2015-05-08/1200978492.PDF",
+        "published_on": "2015-05-08",
+        "sha256": "231b4adbf66ec50b1c640cb52945ee4a6d1e6b39177abb65171b0907f8e5dde2",
+        "pages": [
+          1,
+          2
+        ],
+        "verification": "完整实施公告全文已读取；所列物理页面已渲染并视觉核对。"
+      },
+      "excerpts": [
+        "每10旧股毛现金0.7元、送红股0股、资本公积转增10股。",
+        "登记2015-05-14；除权除息2015-05-15。",
+        "委托中国结算向普通流通股股东发放现金日2015-05-15；采用税前毛额，税由账户独立处理。",
+        "新增无限售流通股上市/起始交易日2015-05-15。"
+      ],
+      "terms": {
+        "cash_per_share": 0.07,
+        "share_multiplier": 2.0,
+        "record_date": "2015-05-14",
+        "pay_date": "2015-05-15",
+        "share_available_date": "2015-05-15",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 1.0,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "源文件中不足1股按尾数排序/同尾数随机派送；本研究账户按已冻结整数股处理，未认证个户CSDC实际分配。自然人实际持有期税率和扣税日不由本条款投影恢复。"
+    },
+    {
+      "event_key": "SZ000859@2015-05-12",
+      "trigger": "预注册严格控制账户登记日实际持股触发的公司行动条款缺口。",
+      "document": {
+        "file": "000859-1200961763.pdf",
+        "title": "2014年年度权益分派实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2015-05-05/1200961763.PDF",
+        "published_on": "2015-05-05",
+        "sha256": "11dad932003cf44ad88945b6b103e08765ea8006b4c662f11bc55d82121b1c95",
+        "pages": [
+          1,
+          2
+        ],
+        "verification": "完整实施公告全文已读取；所列物理页面已渲染并视觉核对。"
+      },
+      "excerpts": [
+        "每10旧股毛现金0元、送红股0股、资本公积转增3股。",
+        "登记2015-05-11；除权除息2015-05-12。",
+        "新增无限售流通股上市/起始交易日2015-05-12。"
+      ],
+      "terms": {
+        "cash_per_share": 0.0,
+        "share_multiplier": 1.3,
+        "record_date": "2015-05-11",
+        "pay_date": null,
+        "share_available_date": "2015-05-12",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.3,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "源文件中不足1股按尾数排序/同尾数随机派送；本研究账户按已冻结整数股处理，未认证个户CSDC实际分配。自然人实际持有期税率和扣税日不由本条款投影恢复。 零现金及零送股由完整仅资本转增方案确认，不由第三方空值填零。"
+    },
+    {
+      "event_key": "SZ002043@2016-04-28",
+      "trigger": "预注册严格控制账户登记日实际持股触发的公司行动条款缺口。",
+      "document": {
+        "file": "002043-1202210967.pdf",
+        "title": "2015年度权益分派实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2016-04-21/1202210967.PDF",
+        "published_on": "2016-04-21",
+        "sha256": "de8cdb3ff39d5e05494f31a4b5f6ea62d4be764d8ce870f104a68f188902dd19",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "verification": "完整实施公告全文已读取；所列物理页面已渲染并视觉核对。"
+      },
+      "excerpts": [
+        "每10旧股毛现金1.3元、送红股3.4股、资本公积转增1.6股。",
+        "登记2016-04-27；除权除息2016-04-28。",
+        "委托中国结算向普通流通股股东发放现金日2016-04-28；采用税前毛额，税由账户独立处理。",
+        "新增无限售流通股上市/起始交易日2016-04-28。",
+        "事前招股附录物理第6页明确股份总额8000万股、每股面值1元及同一公司沿革。",
+        "本次QFII扣10%后每10旧股现金0.83元，与毛息1.3元、送3.4股及面值1元交叉一致。"
+      ],
+      "terms": {
+        "cash_per_share": 0.13,
+        "share_multiplier": 1.5,
+        "record_date": "2016-04-27",
+        "pay_date": "2016-04-28",
+        "share_available_date": "2016-04-28",
+        "stock_bonus_rate": 0.34,
+        "capital_conversion_rate": 0.16,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2005-04-01/15172200.PDF"
+      },
+      "remaining_uncertainty": "源文件中不足1股按尾数排序/同尾数随机派送；本研究账户按已冻结整数股处理，未认证个户CSDC实际分配。自然人实际持有期税率和扣税日不由本条款投影恢复。 2014章程只说人民币标明面值而未给金额；2016修正案只改注册资本/股数，均未单独作为每股1元依据。",
+      "supplementary_documents": [
+        {
+          "file": "002043-15172200.pdf",
+          "url": "https://static.cninfo.com.cn/finalpage/2005-04-01/15172200.PDF",
+          "published_on": "2005-04-01",
+          "sha256": "fd0631df8b16d421b5d67d7dfb84b42f4eaa489ce015d249fb0e20dfda7df057",
+          "title": "德华兔宝宝装饰新材股份有限公司招股意向书附录",
+          "pages": [
+            6
+          ],
+          "verification": "会计报表附注公司基本情况完整相关页已提取、渲染并视觉核对。"
+        }
+      ]
+    },
+    {
+      "event_key": "SZ002059@2015-05-14",
+      "trigger": "预注册严格控制账户登记日实际持股触发的公司行动条款缺口。",
+      "document": {
+        "file": "002059-1200978744.pdf",
+        "title": "2014年年度权益分派实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2015-05-08/1200978744.PDF",
+        "published_on": "2015-05-08",
+        "sha256": "4346d4a6fba67f9006961d20d2d5a9779606d9622aa8b9e13bc719feec838b2d",
+        "pages": [
+          1,
+          2
+        ],
+        "verification": "完整实施公告全文已读取；所列物理页面已渲染并视觉核对。"
+      },
+      "excerpts": [
+        "每10旧股毛现金0元、送红股0股、资本公积转增10股。",
+        "登记2015-05-13；除权除息2015-05-14。",
+        "新增无限售流通股上市/起始交易日2015-05-14。"
+      ],
+      "terms": {
+        "cash_per_share": 0.0,
+        "share_multiplier": 2.0,
+        "record_date": "2015-05-13",
+        "pay_date": null,
+        "share_available_date": "2015-05-14",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 1.0,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "源文件中不足1股按尾数排序/同尾数随机派送；本研究账户按已冻结整数股处理，未认证个户CSDC实际分配。自然人实际持有期税率和扣税日不由本条款投影恢复。 零现金及零送股由完整仅资本转增方案确认，不由第三方空值填零。"
+    },
+    {
+      "event_key": "SZ002220@2017-04-24",
+      "trigger": "预注册严格控制账户登记日实际持股触发的公司行动条款缺口。",
+      "document": {
+        "file": "002220-1203299080.pdf",
+        "title": "2016年年度权益分派实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2017-04-17/1203299080.PDF",
+        "published_on": "2017-04-17",
+        "sha256": "180002f9715c26e09622f2603947eb8d392ad81851e57cfa262cc2638c9a5f3e",
+        "pages": [
+          1,
+          2
+        ],
+        "verification": "完整实施公告全文已读取；所列物理页面已渲染并视觉核对。"
+      },
+      "excerpts": [
+        "每10旧股毛现金0.5元、送红股0股、资本公积转增0股。",
+        "登记2017-04-21；除权除息2017-04-24。",
+        "委托中国结算向普通流通股股东发放现金日2017-04-24；采用税前毛额，税由账户独立处理。"
+      ],
+      "terms": {
+        "cash_per_share": 0.05,
+        "share_multiplier": 1.0,
+        "record_date": "2017-04-21",
+        "pay_date": "2017-04-24",
+        "share_available_date": null,
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "源文件中不足1股按尾数排序/同尾数随机派送；本研究账户按已冻结整数股处理，未认证个户CSDC实际分配。自然人实际持有期税率和扣税日不由本条款投影恢复。 完整实施方案仅列现金，与本地无送转倍率一致。"
+    },
+    {
+      "event_key": "SZ002435@2019-06-18",
+      "trigger": "预注册严格控制账户登记日实际持股触发的公司行动条款缺口。",
+      "document": {
+        "file": "002435-1206345473.pdf",
+        "title": "2018年年度权益分派实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2019-06-11/1206345473.PDF",
+        "published_on": "2019-06-11",
+        "sha256": "f9a512c70e08096c02828e26d9c460cabfd82c6d717f83120a60848dab7c6b3f",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "verification": "完整实施公告全文已读取；所列物理页面已渲染并视觉核对。"
+      },
+      "excerpts": [
+        "每10旧股毛现金1元、送红股0股、资本公积转增5股。",
+        "登记2019-06-17；除权除息2019-06-18。",
+        "委托中国结算向普通流通股股东发放现金日2019-06-18；采用税前毛额，税由账户独立处理。",
+        "新增无限售流通股上市/起始交易日2019-06-18。"
+      ],
+      "terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.5,
+        "record_date": "2019-06-17",
+        "pay_date": "2019-06-18",
+        "share_available_date": "2019-06-18",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.5,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "源文件中不足1股按尾数排序/同尾数随机派送；本研究账户按已冻结整数股处理，未认证个户CSDC实际分配。自然人实际持有期税率和扣税日不由本条款投影恢复。 方案基数剔除公司回购账户；普通流通股股东按公告每旧股比例享权，不用总股本差额反推个人比例。"
+    },
+    {
+      "event_key": "SZ002499@2018-07-19",
+      "trigger": "预注册严格控制账户登记日实际持股触发的公司行动条款缺口。",
+      "document": {
+        "file": "002499-1205141221.pdf",
+        "title": "2017年度权益分派实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2018-07-12/1205141221.PDF",
+        "published_on": "2018-07-12",
+        "sha256": "2a21939e1c3f5995fcaee738d06c319a36eacd2576ab7fa16ba75002a42377a8",
+        "pages": [
+          1,
+          2
+        ],
+        "verification": "完整实施公告全文已读取；所列物理页面已渲染并视觉核对。"
+      },
+      "excerpts": [
+        "每10旧股毛现金0.2元、送红股0股、资本公积转增0股。",
+        "登记2018-07-18；除权除息2018-07-19。",
+        "委托中国结算向普通流通股股东发放现金日2018-07-19；采用税前毛额，税由账户独立处理。"
+      ],
+      "terms": {
+        "cash_per_share": 0.02,
+        "share_multiplier": 1.0,
+        "record_date": "2018-07-18",
+        "pay_date": "2018-07-19",
+        "share_available_date": null,
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "源文件中不足1股按尾数排序/同尾数随机派送；本研究账户按已冻结整数股处理，未认证个户CSDC实际分配。自然人实际持有期税率和扣税日不由本条款投影恢复。 完整实施方案仅列现金，与本地无送转倍率一致。"
+    },
+    {
+      "event_key": "SZ002502@2018-07-24",
+      "trigger": "预注册严格控制账户登记日实际持股触发的公司行动条款缺口。",
+      "document": {
+        "file": "002502-1205169257.pdf",
+        "title": "2017年年度权益分派实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2018-07-17/1205169257.PDF",
+        "published_on": "2018-07-17",
+        "sha256": "c9d030e81cc177181ea70c78e5e5c7d15f5cd5fbb60fbb912feaa38521d6cd7b",
+        "pages": [
+          1,
+          2
+        ],
+        "verification": "完整实施公告全文已读取；所列物理页面已渲染并视觉核对。"
+      },
+      "excerpts": [
+        "每10旧股毛现金0.5元、送红股0股、资本公积转增0股。",
+        "登记2018-07-23；除权除息2018-07-24。",
+        "委托中国结算向普通流通股股东发放现金日2018-07-24；采用税前毛额，税由账户独立处理。"
+      ],
+      "terms": {
+        "cash_per_share": 0.05,
+        "share_multiplier": 1.0,
+        "record_date": "2018-07-23",
+        "pay_date": "2018-07-24",
+        "share_available_date": null,
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "源文件中不足1股按尾数排序/同尾数随机派送；本研究账户按已冻结整数股处理，未认证个户CSDC实际分配。自然人实际持有期税率和扣税日不由本条款投影恢复。 完整实施方案仅列现金，与本地无送转倍率一致。"
+    },
+    {
+      "event_key": "SZ002770@2017-06-15",
+      "trigger": "预注册严格控制账户登记日实际持股触发的公司行动条款缺口。",
+      "document": {
+        "file": "002770-1203598601.pdf",
+        "title": "2016年年度权益分派实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2017-06-08/1203598601.PDF",
+        "published_on": "2017-06-08",
+        "sha256": "baad1636c5685965d086566780877462f96b69944f039b79a8db20ab78612092",
+        "pages": [
+          1,
+          2
+        ],
+        "verification": "完整实施公告全文已读取；所列物理页面已渲染并视觉核对。"
+      },
+      "excerpts": [
+        "每10旧股毛现金0.24元、送红股0股、资本公积转增9股。",
+        "登记2017-06-14；除权除息2017-06-15。",
+        "委托中国结算向普通流通股股东发放现金日2017-06-15；采用税前毛额，税由账户独立处理。",
+        "新增无限售流通股上市/起始交易日2017-06-15。"
+      ],
+      "terms": {
+        "cash_per_share": 0.024,
+        "share_multiplier": 1.9,
+        "record_date": "2017-06-14",
+        "pay_date": "2017-06-15",
+        "share_available_date": "2017-06-15",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.9,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "源文件中不足1股按尾数排序/同尾数随机派送；本研究账户按已冻结整数股处理，未认证个户CSDC实际分配。自然人实际持有期税率和扣税日不由本条款投影恢复。"
+    },
+    {
+      "event_key": "SZ002955@2020-06-05",
+      "trigger": "预注册严格控制账户登记日实际持股触发的公司行动条款缺口。",
+      "document": {
+        "file": "002955-1207872120.pdf",
+        "title": "2019年年度权益分派实施公告",
+        "url": "https://static.cninfo.com.cn/finalpage/2020-05-29/1207872120.PDF",
+        "published_on": "2020-05-29",
+        "sha256": "32ab9b840bc45ea4983383d7f73cfc44579efdade5f8370ddbdf3aabe9753492",
+        "pages": [
+          1,
+          2
+        ],
+        "verification": "完整实施公告全文已读取；所列物理页面已渲染并视觉核对。"
+      },
+      "excerpts": [
+        "每10旧股毛现金0元、送红股0股、资本公积转增7股。",
+        "登记2020-06-04；除权除息2020-06-05。",
+        "新增无限售流通股上市/起始交易日2020-06-05。"
+      ],
+      "terms": {
+        "cash_per_share": 0.0,
+        "share_multiplier": 1.7,
+        "record_date": "2020-06-04",
+        "pay_date": null,
+        "share_available_date": "2020-06-05",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.7,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "源文件中不足1股按尾数排序/同尾数随机派送；本研究账户按已冻结整数股处理，未认证个户CSDC实际分配。自然人实际持有期税率和扣税日不由本条款投影恢复。 零现金及零送股由完整仅资本转增方案确认，不由第三方空值填零。"
+    }
+  ]
+}

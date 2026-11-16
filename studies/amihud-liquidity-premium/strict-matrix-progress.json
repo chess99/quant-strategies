@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "study_id": "amihud-strict-matrix",
+  "status": "main-default-regression-passed-other-cases-pending",
+  "completed_reference_cases": 2,
+  "new_matrix_runs_started": 2,
+  "maximum_cases": 50,
+  "stages": [
+    {
+      "id": "existing-zero-tax-reference",
+      "count": 2,
+      "status": "existing-verified-reference"
+    },
+    {
+      "id": "main-cost-phases",
+      "count": 36,
+      "status": "2-of-36-passed",
+      "passed": 2
+    },
+    {
+      "id": "execution-sensitivity",
+      "count": 6,
+      "status": "not-started"
+    },
+    {
+      "id": "capacity",
+      "count": 6,
+      "status": "not-started"
+    }
+  ],
+  "capital_approved": false,
+  "previously_archived_default_accounts": 4,
+  "completed_reference_cases_note": "其中2个税0账户计入本50的existing-zero-tax-reference；另2个税20默认账户将由主36包装逐表回归，未算新矩阵完成。",
+  "new_matrix_accounts_passed": 2,
+  "default_zero_delay_exact_regression": "strict-default-regression.json"
+}

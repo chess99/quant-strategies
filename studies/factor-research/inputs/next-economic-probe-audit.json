@@ -1,0 +1,1272 @@
+{
+  "schema_version": 1,
+  "study": "next-economic-batch-field-feasibility",
+  "audit_date": "2026-11-16",
+  "provider_class": "existing-authorized-tushare-compatible-relay",
+  "endpoint_host": "datahubco.com",
+  "source": {
+    "kind": "local-reference",
+    "dataset": "fixed-financial-api-schema-and-version-probes"
+  },
+  "existing_subscription_used": true,
+  "new_purchase_performed": false,
+  "credentials_persisted": false,
+  "scope": {
+    "default_issuers": [
+      "000001.SZ",
+      "600519.SH",
+      "000651.SZ"
+    ],
+    "default_api_requests": 9,
+    "explicit_indicator_update_flag_requests": 3,
+    "gold_issuer": "601985.SH",
+    "gold_types": [
+      "4",
+      "5"
+    ],
+    "gold_api_requests": 4,
+    "total_direct_api_requests": 16,
+    "announcement_or_period_request_start": "20140101",
+    "request_end": "20261023",
+    "all_issuer_coverage_claimed": false
+  },
+  "before_probe": {
+    "balancesheet_cached_requests": 0,
+    "cashflow_cached_requests": 0,
+    "fina_indicator_cached_requests": 0,
+    "existing_income_scope_issuers": 1403,
+    "old_fundamentals_dataset": "fundamentals_pit",
+    "old_fundamentals_rows": 346418,
+    "old_fundamentals_provider": "eastmoney/securities-financial-statements",
+    "old_fundamentals_strict_vintage_certified": false
+  },
+  "probes": [
+    {
+      "api_name": "balancesheet",
+      "symbol": "000001.SZ",
+      "params": {
+        "ts_code": "000001.SZ",
+        "start_date": "20140101",
+        "end_date": "20261023"
+      },
+      "requested_fields": "",
+      "status": "success",
+      "rows": 78,
+      "response_sha256": "db873514109fd3cf9e15eb658726328a20637fbce685c7fcd35d3509e07d6094",
+      "distinct_periods": 51,
+      "periods_with_multiple_rows": 27,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 0,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 78,
+        "minimum": "20140307",
+        "maximum": "20260815"
+      },
+      "f_ann_date": {
+        "present": true,
+        "nonmissing": 78,
+        "minimum": "20140307",
+        "maximum": "20260815"
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 78,
+        "minimum": "20131231",
+        "maximum": "20260630"
+      },
+      "report_type": {
+        "present": true,
+        "counts": {
+          "1": 78
+        }
+      },
+      "update_flag": {
+        "present": true,
+        "counts": {
+          "0": 40,
+          "1": 38
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:07:52.354004+00:00",
+      "fields_present": {
+        "total_assets": true,
+        "total_liab": true,
+        "total_hldr_eqy_exc_min_int": true,
+        "money_cap": true,
+        "ann_date": true,
+        "f_ann_date": true,
+        "report_type": true,
+        "comp_type": true,
+        "update_flag": true
+      },
+      "nonnull_periods": {
+        "total_assets": 51,
+        "total_liab": 51,
+        "total_hldr_eqy_exc_min_int": 51,
+        "money_cap": 0
+      },
+      "same_period_selected_field_difference_counts": {
+        "total_assets": 0,
+        "total_liab": 0,
+        "total_hldr_eqy_exc_min_int": 0,
+        "money_cap": 0
+      }
+    },
+    {
+      "api_name": "cashflow",
+      "symbol": "000001.SZ",
+      "params": {
+        "ts_code": "000001.SZ",
+        "start_date": "20140101",
+        "end_date": "20261023"
+      },
+      "requested_fields": "",
+      "status": "success",
+      "rows": 69,
+      "response_sha256": "e2524f12e14a2848f9a972cecc7eb35526cf7a8d6520f6f52384644e1d414b24",
+      "distinct_periods": 51,
+      "periods_with_multiple_rows": 18,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 0,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 69,
+        "minimum": "20140307",
+        "maximum": "20260815"
+      },
+      "f_ann_date": {
+        "present": true,
+        "nonmissing": 69,
+        "minimum": "20140307",
+        "maximum": "20260815"
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 69,
+        "minimum": "20131231",
+        "maximum": "20260630"
+      },
+      "report_type": {
+        "present": true,
+        "counts": {
+          "1": 69
+        }
+      },
+      "update_flag": {
+        "present": true,
+        "counts": {
+          "0": 45,
+          "1": 24
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:07:55.775543+00:00",
+      "fields_present": {
+        "n_cashflow_act": true,
+        "c_pay_acq_const_fiolta": true,
+        "net_profit": true,
+        "ann_date": true,
+        "f_ann_date": true,
+        "report_type": true,
+        "comp_type": true,
+        "update_flag": true
+      },
+      "nonnull_periods": {
+        "n_cashflow_act": 51,
+        "c_pay_acq_const_fiolta": 51,
+        "net_profit": 26
+      },
+      "same_period_selected_field_difference_counts": {
+        "n_cashflow_act": 0,
+        "c_pay_acq_const_fiolta": 0,
+        "net_profit": 0
+      }
+    },
+    {
+      "api_name": "fina_indicator",
+      "symbol": "000001.SZ",
+      "params": {
+        "ts_code": "000001.SZ",
+        "start_date": "20140101",
+        "end_date": "20261023"
+      },
+      "requested_fields": "",
+      "status": "success",
+      "rows": 91,
+      "response_sha256": "c007d6a6f42c364643b93661b22edee80f6e448c1d47b31384b29b8ebd279fe9",
+      "distinct_periods": 51,
+      "periods_with_multiple_rows": 40,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 2,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 91,
+        "minimum": "20140424",
+        "maximum": "20261024"
+      },
+      "f_ann_date": {
+        "present": false,
+        "nonmissing": 0,
+        "minimum": null,
+        "maximum": null
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 91,
+        "minimum": "20140331",
+        "maximum": "20260930"
+      },
+      "report_type": {
+        "present": false,
+        "counts": {
+          "None": 91
+        }
+      },
+      "update_flag": {
+        "present": false,
+        "counts": {
+          "None": 91
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:07:58.140924+00:00",
+      "fields_present": {
+        "roe": true,
+        "roa": true,
+        "profit_dedt": true,
+        "ann_date": true,
+        "f_ann_date": false,
+        "report_type": false,
+        "comp_type": false,
+        "update_flag": false
+      },
+      "nonnull_periods": {
+        "roe": 51,
+        "roa": 0,
+        "profit_dedt": 51
+      },
+      "same_period_selected_field_difference_counts": {
+        "roe": 0,
+        "roa": 0,
+        "profit_dedt": 2
+      }
+    },
+    {
+      "api_name": "balancesheet",
+      "symbol": "600519.SH",
+      "params": {
+        "ts_code": "600519.SH",
+        "start_date": "20140101",
+        "end_date": "20261023"
+      },
+      "requested_fields": "",
+      "status": "success",
+      "rows": 72,
+      "response_sha256": "d2b2cd3483c4b6e120f75f728d1a5fe9a99094c53e0b05c07837b56f28a0584a",
+      "distinct_periods": 51,
+      "periods_with_multiple_rows": 21,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 0,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 72,
+        "minimum": "20140325",
+        "maximum": "20260815"
+      },
+      "f_ann_date": {
+        "present": true,
+        "nonmissing": 72,
+        "minimum": "20140325",
+        "maximum": "20260815"
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 72,
+        "minimum": "20131231",
+        "maximum": "20260630"
+      },
+      "report_type": {
+        "present": true,
+        "counts": {
+          "1": 72
+        }
+      },
+      "update_flag": {
+        "present": true,
+        "counts": {
+          "1": 23,
+          "0": 49
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:08:00.826923+00:00",
+      "fields_present": {
+        "total_assets": true,
+        "total_liab": true,
+        "total_hldr_eqy_exc_min_int": true,
+        "money_cap": true,
+        "ann_date": true,
+        "f_ann_date": true,
+        "report_type": true,
+        "comp_type": true,
+        "update_flag": true
+      },
+      "nonnull_periods": {
+        "total_assets": 51,
+        "total_liab": 51,
+        "total_hldr_eqy_exc_min_int": 51,
+        "money_cap": 51
+      },
+      "same_period_selected_field_difference_counts": {
+        "total_assets": 0,
+        "total_liab": 0,
+        "total_hldr_eqy_exc_min_int": 0,
+        "money_cap": 0
+      }
+    },
+    {
+      "api_name": "cashflow",
+      "symbol": "600519.SH",
+      "params": {
+        "ts_code": "600519.SH",
+        "start_date": "20140101",
+        "end_date": "20261023"
+      },
+      "requested_fields": "",
+      "status": "success",
+      "rows": 66,
+      "response_sha256": "884f09f754b969b5adccda7c10807a096d50ef69855389a4cfe2f0894094396e",
+      "distinct_periods": 51,
+      "periods_with_multiple_rows": 15,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 0,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 66,
+        "minimum": "20140325",
+        "maximum": "20260815"
+      },
+      "f_ann_date": {
+        "present": true,
+        "nonmissing": 66,
+        "minimum": "20140325",
+        "maximum": "20260815"
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 66,
+        "minimum": "20131231",
+        "maximum": "20260630"
+      },
+      "report_type": {
+        "present": true,
+        "counts": {
+          "1": 66
+        }
+      },
+      "update_flag": {
+        "present": true,
+        "counts": {
+          "1": 32,
+          "0": 34
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:08:04.007945+00:00",
+      "fields_present": {
+        "n_cashflow_act": true,
+        "c_pay_acq_const_fiolta": true,
+        "net_profit": true,
+        "ann_date": true,
+        "f_ann_date": true,
+        "report_type": true,
+        "comp_type": true,
+        "update_flag": true
+      },
+      "nonnull_periods": {
+        "n_cashflow_act": 51,
+        "c_pay_acq_const_fiolta": 51,
+        "net_profit": 26
+      },
+      "same_period_selected_field_difference_counts": {
+        "n_cashflow_act": 0,
+        "c_pay_acq_const_fiolta": 0,
+        "net_profit": 0
+      }
+    },
+    {
+      "api_name": "fina_indicator",
+      "symbol": "600519.SH",
+      "params": {
+        "ts_code": "600519.SH",
+        "start_date": "20140101",
+        "end_date": "20261023"
+      },
+      "requested_fields": "",
+      "status": "success",
+      "rows": 91,
+      "response_sha256": "c336043aa7b23d93c3c3f8dad35279dbc8360525453ff621212c3df59e759298",
+      "distinct_periods": 51,
+      "periods_with_multiple_rows": 40,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 1,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 91,
+        "minimum": "20140425",
+        "maximum": "20261031"
+      },
+      "f_ann_date": {
+        "present": false,
+        "nonmissing": 0,
+        "minimum": null,
+        "maximum": null
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 91,
+        "minimum": "20140331",
+        "maximum": "20260930"
+      },
+      "report_type": {
+        "present": false,
+        "counts": {
+          "None": 91
+        }
+      },
+      "update_flag": {
+        "present": false,
+        "counts": {
+          "None": 91
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:08:09.066114+00:00",
+      "fields_present": {
+        "roe": true,
+        "roa": true,
+        "profit_dedt": true,
+        "ann_date": true,
+        "f_ann_date": false,
+        "report_type": false,
+        "comp_type": false,
+        "update_flag": false
+      },
+      "nonnull_periods": {
+        "roe": 51,
+        "roa": 51,
+        "profit_dedt": 51
+      },
+      "same_period_selected_field_difference_counts": {
+        "roe": 0,
+        "roa": 0,
+        "profit_dedt": 0
+      }
+    },
+    {
+      "api_name": "balancesheet",
+      "symbol": "000651.SZ",
+      "params": {
+        "ts_code": "000651.SZ",
+        "start_date": "20140101",
+        "end_date": "20261023"
+      },
+      "requested_fields": "",
+      "status": "success",
+      "rows": 73,
+      "response_sha256": "74ea98528bd430a7a47d3ad2a38ee908b4e4b08f6abf997bde741ceea3cb0c40",
+      "distinct_periods": 51,
+      "periods_with_multiple_rows": 22,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 0,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 73,
+        "minimum": "20140425",
+        "maximum": "20260827"
+      },
+      "f_ann_date": {
+        "present": true,
+        "nonmissing": 73,
+        "minimum": "20140425",
+        "maximum": "20260827"
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 73,
+        "minimum": "20131231",
+        "maximum": "20260630"
+      },
+      "report_type": {
+        "present": true,
+        "counts": {
+          "1": 73
+        }
+      },
+      "update_flag": {
+        "present": true,
+        "counts": {
+          "1": 28,
+          "0": 45
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:08:12.682332+00:00",
+      "fields_present": {
+        "total_assets": true,
+        "total_liab": true,
+        "total_hldr_eqy_exc_min_int": true,
+        "money_cap": true,
+        "ann_date": true,
+        "f_ann_date": true,
+        "report_type": true,
+        "comp_type": true,
+        "update_flag": true
+      },
+      "nonnull_periods": {
+        "total_assets": 51,
+        "total_liab": 51,
+        "total_hldr_eqy_exc_min_int": 51,
+        "money_cap": 51
+      },
+      "same_period_selected_field_difference_counts": {
+        "total_assets": 0,
+        "total_liab": 0,
+        "total_hldr_eqy_exc_min_int": 0,
+        "money_cap": 0
+      }
+    },
+    {
+      "api_name": "cashflow",
+      "symbol": "000651.SZ",
+      "params": {
+        "ts_code": "000651.SZ",
+        "start_date": "20140101",
+        "end_date": "20261023"
+      },
+      "requested_fields": "",
+      "status": "success",
+      "rows": 65,
+      "response_sha256": "20a04732b0b804edec7e3fa4e514683e45ccaf6308e0315778f194200e09ef79",
+      "distinct_periods": 51,
+      "periods_with_multiple_rows": 14,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 0,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 65,
+        "minimum": "20140425",
+        "maximum": "20260827"
+      },
+      "f_ann_date": {
+        "present": true,
+        "nonmissing": 65,
+        "minimum": "20140425",
+        "maximum": "20260827"
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 65,
+        "minimum": "20131231",
+        "maximum": "20260630"
+      },
+      "report_type": {
+        "present": true,
+        "counts": {
+          "1": 65
+        }
+      },
+      "update_flag": {
+        "present": true,
+        "counts": {
+          "0": 33,
+          "1": 32
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:08:15.467656+00:00",
+      "fields_present": {
+        "n_cashflow_act": true,
+        "c_pay_acq_const_fiolta": true,
+        "net_profit": true,
+        "ann_date": true,
+        "f_ann_date": true,
+        "report_type": true,
+        "comp_type": true,
+        "update_flag": true
+      },
+      "nonnull_periods": {
+        "n_cashflow_act": 51,
+        "c_pay_acq_const_fiolta": 51,
+        "net_profit": 26
+      },
+      "same_period_selected_field_difference_counts": {
+        "n_cashflow_act": 0,
+        "c_pay_acq_const_fiolta": 0,
+        "net_profit": 0
+      }
+    },
+    {
+      "api_name": "fina_indicator",
+      "symbol": "000651.SZ",
+      "params": {
+        "ts_code": "000651.SZ",
+        "start_date": "20140101",
+        "end_date": "20261023"
+      },
+      "requested_fields": "",
+      "status": "success",
+      "rows": 90,
+      "response_sha256": "9b4a2e894aced3e42f578af3849b1f9b16685118afc1d19188568efdd7977b9f",
+      "distinct_periods": 51,
+      "periods_with_multiple_rows": 39,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 1,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 90,
+        "minimum": "20140429",
+        "maximum": "20261027"
+      },
+      "f_ann_date": {
+        "present": false,
+        "nonmissing": 0,
+        "minimum": null,
+        "maximum": null
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 90,
+        "minimum": "20140331",
+        "maximum": "20260930"
+      },
+      "report_type": {
+        "present": false,
+        "counts": {
+          "None": 90
+        }
+      },
+      "update_flag": {
+        "present": false,
+        "counts": {
+          "None": 90
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:08:18.360050+00:00",
+      "fields_present": {
+        "roe": true,
+        "roa": true,
+        "profit_dedt": true,
+        "ann_date": true,
+        "f_ann_date": false,
+        "report_type": false,
+        "comp_type": false,
+        "update_flag": false
+      },
+      "nonnull_periods": {
+        "roe": 51,
+        "roa": 51,
+        "profit_dedt": 51
+      },
+      "same_period_selected_field_difference_counts": {
+        "roe": 0,
+        "roa": 0,
+        "profit_dedt": 0
+      }
+    },
+    {
+      "api_name": "fina_indicator",
+      "symbol": "000001.SZ",
+      "params": {
+        "ts_code": "000001.SZ",
+        "start_date": "20140101",
+        "end_date": "20261023"
+      },
+      "requested_fields": "ts_code,ann_date,end_date,update_flag,roe,roa,profit_dedt",
+      "status": "success",
+      "rows": 91,
+      "response_sha256": "91fd873d6700401b4d2a38c502401fd9a91c85ee44c6c3cd791911b9255e2583",
+      "distinct_periods": 51,
+      "periods_with_multiple_rows": 40,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 2,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 91,
+        "minimum": "20140424",
+        "maximum": "20261024"
+      },
+      "f_ann_date": {
+        "present": false,
+        "nonmissing": 0,
+        "minimum": null,
+        "maximum": null
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 91,
+        "minimum": "20140331",
+        "maximum": "20260930"
+      },
+      "report_type": {
+        "present": false,
+        "counts": {
+          "None": 91
+        }
+      },
+      "update_flag": {
+        "present": true,
+        "counts": {
+          "1": 51,
+          "0": 40
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:13:41.835447+00:00",
+      "fields_present": {
+        "roe": true,
+        "roa": true,
+        "profit_dedt": true,
+        "ann_date": true,
+        "f_ann_date": false,
+        "report_type": false,
+        "comp_type": false,
+        "update_flag": true
+      },
+      "nonnull_periods": {
+        "roe": 51,
+        "roa": 0,
+        "profit_dedt": 51
+      },
+      "same_period_selected_field_difference_counts": {
+        "roe": 0,
+        "roa": 0,
+        "profit_dedt": 2
+      }
+    },
+    {
+      "api_name": "fina_indicator",
+      "symbol": "600519.SH",
+      "params": {
+        "ts_code": "600519.SH",
+        "start_date": "20140101",
+        "end_date": "20261023"
+      },
+      "requested_fields": "ts_code,ann_date,end_date,update_flag,roe,roa,profit_dedt",
+      "status": "success",
+      "rows": 91,
+      "response_sha256": "72c7619caa4a37a7b689d1121986869ffd5075cce4ee23dc3650fb3f06b6b4d7",
+      "distinct_periods": 51,
+      "periods_with_multiple_rows": 40,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 1,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 91,
+        "minimum": "20140425",
+        "maximum": "20261031"
+      },
+      "f_ann_date": {
+        "present": false,
+        "nonmissing": 0,
+        "minimum": null,
+        "maximum": null
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 91,
+        "minimum": "20140331",
+        "maximum": "20260930"
+      },
+      "report_type": {
+        "present": false,
+        "counts": {
+          "None": 91
+        }
+      },
+      "update_flag": {
+        "present": true,
+        "counts": {
+          "0": 41,
+          "1": 50
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:13:44.274416+00:00",
+      "fields_present": {
+        "roe": true,
+        "roa": true,
+        "profit_dedt": true,
+        "ann_date": true,
+        "f_ann_date": false,
+        "report_type": false,
+        "comp_type": false,
+        "update_flag": true
+      },
+      "nonnull_periods": {
+        "roe": 51,
+        "roa": 51,
+        "profit_dedt": 51
+      },
+      "same_period_selected_field_difference_counts": {
+        "roe": 0,
+        "roa": 0,
+        "profit_dedt": 0
+      }
+    },
+    {
+      "api_name": "fina_indicator",
+      "symbol": "000651.SZ",
+      "params": {
+        "ts_code": "000651.SZ",
+        "start_date": "20140101",
+        "end_date": "20261023"
+      },
+      "requested_fields": "ts_code,ann_date,end_date,update_flag,roe,roa,profit_dedt",
+      "status": "success",
+      "rows": 90,
+      "response_sha256": "71413cd7bc191dbbd8f44b579c668752d6b6f3ce64e811d6748e1607d54c0468",
+      "distinct_periods": 51,
+      "periods_with_multiple_rows": 39,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 1,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 90,
+        "minimum": "20140429",
+        "maximum": "20261027"
+      },
+      "f_ann_date": {
+        "present": false,
+        "nonmissing": 0,
+        "minimum": null,
+        "maximum": null
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 90,
+        "minimum": "20140331",
+        "maximum": "20260930"
+      },
+      "report_type": {
+        "present": false,
+        "counts": {
+          "None": 90
+        }
+      },
+      "update_flag": {
+        "present": true,
+        "counts": {
+          "0": 40,
+          "1": 50
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:13:46.367233+00:00",
+      "fields_present": {
+        "roe": true,
+        "roa": true,
+        "profit_dedt": true,
+        "ann_date": true,
+        "f_ann_date": false,
+        "report_type": false,
+        "comp_type": false,
+        "update_flag": true
+      },
+      "nonnull_periods": {
+        "roe": 51,
+        "roa": 51,
+        "profit_dedt": 51
+      },
+      "same_period_selected_field_difference_counts": {
+        "roe": 0,
+        "roa": 0,
+        "profit_dedt": 0
+      }
+    },
+    {
+      "api_name": "balancesheet",
+      "symbol": "601985.SH",
+      "params": {
+        "ts_code": "601985.SH",
+        "start_date": "20140101",
+        "end_date": "20261023",
+        "report_type": "4"
+      },
+      "requested_fields": "",
+      "status": "success",
+      "rows": 18,
+      "response_sha256": "84410803b8109abe9d1ada546feddb2ec862351b27df4aaf2efee556b3e5d3a1",
+      "distinct_periods": 12,
+      "periods_with_multiple_rows": 6,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 0,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 18,
+        "minimum": "20150428",
+        "maximum": "20260430"
+      },
+      "f_ann_date": {
+        "present": true,
+        "nonmissing": 18,
+        "minimum": "20150428",
+        "maximum": "20260430"
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 18,
+        "minimum": "20131231",
+        "maximum": "20241231"
+      },
+      "report_type": {
+        "present": true,
+        "counts": {
+          "4": 18
+        }
+      },
+      "update_flag": {
+        "present": true,
+        "counts": {
+          "0": 10,
+          "1": 8
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:13:48.986177+00:00",
+      "fields_present": {
+        "total_assets": true,
+        "total_liab": true,
+        "total_hldr_eqy_exc_min_int": true,
+        "money_cap": true,
+        "ann_date": true,
+        "f_ann_date": true,
+        "report_type": true,
+        "comp_type": true,
+        "update_flag": true
+      },
+      "nonnull_periods": {
+        "total_assets": 12,
+        "total_liab": 12,
+        "total_hldr_eqy_exc_min_int": 12,
+        "money_cap": 12
+      },
+      "same_period_selected_field_difference_counts": {
+        "total_assets": 0,
+        "total_liab": 0,
+        "total_hldr_eqy_exc_min_int": 0,
+        "money_cap": 0
+      }
+    },
+    {
+      "api_name": "balancesheet",
+      "symbol": "601985.SH",
+      "params": {
+        "ts_code": "601985.SH",
+        "start_date": "20140101",
+        "end_date": "20261023",
+        "report_type": "5"
+      },
+      "requested_fields": "",
+      "status": "success",
+      "rows": 4,
+      "response_sha256": "0e9f277c1b2cd2c3f21d643ba390a031560f988dbb555ca5848f721c16045d9e",
+      "distinct_periods": 2,
+      "periods_with_multiple_rows": 2,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 0,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 4,
+        "minimum": "20180824",
+        "maximum": "20181026"
+      },
+      "f_ann_date": {
+        "present": true,
+        "nonmissing": 4,
+        "minimum": "20180824",
+        "maximum": "20181026"
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 4,
+        "minimum": "20180630",
+        "maximum": "20180930"
+      },
+      "report_type": {
+        "present": true,
+        "counts": {
+          "5": 4
+        }
+      },
+      "update_flag": {
+        "present": true,
+        "counts": {
+          "1": 2,
+          "0": 2
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:13:51.407391+00:00",
+      "fields_present": {
+        "total_assets": true,
+        "total_liab": true,
+        "total_hldr_eqy_exc_min_int": true,
+        "money_cap": true,
+        "ann_date": true,
+        "f_ann_date": true,
+        "report_type": true,
+        "comp_type": true,
+        "update_flag": true
+      },
+      "nonnull_periods": {
+        "total_assets": 2,
+        "total_liab": 2,
+        "total_hldr_eqy_exc_min_int": 2,
+        "money_cap": 2
+      },
+      "same_period_selected_field_difference_counts": {
+        "total_assets": 0,
+        "total_liab": 0,
+        "total_hldr_eqy_exc_min_int": 0,
+        "money_cap": 0
+      }
+    },
+    {
+      "api_name": "cashflow",
+      "symbol": "601985.SH",
+      "params": {
+        "ts_code": "601985.SH",
+        "start_date": "20140101",
+        "end_date": "20261023",
+        "report_type": "4"
+      },
+      "requested_fields": "",
+      "status": "success",
+      "rows": 41,
+      "response_sha256": "da24990b38a50d1b3b2feb120338fcec25c1df33694b031348b980b225ea0aab",
+      "distinct_periods": 40,
+      "periods_with_multiple_rows": 1,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 0,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 41,
+        "minimum": "20140425",
+        "maximum": "20260829"
+      },
+      "f_ann_date": {
+        "present": true,
+        "nonmissing": 41,
+        "minimum": "20140425",
+        "maximum": "20260829"
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 41,
+        "minimum": "20130331",
+        "maximum": "20250630"
+      },
+      "report_type": {
+        "present": true,
+        "counts": {
+          "4": 41
+        }
+      },
+      "update_flag": {
+        "present": true,
+        "counts": {
+          "1": 1,
+          "0": 40
+        }
+      },
+      "fetched_at_utc": "2026-11-16T05:13:53.677995+00:00",
+      "fields_present": {
+        "n_cashflow_act": true,
+        "c_pay_acq_const_fiolta": true,
+        "net_profit": true,
+        "ann_date": true,
+        "f_ann_date": true,
+        "report_type": true,
+        "comp_type": true,
+        "update_flag": true
+      },
+      "nonnull_periods": {
+        "n_cashflow_act": 40,
+        "c_pay_acq_const_fiolta": 40,
+        "net_profit": 21
+      },
+      "same_period_selected_field_difference_counts": {
+        "n_cashflow_act": 0,
+        "c_pay_acq_const_fiolta": 0,
+        "net_profit": 0
+      }
+    },
+    {
+      "api_name": "cashflow",
+      "symbol": "601985.SH",
+      "params": {
+        "ts_code": "601985.SH",
+        "start_date": "20140101",
+        "end_date": "20261023",
+        "report_type": "5"
+      },
+      "requested_fields": "",
+      "status": "empty",
+      "rows": 0,
+      "response_sha256": "c1966d208cc0086678277b65902b45078797a635c118b1eaba1c9dfafd0cbd4a",
+      "distinct_periods": 0,
+      "periods_with_multiple_rows": 0,
+      "periods_with_multiple_public_dates": 0,
+      "ann_after_fixed_asof": 0,
+      "ann_date": {
+        "present": true,
+        "nonmissing": 0,
+        "minimum": null,
+        "maximum": null
+      },
+      "f_ann_date": {
+        "present": true,
+        "nonmissing": 0,
+        "minimum": null,
+        "maximum": null
+      },
+      "end_date": {
+        "present": true,
+        "nonmissing": 0,
+        "minimum": null,
+        "maximum": null
+      },
+      "report_type": {
+        "present": true,
+        "counts": {}
+      },
+      "update_flag": {
+        "present": true,
+        "counts": {}
+      },
+      "fetched_at_utc": "2026-11-16T05:13:56.368564+00:00",
+      "fields_present": {
+        "n_cashflow_act": true,
+        "c_pay_acq_const_fiolta": true,
+        "net_profit": true,
+        "ann_date": true,
+        "f_ann_date": true,
+        "report_type": true,
+        "comp_type": true,
+        "update_flag": true
+      },
+      "nonnull_periods": {
+        "n_cashflow_act": 0,
+        "c_pay_acq_const_fiolta": 0,
+        "net_profit": 0
+      },
+      "same_period_selected_field_difference_counts": {
+        "n_cashflow_act": 0,
+        "c_pay_acq_const_fiolta": 0,
+        "net_profit": 0
+      }
+    }
+  ],
+  "gold_period_timing_examples": [
+    {
+      "api_name": "balancesheet",
+      "requested_type": "4",
+      "period": "20180630",
+      "rows": 0,
+      "public_dates": [],
+      "actual_public_dates": [],
+      "amount_gold_checked": false
+    },
+    {
+      "api_name": "balancesheet",
+      "requested_type": "4",
+      "period": "20180930",
+      "rows": 0,
+      "public_dates": [],
+      "actual_public_dates": [],
+      "amount_gold_checked": false
+    },
+    {
+      "api_name": "balancesheet",
+      "requested_type": "5",
+      "period": "20180630",
+      "rows": 2,
+      "public_dates": [
+        "20180824"
+      ],
+      "actual_public_dates": [
+        "20180824"
+      ],
+      "amount_gold_checked": false
+    },
+    {
+      "api_name": "balancesheet",
+      "requested_type": "5",
+      "period": "20180930",
+      "rows": 2,
+      "public_dates": [
+        "20181026"
+      ],
+      "actual_public_dates": [
+        "20181026"
+      ],
+      "amount_gold_checked": false
+    },
+    {
+      "api_name": "cashflow",
+      "requested_type": "4",
+      "period": "20180630",
+      "rows": 1,
+      "public_dates": [
+        "20190824"
+      ],
+      "actual_public_dates": [
+        "20190824"
+      ],
+      "amount_gold_checked": false
+    },
+    {
+      "api_name": "cashflow",
+      "requested_type": "4",
+      "period": "20180930",
+      "rows": 1,
+      "public_dates": [
+        "20191030"
+      ],
+      "actual_public_dates": [
+        "20191030"
+      ],
+      "amount_gold_checked": false
+    },
+    {
+      "api_name": "cashflow",
+      "requested_type": "5",
+      "period": "20180630",
+      "rows": 0,
+      "public_dates": [],
+      "actual_public_dates": [],
+      "amount_gold_checked": false
+    },
+    {
+      "api_name": "cashflow",
+      "requested_type": "5",
+      "period": "20180930",
+      "rows": 0,
+      "public_dates": [],
+      "actual_public_dates": [],
+      "amount_gold_checked": false
+    }
+  ],
+  "conclusions": {
+    "basic_endpoints_accessible": true,
+    "selected_raw_fields_accessible": true,
+    "indicator_update_flag_requires_explicit_fields": true,
+    "indicator_actual_revision_timestamps_available": false,
+    "all_statement_original_vintages_certified": false,
+    "proposed_candidate_ids": [
+      "asset_growth_yoy",
+      "gross_profit_to_assets",
+      "cashflow_yield_ttm",
+      "accruals_to_assets"
+    ],
+    "new_data_purchase_recommended_now": false
+  },
+  "computed_ic": false,
+  "computed_strategy_returns": false,
+  "outer_test_results_read": false,
+  "official_schema_references": [
+    "https://tushare.pro/document/2?doc_id=36",
+    "https://tushare.pro/document/2?doc_id=44",
+    "https://tushare.pro/document/2?doc_id=79"
+  ]
+}

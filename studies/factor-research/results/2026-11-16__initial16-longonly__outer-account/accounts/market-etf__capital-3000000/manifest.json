@@ -1,0 +1,64 @@
+{
+  "status": "passed-independent-account",
+  "case": "market-etf",
+  "parameters": {
+    "initial_cash": 3000000.0,
+    "commission": 0.0003,
+    "min_commission": 5.0,
+    "slippage": 0.001,
+    "max_adv": 0.01,
+    "cash_rate": 0.0,
+    "asset_type": "etf",
+    "cash_dividend_tax": 0.0,
+    "stock_bonus_tax": 0.0,
+    "retry_days": 2
+  },
+  "metrics": {
+    "total_return": 0.11960525422008028,
+    "annualized_return": 0.0311761527295491,
+    "maximum_drawdown": 0.23518578109233368,
+    "sharpe": 0.27734923627734104,
+    "annualized_volatility": 0.15226524456363544,
+    "turnover": 4.539270083797084,
+    "average_cash_ratio": 0.23111150486261087,
+    "maximum_cash_ratio": 1.0,
+    "longest_underwater_trading_days": 352,
+    "yearly_returns": {
+      "2023": -0.12182360838045392,
+      "2024": 0.09398684718782446,
+      "2025": 0.2168761570985318,
+      "2026": -0.04231058378424557
+    },
+    "annualized_turnover": 1.2334973053796425,
+    "turnover_definition": "two-sided gross traded value / average NAV",
+    "accounting": "raw-price; ex-date receivable; pay-date cash; zero cash rate by default"
+  },
+  "contract_sha256": "e1f1c93ce7af6e96185b580cbdc8ff9219ac0c2685a3aea963f344d13ed3fc34",
+  "outer_predictions_sha256": "446246f2e838413a39ef85cbba20fc3832f40e5994b218566d6c076b034bd5cc",
+  "initial_model_input_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+  "input_versions": {
+    "trading_run_signature": "a126dc5e629d9815a3d85cbd621f0e6f370b335fe8906066267c2ad6838b4ec5",
+    "trading_summary_sha256": "10922b4c1b51aa9fcd85be2b8e19ce79370ecaa9ec59687f441199f642907014",
+    "outer_score_summary_sha256": "c62c66eb1ef98e09018d1437bff2881470a45378a40197b56ae4a594471bd246",
+    "benchmark_summary_sha256": "51041ad922b24cfb72851635c90533351bfc21e0ea1ea39c8fcc7d69626835ec"
+  },
+  "adoption": false,
+  "matrix_scenario": {
+    "id": "market-etf__capital-3000000",
+    "case": "market-etf",
+    "group": "capacity",
+    "arguments": {
+      "capital": 3000000
+    }
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/run_account_matrix.py",
+      "studies/factor-research/run_strategy_accounts.py",
+      "src/quant_research/factors/execution.py",
+      "src/quant_research/factors/portfolio.py",
+      "studies/personal-active-quant/account.py"
+    ]
+  }
+}

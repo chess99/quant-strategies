@@ -1,0 +1,64 @@
+{
+  "status": "passed-independent-account",
+  "case": "market-etf-monthly",
+  "weights": {
+    "SH510300": 0.693,
+    "SH510500": 0.297
+  },
+  "parameters": {
+    "initial_cash": 1000000.0,
+    "asset_type": "etf",
+    "commission": 0.0003,
+    "min_commission": 5.0,
+    "slippage": 0.001,
+    "max_adv": 0.01,
+    "cash_rate": 0.0,
+    "cash_dividend_tax": 0.0,
+    "stock_bonus_tax": 0.0,
+    "retry_days": 2
+  },
+  "period": {
+    "start": "2015-01-05",
+    "end": "2026-10-23"
+  },
+  "metrics": {
+    "total_return": 0.4827024003615501,
+    "annualized_return": 0.03494141128654249,
+    "maximum_drawdown": 0.4754582585961843,
+    "sharpe": 0.2655799192357206,
+    "annualized_volatility": 0.2260393675488274,
+    "turnover": 2.500990827750624,
+    "average_cash_ratio": 0.010601423814634817,
+    "maximum_cash_ratio": 0.02903106013972718,
+    "longest_underwater_trading_days": 2567,
+    "yearly_returns": {
+      "2015": 0.16884218360933212,
+      "2016": -0.1141260983360326,
+      "2017": 0.15973651844051573,
+      "2018": -0.26401946649408625,
+      "2019": 0.35046136947050055,
+      "2020": 0.2715894967884638,
+      "2021": 0.020860793308247416,
+      "2022": -0.19180807476362327,
+      "2023": -0.08618813635339273,
+      "2024": 0.14314094812383416,
+      "2025": 0.24013413355641822,
+      "2026": -0.085960041808395
+    },
+    "annualized_turnover": 0.2180843065705113,
+    "turnover_definition": "two-sided gross traded value / average NAV",
+    "accounting": "raw-price; ex-date receivable; pay-date cash; zero cash rate by default"
+  },
+  "benchmark_summary_sha256": "51041ad922b24cfb72851635c90533351bfc21e0ea1ea39c8fcc7d69626835ec",
+  "rules": "monthly first-session open; two retries; fixed weights; no leverage or volatility rescaling",
+  "adoption": false,
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/amihud-liquidity-premium/run_references.py",
+      "studies/factor-research/run_strategy_accounts.py",
+      "studies/personal-active-quant/account.py",
+      "studies/personal-active-quant/h1_validate.py"
+    ]
+  }
+}

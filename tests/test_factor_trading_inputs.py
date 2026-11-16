@@ -208,6 +208,30 @@ def test_registration_projection_restores_only_the_unique_date_not_missing_econo
     assert candidate["record_date"] is None
 
 
+def test_supplemental_official_terms_restore_only_exact_reviewed_native_events():
+    study=module();adapter=study.modules()['market'];ex,record=DATES[90],DATES[89]
+    raw=adapter._action_fields(pd.DataFrame([dict(symbol=SYMBOL,ex_date=ex,record_date=record,
+        pay_date=ex,cash_per_share=.1,share_multiplier=1.2,share_available_date=DATES[91],
+        stock_bonus_rate=.2,capital_conversion_rate=0.,source_ref='vendor')]))
+    terms=dict(cash_per_share=.1,share_multiplier=1.2,record_date=record.date().isoformat(),
+        pay_date=ex.date().isoformat(),share_available_date=DATES[91].date().isoformat(),
+        stock_bonus_rate=.2,capital_conversion_rate=0.,bonus_tax_par_value_per_share=1.,
+        bonus_tax_basis_source_ref='https://official.example/charter.pdf')
+    review=dict(changes_strategy_rules=False,entries=[dict(event_key=SYMBOL+'@'+ex.date().isoformat(),
+        terms=terms,document=dict(url='https://official.example/action.pdf'))])
+    kwargs=dict(start=START,end=END,original_review=dict(events=[]),canonical_review=dict(events=[]),
+        known_dates={},complex_keys=(),execution_reviews=[review])
+    candidate=dict(symbol=SYMBOL,ex_date=ex.date().isoformat(),reasons=['bonus-tax-basis-missing'])
+    result=study.project_native_actions(dict(actions=raw,unresolved_candidates=[candidate],comparisons=[]),
+        [SYMBOL],DATES,**kwargs)
+    assert result['actions'].iloc[0].bonus_tax_par_value_per_share==1.
+    assert result['actions'].iloc[0].bonus_tax_basis_source_ref==terms['bonus_tax_basis_source_ref']
+    assert result['unresolved']==[]
+    kwargs['execution_reviews']=[dict(review,changes_strategy_rules=True)]
+    with pytest.raises(ValueError,match='review'):study.project_native_actions(
+        dict(actions=raw,unresolved_candidates=[candidate],comparisons=[]),[SYMBOL],DATES,**kwargs)
+
+
 def test_flat_artifact_contract_streams_native_scope_and_keeps_execution_successor_out_of_risk(tmp_path, monkeypatch):
     study = module()
     monkeypatch.setattr(study, "START", START.date().isoformat())

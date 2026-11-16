@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "scope": "specific-official-action-terms-observed-during-frozen-initial16-account-replay",
+  "changes_strategy_rules": false,
+  "selection_basis": "只处理冻结账户遇到的4个材料性送股税基缺口，不按账户收益选择；未读取策略外层绩效。",
+  "projection_scope": "完整条款仅限这4个精确键。已知现金、倍率、登记、支付及上市日均与原输入一致；补普通股面值与其来源。不得据此重写冻结因子、标签或risk历史。",
+  "entries": [
+    {
+      "event_key": "SH603288@2023-06-01",
+      "trigger": "冻结账户实际持仓路径的送红股面值/税基缺口；只核该精确权益键。",
+      "document": {
+        "file": "603288-1216907347.PDF",
+        "url": "https://static.cninfo.com.cn/finalpage/2023-05-26/1216907347.PDF",
+        "published_on": "2023-05-26",
+        "sha256": "ba515369ab00294ecc56eb846fb93743c7d5de1f244ffe5cedda070df1c08c84",
+        "title": "海天味业2022年年度权益分派实施公告",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "verification": "完整四页文字已读取；物理第1页身份/分配与日期表、第3页扣税段已渲染并视觉核对。"
+      },
+      "supporting_documents": [
+        {
+          "file": "603288-1215578711.PDF",
+          "url": "https://static.cninfo.com.cn/finalpage/2023-01-12/1215578711.PDF",
+          "published_on": "2023-01-12",
+          "sha256": "40f2276241ac5119f7be02f0cb4a5d1a90d963e405f58e8cd44bd7f197a13af0",
+          "title": "海天味业公司章程（2022年12月修订）",
+          "pages": [
+            4
+          ],
+          "verification": "相关完整面值页已提取、渲染并视觉核对；仅核股票类别、面值及其必要上下文。"
+        }
+      ],
+      "excerpts": [
+        "每股现金红利0.70元（含税），每股派送红股0.20股；股本变动表仅列送股，无资本公积转增条款。",
+        "登记日2023-05-31；除权除息日、新增无限售条件流通股份上市日、现金红利发放日均为2023-06-01。",
+        "第十七条：公司发行的股票，以人民币标明面值，每股面值一元。",
+        "实施公告第3页：QFII按10%扣税，税后现金每股0.61元；与送股面值1元的应税基数交叉一致。"
+      ],
+      "terms": {
+        "cash_per_share": 0.7,
+        "share_multiplier": 1.2,
+        "record_date": "2023-05-31",
+        "pay_date": "2023-06-01",
+        "share_available_date": "2023-06-01",
+        "stock_bonus_rate": 0.2,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2023-01-12/1215578711.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "tax_basis_crosscheck": {
+        "role": "仅用公告QFII扣税算术旁证面值；不把QFII税率或缴税时点用于个人账户。",
+        "announced_cash_cny": "0.70",
+        "announced_stock_bonus_per_share": "0.20",
+        "announced_qfii_tax_rate": "0.10",
+        "announced_qfii_net_cash_cny": "0.61",
+        "implied_bonus_tax_par_cny": "1",
+        "formula": "((现金红利-公告QFII税后现金)/10%-现金红利)/每股送红股数"
+      },
+      "remaining_uncertainty": "自然人实际税负及扣缴时点依持有期及出售清算，不由本原件恢复；bonus_tax_pay_date保持未知。固定0/20%税率及上市日扣税压力仍属已冻结账户模型，不伪称券商实际税款。个户不足整股按既有floor/ceil税压力模型处理，本审查不认证逐户实际CSDC排序分配。"
+    },
+    {
+      "event_key": "SH603866@2023-04-27",
+      "trigger": "冻结账户实际持仓路径的送红股面值/税基缺口；只核该精确权益键。",
+      "document": {
+        "file": "603866-1216487510.PDF",
+        "url": "https://static.cninfo.com.cn/finalpage/2023-04-21/1216487510.PDF",
+        "published_on": "2023-04-21",
+        "sha256": "6e610709efb83017893847959b13211726552c17a606704d1deaed7d9519b92f",
+        "title": "桃李面包2022年年度权益分派实施公告",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "verification": "完整四页文字已读取；物理第1页身份/分配与日期表、第3页扣税段已渲染并视觉核对。"
+      },
+      "supporting_documents": [
+        {
+          "file": "603866-2022-annual-issuer.PDF",
+          "url": "https://tolybread.cn/uploads/20230324/ddf34ec9ec5222a440bfe01a2f41dde8.PDF",
+          "published_on": "2023-03-24",
+          "sha256": "e158fa230b712af679b25d0360f14bc6b90a909fe50327cbce6f85d989657a19",
+          "title": "桃李面包2022年年度报告",
+          "pages": [
+            162
+          ],
+          "verification": "相关完整面值页已提取、渲染并视觉核对；仅核股票类别、面值及其必要上下文。",
+          "publication_date_scope": "发行人官网文件路径2023-03-24；该日期早于本次登记/实施日，不宣称市场最早披露时点。"
+        }
+      ],
+      "excerpts": [
+        "每股现金红利0.40元（含税），每股派送红股0.20股；股本变动表仅列送股，无资本公积转增条款。",
+        "登记日2023-04-26；除权除息日、新增无限售条件流通股份上市日、现金红利发放日均为2023-04-27。",
+        "公司基本情况：53,660,000.00股，每股面值1元；2015年公开发行人民币普通股（A股）45,012,600.00股，增加注册资本45,012,600.00元。",
+        "实施公告第3页：QFII按10%扣税，税后现金每股0.34元；与送股面值1元的应税基数交叉一致。"
+      ],
+      "terms": {
+        "cash_per_share": 0.4,
+        "share_multiplier": 1.2,
+        "record_date": "2023-04-26",
+        "pay_date": "2023-04-27",
+        "share_available_date": "2023-04-27",
+        "stock_bonus_rate": 0.2,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://tolybread.cn/uploads/20230324/ddf34ec9ec5222a440bfe01a2f41dde8.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "tax_basis_crosscheck": {
+        "role": "仅用公告QFII扣税算术旁证面值；不把QFII税率或缴税时点用于个人账户。",
+        "announced_cash_cny": "0.40",
+        "announced_stock_bonus_per_share": "0.20",
+        "announced_qfii_tax_rate": "0.10",
+        "announced_qfii_net_cash_cny": "0.34",
+        "implied_bonus_tax_par_cny": "1",
+        "formula": "((现金红利-公告QFII税后现金)/10%-现金红利)/每股送红股数"
+      },
+      "remaining_uncertainty": "自然人实际税负及扣缴时点依持有期及出售清算，不由本原件恢复；bonus_tax_pay_date保持未知。固定0/20%税率及上市日扣税压力仍属已冻结账户模型，不伪称券商实际税款。个户不足整股按既有floor/ceil税压力模型处理，本审查不认证逐户实际CSDC排序分配。面值明文位于事前年报公司股本形成沿革，配合本次实施公告税后0.34元的10%扣税算术验证；事前章程仅写人民币面值而无数额，未据此默认1元。"
+    },
+    {
+      "event_key": "SH600348@2023-06-16",
+      "trigger": "冻结账户实际持仓路径的送红股面值/税基缺口；只核该精确权益键。",
+      "document": {
+        "file": "600348-1217022600.PDF",
+        "url": "https://static.cninfo.com.cn/finalpage/2023-06-09/1217022600.PDF",
+        "published_on": "2023-06-09",
+        "sha256": "a2549cb989e92d7b0dfbafa62ffbee025ee494024a73a5ebed4358db223d0597",
+        "title": "华阳股份2022年年度权益分派实施公告",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "verification": "完整四页文字已读取；物理第1页身份/分配与日期表、第3页扣税段已渲染并视觉核对。"
+      },
+      "supporting_documents": [
+        {
+          "file": "600348-1214473851.PDF",
+          "url": "https://static.cninfo.com.cn/finalpage/2022-08-31/1214473851.PDF",
+          "published_on": "2022-08-31",
+          "sha256": "a393b7a290e050751dd6cb6dfc77c88ac93c26f3cbe13e1774e98cce85343206",
+          "title": "山西华阳集团新能股份有限公司章程（2022年8月修订）",
+          "pages": [
+            7
+          ],
+          "verification": "相关完整面值页已提取、渲染并视觉核对；仅核股票类别、面值及其必要上下文。"
+        }
+      ],
+      "excerpts": [
+        "每股现金红利0.877元（含税），每股派送红股0.50股；股本变动表仅列送股，无资本公积转增条款。",
+        "登记日2023-06-15；除权除息日、新增无限售条件流通股份上市日、现金红利发放日均为2023-06-16。",
+        "第十七条：普通股每股面值人民币1元，优先股每股面值人民币100元。本项为600348普通A股，不采用优先股面值。",
+        "实施公告第3页：QFII每股现金扣税0.0877元、每股送0.5红股扣税0.05元，合计扣税0.1377元，税后现金0.7393元。"
+      ],
+      "terms": {
+        "cash_per_share": 0.877,
+        "share_multiplier": 1.5,
+        "record_date": "2023-06-15",
+        "pay_date": "2023-06-16",
+        "share_available_date": "2023-06-16",
+        "stock_bonus_rate": 0.5,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2022-08-31/1214473851.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "tax_basis_crosscheck": {
+        "role": "仅用公告QFII扣税算术旁证面值；不把QFII税率或缴税时点用于个人账户。",
+        "announced_cash_cny": "0.877",
+        "announced_stock_bonus_per_share": "0.50",
+        "announced_qfii_tax_rate": "0.10",
+        "announced_qfii_net_cash_cny": "0.7393",
+        "implied_bonus_tax_par_cny": "1.0",
+        "formula": "((现金红利-公告QFII税后现金)/10%-现金红利)/每股送红股数"
+      },
+      "remaining_uncertainty": "自然人实际税负及扣缴时点依持有期及出售清算，不由本原件恢复；bonus_tax_pay_date保持未知。固定0/20%税率及上市日扣税压力仍属已冻结账户模型，不伪称券商实际税款。个户不足整股按既有floor/ceil税压力模型处理，本审查不认证逐户实际CSDC排序分配。"
+    },
+    {
+      "event_key": "SH600188@2024-07-08",
+      "trigger": "冻结账户实际持仓路径的送红股面值/税基缺口；只核该精确权益键。",
+      "document": {
+        "file": "600188-1220505695.PDF",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-07-01/1220505695.PDF",
+        "published_on": "2024-07-01",
+        "signed_on": "2024-06-28",
+        "sha256": "6bdfaa42a112ed7554effc8b1f40d139f32430b9a69fec7d6294441f2313f708",
+        "title": "兖矿能源集团股份有限公司2023年年度权益分派实施公告",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "verification": "完整四页文字已读取；物理第1、2页A股分配/日期及面值税基明文、第3页扣税段已渲染并视觉核对。",
+        "publication_date_scope": "按本份巨潮目录2024-07-01记录可得日；公告签署2024-06-28，不据签署日自动提前。"
+      },
+      "supporting_documents": [],
+      "excerpts": [
+        "A股每股现金红利1.49元（含税），每股派送红股0.3股；本公告明确H股现金及送股不适用。",
+        "A股登记日2024-07-05；除权除息日、新增无限售条件流通股份上市日、现金红利发放日均为2024-07-08。",
+        "第2页扣税说明明文：本次利润分配涉及送红股，每股按照面值1元人民币作为应纳税所得额。",
+        "第3页：QFII按10%代扣，现金部分每股扣税0.149元，送红股0.3股扣税0.03元，合计0.179元，税后现金每股1.311元。"
+      ],
+      "terms": {
+        "cash_per_share": 1.49,
+        "share_multiplier": 1.3,
+        "record_date": "2024-07-05",
+        "pay_date": "2024-07-08",
+        "share_available_date": "2024-07-08",
+        "stock_bonus_rate": 0.3,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2024-07-01/1220505695.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "tax_basis_crosscheck": {
+        "role": "主证据是本次实施公告直接说明面值税基；QFII扣税只作旁证，不替代个人税率/扣税时点。",
+        "announced_cash_cny": "1.49",
+        "announced_stock_bonus_per_share": "0.3",
+        "announced_qfii_tax_rate": "0.10",
+        "announced_qfii_net_cash_cny": "1.311",
+        "implied_bonus_tax_par_cny": "1",
+        "formula": "((1.49-1.311)/10%-1.49)/0.3 = 1"
+      },
+      "remaining_uncertainty": "本公告仅恢复A股权益及明确面值税基；不将公司H股的日期、币种或代扣规则用于A股账户。自然人实际税负按持有期及出售清算，实际送股扣税日未由本公告恢复，bonus_tax_pay_date保持未知。既有固定0/20%及上市日税压力模型不变，本项不认证券商真实扣税时点或逐户CSDC碎股分配。"
+    }
+  ]
+}

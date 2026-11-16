@@ -1,0 +1,54 @@
+{
+  "all_passed": true,
+  "scope": "four actual phase0 paths; copied raw ledgers and independent validation; not universal source certification",
+  "cases": [
+    {
+      "case_id": "baseline__cash-tax-0",
+      "scope": "actual complete daily holdings and native registration receipts",
+      "independent_full_ledger_passed": true,
+      "executed_quote_issues": 0,
+      "held_unresolved_action_events": 0,
+      "held_unresolved_lifecycle_events": 0,
+      "held_symbols": 819,
+      "actual_entitlement_events": 55,
+      "actual_share_increase_events": 5,
+      "full_disclosure_history_grade_A_certified": false
+    },
+    {
+      "case_id": "low-touch__cash-tax-0",
+      "scope": "actual complete daily holdings and native registration receipts",
+      "independent_full_ledger_passed": true,
+      "executed_quote_issues": 0,
+      "held_unresolved_action_events": 0,
+      "held_unresolved_lifecycle_events": 0,
+      "held_symbols": 806,
+      "actual_entitlement_events": 56,
+      "actual_share_increase_events": 5,
+      "full_disclosure_history_grade_A_certified": false
+    },
+    {
+      "case_id": "baseline__cash-tax-20",
+      "scope": "actual complete daily holdings and native registration receipts",
+      "independent_full_ledger_passed": true,
+      "executed_quote_issues": 0,
+      "held_unresolved_action_events": 0,
+      "held_unresolved_lifecycle_events": 0,
+      "held_symbols": 819,
+      "actual_entitlement_events": 55,
+      "actual_share_increase_events": 5,
+      "full_disclosure_history_grade_A_certified": false
+    },
+    {
+      "case_id": "low-touch__cash-tax-20",
+      "scope": "actual complete daily holdings and native registration receipts",
+      "independent_full_ledger_passed": true,
+      "executed_quote_issues": 0,
+      "held_unresolved_action_events": 0,
+      "held_unresolved_lifecycle_events": 0,
+      "held_symbols": 805,
+      "actual_entitlement_events": 56,
+      "actual_share_increase_events": 5,
+      "full_disclosure_history_grade_A_certified": false
+    }
+  ]
+}

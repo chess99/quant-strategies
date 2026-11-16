@@ -158,16 +158,34 @@
       "studies/personal-active-quant/h1_validate.py": "1491b7aa3f2df3276c2b6a003331dc1307ccc560c4652750d632420ce72f3807",
       "studies/personal-active-quant/h1_market.py": "6e95cfe728a720f24a9558c35044c5b860827043a4a12b54c467985e0bb09c7c",
       "src/quant_research/backtest.py": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007",
-      "studies/factor-research/build_trading_inputs.py": "d323509d025bba2d928ff7bac04fc77db95dacd710eb92b8f8f51278e85db1a7",
+      "studies/factor-research/build_trading_inputs.py": "e336c9af3628b9b00e61e168732751e5cee2268d5286ac2f7a013c02ad7af45d",
       "studies/factor-research/build_benchmark_inputs.py": "23d9445900a639ae62f1c15e1b7d44361043aa0c781fdb1f31c3e37bc04de207",
       "studies/factor-research/generate_outer_scores.py": "b2ee4005bc94a9d73605a5f53c13241ed6c44606119975fe3073f8d93c632eff",
       "studies/factor-research/run_strategy_accounts.py": "3fbb30c546dfe636ded6656323512faaeb4cc1a3277a050599259fd8e74afbc1"
     },
     "initial_panel_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
-    "trading_summary_sha256": "f7a7ac3308f96305adb3b6d7d3948d88e387eec486b44d0ae36f930fc286c990",
+    "trading_summary_sha256": "10922b4c1b51aa9fcd85be2b8e19ce79370ecaa9ec59687f441199f642907014",
     "benchmark_summary_sha256": "51041ad922b24cfb72851635c90533351bfc21e0ea1ea39c8fcc7d69626835ec",
-    "outer_account_or_performance_consumed": false,
     "verification": "1158 repository tests plus final targeted tests; independent input reviews and full native/independent synthetic stock+ETF chains passed.",
-    "reporting_correction": "Before any outer account/performance: suppress recomputed metrics in failed independent-ledger audit output. Partial unscored prediction generation stopped and regenerated against this source binding; model/selection/portfolio/execution/cost parameters unchanged."
+    "reporting_correction": "Before any outer account/performance: suppress recomputed metrics in failed independent-ledger audit output. Partial unscored prediction generation stopped and regenerated against this source binding; model/selection/portfolio/execution/cost parameters unchanged.",
+    "binding_updated_at_utc": "2026-11-16T05:54:58.644951+00:00",
+    "original_rule_freeze_commit": "e9206b1",
+    "outer_consumed_at_original_rule_freeze": false,
+    "post_freeze_corrections": [
+      {
+        "kind": "actual-held-execution-input-repair",
+        "after_outer_performance_read": true,
+        "old_contract_sha256": "8f37291af1f98dfede6cdbe5677d4d27cef38d8dd3af3b2081219d123933dbc6",
+        "reason": "Four exact held bonus-share events lacked documented par-value tax bases. Add issuer sources; apply already reviewed exact execution terms through existing canonical projection.",
+        "review": "studies/factor-research/inputs/initial16-execution-action-review.json",
+        "same_model_input_signature": true,
+        "same_native_bars_risk_returns_and_observation_context_sha256": true,
+        "investment_parameters_changed": false,
+        "old_trading_run_signature": "0432d85d8105e4ceb0f992bbd7b0dca73e7e5ac743fe9db22ad274798d4cd781",
+        "new_trading_run_signature": "a126dc5e629d9815a3d85cbd621f0e6f370b335fe8906066267c2ad6838b4ec5",
+        "treatment": "Same investment experiment. Rebind source/input versions, regenerate identical model predictions and independently replay all registered accounts; no score inversion, parameter selection or new unseen-history claim.",
+        "reviewed_exact_event_count": 4
+      }
+    ]
   }
 }

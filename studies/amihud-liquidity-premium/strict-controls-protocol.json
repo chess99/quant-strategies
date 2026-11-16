@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "study_id": "amihud-strict-controls",
+  "registered_on": "2026-11-16",
+  "status": "registered-before-control-performance-computation",
+  "maximum_cases": 17,
+  "purpose": "隔离规模、CV、Amihud区间及排序，并检验规模/成交额匹配后的联合增量。",
+  "period": {
+    "start": "2015-01-05",
+    "end": "2026-10-23"
+  },
+  "frozen_source_sha256": {
+    "strategies/joinquant/amihud-liquidity-premium/baseline.py": "347e38c6f823dd2aad9dacae02abf96278aedbaab743ab623ab55dc0bbbda038",
+    "strategies/joinquant/amihud-liquidity-premium/variants/low_touch.py": "9c14aa359735131efbc44506c817c501a8a6ac93ffe0d8469d3a834ea572d53e",
+    "studies/amihud-liquidity-premium/local_backtest.py": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93",
+    "studies/personal-active-quant/account.py": "9bf2a362e6686458457c9a6f0f22a281f8bb113a57b82a020725e24ad8f383d1",
+    "studies/personal-active-quant/h1_market.py": "6e95cfe728a720f24a9558c35044c5b860827043a4a12b54c467985e0bb09c7c",
+    "studies/personal-active-quant/h1_validate.py": "1491b7aa3f2df3276c2b6a003331dc1307ccc560c4652750d632420ce72f3807",
+    "src/quant_research/backtest.py": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007"
+  },
+  "account": {
+    "variant": "baseline",
+    "phase": 0,
+    "initial_cash": 1000000,
+    "slippage_bps": 15,
+    "cash_dividend_tax": 0.2,
+    "stock_bonus_tax": 0.2,
+    "max_adv": 0.01,
+    "execution_delay_sessions": 0
+  },
+  "unchanged": "10只、30交易日、原prepare/execute、每日补位、各自前收NAV及成交额目标上限；所有控制各自持有现金和独立财富，不读取A真实买入、预算或NAV。",
+  "common_contract": "历史主板原截面；eligible、tradable为真，cap_lag>0，CV/Amihud有限，amount_med20和close有限且>0；未知不补0。",
+  "pools": {
+    "U": "共同可观测母池。",
+    "S": "在U中加原cap10%–40%；cap分位分母仍原eligible且cap>0，先于共同合同。",
+    "T": "S再加turn_cv底60%。",
+    "F": "T再加Amihud50%–90%；CV与Amihud分位均在同一个S独立计算。"
+  },
+  "random_controls": {
+    "layers": [
+      "U",
+      "S",
+      "T",
+      "F"
+    ],
+    "paired_seeds": [
+      0,
+      1,
+      2
+    ],
+    "ranking": "sha256(str(seed)|YYYY-MM-DD observation_date|code)升序，tie按code；全部候补保留；各层MIN_CROSS40，A不活跃不强迫其他层空仓。"
+  },
+  "matched_controls": {
+    "layer": "M",
+    "seeds": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "anchors": "原A当期完整排名前10；不读取A账户；A不能形成10名排名则M空仓。",
+    "coordinates": "同日S池内cap_lag、amount_med20平均名次百分位。",
+    "distance": "sqrt(0.5*(cap_pct-anchor_cap_pct)^2+0.5*(amount_pct-anchor_amount_pct)^2)",
+    "algorithm": "依A排序逐锚；排除A前10与已匹配；距离/code全序最近20，再当日seed哈希/code取1；余S候补同哈希；不足20或未知坐标视输入失败。",
+    "interpretation": "仅规模/成交额匹配，不声称行业或全部风格中性；M种子均值为诊断统计，不冒称一个10股可交易账户。"
+  },
+  "comparisons": [
+    "S−U规模",
+    "T−S CV筛选",
+    "F−T Amihud区间",
+    "A−F Amihud排序",
+    "A−M规模/成交额匹配后CV+Amihud联合增量"
+  ],
+  "reporting": {
+    "all_cases": "每个seed真实账户，净收益/年化/波动/Sharpe/DD/水下/换手/现金；固定阶段和年度；实际行业、市值、成交额暴露。",
+    "distributions": "各层seed全量、均值/中位/最差；不得挑seed。",
+    "uncertainty": "按月同步12个月循环块重抽净月差，5000次，seed20261116，95%分位区间；seed不当独立金融时期。",
+    "no_risk_scaling": "不按事后波动加杠杆等风险。"
+  },
+  "input_acceptance": {
+    "input": "实际持股/登记资格、生命周期、成交后报价和独立全账本须通过，才导出财富。",
+    "failed_input": "只记原因/具体键；同参数输入修复更新原目录，不永久保留错误财富。",
+    "negative_investment_result": "输入合格的真实负结果保留，不按收益淘汰场景。",
+    "no_selection": "全部已登记phase如实报告分布，不按较好phase挑资本采用。",
+    "comparison": "报告实际风险/水下/阶段；市场ETF和三资产参考不替代同规模流动性对照。",
+    "source_changes": "不改原三信号及成熟总源。必要输入/实现修复先定位影响，同投资实验重跑并记录实际载入源，不伪写旧SHA。"
+  },
+  "not_part_of_stress_matrix": "本17例单列；原50压力/容量ID及上限不变；不扩其他seed、phase、成本或资金网格。",
+  "prior_information": "旧broker94组及严格phase0四账已见；控制新绩效未计算；全区间为回溯研究。",
+  "cases": [
+    {
+      "id": "control-u__seed-0",
+      "layer": "U",
+      "seed": 0
+    },
+    {
+      "id": "control-u__seed-1",
+      "layer": "U",
+      "seed": 1
+    },
+    {
+      "id": "control-u__seed-2",
+      "layer": "U",
+      "seed": 2
+    },
+    {
+      "id": "control-s__seed-0",
+      "layer": "S",
+      "seed": 0
+    },
+    {
+      "id": "control-s__seed-1",
+      "layer": "S",
+      "seed": 1
+    },
+    {
+      "id": "control-s__seed-2",
+      "layer": "S",
+      "seed": 2
+    },
+    {
+      "id": "control-t__seed-0",
+      "layer": "T",
+      "seed": 0
+    },
+    {
+      "id": "control-t__seed-1",
+      "layer": "T",
+      "seed": 1
+    },
+    {
+      "id": "control-t__seed-2",
+      "layer": "T",
+      "seed": 2
+    },
+    {
+      "id": "control-f__seed-0",
+      "layer": "F",
+      "seed": 0
+    },
+    {
+      "id": "control-f__seed-1",
+      "layer": "F",
+      "seed": 1
+    },
+    {
+      "id": "control-f__seed-2",
+      "layer": "F",
+      "seed": 2
+    },
+    {
+      "id": "control-m__seed-10",
+      "layer": "M",
+      "seed": 10
+    },
+    {
+      "id": "control-m__seed-11",
+      "layer": "M",
+      "seed": 11
+    },
+    {
+      "id": "control-m__seed-12",
+      "layer": "M",
+      "seed": 12
+    },
+    {
+      "id": "control-m__seed-13",
+      "layer": "M",
+      "seed": 13
+    },
+    {
+      "id": "control-m__seed-14",
+      "layer": "M",
+      "seed": 14
+    }
+  ]
+}

@@ -164,10 +164,32 @@ def test_native_entitlement_failure_only_exports_event_reasons(module, tmp_path)
     assert "metrics" not in status
 
 
-@pytest.mark.parametrize("variant,phase", [("baseline", 5), ("industry_cap", 0)])
-def test_stage_only_accepts_two_original_phase_zero_cases(module, tmp_path, variant, phase):
+@pytest.mark.parametrize("variant,phase", [("baseline", 1), ("industry_cap", 0)])
+def test_stage_only_accepts_original_versions_and_registered_phases(module, tmp_path, variant, phase):
     with pytest.raises(ValueError):
         module.run_case(toy(module), variant, tmp_path / "bad", phase=phase)
+
+
+def test_explicit_case_parameters_reach_independent_policy_and_native_account(module, tmp_path):
+    result = module.run_case(toy(module, sessions=29), "baseline", tmp_path / "registered", phase=5,
+        initial_cash=200_000., slippage_bps=30, max_adv=.005, execution_delay_sessions=1,
+        cash_dividend_tax=.20)
+    assert result["status"] == "passed-private-account"
+    assert result["parameters"]["initial_cash"] == 200_000.
+    assert result["parameters"]["slippage"] == .003
+    assert result["parameters"]["max_adv"] == .005
+    assert result["execution_delay_sessions"] == 1
+    trades = pd.read_csv(tmp_path / "registered/raw/trades.csv.gz")
+    assert trades.trade_date.min() == "2024-02-08"  # calendar index27: phase5 then one delay
+
+
+def test_separate_directory_guard_includes_phase_and_policy_identity(module, tmp_path):
+    inputs = toy(module, sessions=29)
+    module.run_case(inputs, "baseline", tmp_path / "same")
+    with pytest.raises(ValueError, match="separate output"):
+        module.run_case(inputs, "baseline", tmp_path / "same", phase=5)
+    with pytest.raises(ValueError, match="separate output"):
+        module.run_case(inputs, "baseline", tmp_path / "same", policy_identity={"control": "U", "seed": 0})
 
 
 def qualification_inputs():

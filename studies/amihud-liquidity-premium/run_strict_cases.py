@@ -1,4 +1,4 @@
-"""冻结100万元、15bp、phase0两版本的真实离线验收。
+"""冻结原信号的严格离线验收；显式场景由预注册控制器交付。
 
 信号仍取旧Market全主板截面；执行逐证券复用H1原价/开盘状态适配与成熟账户。
 只有实际持仓路径的行动、生命周期、成交报价及独立账本均通过后才导出净值。
@@ -358,17 +358,33 @@ def _event_keys(rows):
         for row in rows})
 
 
-def run_case(inputs, variant, output, *, phase=0, cash_dividend_tax=0.):
-    if variant not in STRICT.VARIANTS or phase != 0:
-        raise ValueError("only two original phase-zero acceptance cases are registered")
+def run_case(inputs, variant, output, *, phase=0, cash_dividend_tax=0., initial_cash=1_000_000.,
+             slippage_bps=15, max_adv=.01, execution_delay_sessions=0,
+             policy_factory=None, policy_identity=None, extra_source_paths=()):
+    if variant not in STRICT.VARIANTS or isinstance(phase, bool) or phase not in STRICT.PHASES:
+        raise ValueError("only original versions and registered phases are accepted")
     if isinstance(cash_dividend_tax, bool) or cash_dividend_tax not in (0., .20):
         raise ValueError("cash tax must be the registered zero reference or twenty-percent pressure")
-    parameters = dict(PARAMETERS, cash_dividend_tax=float(cash_dividend_tax))
+    if (isinstance(initial_cash, bool) or initial_cash not in (200_000., 1_000_000., 2_000_000., 10_000_000.)
+            or isinstance(slippage_bps, bool) or slippage_bps not in (15, 30, 50)
+            or isinstance(max_adv, bool) or max_adv not in (.005, .01)
+            or isinstance(execution_delay_sessions, bool) or not isinstance(execution_delay_sessions, int)
+            or execution_delay_sessions not in (0, 1, 2)):
+        raise ValueError("unregistered cost, capital, delay or participation")
+    parameters = dict(PARAMETERS, cash_dividend_tax=float(cash_dividend_tax), initial_cash=float(initial_cash),
+                      slippage=float(slippage_bps) / 10_000., max_adv=float(max_adv))
+    identity = dict(variant=variant, phase=phase, execution_delay_sessions=execution_delay_sessions,
+                    policy_identity=policy_identity)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     prior_manifest = output / "manifest.json"
-    if (prior_manifest.exists() and json.loads(prior_manifest.read_text()).get("parameters") != parameters):
-        raise ValueError("tax/cost experiments require separate output directories")
+    if prior_manifest.exists():
+        prior = json.loads(prior_manifest.read_text())
+        prior_identity = dict(variant=prior.get("variant"), phase=prior.get("phase"),
+            execution_delay_sessions=prior.get("execution_delay_sessions", 0),
+            policy_identity=prior.get("policy_identity"))
+        if prior.get("parameters") != parameters or prior_identity != identity:
+            raise ValueError("different experiments require separate output directories")
     # 同规格失败重跑不留下此前财富文件，目录仅为本runner拥有的稳定用例目录。
     for name in ("raw", "manifest.json", "validation.json", "execution-audit.json", "failure.json"):
         old = output / name
@@ -376,7 +392,8 @@ def run_case(inputs, variant, output, *, phase=0, cash_dividend_tax=0.):
             shutil.rmtree(old)
         elif old.exists():
             old.unlink()
-    policy = STRICT.FrozenAmihudPolicy(inputs.market, variant=variant, phase=phase)
+    policy = (policy_factory or STRICT.FrozenAmihudPolicy)(inputs.market, variant=variant, phase=phase,
+        initial_cash=initial_cash, slippage_bps=slippage_bps, execution_delay_sessions=execution_delay_sessions)
     prefix = []
     def step(date, view):
         policy(date, view)
@@ -405,7 +422,7 @@ def run_case(inputs, variant, output, *, phase=0, cash_dividend_tax=0.):
             events = [native] + held.to_dict("records")
         else:
             events = held.to_dict("records")
-        status = dict(status="input-failed", variant=variant, phase=phase, reason=type(error).__name__,
+        status = dict(status="input-failed", **identity, reason=type(error).__name__,
             parameters=parameters,
             native_input_failure=native, blocking_event_keys=_event_keys(events),
             failure_cutoff_date=cutoff,
@@ -418,7 +435,7 @@ def run_case(inputs, variant, output, *, phase=0, cash_dividend_tax=0.):
     blocked_lifecycle = lifecycle[lifecycle.blocks_confirmation] if len(lifecycle) else lifecycle
     quote = MARKET.audit_executed_quote_validity(account["trades"], inputs.bars)
     if len(held) or len(blocked_lifecycle) or len(quote):
-        status = dict(status="input-failed", variant=variant, phase=phase, reason="actual-held-path-input-unresolved",
+        status = dict(status="input-failed", **identity, reason="actual-held-path-input-unresolved",
             parameters=parameters,
             blocking_event_keys=_event_keys(held.to_dict("records") + blocked_lifecycle.to_dict("records")),
             held_action_conflicts=held.to_dict("records"), lifecycle_conflicts=blocked_lifecycle.to_dict("records"),
@@ -431,7 +448,7 @@ def run_case(inputs, variant, output, *, phase=0, cash_dividend_tax=0.):
         validation = STRICT.VALIDATE.validate_account(folder, parameters=parameters, raw_bars=inputs.bars,
             expected_metrics=account["metrics"], require_full=True)
     if not validation["all_passed"]:
-        status = dict(status="input-failed", variant=variant, phase=phase,
+        status = dict(status="input-failed", **identity,
             parameters=parameters,
             reason="independent-ledger-validation-failed", blocking_event_keys=[], validation=validation,
             inputs=inputs.metadata)
@@ -442,13 +459,17 @@ def run_case(inputs, variant, output, *, phase=0, cash_dividend_tax=0.):
         if isinstance(frame, pd.DataFrame):
             frame.to_csv(raw / (name + ".csv.gz"), index=False)
     pd.DataFrame(policy.signals).to_csv(raw / "signals.csv.gz", index=False)
+    if hasattr(policy, "ranking_diagnostics"):
+        pd.DataFrame(policy.ranking_diagnostics).to_csv(raw / "ranking-diagnostics.csv.gz", index=False)
+        _json(raw / "ranking-matches.json.gz", policy.ranker.details)
     _json(output / "validation.json", validation)
     _json(output / "execution-audit.json", dict(blocking_action_events=[], lifecycle=lifecycle.to_dict("records"),
         held_symbols=account["holdings"].symbol.nunique(), executed_quote_issues=0))
-    status = dict(status="passed-private-account", variant=variant, phase=phase, parameters=parameters,
+    status = dict(status="passed-private-account", **identity, parameters=parameters,
         metrics=account["metrics"], inputs=inputs.metadata, published=False)
     write_local_result_manifest(output, status, source_paths=[Path(__file__), HERE / "strict_replay.py",
-        ROOT / "studies/personal-active-quant/account.py", STRICT.RESEARCH.source_path(variant)], repo_root=ROOT)
+        ROOT / "studies/personal-active-quant/account.py", STRICT.RESEARCH.source_path(variant),
+        *extra_source_paths], repo_root=ROOT)
     return status
 
 

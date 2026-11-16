@@ -92,12 +92,18 @@ class FrozenAmihudPolicy:
     """有状态的原策略适配器；每个账户实例有独立 g 与每日补位/未完成计划。"""
 
     def __init__(self, market, *, variant="baseline", phase=0, initial_cash=1_000_000.,
-                 slippage_bps=15):
+                 slippage_bps=15, execution_delay_sessions=0):
         if (variant not in VARIANTS or isinstance(phase, (bool, np.bool_))
                 or not isinstance(phase, (int, np.integer)) or phase not in PHASES):
             raise ValueError("strict replay requires a registered frozen variant and phase")
         if not np.isfinite(initial_cash) or initial_cash <= 0 or slippage_bps not in (15, 30, 50):
             raise ValueError("invalid capital or unregistered slippage stress")
+        if (isinstance(execution_delay_sessions, (bool, np.bool_))
+                or not isinstance(execution_delay_sessions, (int, np.integer))
+                or execution_delay_sessions not in (0, 1, 2)):
+            raise ValueError("execution delay requires a registered integer")
+        self.execution_delay_sessions = int(execution_delay_sessions)
+        self.first_execution_index = None
         self.market, self.variant, self.phase = market, variant, int(phase)
         self.calendar = pd.DatetimeIndex(market.calendar).normalize()
         if (self.calendar.empty or self.calendar.has_duplicates
@@ -179,6 +185,7 @@ class FrozenAmihudPolicy:
         self.sessions += 1
         if active:
             previous_rebalance = self.model.g.last_rebalance
+            previous_names = list(self.model.g.names)
             error_count = len(self.errors)
             self.model.prepare(self.context)
             if len(self.errors) > error_count:
@@ -187,14 +194,19 @@ class FrozenAmihudPolicy:
             if self.model.g.last_rebalance != previous_rebalance:
                 self.signals.append(dict(trade_date=date, observation_date=pd.Timestamp(self.context.previous_date),
                     names="|".join(self.model.g.names), target_weight_sum=sum(self.model.g.target_weights.values())))
+            if (self.model.g.last_rebalance != previous_rebalance
+                    or self.model.g.names != previous_names):
+                self.first_execution_index = index + self.execution_delay_sessions
             self.view.phase = "open"
             self.context.current_dt = date + pd.Timedelta(hours=9, minutes=30)
-            self.model.execute(self.context)
+            if self.first_execution_index is None or index >= self.first_execution_index:
+                self.model.execute(self.context)
         state = self.model.g
         self.trace.append(dict(trade_date=date, observation_date=pd.Timestamp(self.context.previous_date),
             active=active, names=list(state.names), ranking=list(state.ranking),
             pending=bool(state.pending), data_ok=bool(state.data_ok), plan_nav=state.plan_nav,
             target_weights=dict(state.target_weights), completed=list(state.completed),
+            first_execution_index=self.first_execution_index,
             target_shares=None if state.target_shares is None else dict(state.target_shares)))
 
 

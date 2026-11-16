@@ -1,0 +1,61 @@
+{
+  "status": "passed-independent-account",
+  "case": "drop-profitability",
+  "parameters": {
+    "initial_cash": 1000000.0,
+    "commission": 0.0003,
+    "min_commission": 5.0,
+    "slippage": 0.0015,
+    "max_adv": 0.01,
+    "cash_rate": 0.0,
+    "asset_type": "stock",
+    "cash_dividend_tax": 0.2,
+    "stock_bonus_tax": 0.2,
+    "retry_days": 2
+  },
+  "metrics": {
+    "total_return": 0.23788539512648543,
+    "annualized_return": 0.05970480100779252,
+    "maximum_drawdown": 0.16027077991295324,
+    "sharpe": 0.47255805710129895,
+    "annualized_volatility": 0.1449215554745115,
+    "turnover": 30.70906667777654,
+    "average_cash_ratio": 0.18264243715772757,
+    "maximum_cash_ratio": 1.0,
+    "longest_underwater_trading_days": 186,
+    "yearly_returns": {
+      "2023": 0.03224911344197867,
+      "2024": 0.14790330172829536,
+      "2025": 0.0858486356005761,
+      "2026": -0.03789753916711358
+    },
+    "annualized_turnover": 8.344855075482755,
+    "turnover_definition": "two-sided gross traded value / average NAV",
+    "accounting": "raw-price; ex-date receivable; pay-date cash; zero cash rate by default; historical transaction taxes; conservative fixed-rate dividend tax reserve 0.2; sourced-face-value stock-bonus tax reserve 0.2; bonus tax cash on explicit date or share listing; conversion excluded"
+  },
+  "contract_sha256": "e1f1c93ce7af6e96185b580cbdc8ff9219ac0c2685a3aea963f344d13ed3fc34",
+  "outer_predictions_sha256": "89c5da4c836d918765e8a95c7b49a203b67f8e39d4546c6a6e5d53541e220562",
+  "initial_model_input_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+  "input_versions": {
+    "trading_run_signature": "a126dc5e629d9815a3d85cbd621f0e6f370b335fe8906066267c2ad6838b4ec5",
+    "trading_summary_sha256": "10922b4c1b51aa9fcd85be2b8e19ce79370ecaa9ec59687f441199f642907014",
+    "outer_score_summary_sha256": "c62c66eb1ef98e09018d1437bff2881470a45378a40197b56ae4a594471bd246"
+  },
+  "adoption": false,
+  "matrix_scenario": {
+    "id": "drop-profitability",
+    "case": "drop-profitability",
+    "group": "ablation",
+    "arguments": {}
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/run_account_matrix.py",
+      "studies/factor-research/run_strategy_accounts.py",
+      "src/quant_research/factors/execution.py",
+      "src/quant_research/factors/portfolio.py",
+      "studies/personal-active-quant/account.py"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "status": "passed-independent-account",
+  "case": "validation-selected-learning",
+  "parameters": {
+    "initial_cash": 300000.0,
+    "commission": 0.0003,
+    "min_commission": 5.0,
+    "slippage": 0.0015,
+    "max_adv": 0.01,
+    "cash_rate": 0.0,
+    "asset_type": "stock",
+    "cash_dividend_tax": 0.2,
+    "stock_bonus_tax": 0.2,
+    "retry_days": 2
+  },
+  "metrics": {
+    "total_return": 0.21203128904415447,
+    "annualized_return": 0.053644188118170844,
+    "maximum_drawdown": 0.14633263866662272,
+    "sharpe": 0.4463398788062996,
+    "annualized_volatility": 0.1385979478411576,
+    "turnover": 27.216047613851703,
+    "average_cash_ratio": 0.23857161694562073,
+    "maximum_cash_ratio": 1.0,
+    "longest_underwater_trading_days": 192,
+    "yearly_returns": {
+      "2023": 0.05063588030730504,
+      "2024": 0.11340610995057254,
+      "2025": 0.07569952368239963,
+      "2026": -0.036798774266372014
+    },
+    "annualized_turnover": 7.395665112459702,
+    "turnover_definition": "two-sided gross traded value / average NAV",
+    "accounting": "raw-price; ex-date receivable; pay-date cash; zero cash rate by default; historical transaction taxes; conservative fixed-rate dividend tax reserve 0.2; sourced-face-value stock-bonus tax reserve 0.2; bonus tax cash on explicit date or share listing; conversion excluded"
+  },
+  "contract_sha256": "e1f1c93ce7af6e96185b580cbdc8ff9219ac0c2685a3aea963f344d13ed3fc34",
+  "outer_predictions_sha256": "446246f2e838413a39ef85cbba20fc3832f40e5994b218566d6c076b034bd5cc",
+  "initial_model_input_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+  "input_versions": {
+    "trading_run_signature": "a126dc5e629d9815a3d85cbd621f0e6f370b335fe8906066267c2ad6838b4ec5",
+    "trading_summary_sha256": "10922b4c1b51aa9fcd85be2b8e19ce79370ecaa9ec59687f441199f642907014",
+    "outer_score_summary_sha256": "c62c66eb1ef98e09018d1437bff2881470a45378a40197b56ae4a594471bd246"
+  },
+  "adoption": false,
+  "matrix_scenario": {
+    "id": "validation-selected-learning__capital-300000",
+    "case": "validation-selected-learning",
+    "group": "capacity",
+    "arguments": {
+      "capital": 300000
+    }
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/run_account_matrix.py",
+      "studies/factor-research/run_strategy_accounts.py",
+      "src/quant_research/factors/execution.py",
+      "src/quant_research/factors/portfolio.py",
+      "studies/personal-active-quant/account.py"
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "study_id": "amihud-satellite-pure-h1-old-reference-calibration",
+  "status": "passed",
+  "new_investment_accounts_added": 0,
+  "new_combination_performance_published": false,
+  "period": {
+    "start": "2015-01-05",
+    "end": "2026-10-23"
+  },
+  "economic_parameters": {
+    "initial_cash": 1000000.0,
+    "asset_type": "etf",
+    "commission": 0.0003,
+    "min_commission": 5.0,
+    "slippage": 0.001,
+    "max_adv": 0.01,
+    "cash_rate": 0.0,
+    "cash_dividend_tax": 0.0,
+    "stock_bonus_tax": 0.0,
+    "retry_days": 2
+  },
+  "parameters_exact_equal": true,
+  "metrics_exact_equal": true,
+  "compared_csv_tables": 8,
+  "tables": [
+    {
+      "table": "actions.csv.gz",
+      "bytes": 2466,
+      "sha256": "1c7ae8ef7d087c1abdc70a95440baae1d522e7d99a1b77702f723a96c2da5ce2",
+      "exact_equal": true
+    },
+    {
+      "table": "cash.csv.gz",
+      "bytes": 22157,
+      "sha256": "d027a1199231627e596e367dc6a019418aaf0357f2c3a8a6aa52c0d6ad5d4d78",
+      "exact_equal": true
+    },
+    {
+      "table": "equity.csv.gz",
+      "bytes": 301861,
+      "sha256": "5dfc8beda6c2d3021f1caf6dcacf8b4894a8d59428fdd024e304119c830706c7",
+      "exact_equal": true
+    },
+    {
+      "table": "holdings.csv.gz",
+      "bytes": 636752,
+      "sha256": "8d205d340068861597712e59e07454308503b68cab2c3c43ff36dfbb58060536",
+      "exact_equal": true
+    },
+    {
+      "table": "orders.csv.gz",
+      "bytes": 41990,
+      "sha256": "da1c0b7ec57601042d7fb40ed915fed546dde8bd52d541793a21edeb148defa7",
+      "exact_equal": true
+    },
+    {
+      "table": "plans.csv.gz",
+      "bytes": 6447,
+      "sha256": "6d890391c43c595cda82113a10d391d9bd938e7b2c0cdeef7adf3b9624cbc13a",
+      "exact_equal": true
+    },
+    {
+      "table": "receivables.csv.gz",
+      "bytes": 2190,
+      "sha256": "5e59afb61188f986172ae230b0c66bbf48531552d3daa7a6ff3364100af5c67e",
+      "exact_equal": true
+    },
+    {
+      "table": "trades.csv.gz",
+      "bytes": 41896,
+      "sha256": "44fe293971158439071b61fa906632d2ba8b5e290cac58aceb1348be0ad36115",
+      "exact_equal": true
+    }
+  ],
+  "independent_physical_full_audit_passed": true,
+  "reference": "results/2026-11-16__tradable-etf-references/three-asset-monthly-reference",
+  "execution_source_window_sha256": {
+    "studies/amihud-liquidity-premium/satellite_controller.py": "5a1f66035884abbae2fb8ac8373d4a4cdc1ad40bb56d54061b035506912c54b8",
+    "studies/amihud-liquidity-premium/satellite_book.py": "187f8a60f1fbe19abf552af4cb867e8d8645e6b9d7e46cc1ba84a521996bf91d",
+    "studies/amihud-liquidity-premium/verify_satellite_core.py": "b78364e928f2c51c5adedad24bcf8cd164d0fdfa734c72687b80738618657db3",
+    "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
+    "studies/personal-active-quant/h1_validate.py": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db"
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/amihud-liquidity-premium/satellite_controller.py",
+      "studies/amihud-liquidity-premium/satellite_book.py",
+      "studies/amihud-liquidity-premium/verify_satellite_core.py",
+      "studies/personal-active-quant/account.py",
+      "studies/personal-active-quant/h1_validate.py"
+    ]
+  }
+}

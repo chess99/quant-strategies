@@ -1,0 +1,97 @@
+{
+  "study_id": "amihud-satellite-implementation-validation",
+  "status": "passed",
+  "validated_at_utc": "2026-11-16T19:41:11.241750+00:00",
+  "full_intent_production_gate": "passed",
+  "new_investment_accounts_run": 0,
+  "new_combination_returns_read": false,
+  "repository_default_suite": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 1398,
+    "testpaths": [
+      "strategies",
+      "tests"
+    ]
+  },
+  "research_study_suites": {
+    "command": ".venv/bin/python -m pytest studies/personal-active-quant/tests studies/amihud-liquidity-premium/tests -q",
+    "passed": 1098
+  },
+  "repository_validation": {
+    "full": true,
+    "changed": true
+  },
+  "physical_mixed": {
+    "independent_tests": 27,
+    "none_audit_scopes_unchanged": [
+      "full",
+      "raw",
+      "metrics",
+      "lifecycle",
+      "pure-etf",
+      "share-credit",
+      "etf-unit"
+    ]
+  },
+  "capital_independent": {
+    "tests": 29,
+    "default_require_intents": true,
+    "positive_and_negative_cases": true,
+    "checks": [
+      "source phase/unique order binding",
+      "historical per-instrument fees",
+      "combined daily volume in current share units",
+      "no inter-sleeve borrowing",
+      "actual-only month-first transfers",
+      "full donor funding formula",
+      "unsubmitted reductions global stop",
+      "ETF fixed targets and until-complete lifecycle",
+      "2015 anchored nominal prepare priming",
+      "units/locks/exchanges/late-credit/old-claims",
+      "CSV/JSON reread and prefix invariance"
+    ]
+  },
+  "real_old_specifications": {
+    "stock_default_csv_exact_tables": 20,
+    "pure_h1_csv_exact_tables": 8,
+    "economic_parameters_and_metrics_exact": true,
+    "new_market_evidence": false
+  },
+  "execution_source_window_sha256": {
+    "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
+    "studies/personal-active-quant/h1_validate.py": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db",
+    "studies/personal-active-quant/h1_market.py": "6e95cfe728a720f24a9558c35044c5b860827043a4a12b54c467985e0bb09c7c",
+    "studies/personal-active-quant/h1_tushare.py": "9b44a36f4d983fd82501a8bdec0959a939dc3de72e9fe619333dee7066833b8a",
+    "src/quant_research/backtest.py": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007",
+    "src/quant_research/share_credits.py": "906e86cfcf7536b26d8491cba4a248ea2b34a16ca186bda0799c603c6cbd312d",
+    "strategies/joinquant/amihud-liquidity-premium/variants/low_touch.py": "9c14aa359735131efbc44506c817c501a8a6ac93ffe0d8469d3a834ea572d53e",
+    "studies/factor-research/audit_amihud_actions.py": "0a2b2bbfcb4baba0a13dd748906fec5f6d4d1d78c3acaf7504d7eae76cbc71df",
+    "studies/factor-research/project_amihud_execution_actions.py": "ef8f310688045219807ff24e88394ac8ae1e724779a4043c8c6ea8448c0599ec",
+    "studies/factor-research/run_strategy_accounts.py": "3fbb30c546dfe636ded6656323512faaeb4cc1a3277a050599259fd8e74afbc1",
+    "studies/amihud-liquidity-premium/research.py": "ef6892887dbd2aa069b9e2f6f4dcddec89a1e269a684f16c650cb7c55e13613a",
+    "studies/amihud-liquidity-premium/local_backtest.py": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93",
+    "studies/amihud-liquidity-premium/strict_replay.py": "3e55edf701d4235176de035edd31fd20beecbcc848c7e5ab06084e0a411da6bf",
+    "studies/amihud-liquidity-premium/run_strict_cases.py": "1016087d1639c802ed397556622b838dd44358dc23f184f32f59e9f93d23bae5",
+    "studies/amihud-liquidity-premium/run_matrix.py": "905d35ecc2a722a7bea28a44f5e86146b6b6982bac33afc4f44e43a735836038",
+    "studies/amihud-liquidity-premium/project_compensation.py": "3986db565cb3d27d59f8d2c303927f2f930b6129e427efc9c301317ed5b067ca",
+    "studies/amihud-liquidity-premium/old_history_scope.py": "41893a6136b54f09d4a2c6904f6e6e4c7c6c06f606dc738035656523e12102c8",
+    "studies/amihud-liquidity-premium/satellite_book.py": "187f8a60f1fbe19abf552af4cb867e8d8645e6b9d7e46cc1ba84a521996bf91d",
+    "studies/amihud-liquidity-premium/satellite_controller.py": "5a1f66035884abbae2fb8ac8373d4a4cdc1ad40bb56d54061b035506912c54b8",
+    "studies/amihud-liquidity-premium/satellite_validate.py": "c29dfaf9e08f1e8a55106754515f50f6b4d321788d098b4e5e599ee9e0e8383b",
+    "studies/amihud-liquidity-premium/satellite_inputs.py": "a43958c800cce82901ddcf451faef345d832c9b2f401f5bc1774a3f929e26309",
+    "studies/amihud-liquidity-premium/collect_smallcap_etf_inputs.py": "f9599e85c8bb7251f7754a08ca2311abce820698b64fbe93503e0492037cfdcc",
+    "studies/amihud-liquidity-premium/freeze_satellite_protocol.py": "5b9ae1c979d9399dab8799d75695d312a3798fafd34843ba8388e581cfb01c9c",
+    "studies/amihud-liquidity-premium/run_satellite_matrix.py": "eeb87006db2dfad58e986cc9824f2a9d9c308b98f72d1da497aba16ccd76aab3"
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/amihud-liquidity-premium/satellite_controller.py",
+      "studies/amihud-liquidity-premium/satellite_book.py",
+      "studies/amihud-liquidity-premium/satellite_validate.py",
+      "studies/personal-active-quant/account.py",
+      "studies/personal-active-quant/h1_validate.py"
+    ]
+  },
+  "runner_gate_regression": "fixed registered execution order verified by new regression test; full explicit study suites rerun"
+}

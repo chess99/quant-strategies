@@ -1,0 +1,205 @@
+{
+  "study_id": "amihud-satellite-default-none-equivalence",
+  "status": "passed",
+  "instrument_overrides": null,
+  "event_observer": null,
+  "investment_accounts_added": 0,
+  "legacy_input_recipe": "58 reviewed keys plus original 6 exact official projections; no later additions, old-scope removal or compensation events",
+  "compared_csv_tables": 20,
+  "cases": {
+    "baseline": {
+      "status": "exact-default-equivalence",
+      "metrics_equal": true,
+      "parameters_equal": true,
+      "tables": [
+        {
+          "table": "actions.csv.gz",
+          "uncompressed_bytes": 6039524,
+          "sha256": "d9f04d676367369a934eb61b9613255b9d7dab14f3e07f0d548f5ee424b957c0",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "cash.csv.gz",
+          "uncompressed_bytes": 507157,
+          "sha256": "f30ee3f7dbf95c9822606a1d89a79179974d186e20831d7fed5212d574e43389",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "equity.csv.gz",
+          "uncompressed_bytes": 290850,
+          "sha256": "184d41411fc16597033e8dc7e7a92029d6d462f1b87532f00985ade7fbd717da",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "holdings.csv.gz",
+          "uncompressed_bytes": 1704904,
+          "sha256": "b03ccc3b0b7de4536bde03b75de5866cb80cca2b7639516fbc49c7fb266981db",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "lifecycle.csv.gz",
+          "uncompressed_bytes": 552,
+          "sha256": "7c0f6f90a5e23027b66d8dd49134e1cfe7ed16edc9588482131f183011039a58",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "orders.csv.gz",
+          "uncompressed_bytes": 1305589,
+          "sha256": "12609054748d568ac3c5a7e944a8ed11a16df0fa81ac56942fb8bfe043aaaf73",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "plans.csv.gz",
+          "uncompressed_bytes": 57,
+          "sha256": "a11448a40d4ebfb20061fa8c1b26f341c299dd6bb01ff3dc47d51f385e976a26",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "receivables.csv.gz",
+          "uncompressed_bytes": 8755,
+          "sha256": "d2cf969d09796f2b791c7557a8698d7ed558e333c40395bee07103420b2fd9d2",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "signals.csv.gz",
+          "uncompressed_bytes": 15157,
+          "sha256": "2c2c74f786c9766a9b4e3d84c27f3e887cfb8ef7dd51096f29fb9478d9867226",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "trades.csv.gz",
+          "uncompressed_bytes": 1304753,
+          "sha256": "1b2aecb869edb9b2e3ee1ed77e15083ae1aa52cf700743b10f9eaf88a97526b2",
+          "exact_bytes_equal": true
+        }
+      ],
+      "compared_tables": 10,
+      "execution_source_sha256": {
+        "studies/amihud-liquidity-premium/run_strict_cases.py": "1016087d1639c802ed397556622b838dd44358dc23f184f32f59e9f93d23bae5",
+        "studies/amihud-liquidity-premium/strict_replay.py": "3e55edf701d4235176de035edd31fd20beecbcc848c7e5ab06084e0a411da6bf",
+        "studies/amihud-liquidity-premium/local_backtest.py": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93",
+        "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
+        "studies/personal-active-quant/h1_market.py": "6e95cfe728a720f24a9558c35044c5b860827043a4a12b54c467985e0bb09c7c",
+        "studies/personal-active-quant/h1_tushare.py": "9b44a36f4d983fd82501a8bdec0959a939dc3de72e9fe619333dee7066833b8a",
+        "studies/personal-active-quant/h1_validate.py": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db",
+        "src/quant_research/share_credits.py": "906e86cfcf7536b26d8491cba4a248ea2b34a16ca186bda0799c603c6cbd312d",
+        "strategies/joinquant/amihud-liquidity-premium/baseline.py": "347e38c6f823dd2aad9dacae02abf96278aedbaab743ab623ab55dc0bbbda038",
+        "strategies/joinquant/amihud-liquidity-premium/variants/low_touch.py": "9c14aa359735131efbc44506c817c501a8a6ac93ffe0d8469d3a834ea572d53e",
+        "studies/amihud-liquidity-premium/run_matrix.py": "905d35ecc2a722a7bea28a44f5e86146b6b6982bac33afc4f44e43a735836038",
+        "studies/amihud-liquidity-premium/strict_controls.py": "24204df66823d8e11850e6b9d8de8e3cdbbf8108881d918fca429118dd0a9ee9",
+        "studies/amihud-liquidity-premium/old_history_scope.py": "41893a6136b54f09d4a2c6904f6e6e4c7c6c06f606dc738035656523e12102c8",
+        "studies/amihud-liquidity-premium/project_compensation.py": "3986db565cb3d27d59f8d2c303927f2f930b6129e427efc9c301317ed5b067ca",
+        "studies/factor-research/project_amihud_execution_actions.py": "ef8f310688045219807ff24e88394ac8ae1e724779a4043c8c6ea8448c0599ec"
+      },
+      "source_hash_method": "captured initialization hashes; identical source-byte window before/after execution",
+      "prior_manifest_sha256": "10f5a3f9e9bdc7248dc5ff692cf0086d76c5db92317fca1342a99b74c07c3769",
+      "current_manifest_sha256": "df5d3ab51de4667cade810c32cb51b0292ce144bf9cb28c33029163e26b959b7",
+      "note": "解压CSV逐字节及全部原生metrics、经济参数及归档额外自然年CAGR精确一致；gzip头时间戳不参与比较。",
+      "independent_full_ledger_passed": true
+    },
+    "low_touch": {
+      "status": "exact-default-equivalence",
+      "metrics_equal": true,
+      "parameters_equal": true,
+      "tables": [
+        {
+          "table": "actions.csv.gz",
+          "uncompressed_bytes": 6039530,
+          "sha256": "b35c4f332caab2e479b364c005d1c15f324bde4b61ca21c7321a32c757be7bb5",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "cash.csv.gz",
+          "uncompressed_bytes": 484581,
+          "sha256": "06d2ee303888a7f217ca60d417d37405f394960cbf29cb43bd6ead5629acd65a",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "equity.csv.gz",
+          "uncompressed_bytes": 289332,
+          "sha256": "a2f4dee76bde7189b88bdde23d210a122f294d79c72718888406a65faddffa52",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "holdings.csv.gz",
+          "uncompressed_bytes": 1659952,
+          "sha256": "cc6ccfa4274ce870a2d7d7bcabfd3cffc7ea09c159b174634d6ceae4f331e0e6",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "lifecycle.csv.gz",
+          "uncompressed_bytes": 552,
+          "sha256": "7c0f6f90a5e23027b66d8dd49134e1cfe7ed16edc9588482131f183011039a58",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "orders.csv.gz",
+          "uncompressed_bytes": 1243658,
+          "sha256": "0ca6a8f9210cd2e73062e058f3bb8ecb60c89b8674ac4f56c421abe9b42d92d2",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "plans.csv.gz",
+          "uncompressed_bytes": 57,
+          "sha256": "a11448a40d4ebfb20061fa8c1b26f341c299dd6bb01ff3dc47d51f385e976a26",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "receivables.csv.gz",
+          "uncompressed_bytes": 9354,
+          "sha256": "3dc50a787fa94d2388b0f951aba1f08ae96ec7442bd44cf53deaa20872f61fc4",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "signals.csv.gz",
+          "uncompressed_bytes": 14853,
+          "sha256": "83db2161f119195cbb3b487cd4eb3f1dd3befc4ac5ec6ad3b63cc8ad0ee809b0",
+          "exact_bytes_equal": true
+        },
+        {
+          "table": "trades.csv.gz",
+          "uncompressed_bytes": 1242434,
+          "sha256": "b9a97114cf8782ec9a8c5334ed75132c67d235ad7f9451972b8de43a2431b8d2",
+          "exact_bytes_equal": true
+        }
+      ],
+      "compared_tables": 10,
+      "execution_source_sha256": {
+        "studies/amihud-liquidity-premium/run_strict_cases.py": "1016087d1639c802ed397556622b838dd44358dc23f184f32f59e9f93d23bae5",
+        "studies/amihud-liquidity-premium/strict_replay.py": "3e55edf701d4235176de035edd31fd20beecbcc848c7e5ab06084e0a411da6bf",
+        "studies/amihud-liquidity-premium/local_backtest.py": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93",
+        "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
+        "studies/personal-active-quant/h1_market.py": "6e95cfe728a720f24a9558c35044c5b860827043a4a12b54c467985e0bb09c7c",
+        "studies/personal-active-quant/h1_tushare.py": "9b44a36f4d983fd82501a8bdec0959a939dc3de72e9fe619333dee7066833b8a",
+        "studies/personal-active-quant/h1_validate.py": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db",
+        "src/quant_research/share_credits.py": "906e86cfcf7536b26d8491cba4a248ea2b34a16ca186bda0799c603c6cbd312d",
+        "strategies/joinquant/amihud-liquidity-premium/baseline.py": "347e38c6f823dd2aad9dacae02abf96278aedbaab743ab623ab55dc0bbbda038",
+        "strategies/joinquant/amihud-liquidity-premium/variants/low_touch.py": "9c14aa359735131efbc44506c817c501a8a6ac93ffe0d8469d3a834ea572d53e",
+        "studies/amihud-liquidity-premium/run_matrix.py": "905d35ecc2a722a7bea28a44f5e86146b6b6982bac33afc4f44e43a735836038",
+        "studies/amihud-liquidity-premium/strict_controls.py": "24204df66823d8e11850e6b9d8de8e3cdbbf8108881d918fca429118dd0a9ee9",
+        "studies/amihud-liquidity-premium/old_history_scope.py": "41893a6136b54f09d4a2c6904f6e6e4c7c6c06f606dc738035656523e12102c8",
+        "studies/amihud-liquidity-premium/project_compensation.py": "3986db565cb3d27d59f8d2c303927f2f930b6129e427efc9c301317ed5b067ca",
+        "studies/factor-research/project_amihud_execution_actions.py": "ef8f310688045219807ff24e88394ac8ae1e724779a4043c8c6ea8448c0599ec"
+      },
+      "source_hash_method": "captured initialization hashes; identical source-byte window before/after execution",
+      "prior_manifest_sha256": "e51efb3f3b74c9fcefc906ca69e7fe6440c913f39227d08a0fa009dedc07e884",
+      "current_manifest_sha256": "646d90f9d4c27552a84fef3b34832185b58f54b251f291bbed379a9f387dbfb4",
+      "note": "解压CSV逐字节及全部原生metrics、经济参数及归档额外自然年CAGR精确一致；gzip头时间戳不参与比较。",
+      "independent_full_ledger_passed": true
+    }
+  },
+  "execution_source_window_sha256": {
+    "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
+    "studies/personal-active-quant/h1_validate.py": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db",
+    "studies/amihud-liquidity-premium/verify_satellite_default.py": "93a46b5a2062dda4d81087e8a19f067b38c644e4c98e4953eba4bafd2eff4e0e"
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/amihud-liquidity-premium/verify_satellite_default.py",
+      "studies/amihud-liquidity-premium/verify_default_regression.py",
+      "studies/personal-active-quant/account.py",
+      "studies/personal-active-quant/h1_validate.py"
+    ]
+  }
+}

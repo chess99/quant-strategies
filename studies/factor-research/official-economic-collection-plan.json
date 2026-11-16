@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "plan_id": "official-tushare-economic-complement",
+  "status": "pending-user-budget",
+  "endpoint": "https://api.tushare.pro",
+  "budget": {
+    "approval_status": "pending-user-budget",
+    "proposed_subscription": "个人200元/年、2000积分基本档",
+    "proposed_max_cny": 200,
+    "approved_max_cny": 0,
+    "spent_cny": 0,
+    "automatic_purchase": false
+  },
+  "documentation": {
+    "checked_on": "2026-11-16",
+    "pricing_url": "https://tushare.pro/document/2?doc_id=290",
+    "balancesheet_url": "https://tushare.pro/document/2?doc_id=36",
+    "cashflow_url": "https://tushare.pro/document/2?doc_id=44",
+    "http_body_url": "https://tushare.pro/document/1?doc_id=130",
+    "minimum_points": 2000,
+    "documented_requests_per_minute": 200,
+    "documented_requests_per_day_per_api": 100000,
+    "entitlement_verified": false
+  },
+  "credentials": {
+    "environment": "TUSHARE_OFFICIAL_TOKEN",
+    "fallback": "hidden terminal only",
+    "relay_card_reuse": false
+  },
+  "pilot_pages": 12,
+  "pilot_requests": [
+    {
+      "api_name": "balancesheet",
+      "params": {
+        "ts_code": "000651.SZ",
+        "report_type": "1",
+        "limit": 1000
+      },
+      "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,total_assets"
+    },
+    {
+      "api_name": "balancesheet",
+      "params": {
+        "ts_code": "000651.SZ",
+        "report_type": "4",
+        "limit": 1000
+      },
+      "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,total_assets"
+    },
+    {
+      "api_name": "balancesheet",
+      "params": {
+        "ts_code": "000651.SZ",
+        "report_type": "5",
+        "limit": 1000
+      },
+      "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,total_assets"
+    },
+    {
+      "api_name": "cashflow",
+      "params": {
+        "ts_code": "000651.SZ",
+        "report_type": "1",
+        "limit": 1000
+      },
+      "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,n_cashflow_act,net_profit"
+    },
+    {
+      "api_name": "cashflow",
+      "params": {
+        "ts_code": "000651.SZ",
+        "report_type": "4",
+        "limit": 1000
+      },
+      "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,n_cashflow_act,net_profit"
+    },
+    {
+      "api_name": "cashflow",
+      "params": {
+        "ts_code": "000651.SZ",
+        "report_type": "5",
+        "limit": 1000
+      },
+      "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,n_cashflow_act,net_profit"
+    },
+    {
+      "api_name": "balancesheet",
+      "params": {
+        "ts_code": "601985.SH",
+        "report_type": "1",
+        "limit": 1000
+      },
+      "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,total_assets"
+    },
+    {
+      "api_name": "balancesheet",
+      "params": {
+        "ts_code": "601985.SH",
+        "report_type": "4",
+        "limit": 1000
+      },
+      "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,total_assets"
+    },
+    {
+      "api_name": "balancesheet",
+      "params": {
+        "ts_code": "601985.SH",
+        "report_type": "5",
+        "limit": 1000
+      },
+      "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,total_assets"
+    },
+    {
+      "api_name": "cashflow",
+      "params": {
+        "ts_code": "601985.SH",
+        "report_type": "1",
+        "limit": 1000
+      },
+      "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,n_cashflow_act,net_profit"
+    },
+    {
+      "api_name": "cashflow",
+      "params": {
+        "ts_code": "601985.SH",
+        "report_type": "4",
+        "limit": 1000
+      },
+      "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,n_cashflow_act,net_profit"
+    },
+    {
+      "api_name": "cashflow",
+      "params": {
+        "ts_code": "601985.SH",
+        "report_type": "5",
+        "limit": 1000
+      },
+      "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,n_cashflow_act,net_profit"
+    }
+  ],
+  "bulk_pages": 4900,
+  "bulk_requests_sha256": "c61d1c61fe6c07e0aae38b4405399de78da65a60d3231beea907efe2d2553d46",
+  "maximum_authorized_logical_pages": 4912,
+  "distinct_official_request_ids": 4906,
+  "pilot_bulk_overlapping_requests": 6,
+  "pilot_cache_reused_in_bulk": true,
+  "relay_snapshot_fingerprints": {
+    "metadata_sha256": {
+      "scope.json": "8f9b97ccbf360bf2ac33f4787b80841e341a038bf1f489f27f147b14492bfa1b",
+      "checkpoint.json": "a82bc3d6f874595d3c908926f2a8abb8fdf396323d64e8091976f9b8e6987e49",
+      "request-windows.json": "55602f341cb3f9a5d37c402be98b38d9766b130ce595a4e8fdcb1b4bea38d2c8",
+      "receipt.json": "b0bf0361f20d805bc209e7b78f0e8e53a41e10562592dce173dd096a5557a900",
+      "controller.json": "b0bf0361f20d805bc209e7b78f0e8e53a41e10562592dce173dd096a5557a900"
+    },
+    "response_inventory_sha256": "2113d99494df8a117d5bd78e5baa4a4e686558457619b857d9160c95b6a0a16c",
+    "attempt_inventory_sha256": "a88e1ab33f8cf7ae67283f784b3c6e166de6313fc15a6fb4361ec80947c0c433",
+    "ledger_sha256": "a463f8e7e47ef6a07798b89b5cb457d6ffe57fb9717cc36b37dc757da531a5df",
+    "scope_binding": {
+      "plan_sha256": "156fe33c3ef8431c6a147ea7b221101e598c45d462aaf45a89e88ff6d42c3a78",
+      "collector_sha256": "beaf70fbb687b6ca24a51c680a7c86f13d267d5981f7614c2962d11b2f12ab7a",
+      "helpers": {
+        "studies/factor-research/collect_economic_inputs.py": "7ac2bf3b9c01cd00b4bd3abebbba7a250995ee8c1786c038e24461a49b6ac18a",
+        "studies/factor-research/probe_economic_annual_contract.py": "3e327fa7a2ea7b68ee349dae1cd4bb5e2faf316e4829f2c8abd9520c7d347d2a",
+        "studies/factor-research/probe_economic_default_pages.py": "eb387bd4ae50ac406f992e480675d5fd9392e815aa7608f5d8f456f6231e662f"
+      },
+      "symbols_sha256": "d5700aaa0fb75579363d0df390f47d4512db71dd9231ab91d7942978aa2227cd",
+      "requests_sha256": "9dbcb6053c494799349a67e98622f40e7b9e8cceff0a28243ccea38006c7d4c8",
+      "legacy_scope": {
+        "dataset": "next-economic-collection",
+        "request_windows_sha256": "d62fbd332416cc6c569a6d826b707574fdb650a770b65a091d3d99de8e971ebd",
+        "response_inventory_sha256": "fb93ce7e616b9f2c69a9f606d760753fa35be21af35571b7d3fa451dd7d69c4c",
+        "complete_symbol_count": 568,
+        "complete_symbols_sha256": "0dc0db9f42beef1641891155dcb1fb989f3c086f7a41cdaf7d32abcdbed60015"
+      },
+      "initial_input": {
+        "run_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+        "summary_sha256": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+        "acceptance_sha256": "2a3c32d2ed12c008b7de17afb389c162ea7eea674ec511fcf996fec48dd5b89c"
+      }
+    }
+  },
+  "relay_coverage": {
+    "registered_roots": 5010,
+    "success_or_empty": 110,
+    "failed": 1,
+    "unattempted": 4899,
+    "remaining": 4900,
+    "first_remaining_request": {
+      "api_name": "balancesheet",
+      "params": {
+        "ts_code": "300496.SZ",
+        "report_type": "5",
+        "limit": 1000
+      },
+      "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,total_assets"
+    }
+  },
+  "remaining_rule": "原固定5010根减去终态110个complete(success/empty)；包含1失败及4899未采，不重发中转已成功页。",
+  "pilot_reference_fingerprints": {
+    "legacy-wide-prefix": "d71987d9437e7a4f90af25bfe6ed8de36c0c901be120c0784ecf64a2b33e4afc",
+    "existing-default-cashflow": "2460fe2ed39b43ba85f069adcfe6337a93d0de9cae38a5e3a9e819d76b7dbade",
+    "existing-financial-probe": "1f102f2074a725522d2cc47bd762bbde249c306e44e49cffd03a7380e002d624"
+  },
+  "pilot_reference_coverage": {
+    "requests_with_prior_same_type": 11,
+    "requests_without_prior_same_type": 1,
+    "missing": [
+      "601985.SH balancesheet report_type1"
+    ]
+  },
+  "pilot_gate": "12页全部取得后逐字段/版本/重复行交叉审查；人工接受书绑定pilot receipt和comparison SHA，未接受不得bulk。不同公告查询范围仅在比较时取交集，原始官方响应不裁剪。",
+  "source_dependencies": {
+    "studies/factor-research/collect_economic_official.py": "484a61d7100b1f8e27fe229e916a931f7f37815380091df6f52a0e54db032088",
+    "studies/factor-research/probe_economic_annual_contract.py": "3e327fa7a2ea7b68ee349dae1cd4bb5e2faf316e4829f2c8abd9520c7d347d2a",
+    "studies/factor-research/probe_economic_default_pages.py": "eb387bd4ae50ac406f992e480675d5fd9392e815aa7608f5d8f456f6231e662f",
+    "studies/factor-research/collect_economic_complement.py": "beaf70fbb687b6ca24a51c680a7c86f13d267d5981f7614c2962d11b2f12ab7a",
+    "studies/factor-research/build_economic_full_panel.py": "e25374363cc78aae728f58e6438a5c0fa669d3935aa6df0f961879b546742d40",
+    "studies/factor-research/build_economic_panel.py": "88dbab75bd042923f8221615e454f10260272030a2bc085041dae202fad11e08",
+    "studies/factor-research/collect_economic_inputs.py": "7ac2bf3b9c01cd00b4bd3abebbba7a250995ee8c1786c038e24461a49b6ac18a"
+  },
+  "minimum_completion_gap_seconds": 1,
+  "workers": 1,
+  "automatic_retries": false,
+  "automatic_pagination": false,
+  "automatic_restart": false,
+  "default_history_certified": false,
+  "output_policy": "官方固定scope的claim锚定私有experiments根；独立输出。pilot接受书经receipt绑定12个原件path/SHA快照，bulk可追加缓存但不得替换pilot证据。",
+  "scope": "仅两张财报基本接口及固定report_type1/4/5、8/9字段；不新增VIP、分钟、新闻或因子库权限。",
+  "input_quality": "官方直连接口用于移除中转队列依赖；响应成功不认证完整默认期间或原始披露vintage。",
+  "computed_ic": false,
+  "computed_strategy_returns": false
+}

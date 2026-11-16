@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "symbol": "SH512100",
+  "scope": "dated-official-terms-for-the-single-csi1000-etf-control",
+  "official_originals_count": 6,
+  "official_original_limit": 30,
+  "documents": [
+    {
+      "file": "listed.pdf",
+      "id": "listed",
+      "pages": 1,
+      "published_on": "2016-11-04",
+      "sha256": "84b9cc501fd659213abe300113360a55a380c95a253b4e3a9fa2ff7a3fb2daa7",
+      "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/2016-11-03/512100_20161104_1.pdf",
+      "verification": "官方上市公告网页及1页提示PDF全文已读，上市日2016-11-04。"
+    },
+    {
+      "file": "merge-plan.pdf",
+      "id": "merge-plan",
+      "pages": 1,
+      "published_on": "2022-08-24",
+      "sha256": "c934263c316f4365b24ef4f3b6e1f9e4fbc7ae6f567b7c9adb439a6585a5fb93",
+      "url": "https://static.cninfo.com.cn/finalpage/2022-08-24/1214376900.PDF",
+      "verification": "1页全文已读并渲染视觉核对登记、合并、精确比例、上进位、停牌和复牌安排。"
+    },
+    {
+      "file": "merge-result.pdf",
+      "id": "merge-result",
+      "pages": 2,
+      "published_on": "2022-09-05",
+      "sha256": "372ef67c3976934266b5c390bb3e068895541f9d3c825318213fbdcd787c9316",
+      "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2022-09-05/512100_20220905_1_UJdHwEYe.pdf",
+      "verification": "2页全文及渲染逐页核对；只作实施确认，不把9/2基金净值作为9/2开盘前已知报价。"
+    },
+    {
+      "file": "cash-2025.pdf",
+      "id": "cash-2025",
+      "pages": 3,
+      "published_on": "2025-01-10",
+      "sha256": "2c3dcd3e644ce49ed1ced7926a2109d71e67743125a92d69a986095c6e221b7c",
+      "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-01-10/512100_20250110_TKLR.pdf",
+      "verification": "3页全文已读；物理第2页已渲染核对金额/登记/除息/支付/税，第3页核对清算至投资者发放口径。"
+    },
+    {
+      "file": "cash-2026.pdf",
+      "id": "cash-2026",
+      "pages": 3,
+      "published_on": "2026-01-14",
+      "sha256": "e6912ba3014b3403f2d2c2ca195528f9c1ad3b0939193991c594829feb486ddd",
+      "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-01-14/512100_20260114_6DR4.pdf",
+      "verification": "3页全文已读；物理第2页已渲染核对金额/登记/除息/支付/税，第3页核对清算至投资者发放口径。"
+    },
+    {
+      "file": "cancel-august-split.pdf",
+      "id": "cancel-august-split",
+      "pages": 2,
+      "published_on": "2022-07-30",
+      "sha256": "75faed3e1fb22cac54daf6a72a94cfd657032685dc73871d6f11e5ed2593679e",
+      "url": "https://www.nffund.com/DownLoader.java?filePath=%252Fmain%252Ffiles%252F2022%252F07%252F29%252F924600944169.pdf&utf8=1",
+      "verification": "2页全文已读；物理第1页已渲染核对取消原8/3拟拆分，第二页核对7/30日期。"
+    }
+  ],
+  "listing": {
+    "listing_date": "2016-11-04",
+    "source_document_id": "listed",
+    "public_exchange_notice": "https://www.sse.com.cn/disclosure/announcement/listing/c/c_20161103_4198624.shtml"
+  },
+  "cash_events": [
+    {
+      "ex_date": "2025-01-15",
+      "record_date": "2025-01-14",
+      "pay_date": "2025-01-20",
+      "cash_per_share": 0.037,
+      "share_multiplier": 1.0,
+      "source_document_id": "cash-2025",
+      "source_ref": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-01-10/512100_20250110_TKLR.pdf"
+    },
+    {
+      "ex_date": "2026-01-19",
+      "record_date": "2026-01-16",
+      "pay_date": "2026-01-22",
+      "cash_per_share": 0.041,
+      "share_multiplier": 1.0,
+      "source_document_id": "cash-2026",
+      "source_ref": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-01-14/512100_20260114_6DR4.pdf"
+    }
+  ],
+  "share_events": [
+    {
+      "ex_date": "2022-09-02",
+      "record_date": "2022-09-01",
+      "official_conversion_date": "2022-09-02",
+      "first_new_unit_trade_date": "2022-09-05",
+      "share_available_date": "2022-09-05",
+      "cash_per_share": 0.0,
+      "share_multiplier": 0.36555,
+      "unit_multiplier_decimal": "0.36555",
+      "unit_rounding_policy": "ceil",
+      "source_document_id": "merge-plan",
+      "confirmation_document_id": "merge-result",
+      "source_ref": "https://static.cninfo.com.cn/finalpage/2022-08-24/1214376900.PDF",
+      "unit_rounding_source_ref": "https://static.cninfo.com.cn/finalpage/2022-08-24/1214376900.PDF",
+      "recognition": "legal-conversion-date; prior-known-last-market-mark divided by known ratio when no quote; no future resumption price"
+    }
+  ],
+  "official_suspensions": [
+    {
+      "date": "2022-09-02",
+      "full_session": true,
+      "volume": 0.0,
+      "amount": 0.0,
+      "source_document_id": "merge-plan",
+      "price_filled": false
+    }
+  ],
+  "canceled_proposals": [
+    {
+      "proposed_date": "2022-08-03",
+      "source_document_id": "cancel-august-split",
+      "status": "canceled-before-implementation",
+      "share_multiplier_applied": false
+    }
+  ],
+  "tax": {
+    "asset_type": "etf",
+    "cash_dividend_tax": 0.0,
+    "stock_bonus_tax": 0.0,
+    "basis": "官方两分红公告均明确基金向投资者分配收益暂免所得税"
+  },
+  "knowledge_boundary": "0.36555和ceil已在8/24计划披露；9/5结果只确认实施，9/2不使用结果净值或未来市场价。",
+  "census": "14固定公开源中双源现金事件一致；Sina份额变更与东财拆分表均只有9/2合并；官方取消公告排除8/3旧拟拆。历史覆盖为B级公开重建，已识别经济条款为A级原件。",
+  "computed_strategy_returns": false
+}

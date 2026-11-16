@@ -1083,5 +1083,28 @@
     "行业和规模调整不能证明已消除获取偏差；未采835继续保留来源缺口。",
     "2018—2020为已见市场历史的开发性分析；不作为独立验证、资金采用或部署依据。",
     "行业/规模与条件IC是标签诊断；q待完整60格，未证明净交易或资金价值。"
-  ]
+  ],
+  "descriptive_postprocessing": {
+    "input": "raw/per-date.csv",
+    "output": "raw/calendar-phases.csv",
+    "timing": "deterministic extension after frozen export; not direct12-column output of frozen driver",
+    "base_export_columns": 6,
+    "archived_columns": 12,
+    "archived_rows": 60,
+    "group_by": [
+      "trial_id",
+      "factor_id",
+      "style",
+      "cohort",
+      "year"
+    ],
+    "mean_ic": "equal-weight finite per-date IC",
+    "requested_rows": "sum n_requested",
+    "raw_paired_rows": "sum n_pairs",
+    "analysis_paired_rows": "sum n_adjusted for industry-size-adjusted; otherwise sum n_pairs",
+    "ineligible_or_missing_pair_rows": "requested_rows minus analysis_paired_rows",
+    "independent_reconstruction_passed": true,
+    "signals_recomputed": false,
+    "new_p_value_tests": false
+  }
 }

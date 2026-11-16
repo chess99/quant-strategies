@@ -13,9 +13,9 @@
     "strategies/joinquant/amihud-liquidity-premium/baseline.py": "347e38c6f823dd2aad9dacae02abf96278aedbaab743ab623ab55dc0bbbda038",
     "strategies/joinquant/amihud-liquidity-premium/variants/low_touch.py": "9c14aa359735131efbc44506c817c501a8a6ac93ffe0d8469d3a834ea572d53e",
     "studies/amihud-liquidity-premium/local_backtest.py": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93",
-    "studies/personal-active-quant/account.py": "ce5d71f4b9b7ecce3256104cf05ebf0f89d55ff744fb1ee36dfcc7cf66442e31",
+    "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
     "studies/personal-active-quant/h1_market.py": "6e95cfe728a720f24a9558c35044c5b860827043a4a12b54c467985e0bb09c7c",
-    "studies/personal-active-quant/h1_validate.py": "6442f44d7bfdb1cc5eb8d5a95b178911d50b9fdee20c04393f2fcb6924b953d5",
+    "studies/personal-active-quant/h1_validate.py": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db",
     "src/quant_research/backtest.py": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007",
     "src/quant_research/share_credits.py": "906e86cfcf7536b26d8491cba4a248ea2b34a16ca186bda0799c603c6cbd312d"
   },
@@ -228,5 +228,12 @@
       "ceil-reserve20",
       "ceil-reserve0"
     ]
+  },
+  "compatible_execution_update": {
+    "updated_at_utc": "2026-11-16T17:14:35.981930+00:00",
+    "declaration": "satellite-core-compatibility.json",
+    "default_none_evidence": "satellite-default-equivalence.json",
+    "investment_rules_and_cases_changed": false,
+    "original_registration_date_scope": "investment rules; current core is a later compatible execution revision"
   }
 }

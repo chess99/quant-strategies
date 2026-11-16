@@ -10,6 +10,7 @@ floor/ceil只作用于个户份额。未声明时继续要求严格整数权益�
 """
 
 import math
+from copy import deepcopy
 from decimal import Decimal, InvalidOperation, ROUND_FLOOR, ROUND_CEILING, localcontext
 import re
 from types import SimpleNamespace
@@ -244,11 +245,62 @@ def _prepare_actions(actions, asset_type="etf"):
     return frame.sort_values(["ex_date", "symbol"]).reset_index(drop=True)
 
 
+INSTRUMENT_FIELDS = ("asset_type", "commission", "min_commission", "slippage", "max_adv",
+                     "cash_dividend_tax", "stock_bonus_tax")
+
+
+def _instrument_rules(overrides, symbols, defaults):
+    """仅显式混合路径使用；原标量账户不经过此解析器。"""
+    if not isinstance(overrides, dict):
+        raise ValueError("instrument overrides must be a symbol mapping")
+    normalized = {}
+    for symbol, values in overrides.items():
+        if (not isinstance(symbol, str) or not re.fullmatch(r"(?:SH|SZ)\d{6}", symbol.upper())
+                or symbol.upper() in normalized or symbol.upper() not in symbols
+                or not isinstance(values, dict) or set(values).difference(INSTRUMENT_FIELDS)):
+            raise ValueError("unknown or invalid instrument override")
+        normalized[symbol.upper()] = dict(values)
+    result = {}
+    for symbol in sorted(symbols):
+        patch = normalized.get(symbol, {})
+        rule = dict(defaults, **patch)
+        if rule["asset_type"] not in {"stock", "etf"}:
+            raise ValueError("invalid instrument asset type")
+        if "asset_type" in patch and patch["asset_type"] != defaults["asset_type"]:
+            for field in ("cash_dividend_tax", "stock_bonus_tax"):
+                if field not in patch:
+                    rule[field] = .2 if rule["asset_type"] == "stock" else 0.
+        numbers = [rule[field] for field in INSTRUMENT_FIELDS if field != "asset_type"]
+        if (any(isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, float, np.integer, np.floating))
+                or not np.isfinite(v) for v in numbers)
+                or rule["commission"] < 0 or rule["min_commission"] < 0
+                or not 0 <= rule["slippage"] < 1 or not 0 < rule["max_adv"] <= 1
+                or not 0 <= rule["cash_dividend_tax"] <= 1 or not 0 <= rule["stock_bonus_tax"] <= 1):
+            raise ValueError("invalid instrument numeric terms")
+        result[symbol] = rule
+    return result
+
+
+def _mixed_actions(actions, rules):
+    if actions is None or len(actions) == 0:
+        return _prepare_actions(None, "stock")
+    frame = pd.DataFrame(actions).copy()
+    frame["symbol"] = frame.symbol.str.upper()
+    parts = []
+    for kind in ("stock", "etf"):
+        part = frame[frame.symbol.map(lambda symbol: rules[symbol]["asset_type"]).eq(kind)]
+        if len(part):
+            prepared = _prepare_actions(part, kind)
+            prepared["instrument_type"] = kind
+            parts.append(prepared)
+    return pd.concat(parts, ignore_index=True).sort_values(["ex_date", "symbol"]).reset_index(drop=True)
+
+
 def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_000_000.,
                 commission=.0003, min_commission=5., slippage=.001, max_adv=.005,
                 retry_days=2, cash_rate=0., asset_type="etf", cash_dividend_tax=None,
                 stock_bonus_tax=None, lifecycle_events=None, policy_step=None, policy_symbols=None,
-                share_credit_events=None):
+                share_credit_events=None, instrument_overrides=None, event_observer=None):
     """返回 equity/orders/trades/cash/holdings/actions/receivables/plans/metrics。
 
     target_schedule 是含 execution_date、observation_date、weights(dict) 的行表。
@@ -300,11 +352,28 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
         raise ValueError("invalid account parameters")
     cost_model = CostModel(buy_commission=commission, sell_commission=commission,
                            minimum_commission=min_commission)
+    if event_observer is not None and not callable(event_observer):
+        raise ValueError("event observer must be callable")
+    mixed = instrument_overrides is not None
+    defaults = dict(asset_type=asset_type, commission=commission, min_commission=min_commission,
+        slippage=slippage, max_adv=max_adv, cash_dividend_tax=cash_dividend_tax, stock_bonus_tax=stock_bonus_tax)
+    declared_symbols = set()
+    if mixed:
+        declared_symbols = set(pd.DataFrame(bars).symbol.str.upper())
+        for extra in (actions, lifecycle_events, share_credit_events):
+            if extra is not None and len(extra):
+                extra = pd.DataFrame(extra)
+                declared_symbols.update(extra.symbol.str.upper())
+                if "new_symbol" in extra:
+                    declared_symbols.update(extra.new_symbol.str.upper())
+    rules = _instrument_rules(instrument_overrides, declared_symbols, defaults) if mixed else None
+    def instrument(symbol):
+        return rules[symbol] if mixed else defaults
     dates = pd.DatetimeIndex(pd.to_datetime(list(calendar))).normalize()
     if dates.empty or dates.has_duplicates or not dates.is_monotonic_increasing:
         raise ValueError("calendar must be nonempty, unique and increasing")
     credit_rows = normalize_share_credit_events(share_credit_events, dates)
-    if credit_rows and asset_type != "stock":
+    if credit_rows and any(instrument(row["symbol"])["asset_type"] != "stock" for row in credit_rows):
         raise ValueError("non-dilutive compensation share credits are stock-only")
     has_share_credits = bool(credit_rows)
     credit_inputs = pd.DataFrame(credit_rows, columns=SHARE_CREDIT_INPUT_COLUMNS)
@@ -321,10 +390,13 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
     frame["trade_date"] = pd.to_datetime(frame.trade_date).dt.normalize()
     if frame.duplicated(["symbol", "trade_date"]).any():
         raise ValueError("duplicate raw bars")
-    events = _prepare_actions(actions, asset_type=asset_type)
-    etf_unit_logging = (asset_type == "etf" and "unit_rounding_policy" in events
+    events = _mixed_actions(actions, rules) if mixed else _prepare_actions(actions, asset_type=asset_type)
+    etf_unit_logging = ((asset_type == "etf" or mixed) and "unit_rounding_policy" in events
                        and events.unit_rounding_policy.notna().any())
-    exchanges = _prepare_lifecycle(lifecycle_events, asset_type)
+    exchanges = _prepare_lifecycle(lifecycle_events, "stock" if mixed else asset_type)
+    if mixed and len(exchanges) and any(instrument(symbol)["asset_type"] != "stock"
+            for symbol in set(exchanges.symbol) | set(exchanges.new_symbol)):
+        raise ValueError("instrument lifecycle requires stock endpoints")
     schedule_rows = (target_schedule.to_dict("records") if isinstance(target_schedule, pd.DataFrame)
                      else list(target_schedule))
     if policy_step is None:
@@ -397,9 +469,9 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
     cash = float(initial_cash)
     positions, receivables, applied, ever_held, registrations = {}, [], set(), set(), {}
     record_days = {}
-    if asset_type == "stock":
+    if asset_type == "stock" or mixed:
         for event_index, event in events.iterrows():
-            if pd.notna(event.record_date):
+            if instrument(event.symbol)["asset_type"] == "stock" and pd.notna(event.get("record_date")):
                 record_days.setdefault(event.record_date, []).append((event_index, event.symbol))
     logs = {name: [] for name in ("equity", "orders", "trades", "cash", "holdings",
                                  "actions", "plans")}
@@ -412,11 +484,29 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
         for event in credit_inputs.itertuples(index=False):
             credit_record_days.setdefault(event.record_date, []).append((event.event_id, event.symbol))
 
+    observer_sequence = 0
+    order_active = False
+    settlement_active = False
+
+    def state():
+        return dict(cash=cash, positions=deepcopy(positions), receivables=deepcopy(receivables),
+                    previous_close_nav=previous_total)
+
+    def notify(kind, date, **payload):
+        nonlocal observer_sequence
+        if event_observer is not None:
+            observer_sequence += 1
+            if callable(payload.get("state")):
+                payload["state"] = payload["state"]()
+            event_observer(deepcopy(dict(sequence=observer_sequence, kind=kind, trade_date=date, **payload)))
+
     def cash_move(date, event, symbol, amount):
         nonlocal cash
         cash += amount
         logs["cash"].append(dict(trade_date=date, event=event, symbol=symbol,
                                  amount=amount, cash_after=cash))
+        if not order_active and not settlement_active:
+            notify("cash_flow", date, record=logs["cash"][-1])
 
     def bar(date, symbol):
         nonlocal quote_cache_date, quote_cache
@@ -428,10 +518,13 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
             quote_cache_date = date
         return quote_cache.get(symbol, {})
 
-    def fees(date, side, gross):
-        commission_fee, stamp_tax = cost_model.fees(asset_type, side, gross, date)
+    def fees(date, side, gross, symbol):
+        rule = instrument(symbol)
+        model = (CostModel(buy_commission=rule["commission"], sell_commission=rule["commission"],
+                           minimum_commission=rule["min_commission"]) if mixed else cost_model)
+        commission_fee, stamp_tax = model.fees(rule["asset_type"], side, gross, date)
         transfer_rate = 0.
-        if asset_type == "stock":
+        if rule["asset_type"] == "stock":
             transfer_rate = .00002 if date < pd.Timestamp("2022-04-29") else .00001
         transfer_fee = gross * transfer_rate
         return commission_fee, stamp_tax, transfer_fee, commission_fee + stamp_tax + transfer_fee
@@ -444,6 +537,9 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
         return cash + held + unpaid, held, unpaid
 
     def order(date, symbol, side, wanted, used, observation_date=None):
+        nonlocal order_active
+        cash_start = len(logs["cash"])
+        rule = instrument(symbol)
         quote = bar(date, symbol)
         raw = quote.get("open", np.nan)
         reason, filled, price = "filled", 0, np.nan
@@ -463,8 +559,8 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
         elif not _valid(adv):
             reason = "missing_lag_volume"
         else:
-            price = float(raw) * (1 + slippage if side == "buy" else 1 - slippage)
-            capacity = max(0, int(adv * max_adv) - used.get(symbol, 0))
+            price = float(raw) * (1 + rule["slippage"] if side == "buy" else 1 - rule["slippage"])
+            capacity = max(0, int(adv * rule["max_adv"]) - used.get(symbol, 0))
             filled = min(wanted, capacity)
             if side == "sell":
                 filled = min(filled, positions[symbol]["available"])
@@ -472,16 +568,17 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                     filled = filled // 100 * 100
             else:
                 filled = filled // 100 * 100
-                while filled > 0 and filled * price + fees(date, side, filled * price)[3] > cash + 1e-9:
+                while filled > 0 and filled * price + fees(date, side, filled * price, symbol)[3] > cash + 1e-9:
                     filled -= 100
-            if _star_stock(symbol, asset_type) and 0 < filled < 200:
+            if _star_stock(symbol, rule["asset_type"]) and 0 < filled < 200:
                 full_small_exit = (side == "sell" and filled == shares_before == available_before
                                    and shares_before < 200)
                 if not full_small_exit:
                     filled, reason = 0, "below_star_minimum_quantity"
             if filled:
                 gross = filled * price
-                commission_fee, stamp_tax, transfer_fee, total_fee = fees(date, side, gross)
+                commission_fee, stamp_tax, transfer_fee, total_fee = fees(date, side, gross, symbol)
+                order_active = True
                 if side == "sell":
                     positions[symbol]["shares"] -= filled
                     positions[symbol]["available"] -= filled
@@ -497,6 +594,7 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                     position["average_cost"] = cost / position["shares"]
                     cash_move(date, "buy", symbol, -gross - total_fee)
                 used[symbol] = used.get(symbol, 0) + filled
+                order_active = False
             if filled < wanted and reason == "filled":
                 reason = "partial_or_blocked_capacity_cash_t1"
         record = dict(trade_date=date, observation_date=(plan["observation_date"]
@@ -506,11 +604,14 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                       stamp_tax=stamp_tax, transfer_fee=transfer_fee, total_fee=total_fee,
                       gross_value=0. if not filled else price * filled,
                       lag_median_volume=adv, reason=reason)
-        if asset_type == "stock":
+        if asset_type == "stock" or mixed:
             record.update(position_shares_before=shares_before, available_shares_before=available_before)
         logs["orders"].append(record)
         if filled:
             logs["trades"].append(record.copy())
+        notify("order", date, record=record, cash_flows=logs["cash"][cash_start:], state=state)
+        if mixed or event_observer is not None:
+            return deepcopy(record)
 
     def policy_view(date, used):
         def checked_symbol(symbol):
@@ -541,13 +642,27 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                 raise ValueError("policy observation must strictly precede execution")
             difference = int(target) - positions.get(symbol, {}).get("shares", 0)
             if difference:
-                order(date, symbol, "buy" if difference > 0 else "sell", abs(difference), used,
-                      observation_date=observed)
+                outcome = order(date, symbol, "buy" if difference > 0 else "sell", abs(difference), used,
+                                observation_date=observed)
+                if mixed or event_observer is not None:
+                    return outcome
 
-        return SimpleNamespace(previous_close_nav=previous_total, cash=lambda: cash,
+        view = SimpleNamespace(previous_close_nav=previous_total, cash=lambda: cash,
             positions=lambda: {symbol: {field: position[field] for field in
                 ("shares", "available", "average_cost", "last_price")} for symbol, position in positions.items()},
             open_value=lambda: value(date, "open")[0], quote=quote, order_target=order_target)
+        if mixed or event_observer is not None:
+            view.state = state
+            view.instrument_rule = lambda symbol: deepcopy(instrument(checked_symbol(symbol)))
+            def transaction_fees(symbol, side, gross):
+                symbol = checked_symbol(symbol)
+                if (side not in {"buy", "sell"} or isinstance(gross, (bool, np.bool_))
+                        or not np.isfinite(gross) or gross < 0):
+                    raise ValueError("invalid read-only transaction fee request")
+                values = fees(date, side, float(gross), symbol) if gross else (0., 0., 0., 0.)
+                return dict(zip(("commission", "stamp_tax", "transfer_fee", "total_fee"), values))
+            view.transaction_fees = transaction_fees
+        return view
 
     def finish_plan(date, status):
         nonlocal plan
@@ -556,9 +671,11 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                                   attempts=plan["attempts"]))
         plan = None
 
+    notify("initial", pd.NaT, state=state, record=logs["cash"][0])
     for index, date in enumerate(dates):
         used = {}
         day_trade_start = len(logs["trades"])
+        notify("session_start", date, state=state)
         if previous_date is not None and cash_rate:
             interest = cash * ((1 + cash_rate) ** ((date - previous_date).days / 365.25) - 1)
             cash_move(date, "interest", None, interest)
@@ -577,6 +694,9 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                 continue
             applied.add(event_index)
             symbol = event.symbol
+            rule = instrument(symbol)
+            event_type = rule["asset_type"]
+            event_bonus_tax = rule["stock_bonus_tax"]
             position = positions.get(symbol)
             shares = 0 if position is None else position["shares"]
             rights_shares, registered_price = shares, np.nan
@@ -591,7 +711,7 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                 fractional_pressure_upper_bound_cny=0., share_fractional_policy="component-floor-bonus-tax-ceil-conservative")
             bonus_fraction = capital_fraction = Decimal(0)
             unit = {}
-            unit_policy = (event.get("unit_rounding_policy") if asset_type == "etf" else None)
+            unit_policy = (event.get("unit_rounding_policy") if event_type == "etf" else None)
             explicit_unit = unit_policy is not None and pd.notna(unit_policy)
             if explicit_unit:
                 exact_units, credited_units, unit_difference = _etf_units(shares, event)
@@ -614,7 +734,7 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                         unit_rounding_valuation_price_source="raw-open" if _valid(opened) else "known-ex-reference",
                         unit_rounding_value_cny=float(unit_difference) * float(mark),
                         unit_rounding_value_boundary_cny=float(mark))
-            if asset_type == "stock":
+            if event_type == "stock":
                 action_has_rights = event.cash_per_share > 0 or event.share_multiplier != 1
                 potential = shares > 0 or symbol in ever_held
                 if (pd.isna(event.record_date) or event.record_date >= event.ex_date):
@@ -631,7 +751,7 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                     rights_shares = 0
                 else:
                     rights_shares, registered_price = registrations[event_index]
-            if asset_type == "stock" and rights_shares:
+            if event_type == "stock" and rights_shares:
                 material = event.cash_per_share > 0 or event.share_multiplier != 1
                 if material and event.action_requires_manual_review:
                     raise EntitlementInputError(event, "corporate-action-manual-review",
@@ -680,10 +800,10 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                                                         "stock bonus tax requires basis_source_ref")
                         taxed_bonus = credited_bonus + int(bool(bonus_fraction))
                         component["bonus_taxable_shares"] = taxed_bonus
-                        component["bonus_tax_rounding_surcharge_cny"] = float(Decimal(taxed_bonus) - exact_bonus) * event.bonus_tax_par_value_per_share * stock_bonus_tax
-                        component["bonus_tax_rounding_upper_bound_cny"] = event.bonus_tax_par_value_per_share * stock_bonus_tax if bonus_fraction else 0.
+                        component["bonus_tax_rounding_surcharge_cny"] = float(Decimal(taxed_bonus) - exact_bonus) * event.bonus_tax_par_value_per_share * event_bonus_tax
+                        component["bonus_tax_rounding_upper_bound_cny"] = event.bonus_tax_par_value_per_share * event_bonus_tax if bonus_fraction else 0.
                         bonus_taxable_amount = taxed_bonus * event.bonus_tax_par_value_per_share
-                        bonus_tax_amount = bonus_taxable_amount * stock_bonus_tax
+                        bonus_tax_amount = bonus_taxable_amount * event_bonus_tax
                         bonus_tax_date = (event.bonus_tax_pay_date if event.bonus_tax_pay_date_provided
                                           else event.share_available_date)
                         if pd.isna(bonus_tax_date) or bonus_tax_date < event.ex_date:
@@ -704,11 +824,11 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                     fractional_pressure_value_cny=lost + component["bonus_tax_rounding_surcharge_cny"],
                     fractional_pressure_upper_bound_cny=bound + component["bonus_tax_rounding_upper_bound_cny"])
             entitlement = rights_shares * event.cash_per_share
-            tax_amount = entitlement * cash_dividend_tax
+            tax_amount = entitlement * rule["cash_dividend_tax"]
             net_entitlement = entitlement - tax_amount
             if entitlement:
                 receivables.append(dict(symbol=symbol, ex_date=event.ex_date,
-                                         record_date=event.record_date if asset_type == "stock" else pd.NaT,
+                                         record_date=event.record_date if event_type == "stock" else pd.NaT,
                                          pay_date=event.pay_date, entitled_shares=rights_shares,
                                          gross_amount=entitlement, tax_amount=tax_amount,
                                          amount=net_entitlement, paid_date=pd.NaT,
@@ -725,34 +845,34 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                     bonus_tax_rounding_upper_bound_cny=component["bonus_tax_rounding_upper_bound_cny"],
                     bonus_tax_par_value_per_share=event.bonus_tax_par_value_per_share,
                     bonus_tax_basis_source_ref=event.bonus_tax_basis_source_ref, source_ref=event.source_ref))
-            delivered = component["bonus_shares_credited"] + component["capital_shares_credited"] if asset_type == "stock" else 0
+            delivered = component["bonus_shares_credited"] + component["capital_shares_credited"] if event_type == "stock" else 0
             if position is None and delivered > 0:
                 position = positions.setdefault(symbol, dict(shares=0, available=0, average_cost=0.,
                                                              last_price=registered_price))
             if position is not None:
-                new_shares = (shares + delivered if asset_type == "stock" else
+                new_shares = (shares + delivered if event_type == "stock" else
                               credited_units if explicit_unit else shares * event.share_multiplier)
                 if explicit_unit and new_shares <= 0:
                     raise ValueError("ETF rounding to zero units requires separate documented settlement")
                 if abs(new_shares - round(new_shares)) > 1e-7:
-                    if asset_type == "stock":
+                    if event_type == "stock":
                         raise EntitlementInputError(event, "fractional-entitlement-unresolved",
                                                     "fractional split entitlement requires documented settlement")
                     raise ValueError("fractional split entitlement requires documented settlement")
                 position["shares"] = int(round(new_shares))
-                if (asset_type == "stock" and delivered > 0
+                if (event_type == "stock" and delivered > 0
                         and event.share_available_date > date):
                     position["locked_shares"] = position["shares"] - shares
                     position["share_available_date"] = event.share_available_date
                 else:
-                    position["available"] = (position["available"] + int(round(delivered)) if asset_type == "stock"
+                    position["available"] = (position["available"] + int(round(delivered)) if event_type == "stock"
                                              else credited_available if explicit_unit
                                              else int(round(position["available"] * event.share_multiplier)))
-                position["average_cost"] = (position["average_cost"] * shares / new_shares if asset_type == "stock"
+                position["average_cost"] = (position["average_cost"] * shares / new_shares if event_type == "stock"
                                             or explicit_unit else position["average_cost"] / event.share_multiplier)
                 position["last_price"] = (position["last_price"] - event.cash_per_share) / event.share_multiplier
                 if not _valid(position["last_price"]):
-                    if asset_type == "stock":
+                    if event_type == "stock":
                         raise EntitlementInputError(event, "corporate-action-price-inconsistent",
                                                     "corporate action inconsistent with last known raw quote")
                     raise ValueError("corporate action inconsistent with last known raw quote")
@@ -765,7 +885,7 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                                              share_multiplier=event.share_multiplier,
                                              shares_before=shares,
                                              entitled_shares=rights_shares,
-                                             record_date=event.record_date if asset_type == "stock" else pd.NaT,
+                                             record_date=event.record_date if event_type == "stock" else pd.NaT,
                                              share_available_date=event.share_available_date,
                                              stock_bonus_rate=event.get("stock_bonus_rate", np.nan),
                                              capital_conversion_rate=event.get("capital_conversion_rate", np.nan),
@@ -778,6 +898,7 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                                              stock_bonus_rate_decimal=event.get("stock_bonus_rate_decimal", None),
                                              capital_conversion_rate_decimal=event.get("capital_conversion_rate_decimal", None),
                                              source_ref=event.source_ref))
+            notify("corporate_action", date, record=logs["actions"][-1] if event.ex_date >= dates[0] else None, state=state)
         for event_index, event in exchange_sessions.get(index, ()):
             if event_index in applied_exchanges:
                 continue
@@ -829,6 +950,7 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                 source_ref=event.source_ref, status="executed", valuation_price_source=valuation_source,
                 pre_listing_valuation_policy=event.pre_listing_valuation_policy))
             del positions[event.symbol]
+            notify("lifecycle", date, record=lifecycle_logs[-1], state=state)
             if plan is not None:
                 if event.symbol in plan["weights"]:
                     plan["weights"][event.new_symbol] = plan["weights"].get(event.new_symbol, 0.) + plan["weights"].pop(event.symbol)
@@ -839,6 +961,8 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
         # 同日先到账现金分红，再支付已确认的送股税；不从未来支付垫付现金。
         for claim in sorted(receivables, key=lambda row: row["claim_kind"] == "stock_bonus_tax"):
             if pd.isna(claim["paid_date"]) and claim["pay_date"] <= date:
+                settlement_cash_start = len(logs["cash"])
+                settlement_active = True
                 if claim["claim_kind"] == "stock_bonus_tax":
                     if cash + 1e-9 < claim["tax_amount"]:
                         raise EntitlementInputError(claim, "insufficient-cash-for-bonus-tax",
@@ -849,6 +973,9 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                 if claim["claim_kind"] == "cash_dividend" and claim["tax_amount"]:
                     cash_move(date, "dividend_tax", claim["symbol"], -claim["tax_amount"])
                 claim["paid_date"] = date
+                settlement_active = False
+                notify("payment", date, record=claim,
+                       cash_flows=logs["cash"][settlement_cash_start:], state=state)
         for _, event in credit_sessions.get(index, ()):
             symbol = event.symbol
             if event.record_date < dates[0]:
@@ -907,6 +1034,8 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                 average_cost_before=before_cost, average_cost_after=0. if after is None else after["average_cost"],
                 last_price_before=before_price, last_price_after=np.nan if after is None else after["last_price"],
                 status="credited" if eligible else "no-entitlement"))
+            notify("share_credit", date, record=credit_logs[-1], state=state)
+        notify("before_policy", date, state=state)
         if policy_step is not None:
             policy_step(date, policy_view(date, used))
         if date in scheduled:
@@ -928,6 +1057,9 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                                        for symbol, weight in plan["weights"].items()}
                     for symbol in positions:
                         plan["targets"].setdefault(symbol, 0)
+                    notify("plan_frozen", date, record=dict(execution_date=plan["execution_date"],
+                        observation_date=plan["observation_date"], planning_nav=total,
+                        targets=plan["targets"], weights=plan["weights"], last_index=plan["last_index"]))
             if plan["targets"] is not None:
                 for symbol in sorted(positions):
                     wanted = positions[symbol]["shares"] - plan["targets"].get(symbol, 0)
@@ -973,6 +1105,7 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
         logs["equity"].append(dict(trade_date=date, cash=cash, positions_value=held,
                                    receivables=unpaid, total_value=total, cash_ratio=cash / total,
                                    daily_return=total / previous_total - 1))
+        notify("session_close", date, record=logs["equity"][-1], state=state)
         previous_date, previous_total = date, total
     if plan is not None:
         finish_plan(dates[-1], "unfinished_at_end")
@@ -980,7 +1113,7 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                      "filled_shares", "unfilled_shares", "price", "commission", "stamp_tax",
                      "transfer_fee", "total_fee", "gross_value",
                      "lag_median_volume", "reason"]
-    if asset_type == "stock":
+    if asset_type == "stock" or mixed:
         order_columns += ["position_shares_before", "available_shares_before"]
     columns = {
         "orders": order_columns, "trades": order_columns,
@@ -993,24 +1126,27 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                     "share_multiplier", "shares_before", "shares_after", "receivable_created", "source_ref"],
         "plans": ["execution_date", "end_date", "observation_date", "status", "attempts"],
     }
-    if asset_type == "stock":
+    if asset_type == "stock" or mixed:
         columns["actions"] += ["record_date", "share_available_date", "entitled_shares", "stock_bonus_rate",
                                "capital_conversion_rate", "bonus_shares", "bonus_taxable_amount",
                                "bonus_tax_amount", "bonus_tax_pay_date"]
         columns["actions"] += COMPONENT_COLUMNS
-    elif etf_unit_logging:
+    if etf_unit_logging:
         columns["actions"] += ETF_UNIT_COLUMNS
     result = {name: pd.DataFrame(rows, columns=columns[name]) for name, rows in logs.items()}
     claim_columns = ["symbol", "ex_date", "pay_date", "entitled_shares", "gross_amount", "tax_amount",
                      "amount", "paid_date", "source_ref"]
-    if asset_type == "stock":
+    if asset_type == "stock" or mixed:
         claim_columns += ["record_date", "claim_kind", "bonus_shares", "taxable_amount",
                           "bonus_tax_par_value_per_share", "bonus_tax_basis_source_ref"]
         claim_columns += ["bonus_shares_exact_decimal", "bonus_shares_credited", "bonus_taxable_shares",
                           "bonus_tax_rounding_surcharge_cny", "bonus_tax_rounding_upper_bound_cny"]
     result["receivables"] = pd.DataFrame(receivables, columns=claim_columns)
-    if asset_type == "stock":
+    if asset_type == "stock" or mixed:
         result["lifecycle"] = pd.DataFrame(lifecycle_logs, columns=LIFECYCLE_COLUMNS)
+    if mixed:
+        result["instrument_rules"] = pd.DataFrame([dict(symbol=symbol, **rules[symbol])
+            for symbol in sorted(rules)], columns=["symbol", *INSTRUMENT_FIELDS])
     if has_share_credits:
         result["share_credit_inputs"] = credit_inputs
         result["share_credits"] = pd.DataFrame(credit_logs, columns=SHARE_CREDIT_LEDGER_COLUMNS)
@@ -1029,4 +1165,6 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
     if has_share_credits:
         result["metrics"]["accounting"] += (
             "; non-dilutive compensation shares; credit-date recognition; input-declared whole-share and market-value reserve scenarios")
+    if mixed:
+        result["metrics"]["accounting"] += "; explicit per-instrument costs, taxes and corporate-action types; see instrument_rules"
     return result

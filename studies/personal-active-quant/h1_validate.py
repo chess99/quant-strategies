@@ -7,6 +7,7 @@
 import argparse
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation, ROUND_FLOOR, ROUND_CEILING, localcontext
+import gzip
 import json
 from pathlib import Path
 import re
@@ -17,6 +18,8 @@ import pandas as pd
 
 METRICS = ("annualized_return", "sharpe", "maximum_drawdown", "longest_underwater_trading_days")
 FULL = ("cash", "holdings", "receivables", "actions")
+INSTRUMENT_FIELDS = ("asset_type", "commission", "min_commission", "slippage", "max_adv",
+                     "cash_dividend_tax", "stock_bonus_tax")
 PRELISTING_VALUATION_POLICY = "carry-old-last-value-through-final-ratio"
 PRELISTING_PRICE_SOURCE = "known-old-last-over-final-ratio"
 
@@ -81,6 +84,203 @@ def _error(left, right):
     return float(np.max(np.abs(a - b))) if np.isfinite(a).all() and np.isfinite(b).all() else float("inf")
 
 
+def _instrument_rule(parameters, symbol):
+    """独立使用调用方声明；不读取执行器的profile函数或日志作为规则来源。"""
+    rules = parameters.get("_instrument_rules")
+    return parameters if rules is None else rules[str(symbol).upper()]
+
+
+def _declared_instrument_rule(parameters, symbol, overrides):
+    changed = overrides.get(symbol, {})
+    rule = {field: parameters.get(field, default) for field, default in
+            (("asset_type", "stock"), ("commission", .0003), ("min_commission", 5.),
+             ("slippage", .001), ("max_adv", .005), ("cash_dividend_tax", .2), ("stock_bonus_tax", .2))}
+    rule.update(changed)
+    if "asset_type" in changed:
+        for field in ("cash_dividend_tax", "stock_bonus_tax"):
+            if field not in changed:
+                rule[field] = 0. if rule["asset_type"] == "etf" else .2
+    if rule["asset_type"] not in {"stock", "etf"}:
+        raise ValueError("unsupported-instrument-asset-type")
+    for field in INSTRUMENT_FIELDS[1:]:
+        value = rule[field]
+        if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, float, np.integer, np.floating)) or not np.isfinite(value):
+            raise ValueError("invalid-instrument-number:" + field)
+        rule[field] = float(value)
+    if (rule["commission"] < 0 or rule["min_commission"] < 0 or not 0 <= rule["slippage"] < 1
+            or not 0 < rule["max_adv"] <= 1 or not 0 <= rule["cash_dividend_tax"] <= 1
+            or not 0 <= rule["stock_bonus_tax"] <= 1):
+        raise ValueError("invalid-instrument-rule-range")
+    return rule
+
+
+def _instrument_rule_tables(folder, parameters, overrides, trades, tables, lifecycle, credit_inputs, check):
+    if not isinstance(overrides, dict):
+        raise ValueError("instrument-overrides-require-mapping")
+    for symbol, changed in overrides.items():
+        if (not isinstance(symbol, str) or not re.fullmatch(r"(?:SH|SZ)\d{6}", symbol)
+                or not isinstance(changed, dict) or set(changed).difference(INSTRUMENT_FIELDS)):
+            raise ValueError("invalid-instrument-override-symbol-or-fields")
+    logged = _read(folder, "instrument_rules")
+    _require(logged, ("symbol", *INSTRUMENT_FIELDS), "instrument-rules")
+    if set(logged) != {"symbol", *INSTRUMENT_FIELDS}:
+        raise ValueError("unknown-instrument-rule-fields")
+    check("instrument-rule-unique", not logged.symbol.duplicated().any())
+    if not logged.symbol.map(lambda s: isinstance(s, str) and bool(re.fullmatch(r"(?:SH|SZ)\d{6}", s))).all():
+        raise ValueError("invalid-instrument-rule-symbol")
+    actual = set(trades.symbol)
+    for frame in tables.values():
+        if frame is not None and "symbol" in frame:
+            actual.update(frame.symbol.dropna())
+    if lifecycle is not None:
+        for field in ("symbol", "new_symbol"):
+            if field in lifecycle:
+                actual.update(lifecycle[field].dropna())
+    if credit_inputs is not None and "symbol" in credit_inputs:
+        actual.update(credit_inputs.symbol.dropna())
+    symbols = actual | set(logged.symbol) | set(overrides)
+    check("instrument-rule-coverage", actual.issubset(set(logged.symbol)) and set(overrides).issubset(set(logged.symbol)))
+    rules = {symbol: _declared_instrument_rule(parameters, symbol, overrides) for symbol in symbols}
+    binding = True
+    for row in logged.to_dict("records"):
+        expected = rules[row["symbol"]]
+        binding = binding and row["asset_type"] == expected["asset_type"]
+        for field in INSTRUMENT_FIELDS[1:]:
+            value = row[field]
+            binding = binding and isinstance(value, (int, float, np.integer, np.floating)) and not isinstance(value, (bool, np.bool_))
+            binding = binding and np.isfinite(value) and value == expected[field]
+    check("instrument-rule-binding", binding)
+    return rules, len(logged)
+
+
+def _staged_frame(context, name):
+    value = context.get(name)
+    if value is None:
+        raise ValueError("missing-staged-source:" + name)
+    frame = pd.DataFrame(value).copy()
+    for column in frame:
+        if column.endswith("_date"):
+            frame[column] = pd.to_datetime(frame[column], errors="coerce").dt.normalize()
+    return frame
+
+
+def _staged_same(left, right, fields, tolerance):
+    for field in fields:
+        a, b = left.get(field), right.get(field)
+        if field.endswith("_date"):
+            a, b = pd.to_datetime(a), pd.to_datetime(b)
+        if pd.isna(a) and pd.isna(b):
+            continue
+        if pd.isna(a) or pd.isna(b):
+            return False
+        if isinstance(a, (float, int, np.number)) and isinstance(b, (float, int, np.number)):
+            if not np.isfinite(a) or not np.isfinite(b) or abs(a-b) > tolerance:
+                return False
+        elif a != b:
+            return False
+    return True
+
+
+def _staged_execution(folder, context, trades, mixed, check, tolerance):
+    """仅固定资本合同可核对多阶段实单；绝不以一个开关豁免重复成交。"""
+    if (not mixed or not isinstance(context, dict) or context.get("contract") != "amihud-low-touch-satellite-capital"
+            or context.get("mode") not in {"market", "low_touch"}):
+        raise ValueError("unsupported-staged-execution-contract")
+    native = context.get("native_events")
+    if isinstance(native, (str, Path)):
+        path = Path(native)
+        with (gzip.open(path, "rt") if path.suffix == ".gz" else path.open()) as stream:
+            native = json.load(stream)
+    if not isinstance(native, list) or [row.get("sequence") for row in native] != list(range(1, len(native)+1)):
+        raise ValueError("invalid-staged-native-event-sequence")
+    orders = _read(folder, "orders")
+    _require(orders, ["trade_date", "observation_date", "symbol", "side", "requested_shares", "filled_shares",
+        "position_shares_before", "available_shares_before"], "staged-orders")
+    events = [row for row in native if row["kind"] == "order"]
+    check("staged-native-order-binding", len(events) == len(orders))
+    for row, event in zip(orders.to_dict("records"), events):
+        check("staged-native-order-binding", _staged_same(row, event["record"], orders.columns, tolerance))
+    filled = [event for event in events if event["record"]["filled_shares"] > 0]
+    check("staged-filled-order-binding", len(filled) == len(trades))
+    for row, event in zip(trades.to_dict("records"), filled):
+        check("staged-filled-order-binding", _staged_same(row, event["record"], trades.columns, tolerance))
+    intents, funding, stock, capital = (_staged_frame(context, name) for name in
+        ("target_intents", "funding_plans", "stock_signal_targets", "capital_plans"))
+    actual, stages = {}, {}
+    for event in events:
+        record, sequence = event["record"], event["sequence"]
+        date, symbol, side = pd.Timestamp(record["trade_date"]), record["symbol"], record["side"]
+        chosen = intents[pd.to_numeric(intents.expected_native_sequence, errors="coerce").eq(sequence)
+            & intents.trade_date.eq(date) & intents.symbol.eq(symbol) & intents.dispatch_status.eq("submitted")]
+        valid = not chosen.empty and not chosen.sleeve.duplicated().any()
+        values = pd.to_numeric(chosen.execution_request_shares, errors="coerce")
+        valid = valid and np.isfinite(values).all() and values.mod(1).eq(0).all()
+        valid = valid and values.gt(0).all() if side == "buy" else valid and values.lt(0).all()
+        valid = valid and abs(values.sum()) == record["requested_shares"]
+        valid = valid and chosen.native_sequence_before.eq(sequence-1).all()
+        valid = valid and chosen.stage.nunique() == 1 and chosen.source_kind.nunique() == 1
+        stage = chosen.stage.iloc[0] if not chosen.empty else None
+        source = chosen.source_kind.iloc[0] if not chosen.empty else None
+        valid = valid and (source, stage, side) in {
+            ("capital-funding", "funding", "sell"), ("stock-g", "stock-reductions", "sell"),
+            ("stock-g", "stock-buys", "buy"), ("monthly-etf", "etf-reductions", "sell"), ("monthly-etf", "etf-buys", "buy")}
+        if source == "stock-g":
+            valid = valid and context["mode"] == "low_touch" and chosen.sleeve.eq("satellite").all()
+        for intent in chosen.to_dict("records"):
+            valid = valid and intent["signed_request"] == intent["target_shares"]-intent["owned_before"]
+            valid = valid and abs(intent["execution_request_shares"]) <= abs(intent["signed_request"])
+            if source == "capital-funding":
+                matches = funding[funding.plan_id.eq(intent["plan_id"]) & funding.trade_date.eq(date) & funding.symbol.eq(symbol)]
+                valid = valid and len(matches) == 1
+                if len(matches) == 1:
+                    row = matches.iloc[0]
+                    valid = valid and row.donor == intent["sleeve"] and row.target_shares == intent["target_shares"]
+                    valid = valid and row.target_sell_shares == -intent["execution_request_shares"]
+                    valid = valid and row.native_sequence_before < sequence
+            else:
+                source_table = stock if source == "stock-g" else capital
+                matches = source_table[source_table.plan_id.eq(intent["plan_id"]) &
+                    (source_table.trade_date.eq(date) if source == "stock-g" else source_table.sleeve.eq(intent["sleeve"]) & source_table.status.eq("frozen"))]
+                valid = valid and len(matches) == 1
+                if len(matches) == 1:
+                    row = matches.iloc[0].to_dict()
+                    targets = row.get("target_shares")
+                    targets = json.loads(targets) if isinstance(targets, str) else targets
+                    desired = targets.get(symbol, 0) if isinstance(targets, dict) else None
+                    if source == "monthly-etf" and desired is not None:
+                        for action in native:
+                            if action["kind"] == "corporate_action" and action.get("record") is not None and row["native_sequence_before"] < action["sequence"] < sequence:
+                                term = action["record"]
+                                if term["symbol"] == symbol:
+                                    desired = int(np.floor(desired*term["share_multiplier"]+1e-9))
+                    valid = valid and desired == intent["target_shares"]
+        check("staged-intent-binding", valid, native_sequence=sequence)
+        stages[sequence] = stage
+        actual[(date, symbol, stage)] = actual.get((date, symbol, stage), 0)+1
+    check("staged-stage-order-unique", max(actual.values(), default=0) <= 1)
+    allowed = set()
+    by_key = defaultdict(list)
+    for index, event in enumerate(filled):
+        row = event["record"]
+        by_key[(pd.Timestamp(row["trade_date"]), row["symbol"], row["side"])].append((index, event["sequence"]))
+    for (date, symbol, side), pairs in by_key.items():
+        if len(pairs) <= 1:
+            continue
+        names = [stages[sequence] for _, sequence in pairs]
+        good = side == "sell" and len(pairs) == 2 and names[0] == "funding" and names[1] in {"stock-reductions", "etf-reductions"}
+        if names[-1] == "stock-reductions":
+            good = good and context["mode"] == "low_touch"
+        check("staged-duplicate-sells", good, symbol=symbol, trade_date=str(date.date()))
+        if good:
+            allowed.update(index for index, _ in pairs)
+    fund_codes = {(row.trade_date, row.symbol) for row in funding.itertuples(index=False)
+                  if pd.notna(row.symbol) and row.target_sell_shares > 0}
+    check("staged-no-reversal", all((pd.Timestamp(event["record"]["trade_date"]), event["record"]["symbol"]) not in fund_codes
+        for event in events if event["record"]["side"] == "buy" and event["record"]["requested_shares"] > 0))
+    check("staged-duplicate-sells", True)
+    return orders, allowed
+
+
 def _metrics(values, initial, trades, dates):
     returns = values / np.r_[initial, values[:-1]] - 1
     curve = np.r_[initial, values]
@@ -125,9 +325,11 @@ def _quantity_rules(trades, parameters, check, full_context=False):
     """
     _require(trades, ["symbol", "side", "filled_shares"], "trade-quantities")
     _numbers(trades, ["filled_shares"])
-    if parameters.get("asset_type", "stock") != "stock":
+    if parameters.get("_instrument_rules") is None and parameters.get("asset_type", "stock") != "stock":
         return
     star = trades.symbol.astype(str).str.upper().str.startswith(("SH688", "SH689"))
+    if parameters.get("_instrument_rules") is not None:
+        star &= trades.symbol.map(lambda symbol: _instrument_rule(parameters, symbol)["asset_type"] == "stock")
     check("star-buy-minimum", trades.loc[star & trades.side.eq("buy"), "filled_shares"].ge(200).all())
     small = trades[star & trades.side.eq("sell") & trades.filled_shares.lt(200)]
     fields = ["position_shares_before", "available_shares_before"]
@@ -153,7 +355,9 @@ def _fees(trades, parameters, check, tolerance):
                 "commission", "stamp_tax", "transfer_fee", "total_fee"]
     _require(trades, required, "trades")
     _numbers(trades, required[3:])
-    check("duplicate-trade", not trades.duplicated(["trade_date", "symbol", "side"]).any())
+    duplicate = trades.duplicated(["trade_date", "symbol", "side"], keep=False)
+    allowed = parameters.get("_staged_duplicate_trade_rows")
+    check("duplicate-trade", not duplicate.any() if allowed is None else set(np.flatnonzero(duplicate)).issubset(allowed))
     check("trade-side", trades.side.isin(["buy", "sell"]).all())
     check("trade-gross", _error(trades.gross_value, trades.filled_shares * trades.price) <= tolerance)
     check("trade-quantity", (trades.filled_shares.gt(0) & trades.filled_shares.mod(1).eq(0)).all())
@@ -165,6 +369,12 @@ def _fees(trades, parameters, check, tolerance):
     transfer = gross * np.where(trades.trade_date.lt("2022-04-29"), .00002, .00001)
     if parameters.get("asset_type", "stock") == "etf":
         stamp, transfer = np.zeros(len(trades)), np.zeros(len(trades))
+    if parameters.get("_instrument_rules") is not None:
+        profiles = [_instrument_rule(parameters, symbol) for symbol in trades.symbol]
+        commission = np.maximum([p["min_commission"] for p in profiles], gross * np.array([p["commission"] for p in profiles]))
+        stock = np.array([p["asset_type"] == "stock" for p in profiles], dtype=bool)
+        stamp = np.where(stock & trades.side.eq("sell"), gross * np.where(trades.trade_date.lt("2023-08-28"), .001, .0005), 0.)
+        transfer = np.where(stock, gross * np.where(trades.trade_date.lt("2022-04-29"), .00002, .00001), 0.)
     errors = [_error(trades.commission, commission), _error(trades.stamp_tax, stamp),
               _error(trades.transfer_fee, transfer), _error(trades.total_fee, commission + stamp + transfer)]
     check("transaction-fees", max(errors) <= tolerance, max_error_cny=max(errors))
@@ -221,6 +431,9 @@ def _source_prices(raw_bars, holdings, trades, parameters, check, tolerance, lif
     check("raw-close", _error(marks.loc[valid, "close_ledger"], marks.loc[valid, "close_source"]) <= tolerance)
     fills = trades.merge(raw[["symbol", "trade_date", "open"]], on=["symbol", "trade_date"], how="left", validate="many_to_one")
     expected = fills.open * np.where(fills.side.eq("buy"), 1 + parameters.get("slippage", .002), 1 - parameters.get("slippage", .002))
+    if parameters.get("_instrument_rules") is not None:
+        slips = fills.symbol.map(lambda symbol: _instrument_rule(parameters, symbol)["slippage"])
+        expected = fills.open * np.where(fills.side.eq("buy"), 1 + slips, 1 - slips)
     check("raw-open-slippage", _error(fills.price, expected) <= tolerance and fills.open.gt(0).all())
     lifecycle_count, prelisting_count, carried_keys = 0, 0, set()
     if lifecycle is not None and not lifecycle.empty:
@@ -288,6 +501,8 @@ def _source_prices(raw_bars, holdings, trades, parameters, check, tolerance, lif
         source_open = {(r.symbol, r.trade_date): r.open for r in raw.itertuples(index=False)}
         close_lookup = {(r.symbol, r.trade_date): r.close for r in holdings.itertuples(index=False)}
         for action in actions.to_dict("records"):
+            if parameters.get("_instrument_rules") is not None and _instrument_rule(parameters, action["symbol"])["asset_type"] != "stock":
+                continue
             contract = _component_quantities(action, action["entitled_shares"])
             if not contract["fractional"]:
                 continue
@@ -307,6 +522,8 @@ def _source_prices(raw_bars, holdings, trades, parameters, check, tolerance, lif
                       and np.isfinite(reference) and reference > 0 and abs(action["fractional_valuation_price"] - reference) <= tolerance)
     if actions is not None and "unit_rounding_policy" in actions:
         for action in actions[actions.unit_rounding_policy.notna()].to_dict("records"):
+            if parameters.get("_instrument_rules") is not None and _instrument_rule(parameters, action["symbol"])["asset_type"] != "etf":
+                continue
             unit = _etf_unit_contract(action, action["shares_before"], action["unit_available_before"], source_actions)
             if not unit["difference"]:
                 continue
@@ -392,6 +609,74 @@ def _etf_entitlement_tables(tables, dates):
     claims["claim_kind"] = "cash_dividend"
     claims["record_date"] = [records.get((row.symbol, row.ex_date), pd.NaT) for row in claims.itertuples(index=False)]
     return dict(tables, actions=actions, receivables=claims)
+
+
+def _mixed_entitlement_tables(tables, dates, parameters):
+    """仅ETF行按既有ex前一交易日规则重推，股票登记日期绝不重写。"""
+    actions, claims = (tables[name].copy() for name in ("actions", "receivables"))
+    selected = actions.symbol.map(lambda s: _instrument_rule(parameters, s)["asset_type"] == "etf")
+    claim_selected = claims.symbol.map(lambda s: _instrument_rule(parameters, s)["asset_type"] == "etf")
+    subset = _etf_entitlement_tables(dict(tables, actions=actions.loc[selected].copy(),
+        receivables=claims.loc[claim_selected].copy()), dates)
+    for field in ("record_date", "entitled_shares", "stock_bonus_rate", "capital_conversion_rate"):
+        if selected.any():
+            actions.loc[selected, field] = subset["actions"][field].to_numpy()
+    for field in ("record_date", "claim_kind"):
+        if claim_selected.any():
+            claims.loc[claim_selected, field] = subset["receivables"][field].to_numpy()
+    return dict(tables, actions=actions, receivables=claims)
+
+
+def _mixed_participation(raw_bars, trades, source_actions, parameters, check, tolerance):
+    """以独立原始量和行动倍率重算lag20；同证券买卖共同消耗每日额度。"""
+    if raw_bars is None:
+        return dict(status="unavailable", reason="no independent raw volume input")
+    raw = (pd.read_parquet(raw_bars) if str(raw_bars).endswith(".parquet") else pd.read_csv(raw_bars)) if isinstance(raw_bars, (str, Path)) else pd.DataFrame(raw_bars).copy()
+    if "volume" not in raw:
+        return dict(status="unavailable", reason="independent raw bars have no volume")
+    if source_actions is None:
+        return dict(status="unavailable", reason="no independent corporate-action input for volume units")
+    sources = pd.DataFrame(source_actions).copy()
+    if len(sources):
+        _require(sources, ("symbol", "ex_date", "share_multiplier"), "volume-unit-actions")
+        sources["ex_date"] = pd.to_datetime(sources.ex_date).dt.normalize()
+        sources["share_multiplier"] = pd.to_numeric(sources.share_multiplier, errors="raise")
+        if (sources.ex_date.isna().any() or sources.duplicated(["symbol", "ex_date"]).any()
+                or not np.isfinite(sources.share_multiplier).all() or not sources.share_multiplier.gt(0).all()):
+            raise ValueError("invalid-independent-volume-unit-actions")
+    raw["trade_date"] = pd.to_datetime(raw.trade_date).dt.normalize()
+    selected_symbols = set(trades.symbol)
+    raw = raw[raw.symbol.isin(selected_symbols)]
+    if raw.duplicated(["symbol", "trade_date"]).any():
+        raise ValueError("duplicate-independent-volume-bars")
+    medians = {}
+    for symbol, part in raw.groupby("symbol", sort=False):
+        part = part.sort_values("trade_date")
+        units = np.ones(len(part), dtype=float)
+        if len(sources):
+            for event in sources[sources.symbol.eq(symbol)].sort_values("ex_date").itertuples(index=False):
+                units[np.asarray(part.trade_date >= event.ex_date)] *= event.share_multiplier
+        volume = pd.to_numeric(part.volume, errors="coerce")
+        valid = volume.where(np.isfinite(volume) & volume.ge(0))
+        adjusted = pd.Series(valid.to_numpy() / units).rolling(20, min_periods=20).median().shift(1).to_numpy() * units
+        medians.update({(day, symbol): amount for day, amount in zip(part.trade_date, adjusted)})
+    known = True
+    for trade in trades.itertuples(index=False):
+        expected = medians.get((trade.trade_date, trade.symbol), np.nan)
+        known = known and np.isfinite(expected) and expected > 0
+        if hasattr(trade, "lag_median_volume"):
+            check("instrument-lag-volume", np.isfinite(expected) and np.isfinite(trade.lag_median_volume)
+                  and abs(trade.lag_median_volume - expected) <= max(tolerance, abs(expected)*1e-12))
+    check("instrument-lag-volume", known)
+    for (day, symbol), quantity in trades.groupby(["trade_date", "symbol"]).filled_shares.sum().items():
+        amount = medians.get((day, symbol), np.nan)
+        limit = int(amount * _instrument_rule(parameters, symbol)["max_adv"]) if np.isfinite(amount) and amount > 0 else 0
+        check("instrument-participation", quantity <= limit, trade_date=str(day.date()), symbol=symbol,
+              filled_shares=float(quantity), capacity_shares=limit)
+    return dict(status="verified", checked_trade_rows=len(trades),
+        checked_daily_symbol_groups=int(trades.groupby(["trade_date", "symbol"]).ngroups),
+        same_symbol_sides_share_capacity=True, lookback_actual_observations=20,
+        logged_median_rows_checked=len(trades) if "lag_median_volume" in trades else 0)
 
 
 def _etf_unit_contract(action, quantity, available, source_actions):
@@ -654,15 +939,16 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
     audit["component_fractional_pressure_upper_bound_cny"] = 0.
     bonus_claims = {(r["symbol"], r["ex_date"]): r for r in claims.to_dict("records") if r["claim_kind"] == "stock_bonus_tax"}
     for action in actions.to_dict("records"):
+        instrument = _instrument_rule(parameters, action["symbol"])
         record = action["record_date"]
         registered = shares.get((record, action["symbol"]), 0.) if pd.notna(record) else 0.
         check("record-entitlement", abs(action["entitled_shares"] - registered) <= tolerance)
         key = (action["symbol"], action["ex_date"])
         gross = registered * action["cash_per_share"]
         if gross:
-            expected_claims[(*key, "cash_dividend")] = dict(gross=gross, tax=gross * parameters.get("cash_dividend_tax", .2),
+            expected_claims[(*key, "cash_dividend")] = dict(gross=gross, tax=gross * instrument.get("cash_dividend_tax", .2),
                 registered=registered, record_date=record, pay_date=action["pay_date"])
-        contract = (_component_quantities(action, registered) if parameters.get("asset_type", "stock") == "stock" else None)
+        contract = (_component_quantities(action, registered) if instrument.get("asset_type", "stock") == "stock" else None)
         if contract is not None:
             component_contracts[key] = contract
             if contract["fractional"] or action.get("share_fractional_policy") == "component-floor-bonus-tax-ceil-conservative":
@@ -681,7 +967,7 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
                 price_valid = not contract["fractional"] or np.isfinite(price) and price > 0
                 bo_claim = bonus_claims.get(key, {})
                 par = bo_claim.get("bonus_tax_par_value_per_share", np.nan)
-                tax_rate = parameters.get("stock_bonus_tax", .2)
+                tax_rate = instrument.get("stock_bonus_tax", .2)
                 tax_extra = (float(Decimal(contract["taxed_bonus"]) - contract["bonus"]) * par * tax_rate
                              if contract["bonus_fraction"] and tax_rate else 0.)
                 tax_bound = par * tax_rate if contract["bonus_fraction"] and tax_rate else 0.
@@ -696,11 +982,12 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
                 audit["component_fractional_pressure_value_cny"] += loss + tax_extra
                 audit["component_fractional_pressure_upper_bound_cny"] += bound + tax_bound
         bonus = float(contract["bonus"]) if contract is not None else 0.
-        if registered and action["share_multiplier"] > 1:
+        if (registered and action["share_multiplier"] > 1
+                and (parameters.get("_instrument_rules") is None or instrument["asset_type"] == "stock")):
             components = (action.get("stock_bonus_rate", np.nan), action.get("capital_conversion_rate", np.nan))
             check("share-components", all(np.isfinite(v) and v >= 0 for v in components)
                   and abs(1 + sum(components) - action["share_multiplier"]) <= 1e-8)
-        if bonus > 0 and parameters.get("stock_bonus_tax", .2):
+        if bonus > 0 and instrument.get("stock_bonus_tax", .2):
             expected_claims[(*key, "stock_bonus_tax")] = dict(gross=0., tax=None, bonus=bonus,
                 taxed_bonus=contract["taxed_bonus"], credited_bonus=contract["credited_bonus"],
                 registered=registered, record_date=record, pay_date=action.get("bonus_tax_pay_date", pd.NaT))
@@ -723,7 +1010,7 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
                 taxed = expected["taxed_bonus"]
                 check("bonus-taxable-shares", claim.get("bonus_taxable_shares", taxed if taxed == expected["bonus"] else np.nan) == taxed)
                 check("bonus-taxable-amount", valid and abs(claim.get("taxable_amount", np.nan) - taxed * par) <= tolerance)
-                tax = taxed * par * parameters.get("stock_bonus_tax", .2) if valid else np.nan
+                tax = taxed * par * _instrument_rule(parameters, claim["symbol"]).get("stock_bonus_tax", .2) if valid else np.nan
             check("claim-tax", _error([claim["gross_amount"], claim["tax_amount"]], [gross, tax]) <= tolerance)
         pay_index = dates.searchsorted(claim["pay_date"], side="left") if pd.notna(claim["pay_date"]) else len(dates)
         expected_paid = dates[pay_index] if pay_index < len(dates) else pd.NaT
@@ -766,6 +1053,12 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
     audit["uncredited_fractional_value_cny"] = audit["fractional_value_upper_bound_cny"] = 0.
     etf_unit_active = (parameters.get("asset_type") == "etf" and "unit_rounding_policy" in actions
                        and actions.unit_rounding_policy.notna().any())
+    if parameters.get("_instrument_rules") is not None:
+        check("instrument-lifecycle-stock-only", all(_instrument_rule(parameters, receipt[field])["asset_type"] == "stock"
+            for receipt in receipts for field in ("symbol", "new_symbol")))
+        etf_unit_active = ("unit_rounding_policy" in actions and any(
+            pd.notna(row.unit_rounding_policy) and _instrument_rule(parameters, row.symbol)["asset_type"] == "etf"
+            for row in actions.itertuples(index=False)))
     if etf_unit_active:
         _require(holdings, ["average_cost", "available_shares"], "ETF holdings")
         audit["etf_unit_rounding_events_checked"] = 0
@@ -778,7 +1071,7 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
     for action in actions.itertuples(index=False):
         contract = component_contracts.get((action.symbol, action.ex_date))
         policy = getattr(action, "unit_rounding_policy", None)
-        if etf_unit_active and pd.notna(policy):
+        if etf_unit_active and pd.notna(policy) and _instrument_rule(parameters, action.symbol)["asset_type"] == "etf":
             units = _etf_unit_contract(action._asdict(), action.entitled_shares, action.entitled_shares, source_actions)
             delta = units["credited"] - action.entitled_shares
         else:
@@ -801,7 +1094,7 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
             check("action-prior-shares", abs(action.shares_before - positions[symbol]) <= tolerance)
             before = positions[symbol]
             policy = getattr(action, "unit_rounding_policy", None)
-            if etf_unit_active and pd.notna(policy):
+            if etf_unit_active and pd.notna(policy) and _instrument_rule(parameters, symbol)["asset_type"] == "etf":
                 can_sell = available.get(symbol, 0.)
                 unit = _etf_unit_contract(action._asdict(), before, can_sell, source_actions)
                 check("etf-unit-credit", action.shares_after == unit["credited"]
@@ -824,7 +1117,7 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
             if (etf_unit_active or credit_active) and positions[symbol] > 0:
                 average_costs[symbol] = average_costs[symbol] * before / positions[symbol]
             release = getattr(action, "share_available_date", pd.NaT)
-            if parameters.get("asset_type", "stock") == "stock" and delta > 0 and pd.notna(release) and release > day:
+            if _instrument_rule(parameters, symbol).get("asset_type", "stock") == "stock" and delta > 0 and pd.notna(release) and release > day:
                 locks[symbol].append((release, delta))
             else:
                 available[symbol] = available.get(symbol, 0.) + delta
@@ -876,7 +1169,7 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
             audit["uncredited_fractional_value_cny"] += loss
             audit["fractional_value_upper_bound_cny"] += bound
             positions[old_symbol], available[old_symbol] = 0., 0.
-            if credit_active:
+            if credit_active or (parameters.get("_instrument_rules") is not None and etf_unit_active):
                 retained_cost = average_costs[new_symbol] * new + average_costs[old_symbol] * old * float(Decimal(issued) / exact)
                 average_costs[old_symbol] = 0.
                 average_costs[new_symbol] = retained_cost / (new + issued) if new + issued else 0.
@@ -923,6 +1216,21 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
                 credit_marks[symbol] = receipt["last_price_after"]
             if delta:
                 locks[symbol].append((receipt["_event"]["share_available_date"], delta))
+        all_orders = parameters.get("_staged_orders")
+        if all_orders is not None:
+            shadow_positions, shadow_available = dict(positions), dict(available)
+            for order in all_orders[all_orders.trade_date.eq(day)].itertuples(index=False):
+                symbol, quantity = order.symbol, order.filled_shares
+                before, can_sell = shadow_positions.get(symbol, 0.), shadow_available.get(symbol, 0.)
+                check("order-position-context", abs(order.position_shares_before-before) <= tolerance)
+                check("order-available-context", abs(order.available_shares_before-can_sell) <= tolerance)
+                check("order-filled-quantity", np.isfinite(quantity) and quantity >= 0 and quantity == int(quantity)
+                      and quantity <= order.requested_shares)
+                if order.side == "sell":
+                    check("order-sell-available", quantity <= can_sell+tolerance)
+                    shadow_positions[symbol], shadow_available[symbol] = before-quantity, can_sell-quantity
+                else:
+                    shadow_positions[symbol] = before+quantity
         for trade in changes[day]:
             symbol, quantity = trade.symbol, trade.filled_shares
             before, can_sell = positions[symbol], available.get(symbol, 0.)
@@ -932,7 +1240,7 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
                 check("trade-available-context", abs(trade.available_shares_before - can_sell) <= tolerance)
             if trade.side == "sell":
                 check("sell-available-shares", quantity <= can_sell + tolerance)
-                if parameters.get("asset_type", "stock") == "stock" and symbol.startswith(("SH688", "SH689")) and quantity < 200:
+                if _instrument_rule(parameters, symbol).get("asset_type", "stock") == "stock" and symbol.startswith(("SH688", "SH689")) and quantity < 200:
                     check("star-sell-minimum", before < 200 and abs(quantity - before) <= tolerance
                           and abs(can_sell - before) <= tolerance)
                 positions[symbol] -= quantity
@@ -975,9 +1283,12 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
 
 
 def validate_account(directory, *, parameters=None, expected_metrics=None, raw_bars=None,
-                     require_full=False, tolerance=1e-6, source_actions=None):
+                     require_full=False, tolerance=1e-6, source_actions=None, instrument_overrides=None,
+                     execution_context=None):
     """返回审计，不覆盖输入。显式ETF份额舍入须另传已核source_actions绑定政策/倍率；
     raw_bars另核事件时点的估值参考，舍入差只记该时点压力，不推断未来损失上界。
+    execution_context仅固定卫星资本合同的非None混合路径可用，凭完整原生订单及
+    上游阶段意图核对真实多阶段卖出；不豁免重复买入或缺失物理订单。
     """
     audit = dict(account_id=Path(directory).name, all_passed=False, scope="unavailable", issues=[], checks={},
                  not_checked=[], independent_price_check={"status": "unavailable"})
@@ -987,6 +1298,12 @@ def validate_account(directory, *, parameters=None, expected_metrics=None, raw_b
             audit["issues"].append(dict(code=code, **detail))
     try:
         folder, parameters = Path(directory), dict(parameters or {})
+        if {"_instrument_rules", "_staged_orders", "_staged_duplicate_trade_rows"}.intersection(parameters):
+            raise ValueError("private-instrument-rules-must-not-be-supplied")
+        in_parameters = parameters.pop("instrument_overrides", None)
+        if instrument_overrides is not None and in_parameters is not None and instrument_overrides != in_parameters:
+            raise ValueError("conflicting-instrument-overrides")
+        overrides = instrument_overrides if instrument_overrides is not None else in_parameters
         parameters.setdefault("asset_type", "stock")
         if parameters["asset_type"] not in {"stock", "etf"}:
             raise ValueError("unsupported-asset-type")
@@ -1000,14 +1317,24 @@ def validate_account(directory, *, parameters=None, expected_metrics=None, raw_b
         if not np.isfinite(equity.total_value).all() or not equity.total_value.gt(0).all():
             raise ValueError("equity-value")
         tables = {name: _read(folder, name, required=False) for name in FULL}
-        lifecycle = _read(folder, "lifecycle", required=False) if parameters["asset_type"] == "stock" else None
+        lifecycle = _read(folder, "lifecycle", required=False) if parameters["asset_type"] == "stock" or overrides is not None else None
         share_credit_inputs = _read(folder, "share_credit_inputs", required=False)
         share_credits = _read(folder, "share_credits", required=False)
+        if overrides is not None:
+            resolved, count = _instrument_rule_tables(folder, parameters, overrides, trades, tables,
+                lifecycle, share_credit_inputs, check)
+            parameters["_instrument_rules"] = resolved
+            audit["asset_type"] = "mixed"
+            audit["instrument_rules_checked"] = count
         credit_present = share_credit_inputs is not None or share_credits is not None
         if credit_present:
             check("share-credit-tables", share_credit_inputs is not None and share_credits is not None)
-            check("share-credit-asset-type", parameters["asset_type"] == "stock")
+            check("share-credit-asset-type", parameters["asset_type"] == "stock" if overrides is None else
+                (share_credit_inputs is not None and all(_instrument_rule(parameters, symbol)["asset_type"] == "stock"
+                    for symbol in share_credit_inputs.symbol)))
         full = all(frame is not None for frame in tables.values())
+        if execution_context is not None and not full:
+            raise ValueError("staged-execution-requires-full-ledger")
         audit["scope"] = "full-ledger" if full else "metrics-only"
         check("required-full-ledger", full or not require_full)
         initial = float(parameters.get("initial_cash", tables["cash"].loc[tables["cash"].event.eq("initial_cash"), "amount"].sum()
@@ -1015,11 +1342,16 @@ def validate_account(directory, *, parameters=None, expected_metrics=None, raw_b
         if not np.isfinite(initial) or initial <= 0:
             raise ValueError("initial-cash")
         _quantity_rules(trades, parameters, check, full_context=full)
+        if execution_context is not None:
+            staged_orders, allowed = _staged_execution(folder, execution_context, trades, overrides is not None, check, tolerance)
+            parameters["_staged_orders"], parameters["_staged_duplicate_trade_rows"] = staged_orders, allowed
         audit["fee_totals"] = _fees(trades, parameters, check, tolerance)
         values, holdings = equity.total_value.to_numpy(float), pd.DataFrame(columns=["symbol", "trade_date", "close"])
         if full:
             _require(equity, ["cash", "positions_value", "receivables"], "equity")
-            if parameters["asset_type"] == "etf":
+            if overrides is not None:
+                tables = _mixed_entitlement_tables(tables, pd.DatetimeIndex(equity.trade_date), parameters)
+            elif parameters["asset_type"] == "etf":
                 tables = _etf_entitlement_tables(tables, pd.DatetimeIndex(equity.trade_date))
             values, holdings = _full_ledger(tables, equity, trades, initial, parameters, check, audit, tolerance, lifecycle, source_actions,
                                           share_credit_inputs, share_credits)
@@ -1031,6 +1363,11 @@ def validate_account(directory, *, parameters=None, expected_metrics=None, raw_b
         audit["independent_price_check"] = _source_prices(raw_bars, holdings, trades, parameters, check, tolerance,
                                                         lifecycle if full else None, tables["actions"] if full else None,
                                                         equity.trade_date, source_actions, share_credits if full else None)
+        if overrides is not None:
+            participation = _mixed_participation(raw_bars, trades, source_actions, parameters, check, tolerance)
+            audit["independent_price_check"]["participation_check"] = participation
+            if participation["status"] != "verified":
+                audit["not_checked"].append("instrument-participation")
         if not np.isfinite(values).all() or (values <= 0).any():
             raise ValueError("reconstructed-value")
         returns = values / np.r_[initial, values[:-1]] - 1

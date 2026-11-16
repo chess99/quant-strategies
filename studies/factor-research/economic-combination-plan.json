@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "experiment_id": "economic-matched16-vs20",
+  "status": "engineering-only-awaiting-full-source-and-procedure-freeze",
+  "scope": "同一完整可见common20内重训旧16与增补20；使用观察日历史800普通证券资格，资金规模不作因子准入条件。",
+  "factor_ids": [
+    "amount_level_20",
+    "amount_cv_20",
+    "turnover_level_20",
+    "turnover_cv_20",
+    "amihud_20",
+    "return_20",
+    "return_63",
+    "return_252",
+    "momentum_252_skip20",
+    "volatility_63",
+    "earnings_yield_ttm",
+    "sales_yield_ttm",
+    "operating_profit_yield_ttm",
+    "operating_margin_ttm",
+    "gross_margin_ttm",
+    "net_margin_ttm",
+    "asset_growth_yoy",
+    "gross_profit_to_assets",
+    "cashflow_yield_ttm",
+    "accruals_to_assets"
+  ],
+  "catalogue": {
+    "path": "studies/factor-research/catalog.json",
+    "sha256": "8b6c7a24daad3be083eb745aaf065bf0adf7807895a14968c18185899480902a",
+    "definition_policy": "不改原目录；在本批固定四新simple方向，旧16未知方向仅由训练raw20 IC决定。"
+  },
+  "new_simple_priors": {
+    "asset_growth_yoy": "negative",
+    "gross_profit_to_assets": "positive",
+    "cashflow_yield_ttm": "positive",
+    "accruals_to_assets": "negative"
+  },
+  "cases": {
+    "baseline16": [
+      "asset-profitability",
+      "cashflow-quality",
+      "investment"
+    ],
+    "augmented20": [],
+    "drop-investment": [
+      "investment"
+    ],
+    "drop-asset-profitability": [
+      "asset-profitability"
+    ],
+    "drop-cashflow-quality": [
+      "cashflow-quality"
+    ]
+  },
+  "comparison": {
+    "eligibility": "先于Y从完整20列有限且可见输入构造common20；baseline16和每个消融均不得重建或扩大资格。",
+    "ranks": "同common20逐观察日平均百分位秩；缺Y只减少成熟训练对，不重排X。",
+    "targets": "相同20日目标与严格成熟cutoff；同一期两对模型使用相同目标键与日期权重。",
+    "baseline": "旧16在本轮同common20和同时间窗重训，不直接使用旧历史账户5.59%。"
+  },
+  "selection": {
+    "correlation_threshold": 0.85,
+    "clustering": "族内complete-link；训练日期绝对Spearman中位数，输入ID字典序；跨族只报告关系。",
+    "representative_ties": [
+      "训练own可见覆盖较高",
+      "按训练方向的头20%相邻观察等权半L1换手较低",
+      "因子ID字典序"
+    ],
+    "simple": "族间等权，族内保留代表等权；新三族和旧六族按既有目录划分。",
+    "validation": "按日期等权的验证raw20 rank IC选择学习候选；1e-6内更强ridge优先，再优于浅树；全未定义则无冠军。",
+    "refit": "冻结训练方向/代表与已选超参数，仅在past train+validation成熟目标重拟合数值系数。"
+  },
+  "models": {
+    "ridge_lambda": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "ridge_penalty": "lambda*n_training_rows",
+    "boost": {
+      "max_leaf_nodes": 7,
+      "max_iter": 100,
+      "learning_rate": 0.05,
+      "l2_regularization": 1.0,
+      "random_state": 20261116,
+      "early_stopping": false
+    },
+    "target": "每观察日成熟Y的截面百分位秩",
+    "sample_weight": "每日期总样本权相等，行权重归一到均值1",
+    "learning_signs": "学习输入保留raw秩、系数不作符号约束；simple先验与学习估计分别报告。"
+  },
+  "windows": {
+    "train_months": 36,
+    "validation_months": 24,
+    "refit": "annual",
+    "horizon_sessions": 20
+  },
+  "window_authority": {
+    "path": "studies/factor-research/strategy-contract.json",
+    "field": "model.window_scope_override",
+    "policy": "沿最终已运行策略的rolling36+24；此前evaluation-contract的扩展训练文字被该最终规格覆盖。",
+    "outer_years": [
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "source_end": "2026-10-23"
+  },
+  "engineering_reuse": "独立加载原combinations模块实例，只在该实例绑定精确20-ID定义校验；原导入模块和16入口保持原样。年度时间隔离复用原rolling纯机制并注入私有实例的fit/refit/predict。",
+  "source_dependencies": {
+    "src/quant_research/factors/economic_combinations.py": "3fdf3a32d991289eeadeac54f925f80aaee0b946d4ea4a0b0edf1851eca58d8e",
+    "src/quant_research/factors/combinations.py": "e52768d3a23cb89d5a85d66aacf0f7e175983dedffa0d0fa17d446e3d97e7a5c",
+    "src/quant_research/factors/rolling.py": "9032f1a9069e756171e79884aa146e5be3207f363343dac2b05b6776ec8ba378",
+    "src/quant_research/factors/economic_diagnostics.py": "9ee0b144e6429640855506f43ee278749ed926e3233eb3958d0aed89f742d30f"
+  },
+  "input_release_requirements": [
+    "完整1403×观察网格的old/new来源、缺失、版本与可见日接受",
+    "新完整选择、匹配消融与交易映射和实际源码冻结",
+    "后续各资本/成本独立账户及独立验账；当前工程不替代净策略决策"
+  ],
+  "release": {
+    "real_target_reads": false,
+    "outer_statistics": false,
+    "strategy_accounts": false,
+    "capital_decision": false,
+    "deployment": false
+  },
+  "evidence_scope": "已见历史的回溯研究；前缀20个IC不能充当完整来源验收或最终策略结论。"
+}

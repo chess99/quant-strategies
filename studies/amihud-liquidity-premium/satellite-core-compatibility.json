@@ -1,0 +1,69 @@
+{
+  "study_id": "amihud-optional-mixed-core-compatibility",
+  "updated_at_utc": "2026-11-16T17:14:35.981930+00:00",
+  "status": "two-default-real-accounts-and-synthetic-compatibility-passed",
+  "original_protocols": {
+    "strict-matrix-protocol.json": {
+      "protocol_sha256": "49b5f7212553ca8dd5e91c9ff3d5d54428cc2a089738d58ad3daca86e0c06e4e",
+      "core_sha256": {
+        "studies/personal-active-quant/account.py": "ce5d71f4b9b7ecce3256104cf05ebf0f89d55ff744fb1ee36dfcc7cf66442e31",
+        "studies/personal-active-quant/h1_validate.py": "6442f44d7bfdb1cc5eb8d5a95b178911d50b9fdee20c04393f2fcb6924b953d5"
+      }
+    },
+    "strict-controls-protocol.json": {
+      "protocol_sha256": "6be5dd519faae37cb664b7dc23af71a0ecd43ff7de869581d66396d3342cf6c5",
+      "core_sha256": {
+        "studies/personal-active-quant/account.py": "ce5d71f4b9b7ecce3256104cf05ebf0f89d55ff744fb1ee36dfcc7cf66442e31",
+        "studies/personal-active-quant/h1_validate.py": "6442f44d7bfdb1cc5eb8d5a95b178911d50b9fdee20c04393f2fcb6924b953d5"
+      }
+    }
+  },
+  "current_core_sha256": {
+    "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
+    "studies/personal-active-quant/h1_validate.py": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db"
+  },
+  "current_protocol_sha256": {
+    "strict-matrix-protocol.json": "d749e3f9151f53a17dbddab781c73cbe2e3f037586ffa14a47abc1351dcf9ba6",
+    "strict-controls-protocol.json": "3323d8fb3d72c897bf2497158be88f0ac00bb0a785fbb94df9cbe29fa9958882"
+  },
+  "original_investment_registration_date_preserved": true,
+  "current_core_is_original_preregistration_source": false,
+  "investment_cases_changed": false,
+  "investment_rules_changed": false,
+  "historical_50_wealth_or_runtime_provenance_rewritten": false,
+  "real_regression_scope": {
+    "variants": [
+      "baseline",
+      "low_touch"
+    ],
+    "phase": 0,
+    "initial_cash": 1000000,
+    "slippage_bps": 15,
+    "cash_tax": 0.2,
+    "stock_bonus_tax": 0.2,
+    "max_adv": 0.01,
+    "execution_delay_sessions": 0,
+    "period": {
+      "start": "2015-01-05",
+      "end": "2026-10-23"
+    },
+    "input_recipe": "original 58+6 keys; no later supplements, old-scope removal or credit events",
+    "compared_csv_tables": 20,
+    "metrics_and_parameters_exact": true
+  },
+  "evidence_file": "satellite-default-equivalence.json",
+  "evidence_sha256": "a151a3e783765be8cb172bb15dffbac7fe318e12cd88e83d7f7f5125b3eeadd5",
+  "real_50_account_full_regression_claimed": false,
+  "synthetic_scope": "per-instrument fees/taxes/actions/lifecycle/units, read-only events, staged-order binding; exact pre-extension None audit dictionaries; source tests retain concrete coverage",
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/personal-active-quant/account.py",
+      "studies/personal-active-quant/h1_validate.py",
+      "studies/amihud-liquidity-premium/verify_satellite_default.py",
+      "studies/amihud-liquidity-premium/satellite-default-equivalence.json",
+      "studies/amihud-liquidity-premium/strict-matrix-protocol.json",
+      "studies/amihud-liquidity-premium/strict-controls-protocol.json"
+    ]
+  }
+}

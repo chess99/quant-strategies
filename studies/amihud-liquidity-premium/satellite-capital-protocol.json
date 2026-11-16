@@ -1,0 +1,1143 @@
+{
+  "schema_version": 1,
+  "study_id": "amihud-low-touch-satellite-capital",
+  "status": "frozen-awaiting-source-review",
+  "frozen_at_utc": "2026-11-16T19:52:54.756745+00:00",
+  "execution_authorized": false,
+  "new_investment_accounts_run": 0,
+  "new_combination_returns_read": false,
+  "cases": [
+    {
+      "id": "standalone-low-touch__phase-00__slip-15bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 0,
+      "stock_slippage_bps": 15,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": false,
+      "existing_reference": "results/2026-11-16__strict-execution-matrix/low-touch__phase-00__slip-15bp__capital-200000__cash-tax-20__delay-0__adv-1pct/manifest.json"
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-00__slip-15bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 0,
+      "stock_slippage_bps": 15,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-00__slip-30bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 0,
+      "stock_slippage_bps": 30,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-00__slip-30bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 0,
+      "stock_slippage_bps": 30,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-00__slip-50bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 0,
+      "stock_slippage_bps": 50,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-00__slip-50bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 0,
+      "stock_slippage_bps": 50,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-05__slip-15bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 5,
+      "stock_slippage_bps": 15,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-05__slip-15bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 5,
+      "stock_slippage_bps": 15,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-05__slip-30bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 5,
+      "stock_slippage_bps": 30,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-05__slip-30bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 5,
+      "stock_slippage_bps": 30,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-05__slip-50bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 5,
+      "stock_slippage_bps": 50,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-05__slip-50bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 5,
+      "stock_slippage_bps": 50,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-10__slip-15bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 10,
+      "stock_slippage_bps": 15,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-10__slip-15bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 10,
+      "stock_slippage_bps": 15,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-10__slip-30bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 10,
+      "stock_slippage_bps": 30,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-10__slip-30bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 10,
+      "stock_slippage_bps": 30,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-10__slip-50bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 10,
+      "stock_slippage_bps": 50,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-10__slip-50bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 10,
+      "stock_slippage_bps": 50,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-15__slip-15bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 15,
+      "stock_slippage_bps": 15,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-15__slip-15bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 15,
+      "stock_slippage_bps": 15,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-15__slip-30bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 15,
+      "stock_slippage_bps": 30,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-15__slip-30bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 15,
+      "stock_slippage_bps": 30,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-15__slip-50bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 15,
+      "stock_slippage_bps": 50,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-15__slip-50bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 15,
+      "stock_slippage_bps": 50,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-20__slip-15bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 20,
+      "stock_slippage_bps": 15,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-20__slip-15bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 20,
+      "stock_slippage_bps": 15,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-20__slip-30bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 20,
+      "stock_slippage_bps": 30,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-20__slip-30bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 20,
+      "stock_slippage_bps": 30,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-20__slip-50bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 20,
+      "stock_slippage_bps": 50,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-20__slip-50bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 20,
+      "stock_slippage_bps": 50,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-25__slip-15bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 25,
+      "stock_slippage_bps": 15,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-25__slip-15bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 25,
+      "stock_slippage_bps": 15,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-25__slip-30bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 25,
+      "stock_slippage_bps": 30,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-25__slip-30bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 25,
+      "stock_slippage_bps": 30,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "standalone-low-touch__phase-25__slip-50bp__capital-200000",
+      "group": "standalone-stock",
+      "mode": "low_touch",
+      "phase": 25,
+      "stock_slippage_bps": 50,
+      "initial_cash": 200000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-low-touch-20-core-80__phase-25__slip-50bp__capital-1000000",
+      "group": "joint-original-period",
+      "mode": "low_touch",
+      "phase": 25,
+      "stock_slippage_bps": 50,
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "joint-market-20-core-80__capital-1000000",
+      "group": "joint-controls",
+      "mode": "market",
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "h1-core-100__capital-1000000",
+      "group": "joint-controls",
+      "mode": "core",
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2015-01-05",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "common-low-touch-20-core-80",
+      "mode": "low_touch",
+      "phase": 0,
+      "stock_slippage_bps": 30,
+      "group": "common-listed-period",
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2017-01-03",
+        "end": "2026-10-23"
+      },
+      "run_required": true,
+      "signal_origin": "2015-01-05",
+      "signal_nominal_capital": 200000
+    },
+    {
+      "id": "common-market-20-core-80",
+      "mode": "market",
+      "weights_within_satellite": {
+        "SH510300": 0.693,
+        "SH510500": 0.297
+      },
+      "group": "common-listed-period",
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2017-01-03",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "common-h1-core-100",
+      "mode": "core",
+      "group": "common-listed-period",
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2017-01-03",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    },
+    {
+      "id": "common-smallcap-etf-20-core-80",
+      "mode": "market",
+      "weights_within_satellite": {
+        "SH512100": 0.99
+      },
+      "satellite_cash_fraction": 0.01,
+      "group": "common-listed-period",
+      "initial_cash": 1000000,
+      "period": {
+        "start": "2017-01-03",
+        "end": "2026-10-23"
+      },
+      "run_required": true
+    }
+  ],
+  "new_account_limit": 41,
+  "all_entries": 42,
+  "investment_contract": {
+    "capital": {
+      "joint_initial_cash_cny": 1000000,
+      "standalone_stock_initial_cash_cny": 200000,
+      "joint_target_sleeve_weights": {
+        "satellite": 0.2,
+        "h1_core": 0.8
+      },
+      "external_cash_flows_after_initialization": false,
+      "leverage": false,
+      "interpretation": "20%为月首目标资本配置，不声称每天20%风险上限。"
+    },
+    "h1_core_reference": {
+      "name": "H1三资产月度固定参考",
+      "code_entry": "studies/amihud-liquidity-premium/run_references.py",
+      "existing_reference": "results/2026-11-16__tradable-etf-references/three-asset-monthly-reference/manifest.json",
+      "weights_within_sleeve": {
+        "SH510300": 0.38,
+        "SH511010": 0.38,
+        "SH518880": 0.19
+      },
+      "target_cash_fraction_within_sleeve": 0.05,
+      "schedule": "每月首个交易日开盘；观察日为前一交易日；至多再试两个交易日。",
+      "commission_rate_each_side": 0.0003,
+      "minimum_commission_cny": 5,
+      "slippage_bps_each_side": 10,
+      "max_lagged_median_volume_participation": 0.01,
+      "cash_rate": 0,
+      "cash_dividend_tax": 0,
+      "stock_bonus_tax": 0,
+      "not_platform_weekly_40_40_20": "聚宽stock-bond-gold-allocation/baseline.py另用周度检查、40/40/20、0.5%现金、3个百分点偏离门槛；本实验不将该版本的结果或参数混入月度参考。",
+      "not_earnings_signal_h1": true
+    },
+    "stock_sleeve": {
+      "variant": "low_touch",
+      "signal_source": "strategies/joinquant/amihud-liquidity-premium/variants/low_touch.py",
+      "adapter_reference": "studies/amihud-liquidity-premium/strict_replay.py",
+      "holdings": 10,
+      "original_signal_refresh_sessions": 30,
+      "daily_prepare_and_refill": "保留原观察日、排序、补位、状态过滤与缺失拒绝；不因月首重置原30日时钟或重新排名。",
+      "invested_fraction_of_stock_plan_nav": 0.98,
+      "target_money_cap": "保留原观察日20日成交额中位数1%目标上限。",
+      "max_lagged_median_volume_participation": 0.01,
+      "execution_delay_sessions": 0,
+      "execution_attempts_per_session": 1,
+      "primary_slippage_bps_each_side": 30,
+      "normal_and_stress_slippage_bps_each_side": [
+        15,
+        50
+      ],
+      "cash_dividend_tax_fixed_reserve": 0.2,
+      "stock_bonus_tax_fixed_reserve": 0.2,
+      "compensation_share_credit_primary": "floor-reserve20",
+      "original_sell_failure_rule": "任一应减旧仓未卖完，当日全组合不新增买入。"
+    },
+    "registered_scope_proposal": {
+      "stock_variants": [
+        "low_touch"
+      ],
+      "phases": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "stock_slippage_bps": [
+        15,
+        30,
+        50
+      ],
+      "primary_case": "joint-low-touch-20-core-80__phase-00__slip-30bp__capital-1000000",
+      "phase_interpretation": "phase0为实际候选，其余五相位只报告同历史路径分布，不选择最优相位，不平均成新策略。",
+      "standalone_stock_cases": 18,
+      "standalone_existing_reference_cases": 1,
+      "standalone_new_runs_after_final_freeze": 17,
+      "standalone_existing_reference": {
+        "phase": 0,
+        "slippage_bps": 15,
+        "initial_cash_cny": 200000,
+        "source": "results/2026-11-16__strict-execution-matrix/low-touch__phase-00__slip-15bp__capital-200000__cash-tax-20__delay-0__adv-1pct/manifest.json",
+        "role": "明确复用既有独立账户，不称本轮新增跑数或新样本。"
+      },
+      "joint_stock_cases": 18,
+      "joint_tradable_controls": [
+        {
+          "id": "joint-market-20-core-80__capital-1000000",
+          "satellite_weights_within_sleeve": {
+            "SH510300": 0.693,
+            "SH510500": 0.297
+          },
+          "satellite_target_cash_fraction": 0.01,
+          "schedule": "与核心相同的月首计划及两日重试；ETF成本与同期市场参考一致。",
+          "full_account_target_security_weights": {
+            "SH510300": 0.4426,
+            "SH510500": 0.0594,
+            "SH511010": 0.304,
+            "SH518880": 0.152
+          },
+          "full_account_target_cash_fraction": 0.042,
+          "phase_or_stock_cost_duplicates": false
+        },
+        {
+          "id": "h1-core-100__capital-1000000",
+          "weights": {
+            "SH510300": 0.38,
+            "SH511010": 0.38,
+            "SH518880": 0.19
+          },
+          "target_cash_fraction": 0.05,
+          "old_reference_role": "同规格重新执行实现校准；与已归档参考核对，不称新增独立市场证据。"
+        }
+      ],
+      "new_account_runs_after_final_freeze": 37,
+      "all_comparison_entries_including_reused_reference": 38,
+      "no_extra_search": [
+        "版本",
+        "袖套权重",
+        "相位优选",
+        "调拨频次",
+        "漂移带宽",
+        "止损",
+        "波动缩放",
+        "行业覆盖层",
+        "控制seed"
+      ],
+      "gate_order": [
+        "输入与默认等价",
+        "17个新增独立20万元股票账户",
+        "两个可交易对照",
+        "18个联合股票账户",
+        "全组资金判断"
+      ]
+    },
+    "monthly_capital_rule_proposal": {
+      "rebalance_session": "账户日历每月首个交易日，包括2015-01-05。",
+      "budget_observation": "以该日之前一交易日收盘、沿现有合法旧价标记的联合NAV冻结目标：股票20%、核心80%；初日用100万元初始现金。",
+      "actual_cash_only": "月首先处理已知权益与支付；只在出资袖套现cash不足时执行预定筹资减仓；按已冻结方向及请求额调拨实际cash后，才冻结H1内部实际开盘NAV目标。不得把预测成交、应收、carried mark或目标预算充当到账现金。",
+      "transfer_timing": "跨袖套调拨仅限当月首个交易日；该日未实现的缺口保留为目标偏离，非月首不追加跨袖套取钱，下一月首重新计算。",
+      "stock_size_reset": "月首允许用原最新可得名单和特征重新计算目标权重与股数，g.plan_nav改为20%联合预算，清除旧完成标记；原排名、名单生成规则及30日信号时钟不因此重置。",
+      "between_month_starts": "股票计划读取自身真实袖套NAV和现金；现金分红、股份、费用及预留税仍归本袖套。核心按月首冻结目标在两日重试窗内执行，其后等待下一月首。无日间跨袖套借款。",
+      "unfilled_capital_target": "实际股票或核心NAV可偏离20/80；月首资金未调足不把账面预算当现金。股票买单受股票真实现金约束，核心买单受核心真实现金约束。",
+      "phase_warm_start": "核心从账户首日开始；股票到各自原phase才激活，之前的股票袖套现金保持现金，不拨给核心。",
+      "band_or_extra_guard": null,
+      "drift_reporting": [
+        "每日股票证券市值/联合NAV",
+        "每日股票袖套NAV/联合NAV（含现金与应收）",
+        "目标与实际资本差额",
+        "最大及分位配置权重",
+        "连续偏离期",
+        "因未成交导致的月首未完成调拨",
+        "股票资金来源及全部内部现金调拨"
+      ],
+      "funding_rule": {
+        "gap_and_direction": "筹资前固定gap=20%前收联合NAV−当时实际股票子账开盘NAV及出资方向，请求额为abs(gap)，费用或部分成交后不反向重选出资方向。",
+        "cash_shortfall": "H=max(0,abs(gap)−donor当时实际cash)；H=0不筹资。",
+        "holdings": "donor全部正持份，包括停牌/未知状态；证券代码字典序，不挑可成功成交者。",
+        "valuation": "m_i=当时已知open；缺则用已存在carried mark，仅用于计划估值，不授权成交。G_i=q_i*m_i*(1−声明slippage_i)。",
+        "linear_net": "D_i=G_i−(native_fee_i(G_i).total_fee−native_fee_i(G_i).commission)−G_i*声明commission_rate_i；线性佣金与最低佣金缓冲分别计一次。",
+        "ratio": "r=min(1,(H+sum(声明minimum_commission_i))/sum(D_i))。",
+        "quantity": "每票拟卖min(q_i,ceil(q_i*r/100)*100)；科创部分成交最低200股、完整小额退出按原合法规则。先冻结所有证券/估值/fee细分/顺序/数量，才送真实订单。",
+        "cash_reality": "actual金额=min(冻结请求额,donor实际可用cash)，未筹足保留缺口；无正持份且只有应收时不伪造可卖资产。",
+        "execution": "阶段内同证券净额委托，全日共用native累计ADV；筹资卖过的证券当日不反向买回，ETF可在原两日重试补入，股票保留原每日重试。",
+        "failed_reduction": "任何阶段应减仓失败仍全日停止两袖套所有新增买入；阶段摩擦、现金闲置、份额尾差及未完成调拨计入真实结果。"
+      }
+    },
+    "nav_definitions": {
+      "outer_capital_target": "月首目标20/80以此前交易日联合收盘NAV冻结，初日用初始现金。",
+      "actual_sleeve_nav": "真实子账现金+实际归属份额的当时可见估值+实际净应收，不含未完成调拨的目标金额。",
+      "etf_planning_nav": "实际调拨后，在首次完整开盘报价时，以本ETF袖套实际开盘NAV按既有固定权重定股数；纯H1与旧static参考保持同口径。",
+      "stock_planning_nav": "月首按前收联合NAV的20%重新定股数；非月首原信号使用真实股票子账前收NAV。无论规划预算多少，都受自己真实cash约束。"
+    },
+    "acceptance_gates": {
+      "publication": "先公布完整注册组及失败原因，资金判断不依据已通过子集；独立账户失格只保留原因，不交付错误财富。",
+      "hard_accounting_gates": [
+        "主/子账逐事件现金、股份及应收守恒",
+        "股票和ETF各自税费及股份模型正确",
+        "无未来信息、融资或非月首跨袖套借款",
+        "卖出失败全局停买",
+        "来源可定位且原50全部保留",
+        "None旧20表精确等价与ETF参考校准"
+      ],
+      "primary_phase0_30bp": {
+        "cagr_increment_vs_h1_min": 0.01,
+        "cagr_increment_vs_market20_core80_min": 0.005,
+        "sharpe_not_lower_than_either_control": true,
+        "maximum_drawdown_extra_vs_h1_max": 0.03,
+        "note": "资金效用门，不是统计显著性声明；通过只支持固定20%资本候选。"
+      },
+      "phase_distribution_30bp": {
+        "positive_cagr_increment_vs_market_control_at_least": 4,
+        "phase_count": 6,
+        "median_cagr_increment_vs_market_control_positive": true,
+        "report_worst_phase_and_all_drift": true
+      },
+      "phase0_50bp_stress": {
+        "cagr_increment_vs_h1_min": 0,
+        "maximum_drawdown_extra_vs_h1_max": 0.05
+      },
+      "stale_pressure": "逐账户报告30%/50%旧价单时点折价及联合NAV损失；不造清算现金、不改历史收益或与历史最大回撤直接相加。",
+      "mandatory_diagnostics": [
+        "250日年化、日历年化、最大回撤、Sharpe、真实双边换手及水下期",
+        "2015–2017/2018–2020/2021–2023/2024–2026固定阶段及逐年",
+        "相对两个控制的同步月差、12月循环块5000次区间，种子20261116，所有对照共用重抽月份、不把相位当独立历史；区间跨零不单独决定资金采用",
+        "股票和核心实际权重、现金、费用、旧价及共同水下",
+        "未完成目标与所有跨袖套现金调拨"
+      ],
+      "if_gates_fail": "保留原50与追加实验全部有效负证据，停止本轮资本规则；不据同段历史改权重、版本或相位补救。",
+      "cagr_convention": "250 trading days; calendar CAGR is descriptive only"
+    },
+    "smallcap_style_extension": {
+      "status": "official-source-accepted-independent-execution-validation-pending",
+      "approved_on": "2026-11-17",
+      "symbol": "SH512100",
+      "official_listing_date": "2016-11-04",
+      "listing_source": "https://www.sse.com.cn/disclosure/announcement/listing/c/c_20161103_4198624.shtml",
+      "listing_notice_pdf": "https://www.sse.com.cn/disclosure/fund/announcement/c/2016-11-03/512100_20161104_1.pdf",
+      "initial_data_coverage": "现有已验原价/量、权益及证券主数据未覆盖本ETF；不能从缺记录推出无行动。",
+      "common_start_rule": "上市合法20条暖机后的下一个完整日历年首交易日。",
+      "fixed_common_start": "2017-01-03",
+      "common_end": "2026-10-23",
+      "if_data_fail": "明确阻断，不改日期、回填上市前价格或择优窗口。",
+      "fresh_capital_each_account_cny": 1000000,
+      "truncate_old_wealth_or_scale_nav": false,
+      "cases": [
+        {
+          "id": "common-low-touch-20-core-80",
+          "mode": "low_touch",
+          "phase": 0,
+          "stock_slippage_bps": 30
+        },
+        {
+          "id": "common-market-20-core-80",
+          "mode": "market",
+          "weights_within_satellite": {
+            "SH510300": 0.693,
+            "SH510500": 0.297
+          }
+        },
+        {
+          "id": "common-h1-core-100",
+          "mode": "core"
+        },
+        {
+          "id": "common-smallcap-etf-20-core-80",
+          "mode": "market",
+          "weights_within_satellite": {
+            "SH512100": 0.99
+          },
+          "satellite_cash_fraction": 0.01
+        }
+      ],
+      "stock_signal_priming": {
+        "origin": "2015-01-05",
+        "refresh_sessions": 30,
+        "nominal_planning_capital_cny": 200000,
+        "method": "仅从入金前最近一原刷新日调用原prepare并逐日补位到前日；无资金账户、成交或P&L，2017月首按新预算resize，不重锚。",
+        "dependency_review": "原prepare/build_plan/refill/allocation仅依观察日数据、计划names/ranking/features及名义NAV；不读实际持仓/cash/completed或盈利路径。",
+        "claim": "只保证同名义预算纯信号状态，不等价旧账户持仓与财富史。",
+        "synthetic_equivalence_check_required": true,
+        "synthetic_equivalence_check": "三种entry位置含原30日网格，last-cycle与origin全程pure-prepare五项状态exact，金融接口tripwire；不主张与原资金/持仓史等价。"
+      },
+      "source_plan": {
+        "public_price_and_census_queries": [
+          {
+            "id": "sina-raw",
+            "kind": "sina-raw",
+            "url": "https://finance.sina.com.cn/realstock/company/sh512100/hisdata_klc2/klc_kl.js"
+          },
+          {
+            "id": "tencent-2016",
+            "kind": "tencent-raw",
+            "start": "2016-11-04",
+            "end": "2016-12-31",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh512100,day,2016-11-04,2016-12-31,640,"
+          },
+          {
+            "id": "tencent-2017",
+            "kind": "tencent-raw",
+            "start": "2017-01-01",
+            "end": "2017-12-31",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh512100,day,2017-01-01,2017-12-31,640,"
+          },
+          {
+            "id": "tencent-2018",
+            "kind": "tencent-raw",
+            "start": "2018-01-01",
+            "end": "2018-12-31",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh512100,day,2018-01-01,2018-12-31,640,"
+          },
+          {
+            "id": "tencent-2019",
+            "kind": "tencent-raw",
+            "start": "2019-01-01",
+            "end": "2019-12-31",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh512100,day,2019-01-01,2019-12-31,640,"
+          },
+          {
+            "id": "tencent-2020",
+            "kind": "tencent-raw",
+            "start": "2020-01-01",
+            "end": "2020-12-31",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh512100,day,2020-01-01,2020-12-31,640,"
+          },
+          {
+            "id": "tencent-2021",
+            "kind": "tencent-raw",
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh512100,day,2021-01-01,2021-12-31,640,"
+          },
+          {
+            "id": "tencent-2022",
+            "kind": "tencent-raw",
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh512100,day,2022-01-01,2022-12-31,640,"
+          },
+          {
+            "id": "tencent-2023",
+            "kind": "tencent-raw",
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh512100,day,2023-01-01,2023-12-31,640,"
+          },
+          {
+            "id": "tencent-2024",
+            "kind": "tencent-raw",
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh512100,day,2024-01-01,2024-12-31,640,"
+          },
+          {
+            "id": "tencent-2025",
+            "kind": "tencent-raw",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh512100,day,2025-01-01,2025-12-31,640,"
+          },
+          {
+            "id": "tencent-2026",
+            "kind": "tencent-raw",
+            "start": "2026-01-01",
+            "end": "2026-10-23",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh512100,day,2026-01-01,2026-10-23,640,"
+          },
+          {
+            "id": "actions-eastmoney",
+            "kind": "action-census",
+            "url": "https://fundf10.eastmoney.com/fhsp_512100.html"
+          },
+          {
+            "id": "actions-sina",
+            "kind": "action-census",
+            "url": "https://finance.sina.com.cn/realstock/company/sh512100/hfq.js"
+          }
+        ],
+        "unique_queries": 14,
+        "new_fees_cny": 0,
+        "relay_api_used": false,
+        "official_event_originals_max": 30,
+        "official_lookup": "仅按已识别事件与窄日期定位原件，不扫描全站；冲突/不完整/超限停止。",
+        "on_conflict": "停止并保留原因，不自扩第三源或参数。",
+        "computed_strategy_returns": false,
+        "official_originals_verified": 6,
+        "fixed_quotes_crosschecked": 2419,
+        "known_full_session_halt": "2022-09-02",
+        "halt_policy": "官方全日停牌仅记0量/0金额，不填OHLC；9/2法定份额合并，旧last/ratio作非成交标记，9/5真实恢复报价。"
+      },
+      "dominance_counterevidence": {
+        "metrics": [
+          "net_calendar_or_250day_CAGR_same_convention",
+          "Sharpe_rf0_250",
+          "maximum_drawdown"
+        ],
+        "proposal_definition": "若小盘ETF控制净CAGR与Sharpe均不低、回撤不高，且至少一项严格更优，则主动方案被可交易替代支配，不采用。",
+        "other_tradeoffs": "按已冻结效用门与实际风险差判断，不挑对照/窗口美化，不称最佳或纯alpha。",
+        "cagr_convention": "annualized_return using 250 trading days; all four share the same dates"
+      },
+      "additional_new_accounts": 4,
+      "original_37_unchanged": true,
+      "total_new_accounts_after_final_freeze": 41,
+      "all_entries_including_one_existing_reference": 42,
+      "new_accounts_started": 0,
+      "source_review": "smallcap-etf-source-review.json",
+      "satellite_execution": {
+        "participation": 0.01,
+        "fee_and_slippage_unchanged": true,
+        "unfinished_plan": "每日继续执行原固定股数目标，直至完成或下一月新目标覆盖；已完成后不按每日价格重算仓位。",
+        "core_retry_sessions": 2,
+        "old_market_satellite_retry_sessions": 2,
+        "initial_capacity_metadata": "原3日仅可建目标14.08%，这是执行可行性元数据，未算收益；延长仅据此事前固定，不搜索其他参与率/费用。"
+      }
+    }
+  },
+  "contract_sha256": "2ec5adb804a8ac56a1e340b94e0d008bca3007b244a91418697c6fd5013f742f",
+  "frozen_source_sha256": {
+    "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
+    "studies/personal-active-quant/h1_validate.py": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db",
+    "studies/personal-active-quant/h1_market.py": "6e95cfe728a720f24a9558c35044c5b860827043a4a12b54c467985e0bb09c7c",
+    "studies/personal-active-quant/h1_tushare.py": "9b44a36f4d983fd82501a8bdec0959a939dc3de72e9fe619333dee7066833b8a",
+    "src/quant_research/backtest.py": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007",
+    "src/quant_research/share_credits.py": "906e86cfcf7536b26d8491cba4a248ea2b34a16ca186bda0799c603c6cbd312d",
+    "strategies/joinquant/amihud-liquidity-premium/variants/low_touch.py": "9c14aa359735131efbc44506c817c501a8a6ac93ffe0d8469d3a834ea572d53e",
+    "studies/factor-research/audit_amihud_actions.py": "0a2b2bbfcb4baba0a13dd748906fec5f6d4d1d78c3acaf7504d7eae76cbc71df",
+    "studies/factor-research/project_amihud_execution_actions.py": "ef8f310688045219807ff24e88394ac8ae1e724779a4043c8c6ea8448c0599ec",
+    "studies/factor-research/run_strategy_accounts.py": "3fbb30c546dfe636ded6656323512faaeb4cc1a3277a050599259fd8e74afbc1",
+    "studies/amihud-liquidity-premium/research.py": "ef6892887dbd2aa069b9e2f6f4dcddec89a1e269a684f16c650cb7c55e13613a",
+    "studies/amihud-liquidity-premium/local_backtest.py": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93",
+    "studies/amihud-liquidity-premium/strict_replay.py": "3e55edf701d4235176de035edd31fd20beecbcc848c7e5ab06084e0a411da6bf",
+    "studies/amihud-liquidity-premium/run_strict_cases.py": "1016087d1639c802ed397556622b838dd44358dc23f184f32f59e9f93d23bae5",
+    "studies/amihud-liquidity-premium/run_matrix.py": "905d35ecc2a722a7bea28a44f5e86146b6b6982bac33afc4f44e43a735836038",
+    "studies/amihud-liquidity-premium/project_compensation.py": "3986db565cb3d27d59f8d2c303927f2f930b6129e427efc9c301317ed5b067ca",
+    "studies/amihud-liquidity-premium/old_history_scope.py": "41893a6136b54f09d4a2c6904f6e6e4c7c6c06f606dc738035656523e12102c8",
+    "studies/amihud-liquidity-premium/satellite_book.py": "187f8a60f1fbe19abf552af4cb867e8d8645e6b9d7e46cc1ba84a521996bf91d",
+    "studies/amihud-liquidity-premium/satellite_controller.py": "5a1f66035884abbae2fb8ac8373d4a4cdc1ad40bb56d54061b035506912c54b8",
+    "studies/amihud-liquidity-premium/satellite_validate.py": "c29dfaf9e08f1e8a55106754515f50f6b4d321788d098b4e5e599ee9e0e8383b",
+    "studies/amihud-liquidity-premium/satellite_inputs.py": "a43958c800cce82901ddcf451faef345d832c9b2f401f5bc1774a3f929e26309",
+    "studies/amihud-liquidity-premium/collect_smallcap_etf_inputs.py": "f9599e85c8bb7251f7754a08ca2311abce820698b64fbe93503e0492037cfdcc",
+    "studies/amihud-liquidity-premium/freeze_satellite_protocol.py": "5b9ae1c979d9399dab8799d75695d312a3798fafd34843ba8388e581cfb01c9c",
+    "studies/amihud-liquidity-premium/run_satellite_matrix.py": "eeb87006db2dfad58e986cc9824f2a9d9c308b98f72d1da497aba16ccd76aab3"
+  },
+  "frozen_inputs": {
+    "status": "read-only-input-binding",
+    "computed_returns": false,
+    "investment_accounts_run": 0,
+    "stock_inputs": [
+      {
+        "dataset": "price_liquidity_panel",
+        "provider": "local-public-source-assembly",
+        "version": "91263d017007651caefac4d58d4e1d6d28d7fb113ce9be485620c4a60f953028",
+        "date_range": {
+          "start": "2014-01-02",
+          "end": "2026-10-23"
+        },
+        "row_count": 8838604,
+        "quality_grade": "C"
+      },
+      {
+        "dataset": "corporate_actions",
+        "provider": "eastmoney/sharebonus",
+        "version": "d3c890119896c6b9679e216e6b96eee9689999b159f3bc27f1f475a5b0f85c27",
+        "date_range": {
+          "start": "2015-01-09",
+          "end": "2026-11-02"
+        },
+        "row_count": 45506,
+        "quality_grade": "B"
+      },
+      {
+        "dataset": "security_master",
+        "provider": "qlib-community-cn",
+        "version": "c79ad15e5632434ad5d9f9bc88aca15e717db3e98bb98545df7fb38291d9b17f",
+        "date_range": {
+          "start": "2000-01-04",
+          "end": "2026-10-23"
+        },
+        "row_count": 6172,
+        "quality_grade": "B"
+      },
+      {
+        "dataset": "daily_market_state",
+        "provider": "qlib-community-cn + dolthub/chenditc-investment-data",
+        "version": "de277f3ca2b4386e4bdf59436040357adfce82b8486d66c210de1e92c1a9750a",
+        "date_range": {
+          "start": "2000-01-04",
+          "end": "2026-10-23"
+        },
+        "row_count": 18012490,
+        "quality_grade": "C"
+      }
+    ],
+    "stock_input_manifest_sha256": {
+      "price_liquidity_panel": "91263d017007651caefac4d58d4e1d6d28d7fb113ce9be485620c4a60f953028",
+      "corporate_actions": "d3c890119896c6b9679e216e6b96eee9689999b159f3bc27f1f475a5b0f85c27",
+      "security_master": "c79ad15e5632434ad5d9f9bc88aca15e717db3e98bb98545df7fb38291d9b17f",
+      "daily_market_state": "de277f3ca2b4386e4bdf59436040357adfce82b8486d66c210de1e92c1a9750a"
+    },
+    "public_dividend_history": {
+      "dataset": "fixed-public-stock-dividend-request-history",
+      "version": "ffc4f5e3b307b46ee8e891e8ffae72db16663cd9f8d2d59100a9dc49552f4c55",
+      "symbol_count": 3696,
+      "existing_request_count": 3696,
+      "missing_request_count": 0,
+      "credential_files_read": false,
+      "private_cache_inventory_exported": false
+    },
+    "reviewed_source_sha256": {
+      "studies/factor-research/inputs/amihud-action-audit.json": "eb9c7f4d96260c331488c1be37e6086a5fd3ca5d544039e9e5685695acf8b538",
+      "studies/factor-research/inputs/amihud-execution-action-review.json": "3148e8b4c94a8d44580680dbb2177195fd1a40e1d1acf8b5d6819a676d5d5d95",
+      "studies/amihud-liquidity-premium/strict-control-action-review.json": "38e7cbc035ea24ec23fda35537a4b37a18b03e27c3483a07f309c038c4bf60c8",
+      "studies/amihud-liquidity-premium/additional-cash-action-review.json": "c918a8e0d70bdcb471e19efa4aeabdd5f9da9bdce6aae4ecb65f82959e8e7933",
+      "studies/amihud-liquidity-premium/strict-old-history-scope-review.json": "53fa6fa24b404b507ff2f6065fdf6d461c2cd1097b1180af9805626ba65a737e",
+      "studies/amihud-liquidity-premium/compensation-share-credit-review.json": "7a9246ddce1f62ecdb7c4c9853a908c941c7884538a7cdf1391972c32f264c9e",
+      "studies/personal-active-quant/inputs/h1-review.json": "e4537f195203628344ecedbbed27fa29b1ef17cc5820b3a288a0009b7a9a0051",
+      "studies/personal-active-quant/inputs/h1-original-action-review.json": "29eaf9c5650093b56406d90c86cfe48fd0cc3971a7d55914eaa44224fc58fa27",
+      "studies/personal-active-quant/inputs/h1-lifecycle-review.json": "f696dbb6bee5636b861f207e9afe980f82f71b206b53aee3e0a59307e23c3af5",
+      "studies/factor-research/inputs/gross-reorganization-review.json": "b4cd0124fb35704b475af051710aa1d1000e113934135a8d23332cb64c492cec",
+      "studies/factor-research/inputs/amihud-replay-readiness.json": "de0c1000b3038797fce62da26b5b17aedea7e00486fb4e88dfbea74d3b2c823b"
+    },
+    "qlib_source_sha256": "94913d2ee9aa77936d51b8883c040083632dc91ceb7ce11edb734de96c2eccd5",
+    "source_calendar_sha256": "245bb32a907fe942c1a4c3671e35c0c5f7ecbb73b5aae90bbbc4ff7e7e83ae46",
+    "etf_benchmark_summary_sha256": "51041ad922b24cfb72851635c90533351bfc21e0ea1ea39c8fcc7d69626835ec",
+    "etf_artifact_sha256": {
+      "bars": "40755e0507bf85a08ebb72fc6eb037a7cc56406144f7f436347dde0f2baf2339",
+      "actions": "bafdaad8840f0653631ea11513bee36a9d60ec9e7105bc869a6bb7a02d2a8e04",
+      "calendar": "1884a0659ec6fa4851bfb732e2a41e819b31787c15ed0701a35334b62ba27a07"
+    },
+    "etf_symbols": [
+      "SH510300",
+      "SH510500",
+      "SH511010",
+      "SH518880"
+    ],
+    "period": {
+      "start": "2014-01-02",
+      "end": "2026-10-23"
+    },
+    "stock_data_files_verified": true,
+    "actual_path_entitlement_audit_still_required": true,
+    "smallcap_style_input": {
+      "symbol": "SH512100",
+      "listing_date": "2016-11-04",
+      "common_start": "2017-01-03",
+      "source_review_sha256": "36769a9c90ad8ab0d96a79a0bb4da0dabeeed158e5f170dfde5cf01c975a9c86",
+      "summary_sha256": "739c15ee82b2858413792050fb84d5277f6a7ac674645cfd14e399182342ba68",
+      "artifacts_sha256": {
+        "bars": "a79c09d425b2b375a133532a9752dd6be0fe85ea2fa63d220fe69a6fee309e80",
+        "actions": "585fdc4b47c8fa1839d5b8d6cb60dec6985ef14ff7855d03dc1aabb93ee3605b",
+        "calendar": "3021a3290b1b2bb1bdb6247943ff7025dec5b9595f96084f2ea11dddab8a3684"
+      },
+      "computed_returns": false
+    },
+    "materialized_stock_raw_quotes": {
+      "dataset": "stock-raw-execution-quotes",
+      "version": "ec43ea83d2c3086f6259804cbbf69376afed72e7d278a52ceb72e15a666179f0",
+      "source_signature_sha256": "539735f2e0abf7cd12decc29b4b3f608c15471c8d8f927f4d14a3c70019ac459",
+      "accepted_row_count": 8214422,
+      "empty_quote_placeholders_removed": 234595
+    }
+  },
+  "verification_evidence_sha256": {
+    "satellite-default-equivalence.json": "a151a3e783765be8cb172bb15dffbac7fe318e12cd88e83d7f7f5125b3eeadd5",
+    "satellite-core-reference-equivalence.json": "307cc43fe42ef0fac474899cc44cd59f5ec50d8acb77d04ad2e2f58b2cbb7b0a",
+    "satellite-implementation-validation.json": "dff12988c3f9a2cc168c4fe76cc4db1347336a164e023d6f032001fdb231f328"
+  },
+  "code_entries": {
+    "standalone": "run_strict_cases.run_case",
+    "joint": "satellite_controller.run_joint_account",
+    "prepare": "satellite_inputs.prepare",
+    "physical_audit": "h1_validate.validate_account",
+    "capital_audit": "satellite_validate.validate_satellite"
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/personal-active-quant/account.py",
+      "studies/personal-active-quant/h1_validate.py",
+      "studies/personal-active-quant/h1_market.py",
+      "studies/personal-active-quant/h1_tushare.py",
+      "src/quant_research/backtest.py",
+      "src/quant_research/share_credits.py",
+      "strategies/joinquant/amihud-liquidity-premium/variants/low_touch.py",
+      "studies/factor-research/audit_amihud_actions.py",
+      "studies/factor-research/project_amihud_execution_actions.py",
+      "studies/factor-research/run_strategy_accounts.py",
+      "studies/amihud-liquidity-premium/research.py",
+      "studies/amihud-liquidity-premium/local_backtest.py",
+      "studies/amihud-liquidity-premium/strict_replay.py",
+      "studies/amihud-liquidity-premium/run_strict_cases.py",
+      "studies/amihud-liquidity-premium/run_matrix.py",
+      "studies/amihud-liquidity-premium/project_compensation.py",
+      "studies/amihud-liquidity-premium/old_history_scope.py",
+      "studies/amihud-liquidity-premium/satellite_book.py",
+      "studies/amihud-liquidity-premium/satellite_controller.py",
+      "studies/amihud-liquidity-premium/satellite_validate.py",
+      "studies/amihud-liquidity-premium/satellite_inputs.py",
+      "studies/amihud-liquidity-premium/collect_smallcap_etf_inputs.py",
+      "studies/amihud-liquidity-premium/freeze_satellite_protocol.py",
+      "studies/amihud-liquidity-premium/run_satellite_matrix.py"
+    ]
+  }
+}

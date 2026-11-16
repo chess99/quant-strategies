@@ -242,7 +242,8 @@
         "learning_rate": 0.05,
         "l2_regularization": 1.0,
         "random_state": 20261116,
-        "hyperparameter_search": false
+        "hyperparameter_search": false,
+        "early_stopping": false
       }
     ],
     "preprocessing": "finite masks and per-observation ranks use current visible cohort; all time-learned imputation, signs, clustering and parameters use the permitted past sample only",
@@ -251,7 +252,16 @@
     "outer_refit": "keep inner-training signs and cluster representatives fixed; refit numeric model coefficients only on permitted past training+validation mature observations after hyperparameter choice; do not reselect signs, representatives, factor set or thresholds with validation/test IC",
     "prediction_input": "raw per-observation percentile ranks; industry-size-adjusted variants are diagnostics only, not a second selectable prediction track",
     "missing_values": "initial batch uses explicit common finite-feature cohort; no unregistered imputation; retain all missing coverage and reasons; a later imputation design is a new registered transform",
-    "training_loss_weighting": "Each observation date has equal total sample weight; row weight is1/N_date among eligible training rows, normalized to mean1. Apply the same weights to ridge and boosting. Validation selection remains equally weighted mean per-date rank IC."
+    "training_loss_weighting": "Each observation date has equal total sample weight; row weight is1/N_date among eligible training rows, normalized to mean1. Apply the same weights to ridge and boosting. Validation selection remains equally weighted mean per-date rank IC.",
+    "representative_statistics": {
+      "base": "Historical observation-date CSI800 ordinary A-share cohort on training dates, before complete16 filtering; no future outcome filter.",
+      "coverage": "Per-date each-factor own feature_eligible fraction, then equally weighted mean across dates; compare within economic family only.",
+      "turnover_proxy": "Training orientation: raw pct rank for positive sign,1-rank for negative. Top group is oriented rank>0.8; equal weights. Proxy=0.5*sum(abs(w_t-w_prev)) on adjacent registered training observations, excluding price drift. First observation or either endpoint without a constructible group is undefined, never0. Report finite transition count; all-undefined sorts after finite proxy.",
+      "signs_and_clustering": "Estimate signs and pairwise rank correlation on the common16 training predictor cohort; representative coverage/turnover tie statistics use the pre-complete-case own-visible cohort.",
+      "undefined_sign": "Mean training raw20 IC exactly0 or all undefined uses+1 for the simple baseline and marks direction unidentified; nonlinear candidates are not removed solely for this reason."
+    },
+    "undefined_validation_selection": "If all registered candidate validation ICs are undefined, selected_model=None and selection_status=not-identifiable; simple baseline remains reported, no automatic winner or adopted outer refit.",
+    "model_sign_input": "Learned models use the registered raw percentile ranks without sign reversal; training signs orient only family-simple scores and top-group turnover proxies."
   },
   "later_strategy_contract": {
     "status": "not-yet-frozen; must be registered before any portfolio return inspection",
@@ -326,6 +336,12 @@
       "date": "2026-11-16",
       "kind": "input-model-applicability",
       "scope": "Six observed legitimate non-calendar-quarter IPO/interim records are outside this quarterly-TTM formula, retained with identity and dates; no security removal or invented quarter endpoints. Invalid period-after-actual-public timing remains invalid.",
+      "investment_parameters_changed": false
+    },
+    {
+      "date": "2026-11-16",
+      "kind": "data-vintage-and-combination-contract-clarification",
+      "scope": "Recover original type5 over the full preregistered1403-issuer request scope; preserve max(ann,fann), standard-quarter model and conflicts. Same-public-day explicit adjusted4 takes priority over original1/5; original1-vs5 disagreement remains fieldwise conflict. Date-weighted own-coverage/turnover ties, undefined direction/validation and fixed100-round boosting now explicit before combination statistics.",
       "investment_parameters_changed": false
     }
   ],

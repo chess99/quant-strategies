@@ -153,7 +153,7 @@ def gate_unresolved_labels(labels, unresolved):
     return result
 
 
-def load_source_inputs(*, start="2018-01-02", end="2026-10-23"):
+def load_source_inputs(*, start="2018-01-02", end="2026-10-23", dividend_review=None):
     """复用已验单位和来源规则，不继承H1选股、资金、流动性或税务准入。"""
     market, vendor, independent_module = (_load(name) for name in
         ("h1_market", "h1_tushare", "h1_sina_actions"))
@@ -172,7 +172,8 @@ def load_source_inputs(*, start="2018-01-02", end="2026-10-23"):
     report = vendor.load_dividend_cache(
         data_path("quant-research/experiments/personal-active-quant/h1-tushare"), requested,
         start=pd.Timestamp(start).strftime("%Y%m%d"), end=pd.Timestamp(end).strftime("%Y%m%d"),
-        share_multipliers=multipliers, review=PREVIOUS / "inputs/h1-dividend-review.json",
+        share_multipliers=multipliers,
+        review=dividend_review or PREVIOUS / "inputs/h1-dividend-review.json",
         cash_evidence=independent["cash_evidence"])
     local = market._prepare_actions(raw[raw.symbol.isin(symbols)], None, symbols, calendar[0], end)
     rec = market.reconcile_corporate_actions(local, report, symbols=symbols,
@@ -181,6 +182,7 @@ def load_source_inputs(*, start="2018-01-02", end="2026-10-23"):
         symbols=symbols, start=calendar[0], end=end)
     lifecycle = market._lifecycle_events(stocks[stocks.symbol.isin(symbols)], start, end)
     provenance = dict(symbols_sha256=sha256_file(symbol_file), calendar_sha256=sha256_file(calendar_file),
+        dividend_review_sha256=sha256_file(dividend_review or PREVIOUS / "inputs/h1-dividend-review.json"),
         review_sha256={kind: review_digest(path) for kind, path in REVIEW_PATHS.items()},
         source_request_history_complete_proven=report["complete_history_proven"],
         source_manifest_sha256={name: sha256_file(store.manifest_path(name))
@@ -221,8 +223,11 @@ def main():
     parser.add_argument("--output", type=Path,
         default=data_path("quant-research/experiments/factor-research/gross-inputs"))
     parser.add_argument("--inspect", action="store_true", help="仅查看未解键和base条款，不采用证据选用记录")
+    parser.add_argument("--start", default="2018-01-02")
+    parser.add_argument("--end", default="2026-10-23")
+    parser.add_argument("--dividend-review", type=Path)
     args = parser.parse_args()
-    inputs = load_source_inputs()
+    inputs = load_source_inputs(start=args.start, end=args.end, dividend_review=args.dividend_review)
     args.output.mkdir(parents=True, exist_ok=True)
     if args.inspect:
         payload = dict(unresolved=inputs["reconciliation"]["unresolved_candidates"],
@@ -232,7 +237,7 @@ def main():
         print(json.dumps(dict(inspected_actions=len(payload["actions"]),
                               unresolved=len(payload["unresolved"]))))
         return
-    bundle = project_inputs(inputs, args.selection)
+    bundle = project_inputs(inputs, args.selection, start=args.start, end=args.end)
     # 条件元数据等嵌套结构以JSON保留，不由parquet推断稀疏结构。
     for name in ("actions", "unresolved", "lifecycle", "rejected_versions"):
         values = bundle[name]
@@ -241,7 +246,7 @@ def main():
         (args.output / (name + ".json")).write_text(json.dumps(_plain(values), ensure_ascii=False,
             indent=2, allow_nan=False) + "\n")
     summary = dict(kind="gross-label-input-projection-not-population-or-account-acceptance",
-        period=dict(start="2018-01-02", end="2026-10-23"),
+        period=dict(start=args.start, end=args.end),
         symbols=len(inputs["symbols"]), projected_actions=len(bundle["actions"]),
         unresolved_keys=len(bundle["unresolved"]), unresolved_reasons=dict(Counter(
             reason for row in bundle["unresolved"] for reason in row.get("reasons", []))),

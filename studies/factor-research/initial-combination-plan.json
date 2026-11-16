@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "experiment_id": "initial16-common-inner-combinations",
+  "registered_on": "2026-11-16",
+  "status": "registered-before-combination-statistics",
+  "train_start": "2018-01-02",
+  "validation_start": "2021-01-01",
+  "fit_cutoff": "2023-01-01T00:00:00+08:00",
+  "models": [
+    "simple",
+    "ridge:0.01",
+    "ridge:0.1",
+    "ridge:1",
+    "shallow-gradient-boosting"
+  ],
+  "basis": "Common16 visible point-in-time features ranked before labels, no imputation; signs/clusters/representatives only in training. Simple family baseline retained; validation IC chooses only learned challenger.",
+  "selection": "Per-date equal validation raw20 rank IC; within1e-6 prefer stronger regularization/simpler candidate; undefined means no winner.",
+  "loss": "Cross-sectional20-session return rank, per-date equal total sample weight.",
+  "outer_statistics_allowed": false,
+  "portfolio_performance_allowed": false,
+  "source": "evaluation-contract.json;combinations.py;initial registered catalogue. No unregistered model/hyperparameter search."
+}

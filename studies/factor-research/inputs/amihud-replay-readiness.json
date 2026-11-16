@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "scope": "frozen-amihud-strict-replay-readiness",
+  "status": "adapter-synthetic-validated-input-audit-incomplete",
+  "account_window": [
+    "2015-01-05",
+    "2026-10-23"
+  ],
+  "data_warmup_start": "2014-01-02",
+  "frozen_cases": {
+    "variants": [
+      "baseline",
+      "low_touch"
+    ],
+    "phases": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "initial_cash_cny": 1000000,
+    "holding_sessions": 30,
+    "holdings": 10,
+    "one_way_slippage_bps": 15
+  },
+  "prior_ledger_sample": {
+    "sources": [
+      {
+        "path": "strategies/joinquant/amihud-liquidity-premium/backtests/2026-10-24__baseline__local-public-v1/raw/corporate_actions.csv.gz",
+        "sha256": "a4cae4a2c58a21c695c20106a2e91d0a3a81072b0a18d0e4e349f05270bffca2",
+        "applied_rows": 57,
+        "issuers": 52
+      },
+      {
+        "path": "strategies/joinquant/amihud-liquidity-premium/backtests/2026-10-24__low-touch__local-public-v1/raw/corporate_actions.csv.gz",
+        "sha256": "49fb10cf785afa0d93b8f646fd50af1c1a21c1b5ac8cad2d7a9f97777355aca4",
+        "applied_rows": 58,
+        "issuers": 51
+      }
+    ],
+    "unique_symbol_date_keys": 58,
+    "issuers": 56,
+    "issuers_already_in_h1_scope": [
+      "SH600378",
+      "SZ000967"
+    ],
+    "issuers_outside_h1_scope": [
+      "SH600135",
+      "SH600288",
+      "SH600345",
+      "SH600540",
+      "SH600619",
+      "SH600843",
+      "SH603015",
+      "SH603039",
+      "SH603112",
+      "SH603115",
+      "SH603158",
+      "SH603166",
+      "SH603172",
+      "SH603181",
+      "SH603223",
+      "SH603232",
+      "SH603237",
+      "SH603258",
+      "SH603291",
+      "SH603297",
+      "SH603385",
+      "SH603386",
+      "SH603578",
+      "SH603579",
+      "SH603586",
+      "SH603700",
+      "SH603701",
+      "SH603726",
+      "SH603727",
+      "SH603811",
+      "SH603817",
+      "SH603839",
+      "SH603869",
+      "SH603900",
+      "SH603901",
+      "SH603918",
+      "SH603938",
+      "SH603999",
+      "SH605060",
+      "SH605100",
+      "SZ000421",
+      "SZ002012",
+      "SZ002062",
+      "SZ002291",
+      "SZ002327",
+      "SZ002538",
+      "SZ002546",
+      "SZ002584",
+      "SZ002612",
+      "SZ002623",
+      "SZ002713",
+      "SZ002763",
+      "SZ002798",
+      "SZ002907"
+    ],
+    "share_event_keys": [
+      "SH600540@2015-11-13",
+      "SH603039@2019-05-17",
+      "SH603158@2021-06-22",
+      "SH603839@2018-05-18",
+      "SH603938@2021-04-23",
+      "SZ002798@2018-05-18"
+    ]
+  },
+  "dividend_request_scope": {
+    "endpoint": "dividend",
+    "query": "每个发行人按ts_code请求全可用历史，并核对潜在截断",
+    "minimum_issuers": [
+      "600135.SH",
+      "600288.SH",
+      "600345.SH",
+      "600540.SH",
+      "600619.SH",
+      "600843.SH",
+      "603015.SH",
+      "603039.SH",
+      "603112.SH",
+      "603115.SH",
+      "603158.SH",
+      "603166.SH",
+      "603172.SH",
+      "603181.SH",
+      "603223.SH",
+      "603232.SH",
+      "603237.SH",
+      "603258.SH",
+      "603291.SH",
+      "603297.SH",
+      "603385.SH",
+      "603386.SH",
+      "603578.SH",
+      "603579.SH",
+      "603586.SH",
+      "603700.SH",
+      "603701.SH",
+      "603726.SH",
+      "603727.SH",
+      "603811.SH",
+      "603817.SH",
+      "603839.SH",
+      "603869.SH",
+      "603900.SH",
+      "603901.SH",
+      "603918.SH",
+      "603938.SH",
+      "603999.SH",
+      "605060.SH",
+      "605100.SH",
+      "000421.SZ",
+      "002012.SZ",
+      "002062.SZ",
+      "002291.SZ",
+      "002327.SZ",
+      "002538.SZ",
+      "002546.SZ",
+      "002584.SZ",
+      "002612.SZ",
+      "002623.SZ",
+      "002713.SZ",
+      "002763.SZ",
+      "002798.SZ",
+      "002907.SZ"
+    ],
+    "minimum_event_window": [
+      "2014-01-02",
+      "2026-10-23"
+    ],
+    "requires_response_truncation_check": true,
+    "empty_response_does_not_prove_no_action": true
+  },
+  "limitations": [
+    "旧持仓仅确定原件审查的最小样本；不缩减新回放的历史全主板信号池。",
+    "新账户净值、六相位、成交和公司行动可能产生额外持仓与原件核查需求。",
+    "毛因子输入来源选择不等于股票账户执行输入已获验收。",
+    "本文件不提供新的真实市场业绩或部署结论；来源完整性和经济事实不由合成测试或账本恒等式证明。"
+  ],
+  "input_failures_to_resolve": [
+    "现金分红的登记、除息、实际支付日期及原始每股权益单位。",
+    "送红股与资本转增分拆、送股税基和新增股份可卖日期。",
+    "实际持仓涉及的生命周期与退市处理原件。",
+    "取得完整合格输入后，对12个新账户执行成交后真实行情核查和独立账本验证。"
+  ],
+  "implementation_validation": {
+    "account_entry": "studies/personal-active-quant/account.py",
+    "adapter_entry": "studies/amihud-liquidity-premium/strict_replay.py",
+    "synthetic_test_entry": "studies/amihud-liquidity-premium/tests/test_strict_replay.py",
+    "strict_adapter_tests_passed": 23,
+    "related_regression_tests_passed": 832,
+    "commands": [
+      ".venv/bin/python -m pytest studies/personal-active-quant/tests strategies/joinquant/amihud-liquidity-premium/tests studies/amihud-liquidity-premium/tests -q",
+      ".venv/bin/python tools/validate_repo.py",
+      ".venv/bin/python tools/validate_repo.py --changed",
+      "git diff --check"
+    ],
+    "synthetic_equivalence_scope": "两版本×六相位在无权益冲突、当前量与lag20容量一致的合成输入上，与原本地simulate逐笔交易、信号及净值一致；另核对日更退出补位、受阻卖出、跨日部分成交重定价。",
+    "input_or_real_market_performance_established": false,
+    "unchanged_source_sha256": {
+      "strategies/joinquant/amihud-liquidity-premium/baseline.py": "347e38c6f823dd2aad9dacae02abf96278aedbaab743ab623ab55dc0bbbda038",
+      "strategies/joinquant/amihud-liquidity-premium/variants/low_touch.py": "9c14aa359735131efbc44506c817c501a8a6ac93ffe0d8469d3a834ea572d53e",
+      "studies/amihud-liquidity-premium/local_backtest.py": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93"
+    },
+    "execution_contract": [
+      "原prepare/execute未改字节，保留日更退出补位、pending跨日重定价和completed不漂移。",
+      "原观察日截面在执行t读取t−1；原cap_lag已滞后，仍取t−2，不换成H1的t−1市值。",
+      "原单票目标金额上限1%保留；每日成交额度独立使用此前20条真实股数行情中位数×1%。",
+      "只接成熟账户的原生订单、登记应收、实际支付、股份可卖日期、税费与换股；动态行情字典仅物化当日。",
+      "调用既有成交后真实量审计和独立账本验证；失败只交付原因，不发布错误净值。",
+      "日线每交易日一次开盘代理，未模拟聚宽09:35重试。"
+    ]
+  }
+}

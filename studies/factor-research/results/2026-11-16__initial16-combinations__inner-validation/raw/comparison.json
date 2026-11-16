@@ -1,0 +1,568 @@
+{
+  "status": "completed-inner-validation-comparison",
+  "plan": {
+    "schema_version": 1,
+    "experiment_id": "initial16-common-inner-combinations",
+    "registered_on": "2026-11-16",
+    "status": "registered-before-combination-statistics",
+    "train_start": "2018-01-02",
+    "validation_start": "2021-01-01",
+    "fit_cutoff": "2023-01-01T00:00:00+08:00",
+    "models": [
+      "simple",
+      "ridge:0.01",
+      "ridge:0.1",
+      "ridge:1",
+      "shallow-gradient-boosting"
+    ],
+    "basis": "Common16 visible point-in-time features ranked before labels, no imputation; signs/clusters/representatives only in training. Simple family baseline retained; validation IC chooses only learned challenger.",
+    "selection": "Per-date equal validation raw20 rank IC; within1e-6 prefer stronger regularization/simpler candidate; undefined means no winner.",
+    "loss": "Cross-sectional20-session return rank, per-date equal total sample weight.",
+    "outer_statistics_allowed": false,
+    "portfolio_performance_allowed": false,
+    "source": "evaluation-contract.json;combinations.py;initial registered catalogue. No unregistered model/hyperparameter search."
+  },
+  "selected_learning_model": "ridge:0.01",
+  "selection_status": "identified",
+  "metrics": [
+    {
+      "model_id": "simple",
+      "mean_ic": -0.04431065340523093,
+      "ci95": [
+        -0.08028705943744303,
+        -0.006692268854651235
+      ],
+      "p_value": 0.022488755622188907,
+      "n_dates": 24,
+      "n_finite": 23,
+      "n_missing": 1,
+      "block_observations": 3,
+      "replications": 2000,
+      "finite_replications": 2000,
+      "seed": 20261116,
+      "status": "ok",
+      "warnings": [],
+      "multiplicity_adjusted": false
+    },
+    {
+      "model_id": "simple",
+      "mean_ic": -0.04431065340523093,
+      "ci95": [
+        -0.07174578660621556,
+        -0.017698717695625126
+      ],
+      "p_value": 0.0024987506246876563,
+      "n_dates": 24,
+      "n_finite": 23,
+      "n_missing": 1,
+      "block_observations": 6,
+      "replications": 2000,
+      "finite_replications": 2000,
+      "seed": 20261116,
+      "status": "ok",
+      "warnings": [],
+      "multiplicity_adjusted": false
+    },
+    {
+      "model_id": "ridge:0.01",
+      "mean_ic": 0.028839692267305133,
+      "ci95": [
+        -0.020677129663594515,
+        0.0808837093539363
+      ],
+      "p_value": 0.25687156421789104,
+      "n_dates": 24,
+      "n_finite": 23,
+      "n_missing": 1,
+      "block_observations": 3,
+      "replications": 2000,
+      "finite_replications": 2000,
+      "seed": 20261116,
+      "status": "ok",
+      "warnings": [],
+      "multiplicity_adjusted": false
+    },
+    {
+      "model_id": "ridge:0.01",
+      "mean_ic": 0.028839692267305133,
+      "ci95": [
+        -0.0068633254535998105,
+        0.071030484309377
+      ],
+      "p_value": 0.14842578710644677,
+      "n_dates": 24,
+      "n_finite": 23,
+      "n_missing": 1,
+      "block_observations": 6,
+      "replications": 2000,
+      "finite_replications": 2000,
+      "seed": 20261116,
+      "status": "ok",
+      "warnings": [],
+      "multiplicity_adjusted": false
+    },
+    {
+      "model_id": "ridge:0.1",
+      "mean_ic": 0.016067842731391634,
+      "ci95": [
+        -0.0302331943317595,
+        0.06432616025214967
+      ],
+      "p_value": 0.4942528735632184,
+      "n_dates": 24,
+      "n_finite": 23,
+      "n_missing": 1,
+      "block_observations": 3,
+      "replications": 2000,
+      "finite_replications": 2000,
+      "seed": 20261116,
+      "status": "ok",
+      "warnings": [],
+      "multiplicity_adjusted": false
+    },
+    {
+      "model_id": "ridge:0.1",
+      "mean_ic": 0.016067842731391634,
+      "ci95": [
+        -0.015439357047467529,
+        0.05213764082783539
+      ],
+      "p_value": 0.37231384307846077,
+      "n_dates": 24,
+      "n_finite": 23,
+      "n_missing": 1,
+      "block_observations": 6,
+      "replications": 2000,
+      "finite_replications": 2000,
+      "seed": 20261116,
+      "status": "ok",
+      "warnings": [],
+      "multiplicity_adjusted": false
+    },
+    {
+      "model_id": "ridge:1",
+      "mean_ic": -0.002266478534337905,
+      "ci95": [
+        -0.04721797731776368,
+        0.041994720192566254
+      ],
+      "p_value": 0.9240379810094953,
+      "n_dates": 24,
+      "n_finite": 23,
+      "n_missing": 1,
+      "block_observations": 3,
+      "replications": 2000,
+      "finite_replications": 2000,
+      "seed": 20261116,
+      "status": "ok",
+      "warnings": [],
+      "multiplicity_adjusted": false
+    },
+    {
+      "model_id": "ridge:1",
+      "mean_ic": -0.002266478534337905,
+      "ci95": [
+        -0.030583385531893464,
+        0.028632685918467637
+      ],
+      "p_value": 0.8775612193903048,
+      "n_dates": 24,
+      "n_finite": 23,
+      "n_missing": 1,
+      "block_observations": 6,
+      "replications": 2000,
+      "finite_replications": 2000,
+      "seed": 20261116,
+      "status": "ok",
+      "warnings": [],
+      "multiplicity_adjusted": false
+    },
+    {
+      "model_id": "shallow-gradient-boosting",
+      "mean_ic": 0.02554822420389424,
+      "ci95": [
+        -0.014287871765749471,
+        0.06887585370845355
+      ],
+      "p_value": 0.23788105947026486,
+      "n_dates": 24,
+      "n_finite": 23,
+      "n_missing": 1,
+      "block_observations": 3,
+      "replications": 2000,
+      "finite_replications": 2000,
+      "seed": 20261116,
+      "status": "ok",
+      "warnings": [],
+      "multiplicity_adjusted": false
+    },
+    {
+      "model_id": "shallow-gradient-boosting",
+      "mean_ic": 0.02554822420389424,
+      "ci95": [
+        -0.000262791365182396,
+        0.0594223417074776
+      ],
+      "p_value": 0.08395802098950525,
+      "n_dates": 24,
+      "n_finite": 23,
+      "n_missing": 1,
+      "block_observations": 6,
+      "replications": 2000,
+      "finite_replications": 2000,
+      "seed": 20261116,
+      "status": "ok",
+      "warnings": [],
+      "multiplicity_adjusted": false
+    }
+  ],
+  "fit_audit": {
+    "signs": {
+      "amount_level_20": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": 0.0010945539163310077,
+        "dates": 36,
+        "identified": true
+      },
+      "amount_cv_20": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": -0.03457029327581102,
+        "dates": 36,
+        "identified": true
+      },
+      "turnover_level_20": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": -0.04407073742529399,
+        "dates": 36,
+        "identified": true
+      },
+      "turnover_cv_20": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": -0.02785094953106286,
+        "dates": 36,
+        "identified": true
+      },
+      "amihud_20": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": -0.007056011698480037,
+        "dates": 36,
+        "identified": true
+      },
+      "return_20": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": -0.029270977784327055,
+        "dates": 36,
+        "identified": true
+      },
+      "return_63": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": 0.007869688175222168,
+        "dates": 36,
+        "identified": true
+      },
+      "return_252": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": 0.0403644816798296,
+        "dates": 36,
+        "identified": true
+      },
+      "momentum_252_skip20": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": 0.05255470527513504,
+        "dates": 36,
+        "identified": true
+      },
+      "volatility_63": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": -0.026787753018702103,
+        "dates": 36,
+        "identified": true
+      },
+      "earnings_yield_ttm": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": 0.005747800012774176,
+        "dates": 36,
+        "identified": true
+      },
+      "sales_yield_ttm": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": -0.03126097849556427,
+        "dates": 36,
+        "identified": true
+      },
+      "operating_profit_yield_ttm": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": 0.004546811353879108,
+        "dates": 36,
+        "identified": true
+      },
+      "operating_margin_ttm": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": 0.042454204690071724,
+        "dates": 36,
+        "identified": true
+      },
+      "gross_margin_ttm": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": 0.039954989311613315,
+        "dates": 36,
+        "identified": true
+      },
+      "net_margin_ttm": {
+        "origin": "training-mean-raw20-IC",
+        "mean_ic": 0.044301205546080476,
+        "dates": 36,
+        "identified": true
+      }
+    },
+    "representative_statistics": {
+      "amount_level_20": {
+        "coverage": 0.9708783783783783,
+        "turnover": 0.21467899185606273,
+        "turnover_transitions": 36
+      },
+      "amount_cv_20": {
+        "coverage": 0.9708783783783783,
+        "turnover": 0.7518274665350918,
+        "turnover_transitions": 36
+      },
+      "turnover_level_20": {
+        "coverage": 0.9705067567567567,
+        "turnover": 0.22333882692851026,
+        "turnover_transitions": 36
+      },
+      "turnover_cv_20": {
+        "coverage": 0.9705067567567567,
+        "turnover": 0.754836799525221,
+        "turnover_transitions": 36
+      },
+      "amihud_20": {
+        "coverage": 0.97,
+        "turnover": 0.1653966565579753,
+        "turnover_transitions": 36
+      },
+      "return_20": {
+        "coverage": 0.97,
+        "turnover": 0.8094490971802829,
+        "turnover_transitions": 36
+      },
+      "return_63": {
+        "coverage": 0.9420270270270269,
+        "turnover": 0.41784243872103083,
+        "turnover_transitions": 36
+      },
+      "return_252": {
+        "coverage": 0.8055067567567568,
+        "turnover": 0.21755989218835614,
+        "turnover_transitions": 36
+      },
+      "momentum_252_skip20": {
+        "coverage": 0.8115878378378378,
+        "turnover": 0.22168802112293534,
+        "turnover_transitions": 36
+      },
+      "volatility_63": {
+        "coverage": 0.9420270270270269,
+        "turnover": 0.2162895692520398,
+        "turnover_transitions": 36
+      },
+      "earnings_yield_ttm": {
+        "coverage": 0.8641216216216216,
+        "turnover": 0.07661117150619169,
+        "turnover_transitions": 36
+      },
+      "sales_yield_ttm": {
+        "coverage": 0.8661486486486486,
+        "turnover": 0.0619378250518732,
+        "turnover_transitions": 36
+      },
+      "operating_profit_yield_ttm": {
+        "coverage": 0.8663513513513513,
+        "turnover": 0.07408428382650908,
+        "turnover_transitions": 36
+      },
+      "operating_margin_ttm": {
+        "coverage": 0.9122635135135134,
+        "turnover": 0.04265426158519484,
+        "turnover_transitions": 36
+      },
+      "gross_margin_ttm": {
+        "coverage": 0.9108108108108108,
+        "turnover": 0.028493936808572304,
+        "turnover_transitions": 36
+      },
+      "net_margin_ttm": {
+        "coverage": 0.9122635135135134,
+        "turnover": 0.0430427225496056,
+        "turnover_transitions": 36
+      }
+    },
+    "clusters": [
+      {
+        "family": "liquidity-price-impact",
+        "members": [
+          "amihud_20"
+        ],
+        "representative": "amihud_20"
+      },
+      {
+        "family": "past-return",
+        "members": [
+          "momentum_252_skip20",
+          "return_252"
+        ],
+        "representative": "momentum_252_skip20"
+      },
+      {
+        "family": "past-return",
+        "members": [
+          "return_20"
+        ],
+        "representative": "return_20"
+      },
+      {
+        "family": "past-return",
+        "members": [
+          "return_63"
+        ],
+        "representative": "return_63"
+      },
+      {
+        "family": "profitability",
+        "members": [
+          "net_margin_ttm",
+          "operating_margin_ttm"
+        ],
+        "representative": "operating_margin_ttm"
+      },
+      {
+        "family": "profitability",
+        "members": [
+          "gross_margin_ttm"
+        ],
+        "representative": "gross_margin_ttm"
+      },
+      {
+        "family": "trading-activity",
+        "members": [
+          "amount_cv_20",
+          "turnover_cv_20"
+        ],
+        "representative": "amount_cv_20"
+      },
+      {
+        "family": "trading-activity",
+        "members": [
+          "amount_level_20"
+        ],
+        "representative": "amount_level_20"
+      },
+      {
+        "family": "trading-activity",
+        "members": [
+          "turnover_level_20"
+        ],
+        "representative": "turnover_level_20"
+      },
+      {
+        "family": "valuation",
+        "members": [
+          "earnings_yield_ttm",
+          "operating_profit_yield_ttm"
+        ],
+        "representative": "operating_profit_yield_ttm"
+      },
+      {
+        "family": "valuation",
+        "members": [
+          "sales_yield_ttm"
+        ],
+        "representative": "sales_yield_ttm"
+      },
+      {
+        "family": "volatility-tail-risk",
+        "members": [
+          "volatility_63"
+        ],
+        "representative": "volatility_63"
+      }
+    ],
+    "training_rows": 20105,
+    "training_dates": 36,
+    "row_weight_mean": 1.0,
+    "validation_mean_ic": {
+      "ridge:0.01": 0.028839692267305154,
+      "ridge:0.1": 0.016067842731391647,
+      "ridge:1": -0.002266478534337922,
+      "shallow-gradient-boosting": 0.02554822420389424
+    },
+    "refitted": false,
+    "predictor_basis": "raw-common16-average-percentile-ranks; signs-only-for-simple-and-turnover",
+    "caller_temporal_responsibility": "Already-purged mature train/validation; this module does not infer fit cutoffs."
+  },
+  "representatives": [
+    "amihud_20",
+    "momentum_252_skip20",
+    "return_20",
+    "return_63",
+    "operating_margin_ttm",
+    "gross_margin_ttm",
+    "amount_cv_20",
+    "amount_level_20",
+    "turnover_level_20",
+    "operating_profit_yield_ttm",
+    "sales_yield_ttm",
+    "volatility_63"
+  ],
+  "signs": {
+    "amount_level_20": 1,
+    "amount_cv_20": -1,
+    "turnover_level_20": -1,
+    "turnover_cv_20": -1,
+    "amihud_20": -1,
+    "return_20": -1,
+    "return_63": 1,
+    "return_252": 1,
+    "momentum_252_skip20": 1,
+    "volatility_63": -1,
+    "earnings_yield_ttm": 1,
+    "sales_yield_ttm": -1,
+    "operating_profit_yield_ttm": 1,
+    "operating_margin_ttm": 1,
+    "gross_margin_ttm": 1,
+    "net_margin_ttm": 1
+  },
+  "temporal": {
+    "train_forecast_dates": 37,
+    "valid_forecast_dates": 24,
+    "train_targets": 20105,
+    "valid_targets": 15109,
+    "all_requested_train_label_ok": 41600,
+    "all_requested_valid_label_ok": 29803,
+    "historical_fit_cutoff": "2023-01-01T00:00:00+08:00",
+    "outer_statistics_released": false
+  },
+  "input_summary_sha256": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+  "acceptance_sha256": "2a3c32d2ed12c008b7de17afb389c162ea7eea674ec511fcf996fec48dd5b89c",
+  "plan_sha256": "70ad5facc0486ed6cbd55282a254b960f182e6880170f15d446822194229295a",
+  "evaluation_contract_sha256": "b2bc9c91d22377b184c987b950a95a12647312ce29eda73cceacf2439fac3712",
+  "software": {
+    "sklearn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "1.26.4"
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/run_initial_combinations.py",
+      "src/quant_research/factors/combinations.py",
+      "src/quant_research/factors/diagnostics.py"
+    ]
+  },
+  "limitations": [
+    "Inner validation is used for model choice and is not untouched test performance.",
+    "Only about24 validation market cross-sections; stock rows do not create independent market history.",
+    "IC and gross groups are not executable portfolio returns. No net strategy or capacity result.",
+    "Simple baseline is retained separately; selected_learning_model is only the chosen learned challenger."
+  ]
+}

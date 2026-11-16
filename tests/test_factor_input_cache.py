@@ -108,3 +108,19 @@ def test_adjusted_report_and_impossible_early_date_do_not_fabricate_initial_disc
     out = load_cached_income(tmp_path, start="20160101", end="20181231")
     assert not out.disclosure_barriers
     assert out.audit["invalid_initial_timing_rows"] == 1
+
+
+def test_type5_requires_explicit_dataset_scope_and_preserves_request_gaps(tmp_path):
+    write(tmp_path, "current", rows=[row()])
+    write(tmp_path, "adjusted", kind="4", status="empty")
+    write(tmp_path, "original", kind="5", rows=[row(9, kind="5")])
+    old = load_cached_income(tmp_path, symbols=["SH600000"], start="20180101", end="20181231")
+    assert len(old.records) == 1
+    new = load_cached_income(tmp_path, symbols=["SH600000"], start="20180101", end="20181231",
+                             report_types=("1", "4", "5"))
+    assert new.audit["request_scope_complete"] and len(new.records) == 2
+    assert new.audit["requested_report_types"] == ["1", "4", "5"]
+    assert old.audit["input_version"] != new.audit["input_version"]
+    missing = load_cached_income(tmp_path, symbols=["SH600000", "SZ000001"], start="20180101", end="20181231",
+                                 report_types=("1", "4", "5"))
+    assert any(r["symbol"] == "SZ000001" and r["report_type"] == "5" for r in missing.audit["coverage_gaps"])

@@ -64,8 +64,8 @@ def _request(api, params, fields):
             _day(params[key])
     elif _day(params.get("start_date")) > _day(params.get("end_date")):
         raise ValueError("invalid-date-range")
-    if api == "income" and params.get("report_type") not in {"1", "4"}:
-        raise ValueError("income-requires-report-type-1-or-4")
+    if api == "income" and params.get("report_type") not in {"1", "4", "5"}:
+        raise ValueError("income-requires-report-type-1-4-or-5")
     if not isinstance(fields, str) or not re.fullmatch(r"(?:[a-zA-Z_][a-zA-Z_0-9]*(?:,[a-zA-Z_][a-zA-Z_0-9]*)*)?", fields):
         raise ValueError("invalid-fields")
     public = {"api_name": api, "params": dict(params), "fields": fields}

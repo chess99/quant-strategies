@@ -1,0 +1,346 @@
+{
+  "passed": true,
+  "summary_sha256": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+  "run_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+  "verifier_sha256": "c63aee39552af5efe669c46ffb236a4a2c270b5cb4473188a951d4ce1cacd132",
+  "scope": {
+    "requested_symbols": 1403,
+    "observations": 107,
+    "factors": [
+      "amount_level_20",
+      "amount_cv_20",
+      "turnover_level_20",
+      "turnover_cv_20",
+      "amihud_20",
+      "return_20",
+      "return_63",
+      "return_252",
+      "momentum_252_skip20",
+      "volatility_63",
+      "earnings_yield_ttm",
+      "sales_yield_ttm",
+      "operating_profit_yield_ttm",
+      "operating_margin_ttm",
+      "gross_margin_ttm",
+      "net_margin_ttm"
+    ],
+    "horizons": [
+      5,
+      20,
+      60
+    ]
+  },
+  "checked_counts": {
+    "feature_rows": 2401936,
+    "label_rows": 450363,
+    "financial_ttm_checks": 792364,
+    "ratio_checks": 765349,
+    "label_wealth_checks": 400892,
+    "label_action_checks": 43147,
+    "partitions": 1403,
+    "partition_artifacts": 8418
+  },
+  "coverage": {
+    "feature_status_counts": {
+      "all_requested": {
+        "amount_level_20": {
+          "ok": 134387,
+          "missing_input": 15627,
+          "unsupported_instrument_units": 107
+        },
+        "amount_cv_20": {
+          "ok": 134387,
+          "missing_input": 15627,
+          "unsupported_instrument_units": 107
+        },
+        "turnover_level_20": {
+          "ok": 134025,
+          "missing_input": 15989,
+          "unsupported_instrument_units": 107
+        },
+        "turnover_cv_20": {
+          "ok": 134025,
+          "missing_input": 15989,
+          "unsupported_instrument_units": 107
+        },
+        "amihud_20": {
+          "ok": 134301,
+          "missing_input": 15713,
+          "unsupported_instrument_units": 107
+        },
+        "return_20": {
+          "ok": 134301,
+          "missing_input": 15713,
+          "unsupported_instrument_units": 107
+        },
+        "return_63": {
+          "ok": 131218,
+          "missing_input": 18796,
+          "unsupported_instrument_units": 107
+        },
+        "return_252": {
+          "ok": 118543,
+          "missing_input": 31471,
+          "unsupported_instrument_units": 107
+        },
+        "momentum_252_skip20": {
+          "ok": 119206,
+          "missing_input": 30808,
+          "unsupported_instrument_units": 107
+        },
+        "volatility_63": {
+          "ok": 131218,
+          "missing_input": 18796,
+          "unsupported_instrument_units": 107
+        },
+        "earnings_yield_ttm": {
+          "financial_unsupported_company_type": 9951,
+          "ok": 123620,
+          "missing_input": 7216,
+          "financial_invalid_market_cap": 8726,
+          "financial_conflicting_versions": 115,
+          "financial_unrecoverable_disclosed_period": 386,
+          "unsupported_instrument_units": 107
+        },
+        "sales_yield_ttm": {
+          "financial_unsupported_company_type": 9951,
+          "ok": 123598,
+          "missing_input": 7310,
+          "financial_invalid_market_cap": 8728,
+          "financial_unrecoverable_disclosed_period": 386,
+          "financial_conflicting_versions": 41,
+          "unsupported_instrument_units": 107
+        },
+        "operating_profit_yield_ttm": {
+          "financial_unsupported_company_type": 9951,
+          "ok": 123721,
+          "missing_input": 7694,
+          "financial_invalid_market_cap": 8249,
+          "financial_unrecoverable_disclosed_period": 386,
+          "financial_conflicting_versions": 13,
+          "unsupported_instrument_units": 107
+        },
+        "operating_margin_ttm": {
+          "financial_unsupported_company_type": 9951,
+          "ok": 131542,
+          "missing_input": 8089,
+          "financial_unrecoverable_disclosed_period": 386,
+          "financial_conflicting_versions": 46,
+          "unsupported_instrument_units": 107
+        },
+        "gross_margin_ttm": {
+          "financial_unsupported_company_type": 9951,
+          "ok": 131304,
+          "financial_conflicting_versions": 66,
+          "missing_input": 8307,
+          "financial_unrecoverable_disclosed_period": 386,
+          "unsupported_instrument_units": 107
+        },
+        "net_margin_ttm": {
+          "financial_unsupported_company_type": 9951,
+          "ok": 131564,
+          "missing_input": 8072,
+          "financial_unrecoverable_disclosed_period": 386,
+          "financial_conflicting_versions": 41,
+          "unsupported_instrument_units": 107
+        }
+      },
+      "historical_ordinary_a": {
+        "amount_level_20": {
+          "ok": 84451,
+          "missing_input": 1115
+        },
+        "amount_cv_20": {
+          "ok": 84451,
+          "missing_input": 1115
+        },
+        "turnover_level_20": {
+          "ok": 84348,
+          "missing_input": 1218
+        },
+        "turnover_cv_20": {
+          "ok": 84348,
+          "missing_input": 1218
+        },
+        "amihud_20": {
+          "ok": 84415,
+          "missing_input": 1151
+        },
+        "return_20": {
+          "ok": 84415,
+          "missing_input": 1151
+        },
+        "return_63": {
+          "ok": 83230,
+          "missing_input": 2336
+        },
+        "return_252": {
+          "ok": 77388,
+          "missing_input": 8178
+        },
+        "momentum_252_skip20": {
+          "ok": 77708,
+          "missing_input": 7858
+        },
+        "volatility_63": {
+          "ok": 83230,
+          "missing_input": 2336
+        },
+        "earnings_yield_ttm": {
+          "financial_unsupported_company_type": 8200,
+          "ok": 75333,
+          "financial_invalid_market_cap": 1879,
+          "financial_conflicting_versions": 113,
+          "missing_input": 31,
+          "financial_unrecoverable_disclosed_period": 10
+        },
+        "sales_yield_ttm": {
+          "financial_unsupported_company_type": 8200,
+          "ok": 75408,
+          "financial_invalid_market_cap": 1879,
+          "missing_input": 57,
+          "financial_unrecoverable_disclosed_period": 10,
+          "financial_conflicting_versions": 12
+        },
+        "operating_profit_yield_ttm": {
+          "financial_unsupported_company_type": 8200,
+          "ok": 75439,
+          "financial_invalid_market_cap": 1879,
+          "missing_input": 32,
+          "financial_unrecoverable_disclosed_period": 10,
+          "financial_conflicting_versions": 6
+        },
+        "operating_margin_ttm": {
+          "financial_unsupported_company_type": 8200,
+          "ok": 77272,
+          "missing_input": 72,
+          "financial_unrecoverable_disclosed_period": 10,
+          "financial_conflicting_versions": 12
+        },
+        "gross_margin_ttm": {
+          "financial_unsupported_company_type": 8200,
+          "ok": 77139,
+          "financial_conflicting_versions": 35,
+          "missing_input": 182,
+          "financial_unrecoverable_disclosed_period": 10
+        },
+        "net_margin_ttm": {
+          "financial_unsupported_company_type": 8200,
+          "ok": 77272,
+          "missing_input": 72,
+          "financial_unrecoverable_disclosed_period": 10,
+          "financial_conflicting_versions": 12
+        }
+      }
+    },
+    "label_status_counts": {
+      "5": {
+        "ok": 135640,
+        "blocked": 14481
+      },
+      "20": {
+        "ok": 134059,
+        "not_matured": 1402,
+        "blocked": 14660
+      },
+      "60": {
+        "ok": 131193,
+        "not_matured": 4206,
+        "blocked": 14722
+      }
+    },
+    "instrument_scope_counts": {
+      "ordinary_a_share": 1402,
+      "cdr": 1
+    },
+    "cohort_coverage": {
+      "all_requested_rows": 150121,
+      "historical_member_rows": 85618,
+      "ordinary_member_rows": 85566,
+      "common16_ordinary_member_rows": 68495
+    },
+    "financial_status_counts": {
+      "parent_profit_ttm": {
+        "unsupported_company_type": 9951,
+        "ok": 132437,
+        "missing_component": 2152,
+        "conflicting_versions": 115,
+        "unrecoverable_disclosed_period": 386,
+        "missing_income_history": 4924,
+        "missing_field": 156
+      },
+      "net_income_ttm": {
+        "unsupported_company_type": 9951,
+        "ok": 132092,
+        "missing_component": 1553,
+        "unrecoverable_disclosed_period": 386,
+        "missing_income_history": 4924,
+        "missing_field": 1207,
+        "conflicting_versions": 8
+      },
+      "revenue_ttm": {
+        "unsupported_company_type": 9951,
+        "ok": 132417,
+        "missing_component": 2061,
+        "missing_field": 341,
+        "unrecoverable_disclosed_period": 386,
+        "missing_income_history": 4924,
+        "conflicting_versions": 41
+      },
+      "operating_profit_ttm": {
+        "unsupported_company_type": 9951,
+        "ok": 132061,
+        "missing_field": 1341,
+        "missing_component": 1445,
+        "unrecoverable_disclosed_period": 386,
+        "missing_income_history": 4924,
+        "conflicting_versions": 13
+      },
+      "cogs_ttm": {
+        "unsupported_company_type": 9951,
+        "ok": 131689,
+        "conflicting_versions": 31,
+        "missing_field": 1699,
+        "missing_component": 1441,
+        "unrecoverable_disclosed_period": 386,
+        "missing_income_history": 4924
+      },
+      "gross_profit_ttm": {
+        "unsupported_company_type": 9951,
+        "ok": 131668,
+        "conflicting_versions": 66,
+        "missing_field": 1685,
+        "missing_component": 1441,
+        "unrecoverable_disclosed_period": 386,
+        "missing_income_history": 4924
+      },
+      "total_market_cap": {
+        "ok": 133069,
+        "invalid_market_cap": 17052
+      }
+    },
+    "selected_income_component_types": {
+      "1": 277403,
+      "4": 133576,
+      "5": 2971,
+      "1+5": 1486
+    },
+    "tri_status_counts": {
+      "ok": 135782,
+      "blocked": 14232,
+      "unsupported_instrument_units": 107
+    }
+  },
+  "computed_ic": false,
+  "computed_models": false,
+  "computed_strategy_returns": false,
+  "outer_test_metrics_released": false,
+  "limitations": [
+    "通过仅表示所声明历史CSI800输入范围、可见日和同源版本经济算术验收，不认证完整发行人披露历史。",
+    "此入口逐格独立重算6项财务ratio、TTM与标签财富；10项非ratio算子的数值依赖既有算子测试和真实市场/TRI小样本审查，本入口核其完整网格、有限值状态及窗口批次时点，不声称逐格独立重算其值。",
+    "财务原件认证仅限既有gold review明确列出的2018H1/Q3五字段；其余lineage为供应商版本算术，三组件同合并范围未获全域原件认证。",
+    "市场批次沿用16:00上海时区B级假设；价格/TRI独立小样本审查另存，不把供应商未来复权因子当执行价格。",
+    "标签为不再投资的毛经济财富；锁定和未知可卖状态保留，未认证执行、税费、容量或净账户收益。",
+    "blocked、not_matured、CDR及非成员保留完整请求网格；验收不授权从外层成绩重新选择信号。"
+  ]
+}

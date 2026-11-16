@@ -79,6 +79,15 @@ def test_tls_redirect_and_standard_json_contract(module, tmp_path):
     assert SECRET not in "".join(p.read_text() for p in tmp_path.glob("*.json"))
 
 
+def test_explicit_original_income_request_does_not_change_default_collection_types(module, tmp_path):
+    calls = []
+    def transport(url, **kwargs):
+        calls.append(kwargs["json"]["params"])
+        return response()
+    out = client(module, tmp_path, transport).fetch("income", dict(PARAMS, report_type="5"))
+    assert out["status"] == "empty" and calls[0]["report_type"] == "5"
+
+
 def test_default_transport_disables_implicit_environment_credentials(module, tmp_path, monkeypatch):
     import types
 

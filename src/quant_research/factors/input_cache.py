@@ -89,7 +89,7 @@ def _reject_constant(value):
     raise ValueError("non-JSON numeric constant in cached response: " + value)
 
 
-def load_cached_income(cache_dir, *, symbols=None, start="20140101", end="20261023"):
+def load_cached_income(cache_dir, *, symbols=None, start="20140101", end="20261023", report_types=("1", "4")):
     """保留投影字段的全部版本，不把潜在截断父响应当完整请求。
 
     symbols不提供时只枚举缓存已有请求证券，绝不代表全A请求完整。仅保留有效
@@ -97,6 +97,10 @@ def load_cached_income(cache_dir, *, symbols=None, start="20140101", end="202610
     相同经济行去重，来源标识为内容摘要，不输出个人缓存路径或认证字段。
     """
     first, last = _day(start), _day(end)
+    kinds = tuple(str(kind) for kind in report_types)
+    if not kinds or len(kinds) != len(set(kinds)) or set(kinds).difference({"1", "4", "5"}):
+        raise ValueError("explicit report types must be unique among1,4,5")
+    kinds = tuple(sorted(kinds))
     if first > last:
         raise ValueError("invalid cached income period")
     expected = None if symbols is None else {_symbol(s) for s in symbols}
@@ -114,7 +118,7 @@ def load_cached_income(cache_dir, *, symbols=None, start="20140101", end="202610
                 continue
             params = payload["params"]
             symbol, kind = _symbol(params["ts_code"]), _code(params.get("report_type"))
-            if kind not in {"1", "4"} or (expected is not None and symbol not in expected):
+            if kind not in kinds or (expected is not None and symbol not in expected):
                 continue
             begin, finish = _day(params["start_date"]), _day(params["end_date"])
             if begin > finish:
@@ -179,9 +183,11 @@ def load_cached_income(cache_dir, *, symbols=None, start="20140101", end="202610
     if not requested:
         raise ValueError("no cached income request scope; supply requested symbols explicitly")
     gaps = [dict(symbol=symbol, report_type=kind, start=a.isoformat(), end=b.isoformat())
-            for symbol in requested for kind in ("1", "4")
+            for symbol in requested for kind in kinds
             for a, b in _gaps(intervals[(symbol, kind)], first, last)]
     digest = hashlib.sha256(b"wide-income-with-timing-only-barriers-v2")
+    if kinds != ("1", "4"):
+        digest.update(json.dumps(kinds).encode())
     for item in sorted(seen):
         digest.update(item)
     for item in sorted(request_metadata):
@@ -192,6 +198,7 @@ def load_cached_income(cache_dir, *, symbols=None, start="20140101", end="202610
         period=dict(start=first.isoformat(), end=last.isoformat()),
         scope_basis="explicit-symbols" if expected is not None else "existing-cached-request-universe-only",
         requested_symbols=len(requested), request_scope_complete=not gaps, coverage_gaps=gaps,
+        requested_report_types=list(kinds),
         request_status_counts=dict(counts), input_rows=raw_rows, retained_rows=len(records),
         duplicate_projected_rows=duplicates, before_start_rows=before, after_as_of_rows=after,
         timing_only_disclosure_barriers=len(barriers), invalid_initial_timing_rows=invalid_initial_timing,
@@ -209,6 +216,7 @@ def main():
                         help="JSON list or object with symbols; absence means cached requests only")
     parser.add_argument("--start", default="20140101")
     parser.add_argument("--end", default="20261023")
+    parser.add_argument("--report-types", nargs="+", choices=("1", "4", "5"), default=["1", "4"])
     parser.add_argument("--output", type=Path,
         default=data_path("quant-research/experiments/factor-research/inputs/income-projection-audit.json"))
     parser.add_argument("--projection", type=Path,
@@ -220,7 +228,8 @@ def main():
         symbols = supplied["symbols"] if isinstance(supplied, dict) else supplied
         if not isinstance(symbols, list):
             raise ValueError("symbols-file must contain an explicit list")
-    result = load_cached_income(args.cache, symbols=symbols, start=args.start, end=args.end)
+    result = load_cached_income(args.cache, symbols=symbols, start=args.start, end=args.end,
+                                report_types=args.report_types)
     audit = dict(result.audit, source={"kind": "local-reference",
         "files": ["src/quant_research/factors/input_cache.py"]})
     args.output.parent.mkdir(parents=True, exist_ok=True)

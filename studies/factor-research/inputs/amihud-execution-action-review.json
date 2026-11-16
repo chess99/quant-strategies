@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "scope": "specific-official-action-terms-observed-during-frozen-account-replay",
+  "changes_strategy_rules": false,
+  "entries": [
+    {
+      "event_key": "SZ000795@2016-05-13",
+      "trigger": "baseline phase0实际账户的登记日未知阻断",
+      "document": {
+        "file": "000795-1202294159.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2016-05-05/1202294159.PDF",
+        "published_on": "2016-05-05",
+        "sha256": "88f8c64e8ae190033cc5d0414dd89b4ad10c91d8996062b7e9b1d8b2c53f4e8f",
+        "title": "英洛华科技股份有限公司2015年度资本公积金转增股本实施公告",
+        "pages": [1, 2],
+        "verification": "完整公告已读取；物理第1、2页已渲染并逐页视觉核对。"
+      },
+      "excerpts": [
+        "以资本公积金向全体股东每10股转增10股",
+        "公司2015年度不进行现金利润分配，不送红股",
+        "股权登记日为2016年5月12日，除权日为2016年5月13日",
+        "本次所转增股份的无限售流通股的起始交易日为2016年5月13日"
+      ],
+      "terms": {
+        "cash_per_share": 0.0,
+        "share_multiplier": 2.0,
+        "record_date": "2016-05-12",
+        "pay_date": null,
+        "share_available_date": "2016-05-13",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 1.0,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "公告载有个户不足一股的排序分配规则；本次每股转增1股，对整数旧股无不足整股问题。零现金由原件明确证明，不取自TS空值。"
+    },
+    {
+      "event_key": "SZ000727@2016-06-24",
+      "trigger": "baseline phase0推进后实际账户的登记日未知阻断",
+      "document": {
+        "file": "000727-1202370010.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2016-06-16/1202370010.PDF",
+        "published_on": "2016-06-16",
+        "sha256": "86ed349e1861aa832ba621f42dd0c82a22e8794523e279310756979e45eef9d1",
+        "title": "南京华东电子信息科技股份有限公司2015年度资本公积金转增股本实施公告",
+        "pages": [1, 2],
+        "verification": "完整两页已读取、渲染并逐页视觉核对。"
+      },
+      "excerpts": [
+        "本公司2015年年度权益分派方案为：以2015年12月31日公司总股本2,264,783,490股为基数，以资本公积金向全体股东每10股转增10股",
+        "股权登记日：2016年6月23日；除权日：2016年6月24日",
+        "本次转增无限售流通股股份上市日：2016年6月24日"
+      ],
+      "terms": {
+        "cash_per_share": 0.0,
+        "share_multiplier": 2.0,
+        "record_date": "2016-06-23",
+        "pay_date": null,
+        "share_available_date": "2016-06-24",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 1.0,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "完整权益方案仅资本转增，无现金或送红股条款，结合本地现金0采用零现金；不以TS空值直接填零。第2页无限售行转增后总数有印刷算术差异；采用第1页明确每10股转10股、股份总额翻倍及local/TS一致倍率，不据该分项数反推比例。每股转增1股不产生个户不足整股。"
+    },
+    {
+      "event_key": "SH601011@2015-09-28",
+      "trigger": "low_touch phase0补齐TS后仍存在的实际首错条款缺口",
+      "document": {
+        "file": "601011-1201621010.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2015-09-22/1201621010.PDF",
+        "published_on": "2015-09-22",
+        "sha256": "eb8a0c5f29954b99c14f6dafbbbabc0e143e0e65fba5b55ff59f502d2e3a5fcd",
+        "title": "七台河宝泰隆煤化工股份有限公司2015年半年度资本公积转增股本实施公告",
+        "pages": [1, 2, 3],
+        "verification": "完整三页已读取；物理第1、2页已渲染并逐页视觉核对。"
+      },
+      "excerpts": [
+        "每10股转增15股，即每股转增1.5股",
+        "股权登记日：2015年9月25日；除权日：2015年9月28日；新增无限售条件流通股份上市日：2015年9月29日",
+        "以资本公积金中股本溢价部分向全体股东每10股转增15股",
+        "本次公司的资本公积金转增股本以股票溢价发行收入形成，因此每股转增比例不扣税"
+      ],
+      "terms": {
+        "cash_per_share": 0.0,
+        "share_multiplier": 2.5,
+        "record_date": "2015-09-25",
+        "pay_date": null,
+        "share_available_date": "2015-09-29",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 1.5,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "完整方案仅资本转增，第3页送股列均为0，未列现金分配；结合本地现金0采用0，不把TS空值当0。第3页无限售行的合计列与该行转增列存在印刷差异；采用正文每股1.5、总体转增820,500,000股及local/TS一致倍率。个户不足整股仍沿账户既定保守floor及压力记录，不将其说成真实结算分配。"
+    }
+  ],
+  "limitations": [
+    "仅补本文件列明的具体行动条款，不证明全池行动完整或其他事件已获验收。",
+    "是否实际取得权益仍由同一账户的登记日收盘持仓决定；不能以除权日持仓替代。",
+    "策略、相位、费用、容量及资金参数保持冻结；失败重跑更新同一结果目录，不发布错误净值。"
+  ]
+}

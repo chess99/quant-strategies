@@ -249,3 +249,31 @@ def test_row_level_financial_summary_cannot_substitute_component_timestamps():
         observations=[dates[25]], financial=financial)
     assert pd.isna(out.values.iloc[0, 0])
     assert out.status.iloc[0, 0] == "missing_financial_metadata"
+
+
+def test_microsecond_input_availability_preserves_calendar_time_and_late_gate():
+    dates, bars = data()
+    bars["available_at"] = bars.available_at.dt.as_unit("us")
+    definition = factor("amount", "rolling_mean", field="amount", window=20)
+    observed = dates[30]
+    out = compute_symbol_factors(bars, dates, [definition], observations=[observed])
+    expected = pd.Timestamp(observed, tz="Asia/Shanghai") + pd.Timedelta(hours=16)
+    assert out.available_at.iloc[0, 0] == expected
+    bars.loc[30, "available_at"] = expected + pd.Timedelta(days=2)
+    late = compute_symbol_factors(bars, dates, [definition], observations=[observed])
+    assert late.status.iloc[0, 0] == "not_available"
+
+
+def test_microsecond_financial_components_do_not_become_1970_available_dates():
+    dates, bars = data()
+    observed = dates[30]
+    expected = pd.Timestamp(observed, tz="Asia/Shanghai") + pd.Timedelta(hours=16)
+    financial = pd.DataFrame(dict(symbol=["SH600000"], observation_date=[observed],
+        parent_profit_ttm=[10.], total_market_cap=[100.],
+        parent_profit_ttm__status=["ok"], total_market_cap__status=["ok"]))
+    for name in ("parent_profit_ttm", "total_market_cap"):
+        financial[name + "__available_at"] = pd.Series([expected]).dt.as_unit("us")
+    result = compute_symbol_factors(bars, dates,
+        [factor("ep", "ratio", numerator="parent_profit_ttm", denominator="total_market_cap")],
+        observations=[observed], financial=financial)
+    assert result.available_at.iloc[0, 0] == expected

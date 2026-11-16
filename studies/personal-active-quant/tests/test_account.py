@@ -325,3 +325,161 @@ def test_metrics_use_frozen_250_session_annualization_and_two_sided_gross_turnov
     gross = out["trades"].gross_value.sum()
     expected_turnover = gross / out["equity"].total_value.mean() * 250. / 21.
     assert out["metrics"]["annualized_turnover"] == pytest.approx(expected_turnover)
+
+
+def test_dynamic_policy_uses_live_native_positions_cash_and_only_preopen_quotes():
+    dates, bars = inputs(symbols=("SH510300", "SH518880"))
+    bars["is_st"], bars["high_limit"], bars["low_limit"] = False, 11., 9.
+    bars.loc[bars.trade_date.eq(dates[21]), ["open", "close"]] = 11.
+    seen = []
+    def policy(date, view):
+        if date == dates[20]:
+            quote = view.quote("SH510300")
+            assert {"close", "volume"}.isdisjoint(quote)
+            assert quote["lag_median_volume"] == 100_000.
+            assert quote["high_limit"] == 11. and quote["is_st"] is False
+            assert view.positions() == {} and view.cash() == 10_000.
+            view.order_target("SH510300", 500, observation_date=dates[19])
+            assert view.positions()["SH510300"]["shares"] == 500
+            assert view.positions()["SH510300"]["available"] == 0
+            assert view.cash() == 5000.
+            copied = view.positions()
+            copied["SH510300"]["shares"] = 900_000
+            assert view.positions()["SH510300"]["shares"] == 500
+        elif date == dates[21]:
+            seen.append((view.previous_close_nav, view.open_value()))
+            view.order_target("SH510300", 0, observation_date=dates[20])
+            assert view.cash() == 10_500. and view.positions() == {}
+    out = run(bars, dates, [], policy_step=policy, policy_symbols=["SH510300"])
+    assert seen == [(10_000., 10_500.)]
+    assert out["trades"].side.tolist() == ["buy", "sell"]
+    assert out["trades"].observation_date.tolist() == list(dates[19:21])
+    assert out["plans"].empty
+
+
+@pytest.mark.parametrize("bad", ["no_scope", "scope_without_policy", "not_callable", "mixed_schedule", "string_scope"])
+def test_dynamic_policy_configuration_is_explicit_and_cannot_mix_static_targets(bad):
+    dates, bars = inputs()
+    kwargs = dict(policy_step=lambda date, view: None, policy_symbols=["SH510300"])
+    plans = []
+    if bad == "no_scope":
+        kwargs.pop("policy_symbols")
+    elif bad == "scope_without_policy":
+        kwargs.pop("policy_step")
+    elif bad == "not_callable":
+        kwargs["policy_step"] = True
+    elif bad == "mixed_schedule":
+        plans = [schedule(dates)]
+    else:
+        kwargs["policy_symbols"] = "SH510300"
+    with pytest.raises(ValueError, match="policy"):
+        run(bars, dates, plans, **kwargs)
+
+
+@pytest.mark.parametrize("target", [-1, 1.5, np.nan, True, "500"])
+def test_dynamic_order_rejects_invalid_share_targets(target):
+    dates, bars = inputs()
+    def policy(date, view):
+        if date == dates[20]:
+            view.order_target("SH510300", target, observation_date=dates[19])
+    with pytest.raises(ValueError, match="target"):
+        run(bars, dates, [], policy_step=policy, policy_symbols=["SH510300"])
+
+
+@pytest.mark.parametrize("bad", ["current_observation", "missing_observation", "outside_scope"])
+def test_dynamic_orders_require_past_observation_and_declared_symbol(bad):
+    dates, bars = inputs(symbols=("SH510300", "SH518880"))
+    def policy(date, view):
+        if date == dates[20]:
+            view.order_target("SH518880" if bad == "outside_scope" else "SH510300", 500,
+                              observation_date=(pd.NaT if bad == "missing_observation"
+                                                else date if bad == "current_observation" else dates[19]))
+    with pytest.raises(ValueError, match="policy"):
+        run(bars, dates, [], policy_step=policy, policy_symbols=["SH510300"])
+
+
+def test_dynamic_multiple_orders_share_lagged_capacity_and_default_static_is_unchanged():
+    dates, bars = inputs()
+    bars.loc[bars.trade_date.ge(dates[20]), "volume"] = 10_000_000.
+    def policy(date, view):
+        if date == dates[20]:
+            for target in (400, 900):
+                view.order_target("SH510300", target, observation_date=dates[19])
+    out = run(bars, dates, [], policy_step=policy, policy_symbols=["SH510300"], max_adv=.005)
+    assert out["trades"].filled_shares.tolist() == [400, 100]
+    ordinary = run(bars, dates, [schedule(dates)])
+    explicit = run(bars, dates, [schedule(dates)], policy_step=None, policy_symbols=None)
+    for name in ordinary:
+        if isinstance(ordinary[name], pd.DataFrame):
+            pd.testing.assert_frame_equal(ordinary[name], explicit[name], check_exact=True)
+        else:
+            assert ordinary[name] == explicit[name]
+
+
+def test_dynamic_policy_keeps_native_registration_payment_share_lock_and_t_plus_one():
+    dates, bars = inputs(symbols=("SH600000",))
+    bars.loc[bars.trade_date.ge(dates[21]), ["open", "close"]] = 4.5
+    actions = pd.DataFrame([dict(symbol="SH600000", record_date=dates[20], ex_date=dates[21],
+        pay_date=dates[23], cash_per_share=1., share_multiplier=2., stock_bonus_rate=0.,
+        capital_conversion_rate=1., share_available_date=dates[24], source_ref="synthetic/official")])
+    seen = {}
+    def policy(date, view):
+        if date == dates[20]:
+            view.order_target("SH600000", 500, observation_date=dates[19])
+            view.order_target("SH600000", 0, observation_date=dates[19])
+        elif date >= dates[21]:
+            seen[date] = (view.cash(), view.positions()["SH600000"].copy())
+            view.order_target("SH600000", 0, observation_date=dates[dates.get_loc(date) - 1])
+    out = run(bars, dates, [], actions, asset_type="stock", policy_step=policy,
+              policy_symbols=["SH600000"])
+    assert out["orders"].iloc[1].filled_shares == 0  # Same-day purchase remains T+1.
+    assert seen[dates[21]][1]["shares"] == 1000 and seen[dates[21]][1]["available"] == 500
+    assert seen[dates[23]][1]["shares"] == 500 and seen[dates[23]][1]["available"] == 0
+    assert seen[dates[24]][1]["available"] == 500
+    assert out["receivables"].iloc[0].entitled_shares == 500
+    assert out["receivables"].iloc[0].paid_date == dates[23]
+    assert out["receivables"].iloc[0].amount == 400.
+    assert out["trades"].side.tolist() == ["buy", "sell", "sell"]
+    assert out["cash"].amount.sum() == pytest.approx(out["equity"].iloc[-1].cash)
+
+
+def test_dynamic_quote_storage_materializes_only_the_requested_session(monkeypatch):
+    dates, bars = inputs(symbols=("SH510300", "SH518880"))
+    seen = []
+    original_tuples = pd.DataFrame.itertuples
+    def observe(frame, *args, **kwargs):
+        if {"symbol", "trade_date", "open", "close", "volume"}.issubset(frame):
+            seen.append(frame.trade_date.nunique())
+            assert frame.trade_date.nunique() <= 1
+        return original_tuples(frame, *args, **kwargs)
+    monkeypatch.setattr(pd.DataFrame, "itertuples", observe)
+    def policy(date, view):
+        if date == dates[20]:
+            view.order_target("SH510300", 500, observation_date=dates[19])
+    out = run(bars, dates, [], policy_step=policy, policy_symbols=["SH510300", "SH518880"])
+    assert seen and max(seen) == 1
+    assert len(out["trades"]) == 1
+
+
+def test_dynamic_declared_scope_includes_documented_share_exchange_successors():
+    dates, bars = inputs(symbols=("SH600000", "SH600001"))
+    bars.loc[bars.symbol.eq("SH600001"), ["open", "close"]] = 5.
+    bars.loc[bars.symbol.eq("SH600001"), "volume"] = 200_000.
+    lifecycle = pd.DataFrame([dict(symbol="SH600000", new_symbol="SH600001", kind="share-exchange",
+        resolution_status="documented-share-exchange", exchange_date=dates[21],
+        source_publication_date=dates[19], record_date=dates[20], share_available_date=dates[23],
+        ratio="2", source_ref="synthetic/official-share-exchange")])
+    seen = []
+    def policy(date, view):
+        if date == dates[20]:
+            view.order_target("SH600000", 500, observation_date=dates[19])
+        elif date >= dates[21] and view.positions():
+            seen.append(view.positions()["SH600001"].copy())
+            view.order_target("SH600001", 0, observation_date=dates[dates.get_loc(date) - 1])
+    result = run(bars, dates, [], policy_step=policy, policy_symbols=["SH600000"],
+                 lifecycle_events=lifecycle, asset_type="stock")
+    assert seen[0]["shares"] == 1000 and seen[0]["available"] == 0
+    assert seen[-1]["available"] == 1000
+    assert result["trades"].symbol.tolist() == ["SH600000", "SH600001"]
+    assert result["trades"].iloc[-1].trade_date == dates[23]
+    assert result["lifecycle"].iloc[0].new_shares_issued == 1000

@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "review_id": "cnnc-type5-three-component-ttm-recovery",
+  "reviewed_on": "2026-11-16",
+  "status": "passed-fixed-six-observations-three-component-arithmetic-and-unrecovered-gap-controls",
+  "kind": "fixed-one-issuer-source-and-arithmetic-check-no-labels-IC-or-returns",
+  "symbol": "SH601985",
+  "unit": "CNY consolidated cumulative values and derived TTM",
+  "scope": "对601985固定六个观察日，使用已核2018H1/Q3 type5两行与既有1/4缓存，独立检查三组件选择、日期与十进制TTM算术；不依赖全域type5采集。",
+  "input_contract": {
+    "original_probe_periods": [
+      "20180630",
+      "20180930"
+    ],
+    "old_cached_report_types": [
+      "1",
+      "4"
+    ],
+    "type5_keeps_upstream_identity": true,
+    "time_rule": "max(ann_date,f_ann_date)上海时区日终可见；decision为观察日次日00:00",
+    "market_caps": "未提供，不评价市值及收益率因子",
+    "ttm_rule": "current + prior_annual - prior_same_quarter",
+    "runtime_tolerance_cny": "0.00001"
+  },
+  "official_evidence": [
+    {
+      "url": "https://static.cninfo.com.cn/finalpage/2018-08-24/1205318927.PDF",
+      "publication_date": "2018-08-24",
+      "pages_one_based": [
+        6,
+        40,
+        41
+      ],
+      "fields": "本期合并累计五字段；既有type5-probe-audit逐项金额通过"
+    },
+    {
+      "url": "https://static.cninfo.com.cn/finalpage/2018-10-26/1205535950.PDF",
+      "publication_date": "2018-10-26",
+      "pages_one_based": [
+        15,
+        16
+      ],
+      "fields": "本期合并累计五字段；type5-q3-original-review逐项通过"
+    },
+    {
+      "url": "https://static.cninfo.com.cn/finalpage/2018-12-13/1205667281.PDF",
+      "publication_date": "2018-12-13",
+      "pages_one_based": [
+        3
+      ],
+      "fields": "Q3合并净利润、归母净利润更正；其余三字段依更正范围与前后版本链"
+    }
+  ],
+  "component_inputs": {
+    "q1": {
+      "ts_code": "601985.SH",
+      "end_date": "20180331",
+      "ann_date": "20180420",
+      "f_ann_date": "20180420",
+      "report_type": "1",
+      "comp_type": "1",
+      "values_cny": {
+        "parent_profit_ttm": "1218730110.10",
+        "net_income_ttm": "2182585586.72",
+        "revenue_ttm": "8255269969.45",
+        "operating_profit_ttm": "2636396156.08",
+        "cogs_ttm": "4552230251.20"
+      },
+      "evidence": "cached-vendor-identity-and-values-only-not-original-vintage-certified"
+    },
+    "annual": {
+      "ts_code": "601985.SH",
+      "end_date": "20171231",
+      "ann_date": "20180420",
+      "f_ann_date": "20180420",
+      "report_type": "1",
+      "comp_type": "1",
+      "values_cny": {
+        "parent_profit_ttm": "4497715047.00",
+        "net_income_ttm": "8036146122.52",
+        "revenue_ttm": "33589908933.61",
+        "operating_profit_ttm": "9440601792.14",
+        "cogs_ttm": "20286146313.22"
+      },
+      "evidence": "cached-vendor-identity-and-values-only-not-original-vintage-certified"
+    },
+    "prior_q1": {
+      "ts_code": "601985.SH",
+      "end_date": "20170331",
+      "ann_date": "20180420",
+      "f_ann_date": "20180420",
+      "report_type": "4",
+      "comp_type": "1",
+      "values_cny": {
+        "parent_profit_ttm": "1226458595.29",
+        "net_income_ttm": "2182431302.26",
+        "revenue_ttm": "7997053219.71",
+        "operating_profit_ttm": "1959596291.57",
+        "cogs_ttm": "4628636560.42"
+      },
+      "evidence": "cached-vendor-identity-and-values-only-not-original-vintage-certified"
+    },
+    "prior_h1": {
+      "ts_code": "601985.SH",
+      "end_date": "20170630",
+      "ann_date": "20180824",
+      "f_ann_date": "20180824",
+      "report_type": "4",
+      "comp_type": "1",
+      "values_cny": {
+        "parent_profit_ttm": "2561388909.77",
+        "net_income_ttm": "4529973293.52",
+        "revenue_ttm": "16334066559.97",
+        "operating_profit_ttm": "5210679930.03",
+        "cogs_ttm": "9494908204.29"
+      },
+      "evidence": "cached-vendor-identity-and-values-only-not-original-vintage-certified"
+    },
+    "prior_q3": {
+      "ts_code": "601985.SH",
+      "end_date": "20170930",
+      "ann_date": "20181026",
+      "f_ann_date": "20181026",
+      "report_type": "4",
+      "comp_type": "1",
+      "values_cny": {
+        "parent_profit_ttm": "4116263392.59",
+        "net_income_ttm": "7298679549.81",
+        "revenue_ttm": "25501125208.37",
+        "operating_profit_ttm": "8341948574.70",
+        "cogs_ttm": "14680662258.53"
+      },
+      "evidence": "cached-vendor-identity-and-values-only-not-original-vintage-certified"
+    },
+    "h1_original": {
+      "ts_code": "601985.SH",
+      "end_date": "20180630",
+      "ann_date": "20180824",
+      "f_ann_date": "20180824",
+      "report_type": "5",
+      "comp_type": "1",
+      "values_cny": {
+        "parent_profit_ttm": "2579053513.00",
+        "net_income_ttm": "4677597180.41",
+        "revenue_ttm": "17926062370.90",
+        "operating_profit_ttm": "5462223444.54",
+        "cogs_ttm": "10056296012.68"
+      },
+      "evidence": "official-original-five-field-review"
+    },
+    "q3_original": {
+      "ts_code": "601985.SH",
+      "end_date": "20180930",
+      "ann_date": "20181026",
+      "f_ann_date": "20181026",
+      "report_type": "5",
+      "comp_type": "1",
+      "values_cny": {
+        "parent_profit_ttm": "3849551706.69",
+        "net_income_ttm": "7019894876.25",
+        "revenue_ttm": "28155369920.52",
+        "operating_profit_ttm": "8338917724.36",
+        "cogs_ttm": "15754366853.34"
+      },
+      "evidence": "official-original-five-field-review"
+    },
+    "q3_corrected": {
+      "ts_code": "601985.SH",
+      "end_date": "20180930",
+      "ann_date": "20181026",
+      "f_ann_date": "20181213",
+      "report_type": "1",
+      "comp_type": "1",
+      "values_cny": {
+        "parent_profit_ttm": "3799720494.15",
+        "net_income_ttm": "6920268341.98",
+        "revenue_ttm": "28155369920.52",
+        "operating_profit_ttm": "8338917724.36",
+        "cogs_ttm": "15754366853.34"
+      },
+      "evidence": "official-correction-plus-unchanged-field-version-chain"
+    }
+  },
+  "expected_restored_snapshots": [
+    {
+      "observation_date": "2018-08-23",
+      "components": {
+        "current": "q1",
+        "prior_annual": "annual",
+        "prior_same_quarter": "prior_q1"
+      },
+      "expected_ttm_cny": {
+        "parent_profit_ttm": "4489986561.81",
+        "net_income_ttm": "8036300406.98",
+        "revenue_ttm": "33848125683.35",
+        "operating_profit_ttm": "10117401656.65",
+        "cogs_ttm": "20209740004.00",
+        "gross_profit_ttm": "13638385679.35"
+      }
+    },
+    {
+      "observation_date": "2018-08-25",
+      "components": {
+        "current": "h1_original",
+        "prior_annual": "annual",
+        "prior_same_quarter": "prior_h1"
+      },
+      "expected_ttm_cny": {
+        "parent_profit_ttm": "4515379650.23",
+        "net_income_ttm": "8183770009.41",
+        "revenue_ttm": "35181904744.54",
+        "operating_profit_ttm": "9692145306.65",
+        "cogs_ttm": "20847534121.61",
+        "gross_profit_ttm": "14334370622.93"
+      }
+    },
+    {
+      "observation_date": "2018-10-25",
+      "components": {
+        "current": "h1_original",
+        "prior_annual": "annual",
+        "prior_same_quarter": "prior_h1"
+      },
+      "expected_ttm_cny": {
+        "parent_profit_ttm": "4515379650.23",
+        "net_income_ttm": "8183770009.41",
+        "revenue_ttm": "35181904744.54",
+        "operating_profit_ttm": "9692145306.65",
+        "cogs_ttm": "20847534121.61",
+        "gross_profit_ttm": "14334370622.93"
+      }
+    },
+    {
+      "observation_date": "2018-10-27",
+      "components": {
+        "current": "q3_original",
+        "prior_annual": "annual",
+        "prior_same_quarter": "prior_q3"
+      },
+      "expected_ttm_cny": {
+        "parent_profit_ttm": "4231003361.10",
+        "net_income_ttm": "7757361448.96",
+        "revenue_ttm": "36244153645.76",
+        "operating_profit_ttm": "9437570941.80",
+        "cogs_ttm": "21359850908.03",
+        "gross_profit_ttm": "14884302737.73"
+      }
+    },
+    {
+      "observation_date": "2018-12-12",
+      "components": {
+        "current": "q3_original",
+        "prior_annual": "annual",
+        "prior_same_quarter": "prior_q3"
+      },
+      "expected_ttm_cny": {
+        "parent_profit_ttm": "4231003361.10",
+        "net_income_ttm": "7757361448.96",
+        "revenue_ttm": "36244153645.76",
+        "operating_profit_ttm": "9437570941.80",
+        "cogs_ttm": "21359850908.03",
+        "gross_profit_ttm": "14884302737.73"
+      }
+    },
+    {
+      "observation_date": "2018-12-14",
+      "components": {
+        "current": "q3_corrected",
+        "prior_annual": "annual",
+        "prior_same_quarter": "prior_q3"
+      },
+      "expected_ttm_cny": {
+        "parent_profit_ttm": "4181172148.56",
+        "net_income_ttm": "7657734914.69",
+        "revenue_ttm": "36244153645.76",
+        "operating_profit_ttm": "9437570941.80",
+        "cogs_ttm": "21359850908.03",
+        "gross_profit_ttm": "14884302737.73"
+      }
+    }
+  ],
+  "expected_status_by_scenario": {
+    "old-1-4": [
+      "ok",
+      "unrecoverable_disclosed_period",
+      "unrecoverable_disclosed_period",
+      "unrecoverable_disclosed_period",
+      "unrecoverable_disclosed_period",
+      "ok"
+    ],
+    "both-originals": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ],
+    "h1-only": [
+      "ok",
+      "ok",
+      "ok",
+      "unrecoverable_disclosed_period",
+      "unrecoverable_disclosed_period",
+      "ok"
+    ],
+    "q3-only": [
+      "ok",
+      "unrecoverable_disclosed_period",
+      "unrecoverable_disclosed_period",
+      "ok",
+      "ok",
+      "ok"
+    ]
+  },
+  "remaining_gap_controls": [
+    {
+      "removed_report_period": "20171231",
+      "ann_date": "20180420",
+      "component": "prior_annual",
+      "observation_date": "2018-10-27",
+      "expected_current": "q3_original",
+      "expected_status": "unrecoverable_disclosed_period"
+    },
+    {
+      "removed_report_period": "20170930",
+      "ann_date": "20171028",
+      "component": "prior_same_quarter",
+      "observation_date": "2018-10-27",
+      "expected_current": "q3_original",
+      "expected_status": "unrecoverable_disclosed_period"
+    }
+  ],
+  "correction_effect_cny": {
+    "parent_profit_ttm": "-49831212.54",
+    "net_income_ttm": "-99626534.27",
+    "revenue_ttm": "0.00",
+    "operating_profit_ttm": "0.00",
+    "cogs_ttm": "0.00",
+    "gross_profit_ttm": "0.00"
+  },
+  "limits": [
+    "2017年报、2017同期与2018Q1组件只核缓存身份和数值及其算术，本项未独立取回其完整原件与修订链；TTM运行通过不认证三组件同一合并范围或全部vintage。",
+    "本项只恢复两份已核原报的五字段；不把供应商5类改称1类，不向其他证券、期别、字段推广。",
+    "去除组件负对照保留原披露日期身份，验证仍有缺口时不以旧期、零值或后来值补救。",
+    "六个观察日包括非交易日，仅用于财务状态边界验证，不是实际调仓日历。",
+    "未检查预告、快报或最早市场定量消息；未算IC、股票未来收益或策略成绩。"
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/verify_income_recovery.py",
+      "src/quant_research/factors/financial.py",
+      "src/quant_research/factors/input_cache.py"
+    ],
+    "review_references": [
+      "studies/factor-research/inputs/type5-probe-audit.json",
+      "studies/factor-research/inputs/type5-q3-original-review.json"
+    ]
+  },
+  "verification_entrypoint": "studies/factor-research/verify_income_recovery.py",
+  "verification": {
+    "runtime_result": "passed",
+    "original_rows_checked": 2,
+    "observations_checked": 6,
+    "component_selections_checked": 18,
+    "derived_ttm_fields_checked": 36,
+    "scenario_observations_checked": 24,
+    "remaining_component_gap_controls_checked": 2,
+    "synthetic_corruptions_rejected": [
+      "source_amount",
+      "source_public_day",
+      "upstream_type",
+      "wrong_component",
+      "wrong_TTM",
+      "gap_rescue",
+      "annual_gap_rescue",
+      "correction_delta"
+    ],
+    "financial_input_only": true,
+    "whole_universe_vintage_verified": false,
+    "strategy_validation_performed": false
+  }
+}

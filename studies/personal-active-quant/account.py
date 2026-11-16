@@ -10,6 +10,7 @@ actions 的 cash_per_share 统一为除息前每份权益，share_multiplier 为
 import math
 from decimal import Decimal, InvalidOperation, ROUND_FLOOR, localcontext
 import re
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -182,7 +183,7 @@ def _prepare_actions(actions, asset_type="etf"):
 def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_000_000.,
                 commission=.0003, min_commission=5., slippage=.001, max_adv=.005,
                 retry_days=2, cash_rate=0., asset_type="etf", cash_dividend_tax=None,
-                stock_bonus_tax=None, lifecycle_events=None):
+                stock_bonus_tax=None, lifecycle_events=None, policy_step=None, policy_symbols=None):
     """返回 equity/orders/trades/cash/holdings/actions/receivables/plans/metrics。
 
     target_schedule 是含 execution_date、observation_date、weights(dict) 的行表。
@@ -212,6 +213,10 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
     普通stock送红股/资本转增按登记权益分别Decimal floor；BO税按ceil(exact BO)
     的有据面值计保守税。个户不足整股及额外税只记事件时价格压力，不冒充CSDC实际
     分配或未来损失上界。行情/量的全市场倍率及冻结计划经济单位不按个户floor改。
+    policy_step(date, view) 是可选动态目标入口，与非空 target_schedule 互斥，必须显式
+    声明 policy_symbols。每天已知权益及支付处理后调用一次；view 只给前收NAV、实时
+    cash()/positions()/open_value()、开盘 quote() 及原生 order_target()。quote 不含当日
+    收盘价或完整日量；动态计划的保留/重定价由调用方负责，撮合与权益仍走本账户。
     """
     if cash_dividend_tax is None:
         cash_dividend_tax = .20 if asset_type == "stock" else 0.
@@ -236,6 +241,8 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
     # 研究特征不参与账户撮合，避免为每个账户复制整套市场因子与来源字段。
     account_fields = ("symbol", "trade_date", "open", "close", "volume", "paused",
                       "buy_blocked", "sell_blocked")
+    if policy_step is not None:
+        account_fields += ("is_st", "high_limit", "low_limit", "state_known", "no_price_limit")
     frame = frame.loc[:, [field for field in account_fields if field in frame]].copy()
     frame["symbol"] = frame.symbol.str.upper()
     frame["trade_date"] = pd.to_datetime(frame.trade_date).dt.normalize()
@@ -245,6 +252,18 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
     exchanges = _prepare_lifecycle(lifecycle_events, asset_type)
     schedule_rows = (target_schedule.to_dict("records") if isinstance(target_schedule, pd.DataFrame)
                      else list(target_schedule))
+    if policy_step is None:
+        if policy_symbols is not None:
+            raise ValueError("policy_symbols requires policy_step")
+        policy_scope = None
+    else:
+        if (not callable(policy_step) or policy_symbols is None
+                or isinstance(policy_symbols, (str, bytes)) or schedule_rows):
+            raise ValueError("policy requires callable step, explicit symbols and empty static schedule")
+        policy_scope = set(policy_symbols)
+        if any(not isinstance(symbol, str) or not symbol.strip() for symbol in policy_scope):
+            raise ValueError("policy symbols must be nonempty strings")
+        policy_scope = {symbol.upper() for symbol in policy_scope}
     scheduled = {}
     for row in schedule_rows:
         execution = pd.Timestamp(row["execution_date"]).normalize()
@@ -257,8 +276,9 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
         scheduled[execution] = {"observation_date": observation, "weights": weights}
     # 全现金起点下，持仓只来自正权重买入及其换股后继。未来目标仅裁剪计算资源，
     # 不参与信号、当期成交额度或日期选择；全量输入已校验，行动与登记日志仍全保留。
-    possible_symbols = {symbol for plan in scheduled.values()
-                        for symbol, weight in plan["weights"].items() if weight > 0}
+    possible_symbols = (set(policy_scope) if policy_scope is not None else
+                        {symbol for plan in scheduled.values()
+                         for symbol, weight in plan["weights"].items() if weight > 0})
     while True:
         expanded = possible_symbols | {event.new_symbol for event in exchanges.itertuples(index=False)
                                        if event.symbol in possible_symbols}
@@ -278,7 +298,15 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
             lambda value: np.isfinite(value) & (value >= 0))
         liquidity[symbol] = ((valid_volumes / factors).rolling(20, min_periods=20).median()
                              .shift(1) * factors)
-    bar_map = {(row.trade_date, row.symbol): row._asdict() for row in frame.itertuples(index=False)}
+    # 全市场动态策略不能按未来持仓路径裁剪。只为当日物化行情字典，避免把多年
+    # 数百万行行情再复制为全量Python对象；静态计划保留既有存储及执行路径。
+    if policy_step is None:
+        bar_map = {(row.trade_date, row.symbol): row._asdict() for row in frame.itertuples(index=False)}
+        day_rows = None
+    else:
+        bar_map = None
+        day_rows = frame.groupby("trade_date", sort=False).indices
+    quote_cache_date, quote_cache = None, {}
     # 每个行动在首个不早于其生效日的账户交易日处理一次；保留原排序与Series语义。
     # 避免每个交易日再次扫描所有已处理的历史行动。
     def event_sessions(table, field):
@@ -311,7 +339,14 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                                  amount=amount, cash_after=cash))
 
     def bar(date, symbol):
-        return bar_map.get((date, symbol), {})
+        nonlocal quote_cache_date, quote_cache
+        if bar_map is not None:
+            return bar_map.get((date, symbol), {})
+        if quote_cache_date != date:
+            current = frame.iloc[day_rows.get(date, [])]
+            quote_cache = {row.symbol: row._asdict() for row in current.itertuples(index=False)}
+            quote_cache_date = date
+        return quote_cache.get(symbol, {})
 
     def fees(date, side, gross):
         commission_fee, stamp_tax = cost_model.fees(asset_type, side, gross, date)
@@ -328,7 +363,7 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
         unpaid = sum(item["amount"] for item in receivables if pd.isna(item["paid_date"]))
         return cash + held + unpaid, held, unpaid
 
-    def order(date, symbol, side, wanted, used):
+    def order(date, symbol, side, wanted, used, observation_date=None):
         quote = bar(date, symbol)
         raw = quote.get("open", np.nan)
         reason, filled, price = "filled", 0, np.nan
@@ -384,7 +419,8 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                 used[symbol] = used.get(symbol, 0) + filled
             if filled < wanted and reason == "filled":
                 reason = "partial_or_blocked_capacity_cash_t1"
-        record = dict(trade_date=date, observation_date=plan["observation_date"], symbol=symbol,
+        record = dict(trade_date=date, observation_date=(plan["observation_date"]
+                      if observation_date is None else observation_date), symbol=symbol,
                       side=side, requested_shares=wanted, filled_shares=filled,
                       unfilled_shares=wanted - filled, price=price, commission=commission_fee,
                       stamp_tax=stamp_tax, transfer_fee=transfer_fee, total_fee=total_fee,
@@ -395,6 +431,43 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
         logs["orders"].append(record)
         if filled:
             logs["trades"].append(record.copy())
+
+    def policy_view(date, used):
+        def checked_symbol(symbol):
+            if not isinstance(symbol, str) or symbol.upper() not in possible_symbols:
+                raise ValueError("policy symbol is outside declared execution scope")
+            return symbol.upper()
+
+        def quote(symbol):
+            symbol = checked_symbol(symbol)
+            raw = bar(date, symbol)
+            # 完整日量仅进入日后流动性历史；当日close/volume不提供给决策回调。
+            fields = ("open", "paused", "is_st", "high_limit", "low_limit", "state_known",
+                      "buy_blocked", "sell_blocked", "no_price_limit")
+            result = {field: raw[field] for field in fields if field in raw}
+            result["lag_median_volume"] = liquidity.get(symbol, pd.Series(dtype=float)).get(date, np.nan)
+            return result
+
+        def order_target(symbol, target, *, observation_date):
+            symbol = checked_symbol(symbol)
+            if (isinstance(target, (bool, np.bool_)) or not isinstance(target, (int, np.integer))
+                    or target < 0):
+                raise ValueError("policy target must be a nonnegative integer share count")
+            observed = pd.Timestamp(observation_date)
+            if pd.isna(observed) or observed.tzinfo is not None:
+                raise ValueError("policy observation requires a known local date")
+            observed = observed.normalize()
+            if observed >= date:
+                raise ValueError("policy observation must strictly precede execution")
+            difference = int(target) - positions.get(symbol, {}).get("shares", 0)
+            if difference:
+                order(date, symbol, "buy" if difference > 0 else "sell", abs(difference), used,
+                      observation_date=observed)
+
+        return SimpleNamespace(previous_close_nav=previous_total, cash=lambda: cash,
+            positions=lambda: {symbol: {field: position[field] for field in
+                ("shares", "available", "average_cost", "last_price")} for symbol, position in positions.items()},
+            open_value=lambda: value(date, "open")[0], quote=quote, order_target=order_target)
 
     def finish_plan(date, status):
         nonlocal plan
@@ -664,6 +737,8 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                 if claim["claim_kind"] == "cash_dividend" and claim["tax_amount"]:
                     cash_move(date, "dividend_tax", claim["symbol"], -claim["tax_amount"])
                 claim["paid_date"] = date
+        if policy_step is not None:
+            policy_step(date, policy_view(date, used))
         if date in scheduled:
             if plan is not None:
                 finish_plan(date, "superseded")

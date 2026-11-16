@@ -1,0 +1,726 @@
+{
+  "schema_version": 1,
+  "study_id": "factor-research",
+  "experiment_id": "initial16-training__historical800",
+  "archived_on": "2026-11-16",
+  "status": "valid-research-result-no-adoption",
+  "period": {
+    "start": "2018-01-02",
+    "end": "2020-12-31",
+    "fit_cutoff": "2021-01-01T00:00:00+08:00"
+  },
+  "universe": "Historical observation-dateCSI300 unionCSI500 ordinary A-shares; complete16 feature cohort for combination; all missing grids retained privately and coverage archived.",
+  "benchmark": "Same-date own/common feature cohorts; family-equal simple versus registered learned models. No account benchmark return.",
+  "cost": "Gross proportional-unit forward labels; cash rights not reinvested, no fees/tax/execution/capacity claim.",
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/evaluate_initial_factors.py",
+      "src/quant_research/factors/diagnostics.py",
+      "studies/factor-research/build_initial_panel.py",
+      "studies/factor-research/verify_initial_panel.py"
+    ]
+  },
+  "inputs": [
+    {
+      "dataset": "versioned-wide-income-1-4-5",
+      "provider": "Tushare-compatible existing subscription",
+      "version": "191b81b0a8a6c386cbdf08359223a80ede7f6d1ec26e16d0a78d89eff5766db6",
+      "date_range": {
+        "start": "2014-01-01",
+        "end": "2026-10-23"
+      },
+      "row_count": 193427,
+      "symbol_count": 1403,
+      "quality_grade": "B",
+      "source_url": "https://tushare.pro/document/2?doc_id=33"
+    },
+    {
+      "dataset": "original-price-and-causal-gross-return-panel",
+      "provider": "Qlib community original-price reconstruction plus reviewed actions and dated context",
+      "version": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+      "date_range": {
+        "start": "2016-12-26",
+        "end": "2026-10-23"
+      },
+      "symbol_count": 1403,
+      "quality_grade": "B",
+      "source_url": "https://github.com/chenditc/investment_data"
+    }
+  ],
+  "coverage": {
+    "requested_symbols": 1403,
+    "observations": 107,
+    "feature_rows": 2401936,
+    "label_rows": 450363,
+    "context_rows": 150121,
+    "observation_grid": {
+      "first": "2018-01-05T00:00:00",
+      "last": "2026-10-08T00:00:00",
+      "anchor": "2014-01-02",
+      "stride_sessions": 20,
+      "needed_warmup_start": "2016-12-26T00:00:00",
+      "source_end": "2026-10-23T00:00:00"
+    },
+    "feature_status_counts": {
+      "all_requested": {
+        "amount_level_20": {
+          "ok": 134387,
+          "missing_input": 15627,
+          "unsupported_instrument_units": 107
+        },
+        "amount_cv_20": {
+          "ok": 134387,
+          "missing_input": 15627,
+          "unsupported_instrument_units": 107
+        },
+        "turnover_level_20": {
+          "ok": 134025,
+          "missing_input": 15989,
+          "unsupported_instrument_units": 107
+        },
+        "turnover_cv_20": {
+          "ok": 134025,
+          "missing_input": 15989,
+          "unsupported_instrument_units": 107
+        },
+        "amihud_20": {
+          "ok": 134301,
+          "missing_input": 15713,
+          "unsupported_instrument_units": 107
+        },
+        "return_20": {
+          "ok": 134301,
+          "missing_input": 15713,
+          "unsupported_instrument_units": 107
+        },
+        "return_63": {
+          "ok": 131218,
+          "missing_input": 18796,
+          "unsupported_instrument_units": 107
+        },
+        "return_252": {
+          "ok": 118543,
+          "missing_input": 31471,
+          "unsupported_instrument_units": 107
+        },
+        "momentum_252_skip20": {
+          "ok": 119206,
+          "missing_input": 30808,
+          "unsupported_instrument_units": 107
+        },
+        "volatility_63": {
+          "ok": 131218,
+          "missing_input": 18796,
+          "unsupported_instrument_units": 107
+        },
+        "earnings_yield_ttm": {
+          "financial_unsupported_company_type": 9951,
+          "ok": 123620,
+          "missing_input": 7216,
+          "financial_invalid_market_cap": 8726,
+          "financial_conflicting_versions": 115,
+          "financial_unrecoverable_disclosed_period": 386,
+          "unsupported_instrument_units": 107
+        },
+        "sales_yield_ttm": {
+          "financial_unsupported_company_type": 9951,
+          "ok": 123598,
+          "missing_input": 7310,
+          "financial_invalid_market_cap": 8728,
+          "financial_unrecoverable_disclosed_period": 386,
+          "financial_conflicting_versions": 41,
+          "unsupported_instrument_units": 107
+        },
+        "operating_profit_yield_ttm": {
+          "financial_unsupported_company_type": 9951,
+          "ok": 123721,
+          "missing_input": 7694,
+          "financial_invalid_market_cap": 8249,
+          "financial_unrecoverable_disclosed_period": 386,
+          "financial_conflicting_versions": 13,
+          "unsupported_instrument_units": 107
+        },
+        "operating_margin_ttm": {
+          "financial_unsupported_company_type": 9951,
+          "ok": 131542,
+          "missing_input": 8089,
+          "financial_unrecoverable_disclosed_period": 386,
+          "financial_conflicting_versions": 46,
+          "unsupported_instrument_units": 107
+        },
+        "gross_margin_ttm": {
+          "financial_unsupported_company_type": 9951,
+          "ok": 131304,
+          "financial_conflicting_versions": 66,
+          "missing_input": 8307,
+          "financial_unrecoverable_disclosed_period": 386,
+          "unsupported_instrument_units": 107
+        },
+        "net_margin_ttm": {
+          "financial_unsupported_company_type": 9951,
+          "ok": 131564,
+          "missing_input": 8072,
+          "financial_unrecoverable_disclosed_period": 386,
+          "financial_conflicting_versions": 41,
+          "unsupported_instrument_units": 107
+        }
+      },
+      "historical_ordinary_a": {
+        "amount_level_20": {
+          "ok": 84451,
+          "missing_input": 1115
+        },
+        "amount_cv_20": {
+          "ok": 84451,
+          "missing_input": 1115
+        },
+        "turnover_level_20": {
+          "ok": 84348,
+          "missing_input": 1218
+        },
+        "turnover_cv_20": {
+          "ok": 84348,
+          "missing_input": 1218
+        },
+        "amihud_20": {
+          "ok": 84415,
+          "missing_input": 1151
+        },
+        "return_20": {
+          "ok": 84415,
+          "missing_input": 1151
+        },
+        "return_63": {
+          "ok": 83230,
+          "missing_input": 2336
+        },
+        "return_252": {
+          "ok": 77388,
+          "missing_input": 8178
+        },
+        "momentum_252_skip20": {
+          "ok": 77708,
+          "missing_input": 7858
+        },
+        "volatility_63": {
+          "ok": 83230,
+          "missing_input": 2336
+        },
+        "earnings_yield_ttm": {
+          "financial_unsupported_company_type": 8200,
+          "ok": 75333,
+          "financial_invalid_market_cap": 1879,
+          "financial_conflicting_versions": 113,
+          "missing_input": 31,
+          "financial_unrecoverable_disclosed_period": 10
+        },
+        "sales_yield_ttm": {
+          "financial_unsupported_company_type": 8200,
+          "ok": 75408,
+          "financial_invalid_market_cap": 1879,
+          "missing_input": 57,
+          "financial_unrecoverable_disclosed_period": 10,
+          "financial_conflicting_versions": 12
+        },
+        "operating_profit_yield_ttm": {
+          "financial_unsupported_company_type": 8200,
+          "ok": 75439,
+          "financial_invalid_market_cap": 1879,
+          "missing_input": 32,
+          "financial_unrecoverable_disclosed_period": 10,
+          "financial_conflicting_versions": 6
+        },
+        "operating_margin_ttm": {
+          "financial_unsupported_company_type": 8200,
+          "ok": 77272,
+          "missing_input": 72,
+          "financial_unrecoverable_disclosed_period": 10,
+          "financial_conflicting_versions": 12
+        },
+        "gross_margin_ttm": {
+          "financial_unsupported_company_type": 8200,
+          "ok": 77139,
+          "financial_conflicting_versions": 35,
+          "missing_input": 182,
+          "financial_unrecoverable_disclosed_period": 10
+        },
+        "net_margin_ttm": {
+          "financial_unsupported_company_type": 8200,
+          "ok": 77272,
+          "missing_input": 72,
+          "financial_unrecoverable_disclosed_period": 10,
+          "financial_conflicting_versions": 12
+        }
+      }
+    },
+    "label_status_counts": {
+      "5": {
+        "ok": 135640,
+        "blocked": 14481
+      },
+      "20": {
+        "ok": 134059,
+        "not_matured": 1402,
+        "blocked": 14660
+      },
+      "60": {
+        "ok": 131193,
+        "not_matured": 4206,
+        "blocked": 14722
+      }
+    },
+    "cohort_coverage": {
+      "all_requested_rows": 150121,
+      "historical_member_rows": 85618,
+      "ordinary_member_rows": 85566,
+      "common16_ordinary_member_rows": 68495
+    },
+    "instrument_scope_counts": {
+      "ordinary_a_share": 1402,
+      "cdr": 1
+    },
+    "label_arithmetic": {
+      "verified_rows": 400892,
+      "action_rows": 43147
+    },
+    "independent_checked_counts": {
+      "feature_rows": 2401936,
+      "label_rows": 450363,
+      "financial_ttm_checks": 792364,
+      "ratio_checks": 765349,
+      "label_wealth_checks": 400892,
+      "label_action_checks": 43147,
+      "partitions": 1403,
+      "partition_artifacts": 8418
+    }
+  },
+  "metrics": {
+    "estimates": [
+      {
+        "trial_id": "amount_level_20__h20__raw__common16__train-2018-2020",
+        "factor_id": "amount_level_20",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": 0.0010945539163310185,
+        "ci95": [
+          -0.046961854822838045,
+          0.05147317491801339
+        ],
+        "p_value": 0.9700149925037481,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "amount_cv_20__h20__raw__common16__train-2018-2020",
+        "factor_id": "amount_cv_20",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": -0.034570293275811,
+        "ci95": [
+          -0.07433111629599468,
+          0.009500834689526097
+        ],
+        "p_value": 0.11244377811094453,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "turnover_level_20__h20__raw__common16__train-2018-2020",
+        "factor_id": "turnover_level_20",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": -0.044070737425293986,
+        "ci95": [
+          -0.09707973166727861,
+          0.012270203147809897
+        ],
+        "p_value": 0.11044477761119441,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "turnover_cv_20__h20__raw__common16__train-2018-2020",
+        "factor_id": "turnover_cv_20",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": -0.027850949531062843,
+        "ci95": [
+          -0.06443905951791944,
+          0.012289336223344662
+        ],
+        "p_value": 0.17391304347826086,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "amihud_20__h20__raw__common16__train-2018-2020",
+        "factor_id": "amihud_20",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": -0.007056011698480034,
+        "ci95": [
+          -0.04861388818555906,
+          0.033948596596067256
+        ],
+        "p_value": 0.7501249375312344,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "return_20__h20__raw__common16__train-2018-2020",
+        "factor_id": "return_20",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": -0.029270977784327055,
+        "ci95": [
+          -0.06779518170923234,
+          0.007893981570322764
+        ],
+        "p_value": 0.12893553223388307,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "return_63__h20__raw__common16__train-2018-2020",
+        "factor_id": "return_63",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": 0.007869688175222168,
+        "ci95": [
+          -0.03944858186763819,
+          0.053383882290985556
+        ],
+        "p_value": 0.7241379310344828,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "return_252__h20__raw__common16__train-2018-2020",
+        "factor_id": "return_252",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": 0.04036448167982962,
+        "ci95": [
+          -0.01334313774676565,
+          0.09606172552249492
+        ],
+        "p_value": 0.14942528735632185,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "momentum_252_skip20__h20__raw__common16__train-2018-2020",
+        "factor_id": "momentum_252_skip20",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": 0.05255470527513503,
+        "ci95": [
+          -0.0024501703822177147,
+          0.1081022870558321
+        ],
+        "p_value": 0.06346826586706647,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "volatility_63__h20__raw__common16__train-2018-2020",
+        "factor_id": "volatility_63",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": -0.026787753018702107,
+        "ci95": [
+          -0.07921778499074704,
+          0.029306092806393843
+        ],
+        "p_value": 0.3268365817091454,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "earnings_yield_ttm__h20__raw__common16__train-2018-2020",
+        "factor_id": "earnings_yield_ttm",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": 0.005747800012774186,
+        "ci95": [
+          -0.03743768630984497,
+          0.04928796014426333
+        ],
+        "p_value": 0.791104447776112,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "sales_yield_ttm__h20__raw__common16__train-2018-2020",
+        "factor_id": "sales_yield_ttm",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": -0.03126097849556425,
+        "ci95": [
+          -0.08690934032632437,
+          0.026583490443438138
+        ],
+        "p_value": 0.26936531734132935,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "operating_profit_yield_ttm__h20__raw__common16__train-2018-2020",
+        "factor_id": "operating_profit_yield_ttm",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": 0.004546811353879102,
+        "ci95": [
+          -0.04278092118896614,
+          0.05183603571722265
+        ],
+        "p_value": 0.848575712143928,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "operating_margin_ttm__h20__raw__common16__train-2018-2020",
+        "factor_id": "operating_margin_ttm",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": 0.04245420469007171,
+        "ci95": [
+          0.0037333364202519186,
+          0.07736195016057323
+        ],
+        "p_value": 0.02498750624687656,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "gross_margin_ttm__h20__raw__common16__train-2018-2020",
+        "factor_id": "gross_margin_ttm",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": 0.03995498931161332,
+        "ci95": [
+          -0.015199674246422669,
+          0.0912213758512425
+        ],
+        "p_value": 0.14792603698150925,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      },
+      {
+        "trial_id": "net_margin_ttm__h20__raw__common16__train-2018-2020",
+        "factor_id": "net_margin_ttm",
+        "horizon": 20,
+        "style": "raw",
+        "cohort": "common16",
+        "primary_for_selection": true,
+        "mean_ic": 0.044301205546080476,
+        "ci95": [
+          0.005986817844455517,
+          0.07878823969953345
+        ],
+        "p_value": 0.017991004497751123,
+        "n_dates": 37,
+        "n_finite": 36,
+        "n_missing": 1,
+        "block_observations": 3,
+        "replications": 2000,
+        "finite_replications": 2000,
+        "seed": 20261116,
+        "status": "ok",
+        "warnings": [],
+        "multiplicity_adjusted": false,
+        "by_q_within_training_matrix": 1.0
+      }
+    ],
+    "complete_matrix": "raw/diagnostics.json"
+  },
+  "evaluation_contract_sha256": "b2bc9c91d22377b184c987b950a95a12647312ce29eda73cceacf2439fac3712",
+  "input_run_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+  "input_summary_sha256": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+  "acceptance_sha256": "2a3c32d2ed12c008b7de17afb389c162ea7eea674ec511fcf996fec48dd5b89c",
+  "source_sha256": {
+    "studies/factor-research/evaluate_initial_factors.py": "5c995a96e4bc4eebcb1848e6aae1b997cb7c49c2556b0476b801d8382f354f6c",
+    "src/quant_research/factors/diagnostics.py": "1f1e887b79894020b93a20548a7422d2590cf33c8a2e2965f636dc171049b30e",
+    "studies/factor-research/build_initial_panel.py": "e5018b15f23b654476e178e000236d17caf009191107bf26d7c9d2b4b9769132",
+    "studies/factor-research/verify_initial_panel.py": "c63aee39552af5efe669c46ffb236a4a2c270b5cb4473188a951d4ce1cacd132"
+  },
+  "artifacts_sha256": {
+    "per-date.csv": "4b4b175e25a3a7d69926af36c862661d1becb7fb9adfddf9a65d995a532f7b8c",
+    "diagnostics.json": "8e1b98c2c854ca81767b4e57683380164282ca3008be09b72676d6f1de68ad26",
+    "coverage.json": "21f6ba2dbaec489747933e20019995263a1a928250d56025792fb6c9366a2f0e"
+  },
+  "limitations": [
+    "B-grade historical market/financial inputs are not exhaustive issuer-vintage certification.",
+    "Price-wide2019/2020 dates overlap development history and are not untouched outer evidence.",
+    "No portfolio, fees, capacity or adoption conclusion follows from IC/group diagnostics."
+  ],
+  "primary_tests": 192,
+  "multiplicity": "Benjamini-Yekutieli across192 predeclared factor/horizon/style/cohort primary-block tests in this training matrix. Earlier four-factor staged results remain exploratory; this is not global search-adjusted or unseen confirmation.",
+  "selection_rule": "Only raw20 inner-training diagnostics may inform registered sign selection. Other horizons/styles/cohorts are diagnostic, not a post-hoc winner menu."
+}

@@ -1,0 +1,25 @@
+{
+  "dataset": "price_liquidity_panel",
+  "manifest_sha256": "91263d017007651caefac4d58d4e1d6d28d7fb113ce9be485620c4a60f953028",
+  "symbol_count": 3409,
+  "api": "dividend",
+  "request": "one full-history request per original historical symbol; cached successes reused",
+  "minimum_http_interval_seconds": 1.1,
+  "max_attempts": 3,
+  "max_logical_requests": 3409,
+  "audit_period": [
+    "2014-01-02",
+    "2026-10-23"
+  ],
+  "capital_filter": false,
+  "source_completeness_proven": false,
+  "registered_on": "2026-11-16",
+  "purpose": "Complete corporate-action request coverage of the original frozen3409-symbol signal universe after repeated true held-path gaps; no alpha/universe/parameter change.",
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/amihud-liquidity-premium/collect_dividend_inputs.py",
+      "studies/personal-active-quant/h1_tushare.py"
+    ]
+  }
+}

@@ -1,0 +1,4030 @@
+{
+  "schema_version": 1,
+  "study": "frozen-amihud-known-entitlement-input-audit",
+  "code_entry": "studies/factor-research/audit_amihud_actions.py",
+  "account_or_strategy_executed": false,
+  "scope": {
+    "legacy_account_sources": [
+      {
+        "path": "strategies/joinquant/amihud-liquidity-premium/backtests/2026-10-24__baseline__local-public-v1/raw/corporate_actions.csv.gz",
+        "sha256": "a4cae4a2c58a21c695c20106a2e91d0a3a81072b0a18d0e4e349f05270bffca2",
+        "applied_rows": 57
+      },
+      {
+        "path": "strategies/joinquant/amihud-liquidity-premium/backtests/2026-10-24__low-touch__local-public-v1/raw/corporate_actions.csv.gz",
+        "sha256": "49fb10cf785afa0d93b8f646fd50af1c1a21c1b5ac8cad2d7a9f97777355aca4",
+        "applied_rows": 58
+      }
+    ],
+    "event_keys": 58,
+    "issuers": 56,
+    "share_event_keys": [
+      "SH600540@2015-11-13",
+      "SH603039@2019-05-17",
+      "SH603158@2021-06-22",
+      "SH603839@2018-05-18",
+      "SH603938@2021-04-23",
+      "SZ002798@2018-05-18"
+    ],
+    "frozen_replay_universe_reduced": false
+  },
+  "input_summary": {
+    "local_dataset": "corporate_actions",
+    "selected_local_rows": 522,
+    "requested_dividend_issuers": 56,
+    "dividend_cache_status_counts": {
+      "success": 56
+    },
+    "dividend_original_rows": 2859,
+    "dividend_response_fingerprints_sha256": "f10a6ae92446e430a0fadb99e14916c92359d58bd2ac8b57c170fec185e4c83b",
+    "row_count_range": [
+      16,
+      87
+    ],
+    "complete_history_proven": false
+  },
+  "counts": {
+    "raw_held_statuses": {
+      "matched": 57,
+      "conflict": 1
+    },
+    "held_keys_requiring_originals_initially": 3,
+    "held_keys_with_sufficient_terms": 58,
+    "remaining_held_keys": 0,
+    "verified_official_documents": 5,
+    "additional_unresolved_candidates_outside_legacy_sample": 27
+  },
+  "minimum_remaining_original_requests": [],
+  "original_document_reviews": [
+    {
+      "id": "600540-2015-implementation",
+      "url": "https://static.cninfo.com.cn/finalpage/2015-11-06/1201755532.PDF",
+      "sha256": "02f71a0984aa3d2d8a6698926c494cce8dd85d11d48b5ace5091e644c7237571",
+      "published_on": "2015-11-06",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "finding": "完整实施方案仅资本公积每股转增0.3，不派现金、不送红股；登记11月12日、除权11月13日、上市11月16日。零现金是完整方案与本地0的核对结论，并非将TS空值视为0。",
+      "verified": true
+    },
+    {
+      "id": "603938-2020-implementation",
+      "url": "https://static.cninfo.com.cn/finalpage/2021-04-17/1209712656.PDF",
+      "sha256": "b895feb0145520e33fd3e40b099ff09f3b3e6d83abd283b5e7ce3bc356ee2868",
+      "published_on": "2021-04-17",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "finding": "每股现金0.08、送红股0.3；登记4月22日、除息及派现4月23日、红股上市4月26日。QFII税后现金0.042与送股计税相互印证。",
+      "verified": true
+    },
+    {
+      "id": "603938-ipo-par-value",
+      "url": "https://static.cninfo.com.cn/finalpage/2017-06-15/1203616562.PDF",
+      "sha256": "5646e7435ca5961335f16ecdeb29a82d8bfabf8f5917c189ac5cb8686429988f",
+      "published_on": "2017-06-15",
+      "pages": [
+        29
+      ],
+      "finding": "首次公开发行股票招股说明书摘要第二节明列：每股面值人民币1.00元；用于普通A股送红股税基，不使用发行价或净资产。",
+      "verified": true
+    },
+    {
+      "id": "603158-2020-implementation",
+      "url": "https://static.cninfo.com.cn/finalpage/2021-06-16/1210238634.PDF",
+      "sha256": "f4a3788434d1c8b50ed4436d53288858bdfb2be444c94e82b7d200549868484b",
+      "published_on": "2021-06-16",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "finding": "登记股东每股实际权益为现金0.15、送红股0.4；登记6月21日、除息及派现6月22日、上市6月23日。0.1470与0.3920用于全股本除权参考价，不能替代个户权益。",
+      "verified": true
+    },
+    {
+      "id": "603158-charter-par-value",
+      "url": "https://static.cninfo.com.cn/finalpage/2021-04-29/1209859152.PDF",
+      "sha256": "d9807e0e799b396a85976bb129d1a93bffc2ffeaf4f47d842627b6da9223e6d9",
+      "published_on": "2021-04-29",
+      "pages": [
+        5
+      ],
+      "finding": "公司章程第十八条明列普通股每股面值一元；实施公告QFII税后现金0.095与送股按面值计税相符。",
+      "verified": true
+    }
+  ],
+  "share_event_review": [
+    {
+      "event_key": "SH600540@2015-11-13",
+      "legacy_applied_action_types": [
+        "bonus"
+      ],
+      "raw_reconciliation_status": "conflict",
+      "raw_reconciliation_reasons": [
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "initial_input_gaps": [
+        "record-date-missing-or-invalid",
+        "share-availability-missing-or-invalid",
+        "share-components-missing-or-conflicting",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_terms": {
+        "cash_per_share": 0.0,
+        "share_multiplier": 1.3
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/600540.SH/2015-11-13/20150630",
+          "cash_dividend_per_pre_action_share": null,
+          "share_multiplier": "1.3",
+          "record_date": "2015-11-12",
+          "cash_available_date": null,
+          "share_available_date": "2015-11-16",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.3",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [
+            "missing-gross-cash-dividend"
+          ],
+          "audit_flags": []
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.0,
+        "share_multiplier": 1.3,
+        "record_date": "2015-11-12",
+        "pay_date": null,
+        "share_available_date": "2015-11-16",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.3,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [
+        "600540-2015-implementation"
+      ],
+      "original_fingerprints_verified": true,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603039@2019-05-17",
+      "legacy_applied_action_types": [
+        "bonus",
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.15,
+        "share_multiplier": 1.48
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603039.SH/2019-05-17/20181231",
+          "cash_dividend_per_pre_action_share": "0.15",
+          "share_multiplier": "1.48",
+          "record_date": "2019-05-16",
+          "cash_available_date": "2019-05-17",
+          "share_available_date": "2019-05-20",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.48",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [],
+          "audit_flags": []
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.15,
+        "share_multiplier": 1.48,
+        "record_date": "2019-05-16",
+        "pay_date": "2019-05-17",
+        "share_available_date": "2019-05-20",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.48,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603158@2021-06-22",
+      "legacy_applied_action_types": [
+        "bonus",
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [
+        "bonus-tax-basis-missing"
+      ],
+      "local_terms": {
+        "cash_per_share": 0.15,
+        "share_multiplier": 1.4
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603158.SH/2021-06-22/20201231",
+          "cash_dividend_per_pre_action_share": "0.15",
+          "share_multiplier": "1.4",
+          "record_date": "2021-06-21",
+          "cash_available_date": "2021-06-22",
+          "share_available_date": "2021-06-23",
+          "stock_bonus_rate": "0.4",
+          "capital_conversion_rate": "0",
+          "stock_component_source": "derived-total-minus-stock-bonus",
+          "derived_fields": [
+            "capital_conversion_rate"
+          ],
+          "exclusion_reasons": [],
+          "audit_flags": []
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.15,
+        "share_multiplier": 1.4,
+        "record_date": "2021-06-21",
+        "pay_date": "2021-06-22",
+        "share_available_date": "2021-06-23",
+        "stock_bonus_rate": 0.4,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2021-04-29/1209859152.PDF"
+      },
+      "original_document_ids": [
+        "603158-2020-implementation",
+        "603158-charter-par-value"
+      ],
+      "original_fingerprints_verified": true,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603839@2018-05-18",
+      "legacy_applied_action_types": [
+        "bonus",
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.5,
+        "share_multiplier": 1.4
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603839.SH/2018-05-18/20171231",
+          "cash_dividend_per_pre_action_share": "0.5",
+          "share_multiplier": "1.4",
+          "record_date": "2018-05-17",
+          "cash_available_date": "2018-05-18",
+          "share_available_date": "2018-05-21",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.4",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [],
+          "audit_flags": []
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.5,
+        "share_multiplier": 1.4,
+        "record_date": "2018-05-17",
+        "pay_date": "2018-05-18",
+        "share_available_date": "2018-05-21",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.4,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603938@2021-04-23",
+      "legacy_applied_action_types": [
+        "bonus",
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [
+        "bonus-tax-basis-missing"
+      ],
+      "local_terms": {
+        "cash_per_share": 0.08,
+        "share_multiplier": 1.3
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603938.SH/2021-04-23/20201231",
+          "cash_dividend_per_pre_action_share": "0.08",
+          "share_multiplier": "1.3",
+          "record_date": "2021-04-22",
+          "cash_available_date": "2021-04-23",
+          "share_available_date": "2021-04-26",
+          "stock_bonus_rate": "0.3",
+          "capital_conversion_rate": "0",
+          "stock_component_source": "derived-total-minus-stock-bonus",
+          "derived_fields": [
+            "capital_conversion_rate"
+          ],
+          "exclusion_reasons": [],
+          "audit_flags": []
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.08,
+        "share_multiplier": 1.3,
+        "record_date": "2021-04-22",
+        "pay_date": "2021-04-23",
+        "share_available_date": "2021-04-26",
+        "stock_bonus_rate": 0.3,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2017-06-15/1203616562.PDF"
+      },
+      "original_document_ids": [
+        "603938-2020-implementation",
+        "603938-ipo-par-value"
+      ],
+      "original_fingerprints_verified": true,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ002798@2018-05-18",
+      "legacy_applied_action_types": [
+        "bonus",
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.2,
+        "share_multiplier": 1.7
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002798.SZ/2018-05-18/20171231",
+          "cash_dividend_per_pre_action_share": "0.2",
+          "share_multiplier": "1.7",
+          "record_date": "2018-05-17",
+          "cash_available_date": "2018-05-18",
+          "share_available_date": "2018-05-18",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.7",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [],
+          "audit_flags": []
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.2,
+        "share_multiplier": 1.7,
+        "record_date": "2018-05-17",
+        "pay_date": "2018-05-18",
+        "share_available_date": "2018-05-18",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.7,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    }
+  ],
+  "events": [
+    {
+      "event_key": "SH600135@2020-07-02",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.047,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/600135.SH/2020-07-02/20191231",
+          "cash_dividend_per_pre_action_share": "0.047",
+          "share_multiplier": "1",
+          "record_date": "2020-07-01",
+          "cash_available_date": "2020-07-02",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.047,
+        "share_multiplier": 1.0,
+        "record_date": "2020-07-01",
+        "pay_date": "2020-07-02",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH600288@2024-08-27",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.012,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/600288.SH/2024-08-27/20231231",
+          "cash_dividend_per_pre_action_share": "0.012",
+          "share_multiplier": "1",
+          "record_date": "2024-08-26",
+          "cash_available_date": "2024-08-27",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.012,
+        "share_multiplier": 1.0,
+        "record_date": "2024-08-26",
+        "pay_date": "2024-08-27",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH600345@2022-08-05",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.05,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/600345.SH/2022-08-05/20211231",
+          "cash_dividend_per_pre_action_share": "0.05",
+          "share_multiplier": "1",
+          "record_date": "2022-08-04",
+          "cash_available_date": "2022-08-05",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.05,
+        "share_multiplier": 1.0,
+        "record_date": "2022-08-04",
+        "pay_date": "2022-08-05",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH600378@2015-05-22",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.08,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/600378.SH/2015-05-22/20141231",
+          "cash_dividend_per_pre_action_share": "0.08",
+          "share_multiplier": "1",
+          "record_date": "2015-05-21",
+          "cash_available_date": "2015-05-22",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.08,
+        "share_multiplier": 1.0,
+        "record_date": "2015-05-21",
+        "pay_date": "2015-05-22",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH600540@2015-11-13",
+      "legacy_applied_action_types": [
+        "bonus"
+      ],
+      "raw_reconciliation_status": "conflict",
+      "raw_reconciliation_reasons": [
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "initial_input_gaps": [
+        "record-date-missing-or-invalid",
+        "share-availability-missing-or-invalid",
+        "share-components-missing-or-conflicting",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_terms": {
+        "cash_per_share": 0.0,
+        "share_multiplier": 1.3
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/600540.SH/2015-11-13/20150630",
+          "cash_dividend_per_pre_action_share": null,
+          "share_multiplier": "1.3",
+          "record_date": "2015-11-12",
+          "cash_available_date": null,
+          "share_available_date": "2015-11-16",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.3",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [
+            "missing-gross-cash-dividend"
+          ],
+          "audit_flags": []
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.0,
+        "share_multiplier": 1.3,
+        "record_date": "2015-11-12",
+        "pay_date": null,
+        "share_available_date": "2015-11-16",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.3,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [
+        "600540-2015-implementation"
+      ],
+      "original_fingerprints_verified": true,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH600619@2015-06-23",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/600619.SH/2015-06-23/20141231",
+          "cash_dividend_per_pre_action_share": "0.1",
+          "share_multiplier": "1",
+          "record_date": "2015-06-19",
+          "cash_available_date": "2015-06-23",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.0,
+        "record_date": "2015-06-19",
+        "pay_date": "2015-06-23",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH600843@2022-07-27",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.05,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/600843.SH/2022-07-27/20211231",
+          "cash_dividend_per_pre_action_share": "0.05",
+          "share_multiplier": "1",
+          "record_date": "2022-07-26",
+          "cash_available_date": "2022-07-27",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.05,
+        "share_multiplier": 1.0,
+        "record_date": "2022-07-26",
+        "pay_date": "2022-07-27",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603015@2021-06-29",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603015.SH/2021-06-29/20201231",
+          "cash_dividend_per_pre_action_share": "0.1",
+          "share_multiplier": "1",
+          "record_date": "2021-06-28",
+          "cash_available_date": "2021-06-29",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.0,
+        "record_date": "2021-06-28",
+        "pay_date": "2021-06-29",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603039@2019-05-17",
+      "legacy_applied_action_types": [
+        "bonus",
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.15,
+        "share_multiplier": 1.48
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603039.SH/2019-05-17/20181231",
+          "cash_dividend_per_pre_action_share": "0.15",
+          "share_multiplier": "1.48",
+          "record_date": "2019-05-16",
+          "cash_available_date": "2019-05-17",
+          "share_available_date": "2019-05-20",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.48",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [],
+          "audit_flags": []
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.15,
+        "share_multiplier": 1.48,
+        "record_date": "2019-05-16",
+        "pay_date": "2019-05-17",
+        "share_available_date": "2019-05-20",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.48,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603112@2022-06-20",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.22599999999999998,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603112.SH/2022-06-20/20211231",
+          "cash_dividend_per_pre_action_share": "0.226",
+          "share_multiplier": "1",
+          "record_date": "2022-06-17",
+          "cash_available_date": "2022-06-20",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.22599999999999998,
+        "share_multiplier": 1.0,
+        "record_date": "2022-06-17",
+        "pay_date": "2022-06-20",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603115@2025-06-25",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.6,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603115.SH/2025-06-25/20241231",
+          "cash_dividend_per_pre_action_share": "0.6",
+          "share_multiplier": "1",
+          "record_date": "2025-06-24",
+          "cash_available_date": "2025-06-25",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.6,
+        "share_multiplier": 1.0,
+        "record_date": "2025-06-24",
+        "pay_date": "2025-06-25",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603158@2021-06-22",
+      "legacy_applied_action_types": [
+        "bonus",
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [
+        "bonus-tax-basis-missing"
+      ],
+      "local_terms": {
+        "cash_per_share": 0.15,
+        "share_multiplier": 1.4
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603158.SH/2021-06-22/20201231",
+          "cash_dividend_per_pre_action_share": "0.15",
+          "share_multiplier": "1.4",
+          "record_date": "2021-06-21",
+          "cash_available_date": "2021-06-22",
+          "share_available_date": "2021-06-23",
+          "stock_bonus_rate": "0.4",
+          "capital_conversion_rate": "0",
+          "stock_component_source": "derived-total-minus-stock-bonus",
+          "derived_fields": [
+            "capital_conversion_rate"
+          ],
+          "exclusion_reasons": [],
+          "audit_flags": []
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.15,
+        "share_multiplier": 1.4,
+        "record_date": "2021-06-21",
+        "pay_date": "2021-06-22",
+        "share_available_date": "2021-06-23",
+        "stock_bonus_rate": 0.4,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2021-04-29/1209859152.PDF"
+      },
+      "original_document_ids": [
+        "603158-2020-implementation",
+        "603158-charter-par-value"
+      ],
+      "original_fingerprints_verified": true,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603166@2023-04-13",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603166.SH/2023-04-13/20221231",
+          "cash_dividend_per_pre_action_share": "0.1",
+          "share_multiplier": "1",
+          "record_date": "2023-04-12",
+          "cash_available_date": "2023-04-13",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.0,
+        "record_date": "2023-04-12",
+        "pay_date": "2023-04-13",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603172@2026-06-15",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.06999999999999999,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603172.SH/2026-06-15/20251231",
+          "cash_dividend_per_pre_action_share": "0.07",
+          "share_multiplier": "1",
+          "record_date": "2026-06-12",
+          "cash_available_date": "2026-06-15",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.06999999999999999,
+        "share_multiplier": 1.0,
+        "record_date": "2026-06-12",
+        "pay_date": "2026-06-15",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603181@2020-05-28",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.3,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603181.SH/2020-05-28/20191231",
+          "cash_dividend_per_pre_action_share": "0.3",
+          "share_multiplier": "1",
+          "record_date": "2020-05-27",
+          "cash_available_date": "2020-05-28",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.3,
+        "share_multiplier": 1.0,
+        "record_date": "2020-05-27",
+        "pay_date": "2020-05-28",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603223@2020-06-01",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.003,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603223.SH/2020-06-01/20191231",
+          "cash_dividend_per_pre_action_share": "0.003",
+          "share_multiplier": "1",
+          "record_date": "2020-05-29",
+          "cash_available_date": "2020-06-01",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.003,
+        "share_multiplier": 1.0,
+        "record_date": "2020-05-29",
+        "pay_date": "2020-06-01",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603232@2022-06-16",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.13,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603232.SH/2022-06-16/20211231",
+          "cash_dividend_per_pre_action_share": "0.13",
+          "share_multiplier": "1",
+          "record_date": "2022-06-15",
+          "cash_available_date": "2022-06-16",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.13,
+        "share_multiplier": 1.0,
+        "record_date": "2022-06-15",
+        "pay_date": "2022-06-16",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603237@2026-06-09",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.5,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603237.SH/2026-06-09/20251231",
+          "cash_dividend_per_pre_action_share": "0.5",
+          "share_multiplier": "1",
+          "record_date": "2026-06-08",
+          "cash_available_date": "2026-06-09",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.5,
+        "share_multiplier": 1.0,
+        "record_date": "2026-06-08",
+        "pay_date": "2026-06-09",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603258@2018-05-09",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.207,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603258.SH/2018-05-09/20171231",
+          "cash_dividend_per_pre_action_share": "0.207",
+          "share_multiplier": "1",
+          "record_date": "2018-05-08",
+          "cash_available_date": "2018-05-09",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.207,
+        "share_multiplier": 1.0,
+        "record_date": "2018-05-08",
+        "pay_date": "2018-05-09",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603258@2019-05-17",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.16999999999999998,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603258.SH/2019-05-17/20181231",
+          "cash_dividend_per_pre_action_share": "0.17",
+          "share_multiplier": "1",
+          "record_date": "2019-05-16",
+          "cash_available_date": "2019-05-17",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.16999999999999998,
+        "share_multiplier": 1.0,
+        "record_date": "2019-05-16",
+        "pay_date": "2019-05-17",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603291@2026-06-04",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.2,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603291.SH/2026-06-04/20251231",
+          "cash_dividend_per_pre_action_share": "0.2",
+          "share_multiplier": "1",
+          "record_date": "2026-06-03",
+          "cash_available_date": "2026-06-04",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.2,
+        "share_multiplier": 1.0,
+        "record_date": "2026-06-03",
+        "pay_date": "2026-06-04",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603297@2021-05-25",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.53,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603297.SH/2021-05-25/20201231",
+          "cash_dividend_per_pre_action_share": "0.53",
+          "share_multiplier": "1",
+          "record_date": "2021-05-24",
+          "cash_available_date": "2021-05-25",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.53,
+        "share_multiplier": 1.0,
+        "record_date": "2021-05-24",
+        "pay_date": "2021-05-25",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603385@2025-06-09",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.11000000000000001,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603385.SH/2025-06-09/20241231",
+          "cash_dividend_per_pre_action_share": "0.11",
+          "share_multiplier": "1",
+          "record_date": "2025-06-06",
+          "cash_available_date": "2025-06-09",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.11000000000000001,
+        "share_multiplier": 1.0,
+        "record_date": "2025-06-06",
+        "pay_date": "2025-06-09",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603386@2023-06-15",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.2,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603386.SH/2023-06-15/20221231",
+          "cash_dividend_per_pre_action_share": "0.2",
+          "share_multiplier": "1",
+          "record_date": "2023-06-14",
+          "cash_available_date": "2023-06-15",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.2,
+        "share_multiplier": 1.0,
+        "record_date": "2023-06-14",
+        "pay_date": "2023-06-15",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603578@2020-06-12",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.21000000000000002,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603578.SH/2020-06-12/20191231",
+          "cash_dividend_per_pre_action_share": "0.21",
+          "share_multiplier": "1",
+          "record_date": "2020-06-11",
+          "cash_available_date": "2020-06-12",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.21000000000000002,
+        "share_multiplier": 1.0,
+        "record_date": "2020-06-11",
+        "pay_date": "2020-06-12",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603579@2024-10-16",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.3,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603579.SH/2024-10-16/20240630",
+          "cash_dividend_per_pre_action_share": "0.3",
+          "share_multiplier": "1",
+          "record_date": "2024-10-15",
+          "cash_available_date": "2024-10-16",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.3,
+        "share_multiplier": 1.0,
+        "record_date": "2024-10-15",
+        "pay_date": "2024-10-16",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603586@2025-11-28",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603586.SH/2025-11-28/20250930",
+          "cash_dividend_per_pre_action_share": "0.1",
+          "share_multiplier": "1",
+          "record_date": "2025-11-27",
+          "cash_available_date": "2025-11-28",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.0,
+        "record_date": "2025-11-27",
+        "pay_date": "2025-11-28",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603700@2021-06-11",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.4,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603700.SH/2021-06-11/20201231",
+          "cash_dividend_per_pre_action_share": "0.4",
+          "share_multiplier": "1",
+          "record_date": "2021-06-10",
+          "cash_available_date": "2021-06-11",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        },
+        {
+          "source_ref": "tushare-compatible/dividend/603700.SH/2021-06-11/20201231",
+          "cash_dividend_per_pre_action_share": "0.4",
+          "share_multiplier": "1",
+          "record_date": "2021-06-10",
+          "cash_available_date": "2021-06-11",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [
+            "duplicate-action-version"
+          ],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.4,
+        "share_multiplier": 1.0,
+        "record_date": "2021-06-10",
+        "pay_date": "2021-06-11",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603701@2024-06-04",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.025,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603701.SH/2024-06-04/20231231",
+          "cash_dividend_per_pre_action_share": "0.025",
+          "share_multiplier": "1",
+          "record_date": "2024-06-03",
+          "cash_available_date": "2024-06-04",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.025,
+        "share_multiplier": 1.0,
+        "record_date": "2024-06-03",
+        "pay_date": "2024-06-04",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603726@2025-06-27",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.4,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603726.SH/2025-06-27/20241231",
+          "cash_dividend_per_pre_action_share": "0.4",
+          "share_multiplier": "1",
+          "record_date": "2025-06-26",
+          "cash_available_date": "2025-06-27",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.4,
+        "share_multiplier": 1.0,
+        "record_date": "2025-06-26",
+        "pay_date": "2025-06-27",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603727@2025-05-23",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.25,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603727.SH/2025-05-23/20241231",
+          "cash_dividend_per_pre_action_share": "0.25",
+          "share_multiplier": "1",
+          "record_date": "2025-05-22",
+          "cash_available_date": "2025-05-23",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.25,
+        "share_multiplier": 1.0,
+        "record_date": "2025-05-22",
+        "pay_date": "2025-05-23",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603811@2019-05-24",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.3,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603811.SH/2019-05-24/20181231",
+          "cash_dividend_per_pre_action_share": "0.3",
+          "share_multiplier": "1",
+          "record_date": "2019-05-23",
+          "cash_available_date": "2019-05-24",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.3,
+        "share_multiplier": 1.0,
+        "record_date": "2019-05-23",
+        "pay_date": "2019-05-24",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603817@2018-06-07",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.023,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603817.SH/2018-06-07/20171231",
+          "cash_dividend_per_pre_action_share": "0.023",
+          "share_multiplier": "1",
+          "record_date": "2018-06-06",
+          "cash_available_date": "2018-06-07",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.023,
+        "share_multiplier": 1.0,
+        "record_date": "2018-06-06",
+        "pay_date": "2018-06-07",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603839@2018-05-18",
+      "legacy_applied_action_types": [
+        "bonus",
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.5,
+        "share_multiplier": 1.4
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603839.SH/2018-05-18/20171231",
+          "cash_dividend_per_pre_action_share": "0.5",
+          "share_multiplier": "1.4",
+          "record_date": "2018-05-17",
+          "cash_available_date": "2018-05-18",
+          "share_available_date": "2018-05-21",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.4",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [],
+          "audit_flags": []
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.5,
+        "share_multiplier": 1.4,
+        "record_date": "2018-05-17",
+        "pay_date": "2018-05-18",
+        "share_available_date": "2018-05-21",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.4,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603869@2022-07-15",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.015040000000000001,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603869.SH/2022-07-15/20211231",
+          "cash_dividend_per_pre_action_share": "0.01504",
+          "share_multiplier": "1",
+          "record_date": "2022-07-14",
+          "cash_available_date": "2022-07-15",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        },
+        {
+          "source_ref": "tushare-compatible/dividend/603869.SH/2022-07-15/20211231",
+          "cash_dividend_per_pre_action_share": "0.01504",
+          "share_multiplier": "1",
+          "record_date": "2022-07-14",
+          "cash_available_date": "2022-07-15",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [
+            "duplicate-action-version"
+          ],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.015040000000000001,
+        "share_multiplier": 1.0,
+        "record_date": "2022-07-14",
+        "pay_date": "2022-07-15",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603900@2021-07-01",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.3,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603900.SH/2021-07-01/20201231",
+          "cash_dividend_per_pre_action_share": "0.3",
+          "share_multiplier": "1",
+          "record_date": "2021-06-30",
+          "cash_available_date": "2021-07-01",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.3,
+        "share_multiplier": 1.0,
+        "record_date": "2021-06-30",
+        "pay_date": "2021-07-01",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603901@2020-06-12",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.06999999999999999,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603901.SH/2020-06-12/20191231",
+          "cash_dividend_per_pre_action_share": "0.07",
+          "share_multiplier": "1",
+          "record_date": "2020-06-11",
+          "cash_available_date": "2020-06-12",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.06999999999999999,
+        "share_multiplier": 1.0,
+        "record_date": "2020-06-11",
+        "pay_date": "2020-06-12",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603918@2018-06-28",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.06,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603918.SH/2018-06-28/20171231",
+          "cash_dividend_per_pre_action_share": "0.06",
+          "share_multiplier": "1",
+          "record_date": "2018-06-27",
+          "cash_available_date": "2018-06-28",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.06,
+        "share_multiplier": 1.0,
+        "record_date": "2018-06-27",
+        "pay_date": "2018-06-28",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603938@2021-04-23",
+      "legacy_applied_action_types": [
+        "bonus",
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [
+        "bonus-tax-basis-missing"
+      ],
+      "local_terms": {
+        "cash_per_share": 0.08,
+        "share_multiplier": 1.3
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603938.SH/2021-04-23/20201231",
+          "cash_dividend_per_pre_action_share": "0.08",
+          "share_multiplier": "1.3",
+          "record_date": "2021-04-22",
+          "cash_available_date": "2021-04-23",
+          "share_available_date": "2021-04-26",
+          "stock_bonus_rate": "0.3",
+          "capital_conversion_rate": "0",
+          "stock_component_source": "derived-total-minus-stock-bonus",
+          "derived_fields": [
+            "capital_conversion_rate"
+          ],
+          "exclusion_reasons": [],
+          "audit_flags": []
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.08,
+        "share_multiplier": 1.3,
+        "record_date": "2021-04-22",
+        "pay_date": "2021-04-23",
+        "share_available_date": "2021-04-26",
+        "stock_bonus_rate": 0.3,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2017-06-15/1203616562.PDF"
+      },
+      "original_document_ids": [
+        "603938-2020-implementation",
+        "603938-ipo-par-value"
+      ],
+      "original_fingerprints_verified": true,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH603999@2022-06-29",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.045,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603999.SH/2022-06-29/20211231",
+          "cash_dividend_per_pre_action_share": "0.045",
+          "share_multiplier": "1",
+          "record_date": "2022-06-28",
+          "cash_available_date": "2022-06-29",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.045,
+        "share_multiplier": 1.0,
+        "record_date": "2022-06-28",
+        "pay_date": "2022-06-29",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH605060@2023-05-11",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.33999999999999997,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/605060.SH/2023-05-11/20221231",
+          "cash_dividend_per_pre_action_share": "0.34",
+          "share_multiplier": "1",
+          "record_date": "2023-05-10",
+          "cash_available_date": "2023-05-11",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.33999999999999997,
+        "share_multiplier": 1.0,
+        "record_date": "2023-05-10",
+        "pay_date": "2023-05-11",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SH605100@2024-06-07",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.4,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/605100.SH/2024-06-07/20231231",
+          "cash_dividend_per_pre_action_share": "0.4",
+          "share_multiplier": "1",
+          "record_date": "2024-06-06",
+          "cash_available_date": "2024-06-07",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.4,
+        "share_multiplier": 1.0,
+        "record_date": "2024-06-06",
+        "pay_date": "2024-06-07",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ000421@2015-06-18",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.08,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/000421.SZ/2015-06-18/20141231",
+          "cash_dividend_per_pre_action_share": "0.08",
+          "share_multiplier": "1",
+          "record_date": "2015-06-17",
+          "cash_available_date": "2015-06-18",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.08,
+        "share_multiplier": 1.0,
+        "record_date": "2015-06-17",
+        "pay_date": "2015-06-18",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ000421@2022-06-30",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/000421.SZ/2022-06-30/20211231",
+          "cash_dividend_per_pre_action_share": "0.1",
+          "share_multiplier": "1",
+          "record_date": "2022-06-29",
+          "cash_available_date": "2022-06-30",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.0,
+        "record_date": "2022-06-29",
+        "pay_date": "2022-06-30",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ000967@2015-05-29",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.06,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/000967.SZ/2015-05-29/20141231",
+          "cash_dividend_per_pre_action_share": "0.06",
+          "share_multiplier": "1",
+          "record_date": "2015-05-28",
+          "cash_available_date": "2015-05-29",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.06,
+        "share_multiplier": 1.0,
+        "record_date": "2015-05-28",
+        "pay_date": "2015-05-29",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ002012@2022-06-16",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.02,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002012.SZ/2022-06-16/20211231",
+          "cash_dividend_per_pre_action_share": "0.02",
+          "share_multiplier": "1",
+          "record_date": "2022-06-15",
+          "cash_available_date": "2022-06-16",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.02,
+        "share_multiplier": 1.0,
+        "record_date": "2022-06-15",
+        "pay_date": "2022-06-16",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ002062@2024-05-17",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002062.SZ/2024-05-17/20231231",
+          "cash_dividend_per_pre_action_share": "0.1",
+          "share_multiplier": "1",
+          "record_date": "2024-05-16",
+          "cash_available_date": "2024-05-17",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.0,
+        "record_date": "2024-05-16",
+        "pay_date": "2024-05-17",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ002291@2015-05-20",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002291.SZ/2015-05-20/20141231",
+          "cash_dividend_per_pre_action_share": "0.1",
+          "share_multiplier": "1",
+          "record_date": "2015-05-19",
+          "cash_available_date": "2015-05-20",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.0,
+        "record_date": "2015-05-19",
+        "pay_date": "2015-05-20",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ002327@2021-06-08",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.5,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002327.SZ/2021-06-08/20201231",
+          "cash_dividend_per_pre_action_share": "0.5",
+          "share_multiplier": "1",
+          "record_date": "2021-06-07",
+          "cash_available_date": "2021-06-08",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.5,
+        "share_multiplier": 1.0,
+        "record_date": "2021-06-07",
+        "pay_date": "2021-06-08",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ002538@2021-05-31",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.25,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002538.SZ/2021-05-31/20201231",
+          "cash_dividend_per_pre_action_share": "0.25",
+          "share_multiplier": "1",
+          "record_date": "2021-05-28",
+          "cash_available_date": "2021-05-31",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.25,
+        "share_multiplier": 1.0,
+        "record_date": "2021-05-28",
+        "pay_date": "2021-05-31",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ002546@2023-05-18",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.12,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002546.SZ/2023-05-18/20221231",
+          "cash_dividend_per_pre_action_share": "0.12",
+          "share_multiplier": "1",
+          "record_date": "2023-05-17",
+          "cash_available_date": "2023-05-18",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.12,
+        "share_multiplier": 1.0,
+        "record_date": "2023-05-17",
+        "pay_date": "2023-05-18",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ002584@2015-06-02",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.04,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002584.SZ/2015-06-02/20141231",
+          "cash_dividend_per_pre_action_share": "0.04",
+          "share_multiplier": "1",
+          "record_date": "2015-06-01",
+          "cash_available_date": "2015-06-02",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.04,
+        "share_multiplier": 1.0,
+        "record_date": "2015-06-01",
+        "pay_date": "2015-06-02",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ002612@2018-05-10",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.15,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002612.SZ/2018-05-10/20171231",
+          "cash_dividend_per_pre_action_share": "0.15",
+          "share_multiplier": "1",
+          "record_date": "2018-05-09",
+          "cash_available_date": "2018-05-10",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.15,
+        "share_multiplier": 1.0,
+        "record_date": "2018-05-09",
+        "pay_date": "2018-05-10",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ002623@2022-05-17",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.06,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002623.SZ/2022-05-17/20211231",
+          "cash_dividend_per_pre_action_share": "0.06",
+          "share_multiplier": "1",
+          "record_date": "2022-05-16",
+          "cash_available_date": "2022-05-17",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.06,
+        "share_multiplier": 1.0,
+        "record_date": "2022-05-16",
+        "pay_date": "2022-05-17",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ002713@2018-06-08",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 1.1,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002713.SZ/2018-06-08/20171231",
+          "cash_dividend_per_pre_action_share": "1.1",
+          "share_multiplier": "1",
+          "record_date": "2018-06-07",
+          "cash_available_date": "2018-06-08",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 1.1,
+        "share_multiplier": 1.0,
+        "record_date": "2018-06-07",
+        "pay_date": "2018-06-08",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ002763@2019-05-27",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.45,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002763.SZ/2019-05-27/20181231",
+          "cash_dividend_per_pre_action_share": "0.45",
+          "share_multiplier": "1",
+          "record_date": "2019-05-24",
+          "cash_available_date": "2019-05-27",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.45,
+        "share_multiplier": 1.0,
+        "record_date": "2019-05-24",
+        "pay_date": "2019-05-27",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ002798@2018-05-18",
+      "legacy_applied_action_types": [
+        "bonus",
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.2,
+        "share_multiplier": 1.7
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002798.SZ/2018-05-18/20171231",
+          "cash_dividend_per_pre_action_share": "0.2",
+          "share_multiplier": "1.7",
+          "record_date": "2018-05-17",
+          "cash_available_date": "2018-05-18",
+          "share_available_date": "2018-05-18",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.7",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [],
+          "audit_flags": []
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.2,
+        "share_multiplier": 1.7,
+        "record_date": "2018-05-17",
+        "pay_date": "2018-05-18",
+        "share_available_date": "2018-05-18",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.7,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    },
+    {
+      "event_key": "SZ002907@2026-06-04",
+      "legacy_applied_action_types": [
+        "cash_dividend"
+      ],
+      "raw_reconciliation_status": "matched",
+      "raw_reconciliation_reasons": [],
+      "initial_input_gaps": [],
+      "local_terms": {
+        "cash_per_share": 0.04,
+        "share_multiplier": 1.0
+      },
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002907.SZ/2026-06-04/20251231",
+          "cash_dividend_per_pre_action_share": "0.04",
+          "share_multiplier": "1",
+          "record_date": "2026-06-03",
+          "cash_available_date": "2026-06-04",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ],
+      "reviewed_terms": {
+        "cash_per_share": 0.04,
+        "share_multiplier": 1.0,
+        "record_date": "2026-06-03",
+        "pay_date": "2026-06-04",
+        "share_available_date": null,
+        "stock_bonus_rate": null,
+        "capital_conversion_rate": null,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "original_document_ids": [],
+      "original_fingerprints_verified": null,
+      "economic_term_status": "sufficient-for-this-known-key",
+      "remaining_problems": [],
+      "runtime_projection_applied": false
+    }
+  ],
+  "additional_unresolved_candidates": [
+    {
+      "event_key": "SZ002538@2014-04-22",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002538.SZ/2014-04-22/20131231",
+          "cash_dividend_per_pre_action_share": "0.1",
+          "share_multiplier": "1",
+          "record_date": "2014-04-21",
+          "cash_available_date": "2014-04-22",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "event_key": "SZ002546@2014-04-29",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002546.SZ/2014-04-29/20131231",
+          "cash_dividend_per_pre_action_share": "0.4",
+          "share_multiplier": "1.5",
+          "record_date": "2014-04-28",
+          "cash_available_date": "2014-04-29",
+          "share_available_date": "2014-04-29",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.5",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [],
+          "audit_flags": []
+        }
+      ]
+    },
+    {
+      "event_key": "SZ002062@2014-04-30",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002062.SZ/2014-04-30/20131231",
+          "cash_dividend_per_pre_action_share": "0.05",
+          "share_multiplier": "1.4",
+          "record_date": "2014-04-29",
+          "cash_available_date": "2014-04-30",
+          "share_available_date": "2014-04-30",
+          "stock_bonus_rate": "0.4",
+          "capital_conversion_rate": "0",
+          "stock_component_source": "derived-total-minus-stock-bonus",
+          "derived_fields": [
+            "capital_conversion_rate"
+          ],
+          "exclusion_reasons": [],
+          "audit_flags": []
+        }
+      ]
+    },
+    {
+      "event_key": "SZ002327@2014-04-30",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002327.SZ/2014-04-30/20131231",
+          "cash_dividend_per_pre_action_share": "0.0999394",
+          "share_multiplier": "1.2998183",
+          "record_date": "2014-04-29",
+          "cash_available_date": "2014-04-30",
+          "share_available_date": "2014-04-30",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.2998183",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [],
+          "audit_flags": []
+        },
+        {
+          "source_ref": "tushare-compatible/dividend/002327.SZ/2014-04-30/20131231",
+          "cash_dividend_per_pre_action_share": "0.0999394",
+          "share_multiplier": "1.2998183",
+          "record_date": "2014-04-29",
+          "cash_available_date": "2014-04-30",
+          "share_available_date": "2014-04-30",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.2998183",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [
+            "duplicate-action-version"
+          ],
+          "audit_flags": []
+        }
+      ]
+    },
+    {
+      "event_key": "SH600378@2014-05-06",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/600378.SH/2014-05-06/20131231",
+          "cash_dividend_per_pre_action_share": "0.1",
+          "share_multiplier": "1",
+          "record_date": "2014-05-05",
+          "cash_available_date": "2014-05-12",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "event_key": "SZ000421@2014-05-22",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/000421.SZ/2014-05-22/20131231",
+          "cash_dividend_per_pre_action_share": "0.05",
+          "share_multiplier": "1",
+          "record_date": "2014-05-21",
+          "cash_available_date": "2014-05-22",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "event_key": "SZ002713@2014-05-30",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002713.SZ/2014-05-30/20131231",
+          "cash_dividend_per_pre_action_share": "0.5",
+          "share_multiplier": "1",
+          "record_date": "2014-05-29",
+          "cash_available_date": "2014-05-30",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "event_key": "SZ002612@2014-06-05",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002612.SZ/2014-06-05/20131231",
+          "cash_dividend_per_pre_action_share": "0.6",
+          "share_multiplier": "1",
+          "record_date": "2014-06-04",
+          "cash_available_date": "2014-06-05",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "event_key": "SZ000967@2014-06-06",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/000967.SZ/2014-06-06/20131231",
+          "cash_dividend_per_pre_action_share": "0.04",
+          "share_multiplier": "1",
+          "record_date": "2014-06-05",
+          "cash_available_date": "2014-06-06",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "event_key": "SH600135@2014-06-13",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/600135.SH/2014-06-13/20131231",
+          "cash_dividend_per_pre_action_share": "0.022",
+          "share_multiplier": "1",
+          "record_date": "2014-06-12",
+          "cash_available_date": "2014-06-13",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "event_key": "SZ002584@2014-06-20",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002584.SZ/2014-06-20/20131231",
+          "cash_dividend_per_pre_action_share": "0.025",
+          "share_multiplier": "1",
+          "record_date": "2014-06-19",
+          "cash_available_date": "2014-06-20",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "event_key": "SZ002623@2014-07-08",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002623.SZ/2014-07-08/20131231",
+          "cash_dividend_per_pre_action_share": "0.04",
+          "share_multiplier": "1",
+          "record_date": "2014-07-07",
+          "cash_available_date": "2014-07-08",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "event_key": "SH600619@2014-08-01",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/600619.SH/2014-08-01/20131231",
+          "cash_dividend_per_pre_action_share": "0.1",
+          "share_multiplier": "1",
+          "record_date": "2014-07-31",
+          "cash_available_date": "2014-08-01",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "event_key": "SH600288@2014-08-08",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/600288.SH/2014-08-08/20131231",
+          "cash_dividend_per_pre_action_share": "0.02547",
+          "share_multiplier": "1",
+          "record_date": "2014-08-07",
+          "cash_available_date": "2014-08-08",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "event_key": "SZ002612@2014-10-20",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002612.SZ/2014-10-20/20140630",
+          "cash_dividend_per_pre_action_share": "0.4",
+          "share_multiplier": "1",
+          "record_date": "2014-10-17",
+          "cash_available_date": "2014-10-20",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "event_key": "SH603901@2015-10-09",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 2.0,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603901.SH/2015-10-09/20150630",
+          "cash_dividend_per_pre_action_share": null,
+          "share_multiplier": "2",
+          "record_date": "2015-10-08",
+          "cash_available_date": null,
+          "share_available_date": "2015-10-12",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "1",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [
+            "missing-gross-cash-dividend"
+          ],
+          "audit_flags": []
+        }
+      ]
+    },
+    {
+      "event_key": "SZ002763@2017-09-22",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.8,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002763.SZ/2017-09-22/20170630",
+          "cash_dividend_per_pre_action_share": null,
+          "share_multiplier": "1.8",
+          "record_date": "2017-09-21",
+          "cash_available_date": null,
+          "share_available_date": "2017-09-22",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.8",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [
+            "missing-gross-cash-dividend"
+          ],
+          "audit_flags": []
+        }
+      ]
+    },
+    {
+      "event_key": "SH603579@2017-09-25",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 2.0,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603579.SH/2017-09-25/20170630",
+          "cash_dividend_per_pre_action_share": null,
+          "share_multiplier": "2",
+          "record_date": "2017-09-22",
+          "cash_available_date": null,
+          "share_available_date": "2017-09-26",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "1",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [
+            "missing-gross-cash-dividend"
+          ],
+          "audit_flags": []
+        }
+      ]
+    },
+    {
+      "event_key": "SH603900@2017-10-09",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603900.SH/2017-10-09/20170630",
+          "cash_dividend_per_pre_action_share": null,
+          "share_multiplier": "1.4",
+          "record_date": "2017-09-29",
+          "cash_available_date": null,
+          "share_available_date": "2017-10-10",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.4",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [
+            "missing-gross-cash-dividend"
+          ],
+          "audit_flags": []
+        }
+      ]
+    },
+    {
+      "event_key": "SZ002798@2018-09-25",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.7,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002798.SZ/2018-09-25/20180630",
+          "cash_dividend_per_pre_action_share": null,
+          "share_multiplier": "1.7",
+          "record_date": "2018-09-21",
+          "cash_available_date": null,
+          "share_available_date": "2018-09-25",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.7",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [
+            "missing-gross-cash-dividend"
+          ],
+          "audit_flags": []
+        }
+      ]
+    },
+    {
+      "event_key": "SH603811@2018-11-26",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603811.SH/2018-11-26/20180930",
+          "cash_dividend_per_pre_action_share": null,
+          "share_multiplier": "1.4",
+          "record_date": "2018-11-23",
+          "cash_available_date": null,
+          "share_available_date": "2018-11-27",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.4",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [
+            "missing-gross-cash-dividend"
+          ],
+          "audit_flags": []
+        }
+      ]
+    },
+    {
+      "event_key": "SH603181@2020-09-21",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.45,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603181.SH/2020-09-21/20200630",
+          "cash_dividend_per_pre_action_share": null,
+          "share_multiplier": "1.45",
+          "record_date": "2020-09-18",
+          "cash_available_date": null,
+          "share_available_date": "2020-09-22",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.45",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [
+            "missing-gross-cash-dividend"
+          ],
+          "audit_flags": []
+        }
+      ]
+    },
+    {
+      "event_key": "SH603181@2021-09-15",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.45,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603181.SH/2021-09-15/20210630",
+          "cash_dividend_per_pre_action_share": null,
+          "share_multiplier": "1.45",
+          "record_date": "2021-09-14",
+          "cash_available_date": null,
+          "share_available_date": "2021-09-16",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.45",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [
+            "missing-gross-cash-dividend"
+          ],
+          "audit_flags": []
+        }
+      ]
+    },
+    {
+      "event_key": "SH605100@2021-09-22",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/605100.SH/2021-09-22/20210630",
+          "cash_dividend_per_pre_action_share": null,
+          "share_multiplier": "1.4",
+          "record_date": "2021-09-17",
+          "cash_available_date": null,
+          "share_available_date": "2021-09-23",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.4",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [
+            "missing-gross-cash-dividend"
+          ],
+          "audit_flags": []
+        }
+      ]
+    },
+    {
+      "event_key": "SZ002713@2025-12-30",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/002713.SZ/2025-12-30/20251204",
+          "cash_dividend_per_pre_action_share": null,
+          "share_multiplier": "2.26775047",
+          "record_date": "2025-12-29",
+          "cash_available_date": null,
+          "share_available_date": "2025-12-30",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "1.26775047",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [
+            "missing-gross-cash-dividend"
+          ],
+          "audit_flags": []
+        },
+        {
+          "source_ref": "tushare-compatible/dividend/002713.SZ/2025-12-30/20251010",
+          "cash_dividend_per_pre_action_share": "0",
+          "share_multiplier": "2.26775047",
+          "record_date": "2025-12-29",
+          "cash_available_date": null,
+          "share_available_date": "2025-12-30",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "1.26775047",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [],
+          "audit_flags": []
+        }
+      ]
+    },
+    {
+      "event_key": "SH603727@2026-02-05",
+      "status": "vendor-only",
+      "reasons": [
+        "unmatched-vendor-action"
+      ],
+      "local_cash_per_share": null,
+      "local_share_multiplier": null,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/603727.SH/2026-02-05/20260101",
+          "cash_dividend_per_pre_action_share": "0.05",
+          "share_multiplier": "1",
+          "record_date": "2026-02-04",
+          "cash_available_date": "2026-02-05",
+          "share_available_date": null,
+          "stock_bonus_rate": null,
+          "capital_conversion_rate": null,
+          "stock_component_source": "unavailable",
+          "derived_fields": [],
+          "exclusion_reasons": [],
+          "audit_flags": [
+            "stock-components-unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "event_key": "SH605100@2026-05-25",
+      "status": "conflict",
+      "reasons": [
+        "missing-share-available-date",
+        "vendor-unknown-or-invalid-terms"
+      ],
+      "local_cash_per_share": 0.0,
+      "local_share_multiplier": 1.4,
+      "vendor_versions": [
+        {
+          "source_ref": "tushare-compatible/dividend/605100.SH/2026-05-25/20251231",
+          "cash_dividend_per_pre_action_share": null,
+          "share_multiplier": "1.4",
+          "record_date": "2026-05-22",
+          "cash_available_date": null,
+          "share_available_date": "2026-05-25",
+          "stock_bonus_rate": "0",
+          "capital_conversion_rate": "0.4",
+          "stock_component_source": "derived-total-minus-capital-conversion",
+          "derived_fields": [
+            "stock_bonus_rate"
+          ],
+          "exclusion_reasons": [
+            "missing-gross-cash-dividend"
+          ],
+          "audit_flags": []
+        }
+      ]
+    }
+  ],
+  "synthetic_validation": {
+    "passed": true,
+    "assertions": 13,
+    "scope": "synthetic-input-audit-only"
+  },
+  "limitations": [
+    "只核对旧两主账58个持有权益键；56发行人不是新回放的全股票池，54次扩展请求不是全部六相位覆盖。",
+    "其余55个匹配键沿用本地金额/倍率与TS日期相互核对的B级回溯证据，不宣称逐件核验原件或证明全史完整。",
+    "既有58键条款充足不证明新路径登记权益相同；新持仓、六相位、生命周期和额外权益仍须独立验收。",
+    "送股税按有据面值预留；实际个户税款扣缴日未获原件证明。账户既定上市日扣税属于保守压力假设，不作为历史事实补入。",
+    "保留原始匹配状态和所有冲突；本审计只输出字段证据，未改变TS缓存、本地行动、冻结账户或策略源码，未运行净值。"
+  ]
+}

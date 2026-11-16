@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "review_id": "cnnc-2018q3-type5-original-five-fields",
+  "reviewed_on": "2026-11-16",
+  "status": "passed-original-five-fields-and-publication-day",
+  "symbol": "SH601985",
+  "ts_code": "601985.SH",
+  "report_period": "2018-09-30",
+  "conclusion": "已取回type5的五项合并累计金额逐项等于2018-10-26首次三季报原件，ann_date和f_ann_date均与该公开日相符。支持该报告五字段从当日日终恢复为已公开原值；不是整个type5服务、财务历史或策略有效性验收。",
+  "original_document": {
+    "document_id": "1205535950",
+    "title": "中国核能电力股份有限公司2018年第三季度报告",
+    "url": "https://static.cninfo.com.cn/finalpage/2018-10-26/1205535950.PDF",
+    "publication_date": "2018-10-26",
+    "pages_one_based": [
+      1,
+      3,
+      4,
+      9,
+      15,
+      16
+    ],
+    "content_sha256": "6b8a2bd4d8688850cf3950eb7e55927d1d099ebd8e2e64f24cb4b25026aa2528",
+    "company_code": "601985",
+    "document_signed_date": "2018-10-24",
+    "table": "合并利润表",
+    "amount_column": "年初至报告期期末金额（1-9月）",
+    "currency": "CNY",
+    "unit": "元",
+    "audit_type": "未经审计",
+    "publication_evidence": "巨潮历史公告目录条目announcementId1205535950、标题2018年第三季度报告、adjunctUrl finalpage/2018-10-26/1205535950.PDF，公开日期标示2018-10-26；报告签署日另列，不用于提前可得日。"
+  },
+  "correction_document": {
+    "document_id": "1205667281",
+    "title": "中国核能电力股份有限公司关于会计差错更正的公告",
+    "url": "https://static.cninfo.com.cn/finalpage/2018-12-13/1205667281.PDF",
+    "publication_date": "2018-12-13",
+    "pages_one_based": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "content_sha256": "c1f05532d594e14a1978c85a12d75f4fe2279b875c66e4bf13405c9e5b2dac9a",
+    "announcement_number": "2018-052",
+    "board_meeting_date": "2018-12-12",
+    "correction_kind": "工程建设罚款从在建工程改计营业外支出",
+    "scope": "对2018年1-6月及1-9月累计净利润和归母净利润更正，不是2018-10-26之前已知的新值。"
+  },
+  "later_comparative_document": {
+    "document_id": "1207034814",
+    "title": "中国核能电力股份有限公司2019年第三季度报告",
+    "url": "https://static.cninfo.com.cn/finalpage/2019-10-30/1207034814.PDF",
+    "publication_date": "2019-10-30",
+    "pages_one_based": [
+      1,
+      4,
+      14,
+      15,
+      16
+    ],
+    "content_sha256": "95bf273d1da9d9a8b87593ddd7898ac213953958555df531cfb25c84a4f54137",
+    "table": "合并利润表",
+    "amount_column": "2018年前三季度（1-9月）",
+    "scope": "次年报告中的上年比较数，已含2018-12-13更正；不是2018年首次原报。"
+  },
+  "probe_identity": {
+    "api_name": "income",
+    "ts_code": "601985.SH",
+    "period": "20180930",
+    "report_type": "5",
+    "comp_type": "1",
+    "ann_date": "20181026",
+    "f_ann_date": "20181026",
+    "update_flag": "0"
+  },
+  "probe_evidence": {
+    "dataset": "fixed-six-income-type5-source-probes",
+    "request_identity_verified": true,
+    "distinct_original_date_rows": 1,
+    "row_sha256": "c3b301c49e8c88961679337b32a16a36ccb8a4345b9489e86789b661c62b5e75",
+    "scope": "只读取已安全缓存的目标字段；不保存endpoint、访问凭据或个人缓存清单。"
+  },
+  "field_checks": [
+    {
+      "field": "revenue",
+      "source_label": "营业收入",
+      "original_cny": "28155369920.52",
+      "type5_cny": "28155369920.52",
+      "source_document_id": "1205535950",
+      "source_page_one_based": 15,
+      "source_column": "年初至报告期期末金额（1-9月）",
+      "exact_decimal_match": true,
+      "scope": "合并累计2018-01-01至2018-09-30；不是7-9月单季度，也不是母公司利润表"
+    },
+    {
+      "field": "oper_cost",
+      "source_label": "营业成本",
+      "original_cny": "15754366853.34",
+      "type5_cny": "15754366853.34",
+      "source_document_id": "1205535950",
+      "source_page_one_based": 15,
+      "source_column": "年初至报告期期末金额（1-9月）",
+      "exact_decimal_match": true,
+      "scope": "合并累计2018-01-01至2018-09-30；不是7-9月单季度，也不是母公司利润表"
+    },
+    {
+      "field": "operate_profit",
+      "source_label": "营业利润",
+      "original_cny": "8338917724.36",
+      "type5_cny": "8338917724.36",
+      "source_document_id": "1205535950",
+      "source_page_one_based": 16,
+      "source_column": "年初至报告期期末金额（1-9月）",
+      "exact_decimal_match": true,
+      "scope": "合并累计2018-01-01至2018-09-30；不是7-9月单季度，也不是母公司利润表"
+    },
+    {
+      "field": "n_income",
+      "source_label": "净利润",
+      "original_cny": "7019894876.25",
+      "type5_cny": "7019894876.25",
+      "source_document_id": "1205535950",
+      "source_page_one_based": 16,
+      "source_column": "年初至报告期期末金额（1-9月）",
+      "exact_decimal_match": true,
+      "scope": "合并累计2018-01-01至2018-09-30；不是7-9月单季度，也不是母公司利润表"
+    },
+    {
+      "field": "n_income_attr_p",
+      "source_label": "归属于母公司所有者的净利润",
+      "original_cny": "3849551706.69",
+      "type5_cny": "3849551706.69",
+      "source_document_id": "1205535950",
+      "source_page_one_based": 16,
+      "source_column": "年初至报告期期末金额（1-9月）",
+      "exact_decimal_match": true,
+      "scope": "合并累计2018-01-01至2018-09-30；不是7-9月单季度，也不是母公司利润表"
+    }
+  ],
+  "time_contract": {
+    "original_publication_date": "2018-10-26",
+    "available_at": "2018-10-26T23:59:59.999999999+08:00",
+    "decision_at": "2018-10-27T00:00:00+08:00",
+    "earliest_next_trading_open": "2018-10-29T09:30:00+08:00",
+    "correction_available_at": "2018-12-13T23:59:59.999999999+08:00",
+    "rule": "日期精度采用公开日日终；不能以2018-10-24签署日提前。更正公开后使用当时最新版本，原版仍留历史，不能继续让5类原值覆盖后来更正。"
+  },
+  "version_chain": [
+    {
+      "kind": "original-publication",
+      "public_date": "2018-10-26",
+      "source_document_id": "1205535950",
+      "values_cny": {
+        "revenue": "28155369920.52",
+        "oper_cost": "15754366853.34",
+        "operate_profit": "8338917724.36",
+        "n_income": "7019894876.25",
+        "n_income_attr_p": "3849551706.69"
+      }
+    },
+    {
+      "kind": "subsequent-accounting-error-correction",
+      "public_date": "2018-12-13",
+      "source_document_id": "1205667281",
+      "changed_fields_cny": {
+        "n_income": "6920268341.98",
+        "n_income_attr_p": "3799720494.15"
+      },
+      "changes_cny": {
+        "n_income": "-99626534.27",
+        "n_income_attr_p": "-49831212.54"
+      },
+      "adjustment_scope": "更正公告第1页说明三笔工程建设罚款原计在建工程，后改营业外支出；第3页列2018年1-9月净利润与归母净利润的更正前后。营业收入、营业成本及营业利润未列为本次调整科目，现缓存1/4这三值也与原件相等。"
+    },
+    {
+      "kind": "later-comparative-republication",
+      "public_date": "2019-10-30",
+      "source_document_id": "1207034814",
+      "values_cny": {
+        "revenue": "28155369920.52",
+        "oper_cost": "15754366853.34",
+        "operate_profit": "8338917724.36",
+        "n_income": "6920268341.98",
+        "n_income_attr_p": "3799720494.15"
+      },
+      "scope": "2019年三季报上年同期列逐项匹配后更正数。该日的type4记录不证明2018-10-26已知这些比较值。"
+    }
+  ],
+  "observed_cached_type1_type4_rows": [
+    {
+      "ts_code": "601985.SH",
+      "ann_date": "20181026",
+      "f_ann_date": "20181213",
+      "end_date": "20180930",
+      "report_type": "1",
+      "comp_type": "1",
+      "revenue": 28155369920.52,
+      "oper_cost": 15754366853.34,
+      "operate_profit": 8338917724.36,
+      "n_income": 6920268341.98,
+      "n_income_attr_p": 3799720494.15,
+      "update_flag": "0"
+    },
+    {
+      "ts_code": "601985.SH",
+      "ann_date": "20181026",
+      "f_ann_date": "20181213",
+      "end_date": "20180930",
+      "report_type": "1",
+      "comp_type": "1",
+      "revenue": 28155369920.52,
+      "oper_cost": 15754366853.34,
+      "operate_profit": 8338917724.36,
+      "n_income": 6920268341.98,
+      "n_income_attr_p": 3799720494.15,
+      "update_flag": "1"
+    },
+    {
+      "ts_code": "601985.SH",
+      "ann_date": "20191030",
+      "f_ann_date": "20191030",
+      "end_date": "20180930",
+      "report_type": "4",
+      "comp_type": "1",
+      "revenue": 28155369920.52,
+      "oper_cost": 15754366853.34,
+      "operate_profit": 8338917724.36,
+      "n_income": 6920268341.98,
+      "n_income_attr_p": 3799720494.15,
+      "update_flag": "0"
+    },
+    {
+      "ts_code": "601985.SH",
+      "ann_date": "20191030",
+      "f_ann_date": "20191030",
+      "end_date": "20180930",
+      "report_type": "4",
+      "comp_type": "1",
+      "revenue": 28155369920.52,
+      "oper_cost": 15754366853.34,
+      "operate_profit": 8338917724.36,
+      "n_income": 6920268341.98,
+      "n_income_attr_p": 3799720494.15,
+      "update_flag": "1"
+    }
+  ],
+  "runtime_projection": {
+    "applied": false,
+    "source_evidence_supports_original_recovery": true,
+    "verified_fields": [
+      "revenue",
+      "oper_cost",
+      "operate_profit",
+      "n_income",
+      "n_income_attr_p"
+    ],
+    "conditions": [
+      "运行接入须明确选用该原件及已核type5行，保留upstream report_type5和原来源身份；不能偷偷把供应商5类改称其1类。",
+      "以实际公开日作版本优先依据；同报告期后续有效更正优先于较早原值，不按report_type数值大小决定新旧。",
+      "此处只核当前期累计数；TTM的前一年报、去年同期及合并范围一致性各自继续验收。",
+      "本报告上一年2017比较列的调整前/后不等于2018年的后来更正，也不得把本报告才公开的比较数倒填到2017。"
+    ]
+  },
+  "limits": [
+    "本期季报未经审计；原件数值核对是历史可得信息验收，不保证该原报为最终经济真值。",
+    "没有检验其他金额、资产负债表、现金流或整个接口全部版本；单一样例不能证明全1403证券无回填。",
+    "没有读取、计算或依据IC、股票未来收益及策略成绩选择版本。",
+    "首次原版指本次已核定期报告版本，不宣称是市场最早的定量盈利消息；预告、快报和全部非标准公告不在本项覆盖。"
+  ],
+  "verification_entrypoint": "studies/factor-research/verify_type5_q3_original.py"
+}

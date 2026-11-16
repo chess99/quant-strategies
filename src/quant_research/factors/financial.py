@@ -287,7 +287,7 @@ def _income_reports(rows, requested, revenue_field):
             ignored["outside_requested_symbols"] += 1
             continue
         typ = _type_code(raw.get("report_type"))
-        if typ not in {"1", "4"}:
+        if typ not in {"1", "4", "5"}:
             ignored["unsupported_report_type"] += 1
             continue
         announced = _day(raw.get("ann_date"), "ann_date", raw_api_date=True)
@@ -306,8 +306,12 @@ def _income_reports(rows, requested, revenue_field):
         groups[(symbol, period, public)].append(dict(raw))
     reports = defaultdict(list)
     for (symbol, period, public), group in groups.items():
-        typ = max(int(_type_code(row["report_type"])) for row in group)
-        chosen = [row for row in group if int(_type_code(row["report_type"])) == typ]
+        # type5为变更前版本，不因枚举值更大盖过同日调整版。1/5同日分歧
+        # 仍按字段保留冲突，不自动挑较好金额；时间先后在外层状态推进中处理。
+        priority = {"1": 1, "5": 1, "4": 2}
+        best = max(priority[_type_code(row["report_type"])] for row in group)
+        chosen = [row for row in group if priority[_type_code(row["report_type"])] == best]
+        typ = "+".join(sorted({_type_code(row["report_type"]) for row in chosen}))
         in_scope = all(_type_code(row.get("comp_type")) == "1" for row in chosen)
         values, statuses = {}, {}
         for field, raw_field in raw_fields.items():
@@ -318,7 +322,7 @@ def _income_reports(rows, requested, revenue_field):
                 status, value = ("conflicting_versions", None) if len(keys) != 1 else _numeric(chosen[0].get(raw_field))
             values[field], statuses[field] = value, status
         reports[symbol].append(_Report(
-            symbol, period, public, str(typ), values, statuses,
+            symbol, period, public, typ, values, statuses,
             tuple(sorted({_row_id(row) for row in chosen})), _sources(chosen, "source_ref"),
             _sources(chosen, "ann_date"), _sources(chosen, "f_ann_date"),
         ))
@@ -497,7 +501,8 @@ def build_financial_snapshots(income_records, observations, symbols, market_caps
                               revenue_field="revenue", disclosure_barriers=None) -> FinancialSnapshots:
     """构建完整网格的标准日历季度/年报TTM；不择优跳回模型内旧期。
 
-    income_records接受宽Tushare合并income的1/4版本；当前公司类型不是1时阻断。
+    income_records接受宽Tushare合并income的1/4/5版本；当前公司类型不是1时阻断。
+    type5按自身公开日期恢复，不能因为枚举值大于4而覆盖同日明确调整版。
     observations为唯一递增日期，symbols接受SH600519或600519.SH等显式代码。
     market_caps每行需symbol、observation_date（或trade_date）、total_market_cap及
     actual available_at；未知或早于该日收盘、晚于decision的市值都不参与计算。

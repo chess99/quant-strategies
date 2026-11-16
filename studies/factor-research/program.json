@@ -72,9 +72,17 @@
         "inputs/type5-probe-audit.json",
         "studies/factor-research/run_development.py",
         "studies/factor-research/results/2026-11-16__activity-development__inner-training/manifest.json",
-        "studies/factor-research/results/2026-11-16__activity-development__inner-training/raw/coverage.json"
+        "studies/factor-research/results/2026-11-16__activity-development__inner-training/raw/coverage.json",
+        "src/quant_research/factors/total_return.py",
+        "studies/factor-research/build_initial_panel.py",
+        "studies/factor-research/verify_initial_panel.py",
+        "inputs/initial-panel-acceptance.json",
+        "inputs/income-original-recovery-audit.json",
+        "inputs/income-recovery-gold-check.json",
+        "inputs/type5-q3-original-review.json",
+        "inputs/price-warmup-dividend-review.json"
       ],
-      "current_limit": "四量价因子开发子运行已完成207644因子/标签格；51911请求标签格保留，41600有效标签端点报价及权益算术核对，2939跨行动；固定8独立复核246标签含15行动。全A、总收益预热、复杂退出及原始财报vintage仍未全域验收。type5六请求2成功4空，6019852018H1五字段及日期匹配原件，尚未接回财务。",
+      "current_limit": "历史800首批16输入已真实物化并独立验收：1403证券×107观察，2401936特征/450363标签，792364 TTM、765349 ratio、400892财富算术（43147行动行）；十个非ratio全格核状态/窗口时点，数值独立重算仅固定样本。type5全1403请求351非空/1052空、940新增投影版本；H1/Q3原件及更正链gold已核。全A自身范围、完整发行人vintage、复杂退出/执行仍未全域完成。",
       "completion": "Point-in-time feature and independent label audits pass, including exits and missing outcomes; all coverage losses explained."
     },
     {
@@ -87,15 +95,26 @@
         "studies/factor-research/results/2026-11-16__activity-development__inner-training/report.md",
         "studies/factor-research/results/2026-11-16__activity-development__inner-training/raw/per-date.csv",
         "studies/factor-research/results/2026-11-16__activity-development__inner-training/raw/missing-rank-scenarios.csv",
-        "studies/factor-research/results/2026-11-16__activity-development__inner-training/raw/missingness-strata.csv"
+        "studies/factor-research/results/2026-11-16__activity-development__inner-training/raw/missingness-strata.csv",
+        "studies/factor-research/results/2026-11-16__initial16-training__historical800/manifest.json",
+        "studies/factor-research/results/2026-11-16__initial16-training__historical800/report.md",
+        "studies/factor-research/evaluate_initial_factors.py"
       ],
-      "current_limit": "首四量价代表2018—2020训练raw20及paired-adjusted诊断已归档，36有效市场截面；并非16因子/96定义/全市场诊断完成，无完整检验家族校正，不支持策略采用。"
+      "current_limit": "首批16×5/20/60×raw/adjusted×own/common的历史800训练矩阵192项已实际完成，192个有限主区块p值，BY最小q=1；是开发性信息而非全局搜索或采用确认。全A价格主轨自身覆盖仍未完成，方向不能由其他预测期或口径择优替换。"
     },
     {
       "id": "S4",
       "name": "simple-and-learned-combinations",
-      "status": "pending",
-      "completion": "Simple family-balanced baseline and bounded learned alternatives compared under identical inputs and time isolation."
+      "status": "in-progress",
+      "completion": "Simple family-balanced baseline and bounded learned alternatives compared under identical inputs and time isolation.",
+      "evidence": [
+        "src/quant_research/factors/combinations.py",
+        "studies/factor-research/run_initial_combinations.py",
+        "initial-combination-plan.json",
+        "studies/factor-research/results/2026-11-16__initial16-combinations__inner-validation/manifest.json",
+        "studies/factor-research/results/2026-11-16__initial16-combinations__inner-validation/report.md"
+      ],
+      "current_limit": "第一内层折已实际比较：2018—2020确定12代表/六族及方向，2021—2022验证23有效市场截面。simple IC=-.04431；ridge:.01=.02884，ridge:.1=.01607，ridge:1=-.00227，浅树=.02555。学习挑战者按预定规则选ridge:.01，区间跨0、最高组均值弱；当前不分配资金。其余年度滚动和交易层仍未验证。"
     },
     {
       "id": "S5",
@@ -107,7 +126,15 @@
       "id": "S6",
       "name": "net-ablations-capacity-and-independent-reconciliation",
       "status": "pending",
-      "completion": "Dated shares, cash, actions, fees, execution delay, net ablations and multiple capital scenarios reconciled; no linear scaling of account returns."
+      "completion": "Dated shares, cash, actions, fees, execution delay, net ablations and multiple capital scenarios reconciled; no linear scaling of account returns.",
+      "evidence": [
+        "studies/amihud-liquidity-premium/strict_replay.py",
+        "studies/amihud-liquidity-premium/run_strict_cases.py",
+        "studies/personal-active-quant/account.py",
+        "inputs/amihud-replay-readiness.json",
+        "inputs/amihud-action-audit.json"
+      ],
+      "current_limit": "Amihud原prepare/execute动态接成熟账户；原两版本×六相位合成等价已过。真实全3409原价8449017行已构，两phase0按原规格推进但仍在输入缺口重跑，无净值导出。旧58权益键已补齐；新增真实持仓缺口按固定键补TS/原件，不能把旧58或某次prefix当六相位全覆盖。 已按实际路径追加54+11+51+3发行人cache并精确核三新原件，总61键投影；两phase0推进到2016年8月但仍未通过全程，正在固定全3409请求范围补齐。"
     },
     {
       "id": "S7",
@@ -117,35 +144,43 @@
     }
   ],
   "next_actions": [
-    "从已归档四因子开发结果继续，不重做已完成工程验收、不调赢家窗口：低换手有排序信息但组均值不单调，CV两项2018反转；平均成交额raw近零但有条件调整信息，后续检验与换手的冗余/增量，不永久按单因子IC删除。先恢复财报原始版本和因果总收益输入，完成剩余12代表与已登记衰减/换手/去重，再做组合；不把四同家族因子当四条独立收益来源。",
-    "核对type5的6019852018Q3原报告和首次公开链，预先固定扩展原版财报的请求范围、接入优先级与缺失处理，再恢复受影响TTM；保留type1/4原样与已知披露屏障，不把type5标号自动当时间证明。",
-    "补齐因果总收益特征及其预热行动、全A标签覆盖和复杂退出；按明示范围分轨推进，保留未解行，不以删证券/换起点或改主预测期优化成绩。",
-    "完成已登记16代表的自身/共同覆盖诊断与训练内去重后比较家族等权、日期等权loss的ridge及浅层boosting；选择过程只用过去训练验证，复杂模型必须证明增量。",
-    "在外层结果释放前冻结持仓映射、风险/成本基准与消融；逐资金档独立回放净收益、延迟、冲击和容量，并独立验账。",
-    "继续更广的已登记目录及有明确机制的新候选，保留所有真实负结果；最终交付候选/淘汰、适用条件和容量结论，不部署任何账户。"
+    "先读两个新报告：simple家族等权资金方案在验证失败；ridge:.01仅为弱学习挑战者，不追加模型、反转分数或按已见验证挑分组。下一步在2023+外层释放前冻结并实现score到持仓/调仓、风险与可交易基准、手续费税费滑点、执行延迟与组级消融；随后按固定年度past36m train+24m valid流程实际回放。",
+    "Amihud真实冻结两phase0目前共同停在SH600833@2016-08-12的权益资料缺口，已越过795/727/601011三个原件修正键。root已启动原3409历史主板池全史dividend补齐（固定原池、不改选股；复用缓存、约1.1秒间隔）。先poll私有controller记录的原进程，勿重复下载；缓存已到首错issuer或全域结束后，用既有project_amihud_execution_actions.py在同frozen-primary目录按原规格续跑。未知条款只按实际持仓首错找原件，不能发布缺事件净值。",
+    "当两phase0完整通过源输入、持仓行动/lifecycle/真实量及独立账户验账后，完成两版本各六相位、费用滑点/延迟压力与多个资金档独立回放，不把输入验收用100万元当发现前置限制。",
+    "完成初始16的策略净值、组级消融、交易换手、水下期、相近风险基准和容量曲线；没有这些证据不作资金采用。保留当前真实负结果，不以训练IC、模型验证或工程绿测结束目标。",
+    "若本轮交易层无净优势，依据经济机制选择有限新批次：优先补此前缺数据的资产负债/现金流质量、投资、事件/供需或市场状态信息；先核接口、原始版本与样例，再登记，不围绕同16特征无限调窗口或叠模型。全A价格自身轨按来源覆盖继续，缺失不悄悄删除。",
+    "复盘当前负结果的经济定义与目标：训练短窗学方向可能追随风格，结果秩目标未必对应多头均值收益。只有存在独立经济依据时，另行登记固定先验/不同收益目标或状态交互对照；保留旧失败，不把已看2021—2022验证当新的未见样本，不以反转亏损分数制造赢家。"
   ],
   "pending_artifacts": [
     {
-      "path": "inputs/gross-cash-review.json",
-      "status": "source-reviewed-and-selected-for-gross-inputs"
+      "path": "inputs/initial-panel-acceptance.json",
+      "status": "full-registered-historical800-inputs-accepted-with-explicit-scope"
     },
     {
-      "path": "inputs/gross-reorganization-review.json",
-      "status": "four-third-party-events-selected-two-conditional-ordinary-events-remain-blocked"
+      "path": "studies/factor-research/results/2026-11-16__initial16-training__historical800/report.md",
+      "status": "training192-matrix-complete-development-only"
     },
     {
-      "path": "inputs/type5-probe-audit.json",
-      "status": "six-live-probes-complete-one-five-field-original-match-not-yet-integrated"
+      "path": "studies/factor-research/results/2026-11-16__initial16-combinations__inner-validation/report.md",
+      "status": "inner-validation-five-models-complete-negative-simple-weak-ridge"
     },
     {
-      "path": "studies/factor-research/run_development.py",
-      "status": "real-input-and-diagnostics-complete;public-result-archived"
+      "path": "inputs/amihud-action-audit.json",
+      "status": "old58-inputs-reviewed-not-new-full-path-acceptance"
+    },
+    {
+      "path": "studies/amihud-liquidity-premium/run_strict_cases.py",
+      "status": "frozen-real-phase0-input-replay-in-progress-no-performance"
+    },
+    {
+      "path": "studies/amihud-liquidity-premium/collect_dividend_inputs.py",
+      "status": "live-original3409-scope-cache-completion-existing-subscription"
     }
   ],
   "open_questions": [
     "Registered initial universe/time tracks require real coverage acceptance; insufficiency must be resolved explicitly before statistics, never fixed by selecting favorable returns.",
     "Complete versioned balance-sheet/cash-flow/analyst/event coverage may require additional data; existing wide income is not a substitute.",
-    "已获得四因子真实训练IC、分组和缺失敏感性；尚无完整多因子组合、净策略、容量或采用证据。有效负结果保留。"
+    "已取得完整历史800训练矩阵及第一折组合验证，尚无通过验账的新增净策略/容量证据；simple当前失败，ridge挑战者弱。"
   ],
   "completion_rule": "Complete only after the registered research batch has actual factor/combination/strategy, ablation, cost-capacity and independent validation evidence with a clear adoption or rejection decision; no positive result is guaranteed.",
   "checkpoints": {
@@ -160,6 +195,32 @@
     "gross_inputs": {
       "recompute": ".venv/bin/python studies/factor-research/build_gross_inputs.py",
       "mandatory_gate": "build_forward_labels后必须调用gate_unresolved_labels，不能只读actions然后把未解当无事件。"
+    },
+    "initial16_panel": {
+      "private_output": "data/quant-research/experiments/factor-research/initial-panel",
+      "status": "materialized-and-independent-accepted",
+      "summary_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+      "recompute": ".venv/bin/python studies/factor-research/build_initial_panel.py --gross-dir data/quant-research/experiments/factor-research/gross-prewarmup",
+      "verify": ".venv/bin/python studies/factor-research/verify_initial_panel.py --input data/quant-research/experiments/factor-research/initial-panel"
+    },
+    "initial16_training": {
+      "status": "completed",
+      "result": "studies/factor-research/results/2026-11-16__initial16-training__historical800/report.md",
+      "command": ".venv/bin/python studies/factor-research/evaluate_initial_factors.py"
+    },
+    "initial16_validation": {
+      "status": "completed-no-capital-adoption",
+      "result": "studies/factor-research/results/2026-11-16__initial16-combinations__inner-validation/report.md",
+      "command": ".venv/bin/python studies/factor-research/run_initial_combinations.py"
+    },
+    "amihud_strict": {
+      "private_output": "data/quant-research/experiments/amihud-strict-cases/frozen-primary",
+      "status": "both-phase0-stopped-on-input-SH600833-2016-08-12;full-original-scope-dividend-collection-live",
+      "entry": "studies/amihud-liquidity-premium/run_strict_cases.py",
+      "resume": "Read failures and needed-dividend-scope; source caches have grown after original54+11+51 extensions. Do not restart duplicate live run; inspect subagent/actual handle. No valid performance exported yet.",
+      "action_projection": ".venv/bin/python studies/factor-research/project_amihud_execution_actions.py",
+      "dividend_collection": ".venv/bin/python studies/amihud-liquidity-premium/collect_dividend_inputs.py --execute --endpoint <existing authorized HTTPS endpoint>",
+      "private_collection": "data/quant-research/experiments/amihud-strict-cases/dividend-collection/controller.json"
     }
   },
   "research_history_visibility": [
@@ -173,13 +234,18 @@
     }
   ],
   "latest_iteration": {
-    "result": "studies/factor-research/results/2026-11-16__activity-development__inner-training",
-    "actual_factor_diagnostics": 4,
-    "registered_batch_representatives": 16,
-    "complete_registered_family": false,
+    "training_matrix_tests": 192,
+    "initial_batch_representatives": 16,
+    "retained_representatives": 12,
+    "economic_families": 6,
+    "validation_models": 5,
+    "validation_scored_market_dates": 23,
+    "selected_learning_challenger": "ridge:0.01",
+    "simple_capital_decision": "rejected-for-current-specification",
+    "learning_capital_decision": "not-adopted-pending-fixed-trading-test",
     "net_strategy_or_capacity": false,
     "deployment": false,
-    "verification": "402 factor tests and repository validators passed before final artifact validation; same-source raw-unit and label arithmetic independently cross-checked."
+    "verification": "581 factor/collection/initial-runner tests and two repository checks passed; full1403 independent input validation accepted. Amihud841 related tests plus real frozen input-failure iterations; no performance exported."
   },
   "bounded_execution_scope": {
     "initial_batch": "16 registered representatives, complete own/common diagnostics and planned simple/learned combinations followed by strategy/cost/capacity decision; four activity factors do not complete it.",

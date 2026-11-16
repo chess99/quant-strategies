@@ -74,7 +74,7 @@ def _timestamps(values, index):
 
 def _rolling_available(series, window, shift=0):
     """精确保留时间戳与未知可见日；不经float舍入纳秒边界。"""
-    raw = pd.DatetimeIndex(series).asi8
+    raw = pd.DatetimeIndex(series).as_unit("ns").asi8
     out = np.full(len(raw), NAT, dtype=np.int64)
     queue, missing = deque(), 0
     for index, value in enumerate(raw):
@@ -224,7 +224,8 @@ def compute_symbol_factors(bars, calendar, definitions, *, observations=None, fi
             numerator, first_available, first_status = financial_input(parameters["numerator"])
             denominator, second_available, second_status = financial_input(parameters["denominator"])
             computed = numerator / denominator.where(denominator.gt(0))
-            left, right = pd.DatetimeIndex(first_available).asi8, pd.DatetimeIndex(second_available).asi8
+            left = pd.DatetimeIndex(first_available).as_unit("ns").asi8
+            right = pd.DatetimeIndex(second_available).as_unit("ns").asi8
             latest = np.where((left != NAT) & (right != NAT), np.maximum(left, right), NAT)
             available = pd.Series(pd.to_datetime(latest, utc=True).tz_convert(TIMEZONE), index=dates)
             input_status = pd.Series("ok", index=dates)

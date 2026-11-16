@@ -60,6 +60,33 @@ def test_annual_report_is_itself_ttm_and_parent_net_income_are_distinct():
         "2020-03-20 23:59:59.999999999", tz=TZ)
 
 
+def test_type5_restores_original_amount_only_after_its_own_public_day():
+    prior = [income("20171231", "20180420", n_income_attr_p=100),
+             income("20170630", "20170824", n_income_attr_p=40)]
+    latest = income("20180630", "20180824", f_ann_date="20181213", n_income_attr_p=60)
+    original = income("20180630", "20180824", report_type="5", n_income_attr_p=50)
+    days = ["2018-08-23", "2018-08-25", "2018-12-14"]
+    out = build_financial_snapshots(prior + [latest, original], days, [SYMBOL], [])
+    assert cell(out.values, "parent_profit_ttm", days[0]) == 100
+    assert cell(out.values, "parent_profit_ttm", days[1]) == 110
+    assert cell(out.values, "parent_profit_ttm", days[2]) == 120
+    assert out.lineage.query("component == 'current'").selected_report_type.tolist() == ["1", "5", "1"]
+
+
+def test_type5_does_not_outrank_same_day_explicit_adjusted_statement():
+    rows = [income(report_type="5", n_income_attr_p=90), income(report_type="4", n_income_attr_p=105)]
+    result = build_financial_snapshots(rows, ["2020-04-30"], [SYMBOL], [])
+    assert cell(result.values, "parent_profit_ttm") == 105
+    assert result.lineage.query("component == 'current'").selected_report_type.iloc[0] == "4"
+
+
+def test_same_day_type1_and_type5_disagreement_stays_fieldwise_conflict():
+    result = build_financial_snapshots([income(), income(report_type="5", n_income_attr_p=90)],
+                                       ["2020-04-30"], [SYMBOL], [])
+    assert cell(result.status, "parent_profit_ttm") == "conflicting_versions"
+    assert cell(result.status, "revenue_ttm") == "ok"
+
+
 def test_interim_ttm_uses_three_already_public_cumulative_components():
     result = build_financial_snapshots(interim_records(), ["2020-04-30"], [SYMBOL], [cap()])
     assert cell(result.values, "parent_profit_ttm") == 110

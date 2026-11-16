@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "experiment_id": "initial16-longonly-walkforward",
+  "status": "frozen-before-outer-evaluation",
+  "registered_on": "2026-11-16",
+  "scope": "Historical observation-dateCSI300 unionCSI500 ordinary A-shares with complete16 causally visible/reconstructable features; no current-survivor or capital-size discovery filter.",
+  "evaluation": {
+    "start": "2023-01-01",
+    "end": "2026-10-23",
+    "history_kind": "time-isolated-retrospective; true forward evidence starts after full rule freeze",
+    "outer_statistics_allowed": true
+  },
+  "model": {
+    "source_contract": "evaluation-contract.json",
+    "annual_refit": "past36-month train plus24-month validation; target label_end strictly before corresponding cutoffs",
+    "window_scope_override": "This complete-strategy contract fixes rolling36+24 for2023-2026 and supersedes the earlier expanding-training wording of evaluation-contract.json; original feature/time/input definitions remain unchanged. Registered before consuming this combination outer performance.",
+    "validation_selection": "Registered three ridge penalties and fixed shallow boost; date-equal raw20 validation rankIC chooses learned challenger. Simple always separately retained.",
+    "outer_refit": "Only numeric selected-model coefficients refit on all past mature train+validation; keep training signs/representatives fixed",
+    "families": [
+      "liquidity-price-impact",
+      "past-return",
+      "profitability",
+      "trading-activity",
+      "valuation",
+      "volatility-tail-risk"
+    ],
+    "missing_values": "Common16 predictor cohort constructed before labels; never recover a new cohort when dropping a family."
+  },
+  "portfolio": {
+    "seats": 50,
+    "base_weight_per_security": 0.02,
+    "buffer_original_score_rank": 75,
+    "industry_max_seats": 12,
+    "rank_before_eligibility": true,
+    "maximum_gross": 0.99,
+    "qualification": "observation-date cohort+complete16+known industry+ST explicitlyFalse with accepted quality; next-open gates reject orders only",
+    "rebalancing": "20-session registered observation anchor2014-01-02; next-session open; no winning phase search"
+  },
+  "risk": {
+    "lookback_sessions": 63,
+    "minimum_common_days": 60,
+    "annualization": 250,
+    "covariance": "sample ddof1;20% diagonal shrinkage",
+    "base_weights": "unnormalized .02 per selected stock; missing seats remain cash",
+    "target_volatility": 0.12,
+    "allocation": "min(.99,.12/base_sigma), zero genuine sigma=.99; insufficient history=>cash target",
+    "held_unsellable": "Target cash is not actual cash; stranded positions remain valued/audited, no fabricated liquidation."
+  },
+  "execution": {
+    "budget": "each independent account own prior-close NAV at actual execution start",
+    "order_proxy": "one raw open execution per day, no auction-queue claim",
+    "retry_sessions_after_initial": 2,
+    "pending": "only unfinished targets reprice with current open and registered slippage; completed targets do not drift",
+    "sell_before_buy": true,
+    "failed_reduction_blocks_all_new_buys": true,
+    "lot": "native100 increment, STAR min200; true full odd exit allowed",
+    "capacity": "native prior20 available raw-volume median, no same-day full volume in decision; 1% primary and0.5% sensitivity",
+    "missing_price": "no fabricated target shares; held unknown-price pending blocks new buys",
+    "new_plan": "supersedes pending; expired plan retains actual holdings until next scheduled action"
+  },
+  "cost": {
+    "commission": 0.0003,
+    "min_commission": 5.0,
+    "stock_one_way_slippage": 0.0015,
+    "etf_one_way_slippage": 0.001,
+    "stock_tax_rules": "native dated sell stamp and two-way transfer fees",
+    "cash_dividend_tax_primary": 0.2,
+    "stock_bonus_tax_primary": 0.2,
+    "tax_model": "fixed20% cash-and-stock-bonus tax reserve stress, not FIFO or actual broker debit timestamps; both tax0 and tax20 are independent scenarios, not monotonic wealth bounds",
+    "etf_investor_tax": 0.0,
+    "etf_fund_expenses": "already reflected in actual fund prices/NAV; do not double charge",
+    "cash_rate": 0.0,
+    "primary_capital": 1000000
+  },
+  "benchmarks": {
+    "market": {
+      "symbols": {
+        "SH510300": 0.7,
+        "SH510500": 0.3
+      },
+      "risk": "same63/60/250/20%/.12/.99 procedure; same20-session dates",
+      "not_exact_csi800_weight_replica": true
+    },
+    "three_asset_reference": {
+      "symbols": {
+        "SH510300": 0.38,
+        "SH511010": 0.38,
+        "SH518880": 0.19
+      },
+      "source": "studies/personal-active-quant/h1_references.py; fixed monthly open static schedule/retry2",
+      "risk_overlay": false,
+      "distinct_from_platform_weekly_40_40_20": true,
+      "comparison": "Report actual risk; no retrospective leverage to pretend equal volatility."
+    }
+  },
+  "experiments": {
+    "primary": [
+      "family-simple",
+      "validation-selected-learning",
+      "market-etf",
+      "three-asset-monthly-reference"
+    ],
+    "selected_learning_family_ablations": [
+      "drop-liquidity-price-impact",
+      "drop-past-return",
+      "drop-profitability",
+      "drop-trading-activity",
+      "drop-valuation",
+      "drop-volatility-tail-risk"
+    ],
+    "other_selected_learning_ablations": [
+      "no-buffer",
+      "no-risk-overlay"
+    ],
+    "stress": {
+      "stock_one_way_slippage": [
+        0.003,
+        0.005
+      ],
+      "entry_delay_sessions": [
+        1,
+        2
+      ],
+      "participation": [
+        0.005
+      ],
+      "cash_dividend_tax_boundary": [
+        0.0,
+        0.2
+      ]
+    },
+    "capacity_capitals": [
+      100000,
+      300000,
+      1000000,
+      3000000,
+      10000000,
+      30000000
+    ],
+    "scaling": "Independent ledger replay per capital, no linear extrapolation; same signals, integer lots/minimum fees/failed fills retained."
+  },
+  "acceptance": {
+    "ledger": "actual-held actions/lifecycle/quotes and independent full reconciliation must pass before performance export",
+    "reconstruction": "Research-unrecoverable disclosed financials differ from genuinely unobservable information; retain counts and predecision strata. Before positive capital adoption, assess nonrandom reconstruction sensitivity or restore material original reports; no future issuer exclusion as primary rule.",
+    "decision": "No adoption merely becauseIC positive, validation chooses a model, or backtest beats a lower-risk benchmark; require net increment, phases/water/risk/cost/capacity and complexity ablation.",
+    "negative_results": "Preserve current simple failure and weak ridge; no score inversion or best quintile/horizon after seeing results."
+  },
+  "freeze_binding": {
+    "frozen_at_utc": "2026-11-16T05:03:42.662888+00:00",
+    "algorithm_sources": {
+      "src/quant_research/factors/combinations.py": "e52768d3a23cb89d5a85d66aacf0f7e175983dedffa0d0fa17d446e3d97e7a5c",
+      "src/quant_research/factors/rolling.py": "9032f1a9069e756171e79884aa146e5be3207f363343dac2b05b6776ec8ba378",
+      "src/quant_research/factors/portfolio.py": "ee5797f5b273b8a7b92bb3d25d05bba5e2d41f646bcded842fbc84ea73f54919",
+      "src/quant_research/factors/execution.py": "d18432be73c954a99317c2d97257e1f8a7a869396bdbeec872f74b33b30c1a1f",
+      "src/quant_research/factors/strategy_contract.py": "a2c70b36c9f91963f7e25ad74699cc6656c68b45208e785136e07cb3027ce24e",
+      "src/quant_research/factors/total_return.py": "39d6fddc8e19a58b1be9d5db482b429ce3fb1ea93b973e23cc779ededc2f994f",
+      "studies/personal-active-quant/account.py": "9bf2a362e6686458457c9a6f0f22a281f8bb113a57b82a020725e24ad8f383d1",
+      "studies/personal-active-quant/h1_validate.py": "1491b7aa3f2df3276c2b6a003331dc1307ccc560c4652750d632420ce72f3807",
+      "studies/personal-active-quant/h1_market.py": "6e95cfe728a720f24a9558c35044c5b860827043a4a12b54c467985e0bb09c7c",
+      "src/quant_research/backtest.py": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007",
+      "studies/factor-research/build_trading_inputs.py": "d323509d025bba2d928ff7bac04fc77db95dacd710eb92b8f8f51278e85db1a7",
+      "studies/factor-research/build_benchmark_inputs.py": "23d9445900a639ae62f1c15e1b7d44361043aa0c781fdb1f31c3e37bc04de207",
+      "studies/factor-research/generate_outer_scores.py": "b2ee4005bc94a9d73605a5f53c13241ed6c44606119975fe3073f8d93c632eff",
+      "studies/factor-research/run_strategy_accounts.py": "3fbb30c546dfe636ded6656323512faaeb4cc1a3277a050599259fd8e74afbc1"
+    },
+    "initial_panel_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+    "trading_summary_sha256": "f7a7ac3308f96305adb3b6d7d3948d88e387eec486b44d0ae36f930fc286c990",
+    "benchmark_summary_sha256": "51041ad922b24cfb72851635c90533351bfc21e0ea1ea39c8fcc7d69626835ec",
+    "outer_account_or_performance_consumed": false,
+    "verification": "1158 repository tests plus final targeted tests; independent input reviews and full native/independent synthetic stock+ETF chains passed.",
+    "reporting_correction": "Before any outer account/performance: suppress recomputed metrics in failed independent-ledger audit output. Partial unscored prediction generation stopped and regenerated against this source binding; model/selection/portfolio/execution/cost parameters unchanged."
+  }
+}

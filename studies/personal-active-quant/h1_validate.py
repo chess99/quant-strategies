@@ -6,7 +6,7 @@
 
 import argparse
 from collections import defaultdict
-from decimal import Decimal, InvalidOperation, localcontext
+from decimal import Decimal, InvalidOperation, ROUND_FLOOR, ROUND_CEILING, localcontext
 import json
 from pathlib import Path
 
@@ -42,7 +42,8 @@ def _read(folder, name, required=True):
         raise ValueError("missing-or-ambiguous-table:" + name)
     precise = ("ratio", "uncredited_fractional_shares_decimal", "stock_bonus_rate_decimal", "capital_conversion_rate_decimal",
                "bonus_shares_exact_decimal", "bonus_uncredited_fraction_decimal", "capital_shares_exact_decimal",
-               "capital_uncredited_fraction_decimal")
+               "capital_uncredited_fraction_decimal", "unit_multiplier_decimal", "unit_shares_exact_decimal",
+               "unit_rounding_delta_decimal", "unit_available_exact_decimal", "unit_available_rounding_delta_decimal")
     frame = pd.read_csv(paths[0], dtype={field: "string" for field in precise})
     for column in frame:
         if column.endswith("_date"):
@@ -192,7 +193,7 @@ def _prelisting_permitted(receipt):
             and receipt["new_shares_before"] == 0)
 
 
-def _source_prices(raw_bars, holdings, trades, parameters, check, tolerance, lifecycle=None, actions=None, calendar=None):
+def _source_prices(raw_bars, holdings, trades, parameters, check, tolerance, lifecycle=None, actions=None, calendar=None, source_actions=None):
     if raw_bars is None:
         return dict(status="unavailable", reason="no independent raw bars supplied; exported marks are ledger evidence only")
     raw = (pd.read_parquet(raw_bars) if str(raw_bars).endswith(".parquet") else pd.read_csv(raw_bars)) if isinstance(raw_bars, (str, Path)) else pd.DataFrame(raw_bars).copy()
@@ -293,6 +294,27 @@ def _source_prices(raw_bars, holdings, trades, parameters, check, tolerance, lif
                 reference = (base - action["cash_per_share"]) / action["share_multiplier"]
                 check("component-source-price", action.get("fractional_valuation_price_source") == "known-ex-reference"
                       and np.isfinite(reference) and reference > 0 and abs(action["fractional_valuation_price"] - reference) <= tolerance)
+    if actions is not None and "unit_rounding_policy" in actions:
+        for action in actions[actions.unit_rounding_policy.notna()].to_dict("records"):
+            unit = _etf_unit_contract(action, action["shares_before"], action["unit_available_before"], source_actions)
+            if not unit["difference"]:
+                continue
+            opened = raw.loc[raw.symbol.eq(action["symbol"]) & raw.trade_date.eq(action["trade_date"]), "open"]
+            mark = float(opened.iloc[0]) if len(opened) else np.nan
+            source = "raw-open"
+            if not np.isfinite(mark) or mark <= 0:
+                previous = raw[raw.symbol.eq(action["symbol"]) & raw.trade_date.lt(action["trade_date"])
+                    & np.isfinite(raw.close) & raw.close.gt(0)].sort_values("trade_date")
+                mark = float(previous.close.iloc[-1]) if len(previous) else np.nan
+                if len(previous):
+                    between = actions[actions.symbol.eq(action["symbol"]) & actions.trade_date.gt(previous.trade_date.iloc[-1])
+                                      & actions.trade_date.le(action["trade_date"])].sort_values("trade_date")
+                    for adjustment in between.itertuples(index=False):
+                        mark = (mark - adjustment.cash_per_share) / adjustment.share_multiplier
+                source = "known-ex-reference"
+            check("etf-unit-source-price", np.isfinite(mark) and mark > 0
+                  and action["unit_rounding_valuation_price_source"] == source
+                  and abs(action["unit_rounding_valuation_price"] - mark) <= tolerance)
     carried = pd.Series([(row.symbol, row.trade_date) in carried_keys for row in marks.itertuples(index=False)], index=marks.index, dtype=bool)
     return dict(status="verified" if (valid | carried).all() else "partial", checked_holding_rows=int(valid.sum()),
                 checked_trade_rows=len(fills), checked_lifecycle_rows=lifecycle_count,
@@ -315,6 +337,44 @@ def _etf_entitlement_tables(tables, dates):
     claims["claim_kind"] = "cash_dividend"
     claims["record_date"] = [records.get((row.symbol, row.ex_date), pd.NaT) for row in claims.itertuples(index=False)]
     return dict(tables, actions=actions, receivables=claims)
+
+
+def _etf_unit_contract(action, quantity, available, source_actions):
+    """只从独立输入取政策和精确倍率；credit由重放持仓计算，不信日志申报。"""
+    if source_actions is None:
+        raise ValueError("ETF unit rounding requires independent source_actions")
+    source = pd.DataFrame(source_actions).copy()
+    required = {"symbol", "ex_date", "share_multiplier", "source_ref", "unit_rounding_policy", "unit_rounding_source_ref"}
+    if required.difference(source):
+        raise ValueError("ETF unit rounding source fields missing")
+    chosen = source[source.symbol.eq(action["symbol"]) & pd.to_datetime(source.ex_date).eq(action["ex_date"])]
+    if len(chosen) != 1:
+        raise ValueError("ETF unit rounding source identity ambiguous")
+    src = chosen.iloc[0]
+    policy = src.unit_rounding_policy
+    if (policy not in {"floor", "ceil"} or not isinstance(src.unit_rounding_source_ref, str)
+            or not src.unit_rounding_source_ref.strip() or src.unit_rounding_source_ref != src.source_ref
+            or action.get("unit_rounding_policy") != policy
+            or action.get("unit_rounding_source_ref") != src.unit_rounding_source_ref
+            or action["source_ref"] != src.source_ref):
+        raise ValueError("ETF unit rounding policy/source mismatch")
+    try:
+        ratio = Decimal(str(src.share_multiplier))
+        if (not ratio.is_finite() or ratio <= 0 or abs(float(ratio) - action["share_multiplier"]) > 1e-12
+                or Decimal(str(action.get("unit_multiplier_decimal"))) != ratio):
+            raise ValueError("ETF precise multiplier mismatch")
+        with localcontext() as context:
+            context.prec = max(50, len(str(abs(int(quantity)))) + len(ratio.as_tuple().digits) + 4)
+            exact, exact_available = Decimal(int(quantity)) * ratio, Decimal(int(available)) * ratio
+            mode = ROUND_FLOOR if policy == "floor" else ROUND_CEILING
+            credited = int(exact.to_integral_value(rounding=mode))
+            can_sell = int(exact_available.to_integral_value(rounding=mode))
+            difference, available_difference = Decimal(credited) - exact, Decimal(can_sell) - exact_available
+        return dict(exact=exact, credited=credited, difference=difference,
+                    available_exact=exact_available, available_credited=can_sell,
+                    available_difference=available_difference)
+    except InvalidOperation:
+        raise ValueError("invalid ETF precise unit terms") from None
 
 
 def _lifecycle_rows(frame, dates, check):
@@ -369,7 +429,7 @@ def _component_quantities(action, registered):
     return result
 
 
-def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tolerance, lifecycle=None):
+def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tolerance, lifecycle=None, source_actions=None):
     cash, holdings, claims, actions = (tables[name] for name in FULL)
     dates = pd.DatetimeIndex(equity.trade_date)
     _require(cash, ["trade_date", "event", "symbol", "amount", "cash_after"], "cash")
@@ -507,6 +567,11 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
     receipts = _lifecycle_rows(lifecycle, dates, check)
     audit["lifecycle_events_checked"] = len(receipts)
     audit["uncredited_fractional_value_cny"] = audit["fractional_value_upper_bound_cny"] = 0.
+    etf_unit_active = (parameters.get("asset_type") == "etf" and "unit_rounding_policy" in actions
+                       and actions.unit_rounding_policy.notna().any())
+    if etf_unit_active:
+        _require(holdings, ["average_cost", "available_shares"], "ETF holdings")
+        audit["etf_unit_rounding_events_checked"] = 0
     for receipt in receipts:
         exchange_changes[receipt["executed_date"]].append(receipt)
         retained = holdings.symbol.eq(receipt["symbol"]) & holdings.trade_date.ge(receipt["executed_date"]) & holdings.shares.gt(0)
@@ -515,13 +580,19 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
         changes[trade.trade_date].append(trade)
     for action in actions.itertuples(index=False):
         contract = component_contracts.get((action.symbol, action.ex_date))
-        delta = (contract["credited_bonus"] + contract["credited_capital"] if contract is not None
-                 else action.entitled_shares * (action.share_multiplier - 1))
+        policy = getattr(action, "unit_rounding_policy", None)
+        if etf_unit_active and pd.notna(policy):
+            units = _etf_unit_contract(action._asdict(), action.entitled_shares, action.entitled_shares, source_actions)
+            delta = units["credited"] - action.entitled_shares
+        else:
+            delta = (contract["credited_bonus"] + contract["credited_capital"] if contract is not None
+                     else action.entitled_shares * (action.share_multiplier - 1))
         check("action-share-change", abs(action.shares_after - action.shares_before - delta) <= tolerance)
         check("action-whole-shares", np.isfinite(delta) and abs(delta - round(delta)) <= 1e-7)
         delta = round(delta)
         action_changes[action.trade_date].append((action, delta))
     positions, locks, max_share_error = defaultdict(float), defaultdict(list), 0.
+    average_costs = defaultdict(float)
     holdings_by_day = defaultdict(dict)
     for (day, symbol), quantity in shares.items():
         holdings_by_day[day][symbol] = quantity
@@ -531,7 +602,30 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
         for action, delta in action_changes[day]:
             symbol = action.symbol
             check("action-prior-shares", abs(action.shares_before - positions[symbol]) <= tolerance)
+            before = positions[symbol]
+            policy = getattr(action, "unit_rounding_policy", None)
+            if etf_unit_active and pd.notna(policy):
+                can_sell = available.get(symbol, 0.)
+                unit = _etf_unit_contract(action._asdict(), before, can_sell, source_actions)
+                check("etf-unit-credit", action.shares_after == unit["credited"]
+                      and action.unit_shares_credited == unit["credited"]
+                      and Decimal(str(action.unit_shares_exact_decimal)) == unit["exact"]
+                      and Decimal(str(action.unit_rounding_delta_decimal)) == unit["difference"]
+                      and abs(unit["difference"]) < 1)
+                check("etf-unit-available", action.unit_available_before == can_sell
+                      and action.unit_available_credited == unit["available_credited"]
+                      and Decimal(str(action.unit_available_exact_decimal)) == unit["available_exact"]
+                      and Decimal(str(action.unit_available_rounding_delta_decimal)) == unit["available_difference"])
+                mark = action.unit_rounding_valuation_price if unit["difference"] else 0.
+                check("etf-unit-pressure", np.isfinite(mark) and (mark > 0 or not unit["difference"])
+                      and abs(action.unit_rounding_value_cny - float(unit["difference"]) * mark) <= tolerance
+                      and abs(action.unit_rounding_value_boundary_cny - (mark if unit["difference"] else 0.)) <= tolerance)
+                delta = unit["credited"] - before
+                available[symbol] = unit["available_credited"] - delta
+                audit["etf_unit_rounding_events_checked"] += 1
             positions[symbol] += delta
+            if etf_unit_active and positions[symbol] > 0:
+                average_costs[symbol] = average_costs[symbol] * before / positions[symbol]
             release = getattr(action, "share_available_date", pd.NaT)
             if parameters.get("asset_type", "stock") == "stock" and delta > 0 and pd.notna(release) and release > day:
                 locks[symbol].append((release, delta))
@@ -606,12 +700,16 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
                 positions[symbol] -= quantity
                 available[symbol] = can_sell - quantity
             else:
+                if etf_unit_active:
+                    average_costs[symbol] = (average_costs[symbol] * before + trade.gross_value + trade.total_fee) / (before + quantity)
                 positions[symbol] += quantity  # 当日买入不增加可卖数；下一交易日才解锁。
         actual = holdings_by_day.get(day, {})
         if "available_shares" in holdings:
             for held in holdings[holdings.trade_date.eq(day)].itertuples(index=False):
                 check("holding-available-shares", np.isfinite(held.available_shares)
                       and abs(held.available_shares - available.get(held.symbol, 0.)) <= tolerance)
+                if etf_unit_active:
+                    check("etf-unit-cost-conservation", abs(held.average_cost - average_costs[held.symbol]) <= tolerance)
         for receipt in exchange_changes[day]:
             new_symbol = receipt["new_symbol"]
             bought = sum(t.filled_shares for t in changes[day] if t.symbol == new_symbol and t.side == "buy")
@@ -634,8 +732,10 @@ def _full_ledger(tables, equity, trades, initial, parameters, check, audit, tole
 
 
 def validate_account(directory, *, parameters=None, expected_metrics=None, raw_bars=None,
-                     require_full=False, tolerance=1e-6):
-    """只返回审计；完整核验和指标核验的范围分别标注，不覆盖输入文件。"""
+                     require_full=False, tolerance=1e-6, source_actions=None):
+    """返回审计，不覆盖输入。显式ETF份额舍入须另传已核source_actions绑定政策/倍率；
+    raw_bars另核事件时点的估值参考，舍入差只记该时点压力，不推断未来损失上界。
+    """
     audit = dict(account_id=Path(directory).name, all_passed=False, scope="unavailable", issues=[], checks={},
                  not_checked=[], independent_price_check={"status": "unavailable"})
     def check(code, passed, **detail):
@@ -672,13 +772,13 @@ def validate_account(directory, *, parameters=None, expected_metrics=None, raw_b
             _require(equity, ["cash", "positions_value", "receivables"], "equity")
             if parameters["asset_type"] == "etf":
                 tables = _etf_entitlement_tables(tables, pd.DatetimeIndex(equity.trade_date))
-            values, holdings = _full_ledger(tables, equity, trades, initial, parameters, check, audit, tolerance, lifecycle)
+            values, holdings = _full_ledger(tables, equity, trades, initial, parameters, check, audit, tolerance, lifecycle, source_actions)
         else:
             audit["not_checked"] = ["cash-ledger", "share-ledger", "record-entitlements", "claims", "account-identity",
                                     "lifecycle-share-conservation", "lifecycle-availability", "component-fractional-pressure"]
         audit["independent_price_check"] = _source_prices(raw_bars, holdings, trades, parameters, check, tolerance,
-                                                        lifecycle if full else None, tables["actions"] if full and parameters["asset_type"] == "stock" else None,
-                                                        equity.trade_date)
+                                                        lifecycle if full else None, tables["actions"] if full else None,
+                                                        equity.trade_date, source_actions)
         if not np.isfinite(values).all() or (values <= 0).any():
             raise ValueError("reconstructed-value")
         returns = values / np.r_[initial, values[:-1]] - 1

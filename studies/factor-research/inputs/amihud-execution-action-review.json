@@ -94,6 +94,96 @@
         "bonus_tax_basis_source_ref": null
       },
       "remaining_uncertainty": "完整方案仅资本转增，第3页送股列均为0，未列现金分配；结合本地现金0采用0，不把TS空值当0。第3页无限售行的合计列与该行转增列存在印刷差异；采用正文每股1.5、总体转增820,500,000股及local/TS一致倍率。个户不足整股仍沿账户既定保守floor及压力记录，不将其说成真实结算分配。"
+    },
+    {
+      "event_key": "SZ002141@2016-10-24",
+      "trigger": "两版phase0在000756缓存恢复后共同遇到的实际首错",
+      "document": {
+        "file": "002141-1202764919.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2016-10-18/1202764919.PDF",
+        "published_on": "2016-10-18",
+        "sha256": "939d19de49510463b9f71099a9a9f1625c2f04d661fe44d6f80d269aa36aa75b",
+        "title": "广东蓉胜超微线材股份有限公司2016年半年度权益分派实施公告",
+        "pages": [1, 2],
+        "verification": "完整三页已读取；物理第1、2页已渲染并逐页视觉核对。"
+      },
+      "excerpts": [
+        "以资本公积金向全体股东每10股转增25股，不送红股，不派发现金红利",
+        "本次权益分派股权登记日为2016年10月21日，除权除息日为2016年10月24日",
+        "本次所送（转）的无限售流通股的起始交易日为2016年10月24日"
+      ],
+      "terms": {
+        "cash_per_share": 0.0,
+        "share_multiplier": 3.5,
+        "record_date": "2016-10-21",
+        "pay_date": null,
+        "share_available_date": "2016-10-24",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 2.5,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "零现金及零送红股由第1页明确证明；TS空值保持为原始缺失记录。公告对个户不足一股采用排序及同尾数随机分配；研究账户仍沿既定保守floor和损耗压力记录，不模拟未知个户分配。"
+    },
+    {
+      "event_key": "SZ002201@2017-06-08",
+      "trigger": "两版phase0越过2017年初后共同遇到的已缓存实际首错",
+      "document": {
+        "file": "002201-1203579498.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2017-06-02/1203579498.PDF",
+        "published_on": "2017-06-02",
+        "sha256": "31c608da6aa8d7be552d6ea427613ffc745379672331cb7a841b41a98398660b",
+        "title": "江苏九鼎新材料股份有限公司2016年年度权益分派实施公告",
+        "pages": [1, 2],
+        "verification": "完整两页已读取、渲染并逐页视觉核对。"
+      },
+      "excerpts": [
+        "本公司2016年年度权益分派方案为：以公司现有总股本255,744,208股为基数，以资本公积金向全体股东每10股转增3股",
+        "股权登记日为2017年6月7日，除权除息日为2017年6月8日",
+        "本次所转增的无限售流通股的起始交易日为2017年6月8日"
+      ],
+      "terms": {
+        "cash_per_share": 0.0,
+        "share_multiplier": 1.3,
+        "record_date": "2017-06-07",
+        "pay_date": null,
+        "share_available_date": "2017-06-08",
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.3,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "完整年度权益方案仅列资本公积转增，未列现金或送红股条款；结合本地现金0和local/TS一致倍率采用零现金、零送红股，不把TS空值当0。公告的个户不足一股按排序分配；研究账户继续沿既定保守floor及压力记录。"
+    },
+    {
+      "event_key": "SZ002220@2015-05-05",
+      "trigger": "修复无行情占位后，低触板账户在2015-05-04登记收盘实际持有8000股，vendor-only现金行动被严格阻断",
+      "document": {
+        "file": "002220-1200918808.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2015-04-28/1200918808.PDF",
+        "published_on": "2015-04-28",
+        "sha256": "a3f09cdd45e09cf57bc86140a27a94370ec1c4558cfbc21d68c802ee17679425",
+        "title": "大连天宝绿色食品股份有限公司2014年年度权益分派实施公告",
+        "pages": [1, 2],
+        "verification": "完整两页已读取、渲染并逐页视觉核对。"
+      },
+      "excerpts": [
+        "向全体股东每10股派0.40元人民币现金（含税）",
+        "本次权益分派股权登记日为2015年5月4日，除权除息日为2015年5月5日",
+        "委托中国结算深圳分公司代派的现金红利将于2015年5月5日通过股东托管证券公司直接划入资金账户"
+      ],
+      "terms": {
+        "cash_per_share": 0.04,
+        "share_multiplier": 1.0,
+        "record_date": "2015-05-04",
+        "pay_date": "2015-05-05",
+        "share_available_date": null,
+        "stock_bonus_rate": 0.0,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": null,
+        "bonus_tax_basis_source_ref": null
+      },
+      "remaining_uncertainty": "本地行动表缺此键；官方毛现金0.04与TS一致，补入原有vendor-only行而非造现金。原件另列当时个人先按每10股0.38元发放、再依FIFO持有期补税；0.038是初次税后金额，不作毛现金。研究仍使用既定现金股息税0/.20固定预留场景，不声称复刻2015年真实扣款时点或个人FIFO税后结果。"
     }
   ],
   "limitations": [

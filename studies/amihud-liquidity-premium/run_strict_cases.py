@@ -6,6 +6,7 @@
 """
 
 import argparse
+from copy import deepcopy
 from dataclasses import dataclass
 import gc
 import gzip
@@ -151,6 +152,90 @@ def canonical_projection(actions, candidates, audit):
     return output.sort_values(["ex_date", "symbol"]).reset_index(drop=True), list(by_key.values())
 
 
+def registration_constraints():
+    """已有日期作为冲突约束；已知复杂资格不经普通登记日投影放行。"""
+    known, complex_keys = {}, set()
+    def remember(symbol, ex, record):
+        ex, record = ACTION_AUDIT.day(ex), ACTION_AUDIT.day(record)
+        if ex and record:
+            known.setdefault(symbol + "@" + ex, set()).add(record)
+    original = json.loads((ROOT / "studies/personal-active-quant/inputs/h1-original-action-review.json").read_text())
+    for event in original["events"]:
+        remember(event["symbol"], event["ex_date"], event.get("record_date"))
+        if "重整" in json.dumps(event, ensure_ascii=False):
+            complex_keys.add(event["symbol"] + "@" + event["ex_date"])
+    reorganizations = json.loads((ROOT / "studies/factor-research/inputs/gross-reorganization-review.json").read_text())
+    for event in reorganizations["events"] + original.get("third_party_capitalizations", []):
+        complex_keys.add(event["symbol"] + "@" + event["vendor_event_date"])
+    for event in json.loads((ROOT / "studies/personal-active-quant/inputs/h1-lifecycle-review.json").read_text())["events"]:
+        complex_keys.add(event["symbol"] + "@" + event["exchange_date"])
+    for event in json.loads((ROOT / "studies/factor-research/inputs/amihud-action-audit.json").read_text())["events"]:
+        symbol, ex = event["event_key"].split("@")
+        remember(symbol, ex, event["reviewed_terms"].get("record_date"))
+    for event in json.loads((ROOT / "studies/factor-research/inputs/amihud-execution-action-review.json").read_text())["entries"]:
+        symbol, ex = event["event_key"].split("@")
+        remember(symbol, ex, event["terms"].get("record_date"))
+    return known, complex_keys
+
+
+def restore_registration_dates(actions, candidates, calendar, *, comparisons=(), known_dates=None, complex_keys=()):
+    """仅恢复唯一有据登记日；不修现金/倍率，不解除任何经济条款或人工审查标记。"""
+    frame, remaining, audit = actions.copy(deep=True), deepcopy(candidates), []
+    sessions = {day.date().isoformat() for day in pd.DatetimeIndex(calendar)}
+    known_dates, complex_keys = known_dates or {}, set(complex_keys)
+    comparison_by_key = {c["symbol"] + "@" + str(c.get("ex_date")): c for c in comparisons}
+    row_by_key = {symbol + "@" + ACTION_AUDIT.day(ex): i
+                  for i, symbol, ex in zip(frame.index, frame.symbol, frame.ex_date)}
+    complex_terms = ("conditional", "third-party", "reorganization", "share-exchange", "unassigned", "重整", "条件资格")
+    for candidate in remaining:
+        ex = ACTION_AUDIT.day(candidate.get("ex_date"))
+        if ex is None:
+            continue
+        key = candidate["symbol"] + "@" + ex
+        i = row_by_key.get(key)
+        row = frame.loc[i].to_dict() if i is not None else {}
+        flags = " ".join(map(str, [candidate.get("reasons", []), candidate.get("classification", ""),
+            row.get("action_audit_flags", []), row.get("stock_component_source", "")])).lower()
+        if (key in complex_keys or any(term in flags for term in complex_terms)
+                or any(term in flags for term in ("date-conflict", "availability-date-conflict", "before-ex-date"))):
+            continue
+        comparison = comparison_by_key.get(key, {})
+        versions = list(candidate.get("vendor_versions") or []) + list(comparison.get("vendor_versions") or [])
+        if not versions or any((version.get("raw") or {}).get("div_proc") != "实施" for version in versions):
+            continue
+        dates = [ACTION_AUDIT.day(version.get("record_date")) for version in versions]
+        if None in dates or len(set(dates)) != 1 or dates[0] not in sessions or dates[0] >= ex:
+            continue
+        record = dates[0]
+        existing = {ACTION_AUDIT.day(value) for value in [row.get("record_date"), candidate.get("record_date"),
+            comparison.get("record_date"), *known_dates.get(key, ())]}
+        if any(value is not None and value != record for value in existing):
+            continue
+        sources = sorted({version.get("source_ref") for version in versions if version.get("source_ref")})
+        if not sources:
+            continue
+        prior = ACTION_AUDIT.day(candidate.get("record_date"))
+        changed = prior is None or i is not None and ACTION_AUDIT.day(row.get("record_date")) is None
+        if not changed:
+            continue
+        if i is not None and ACTION_AUDIT.day(row.get("record_date")) is None:
+            frame.at[i, "record_date"] = pd.Timestamp(record)
+        evidence = dict(event_key=key, record_date=record, prior_candidate_record_date=prior,
+            source_refs=sources, scope="registration-date-only", economic_fields_changed=False)
+        candidate["record_date"] = record
+        candidate["registration_date_qualification"] = evidence
+        audit.append(evidence)
+    return frame, remaining, audit
+
+
+def drop_empty_quote_rows(bars):
+    """源无开盘价、收盘价和成交量的占位不算行情；任何报价或真实零量均保留。"""
+    empty = bars[["open", "close", "volume"]].isna().all(axis=1)
+    result = bars.loc[~empty].reset_index(drop=True).copy()
+    result.attrs["empty_quote_placeholders_removed"] = int(empty.sum())
+    return result
+
+
 def _raw_bars(store, symbols, actions, master, qlib_root, start, end, cache):
     """逐证券构造H1原价报价并直接写列式缓存，避免持有3409份中间表。"""
     calendar_file = qlib_root / "calendars/day.txt"
@@ -198,7 +283,7 @@ def _raw_bars(store, symbols, actions, master, qlib_root, start, end, cache):
         stamp.write_text(json.dumps(signature, sort_keys=True))
     bars = pd.read_parquet(cache)
     bars["symbol"] = bars.symbol.astype("category")
-    return bars
+    return drop_empty_quote_rows(bars)
 
 
 def prepare_inputs(store, cache_dir, action_audit, *, qlib_root=None, bars_cache=None,
@@ -231,6 +316,9 @@ def prepare_inputs(store, cache_dir, action_audit, *, qlib_root=None, bars_cache
     reconciled = MARKET.reconcile_corporate_actions(local, vendor,
         symbols=execution_symbols, start="2014-01-02", end=end)
     actions, unresolved = canonical_projection(reconciled["actions"], reconciled["unresolved_candidates"], review)
+    known_dates, complex_keys = registration_constraints()
+    actions, unresolved, registration_audit = restore_registration_dates(actions, unresolved, market.calendar,
+        comparisons=reconciled["comparisons"], known_dates=known_dates, complex_keys=complex_keys)
     cached = {source["symbol"] for source in vendor["cache_sources"]}
     for symbol in execution_symbols:
         if symbol[2:] + "." + symbol[:2] not in cached:
@@ -245,10 +333,14 @@ def prepare_inputs(store, cache_dir, action_audit, *, qlib_root=None, bars_cache
     calendar = market.calendar[(market.calendar >= pd.Timestamp(start)) & (market.calendar <= pd.Timestamp(end))]
     metadata = dict(period=[start, end], signal_symbols=len(market.symbols), execution_symbols=len(execution_symbols),
         raw_bar_rows=len(bars), raw_bars_memory_bytes=int(bars.memory_usage(index=True, deep=True).sum()),
+        empty_quote_placeholders_removed=bars.attrs.get("empty_quote_placeholders_removed", 0),
         signal_panel_rows=market.manifest["row_count"], action_rows=len(actions),
         unresolved_action_candidates=len(unresolved), requested_ts_issuers=len(vendor["requested_symbols"]),
         ts_cache_status_counts=vendor["cache_status_counts"], action_audit_sha256=sha256_file(Path(action_audit)),
         canonical_projected_keys=58, source_input_acceptance="known canonical keys selected; actual path audits still required",
+        registration_date_qualification=dict(restored_event_dates=len(registration_audit),
+            economic_terms_or_manual_flags_changed=False, complex_event_keys_excluded=len(complex_keys),
+            rule="unique implemented vendor date; no existing date conflict; native record-close shares determine rights"),
         source_sha256={path.relative_to(ROOT).as_posix(): sha256_file(path) for path in
             (Path(__file__), HERE / "strict_replay.py", HERE / "local_backtest.py",
              ROOT / "studies/personal-active-quant/account.py", ROOT / "studies/personal-active-quant/h1_market.py",
@@ -266,11 +358,17 @@ def _event_keys(rows):
         for row in rows})
 
 
-def run_case(inputs, variant, output, *, phase=0):
+def run_case(inputs, variant, output, *, phase=0, cash_dividend_tax=0.):
     if variant not in STRICT.VARIANTS or phase != 0:
         raise ValueError("only two original phase-zero acceptance cases are registered")
+    if isinstance(cash_dividend_tax, bool) or cash_dividend_tax not in (0., .20):
+        raise ValueError("cash tax must be the registered zero reference or twenty-percent pressure")
+    parameters = dict(PARAMETERS, cash_dividend_tax=float(cash_dividend_tax))
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
+    prior_manifest = output / "manifest.json"
+    if (prior_manifest.exists() and json.loads(prior_manifest.read_text()).get("parameters") != parameters):
+        raise ValueError("tax/cost experiments require separate output directories")
     # 同规格失败重跑不留下此前财富文件，目录仅为本runner拥有的稳定用例目录。
     for name in ("raw", "manifest.json", "validation.json", "execution-audit.json", "failure.json"):
         old = output / name
@@ -292,7 +390,7 @@ def run_case(inputs, variant, output, *, phase=0):
         documented = documented[documented.resolution_status.eq("documented-share-exchange")]
     try:
         account = STRICT.ACCOUNT.run_account(inputs.bars, inputs.calendar, [], actions=inputs.actions,
-            lifecycle_events=documented, policy_step=step, policy_symbols=inputs.market.symbols, **PARAMETERS)
+            lifecycle_events=documented, policy_step=step, policy_symbols=inputs.market.symbols, **parameters)
     except (STRICT.ACCOUNT.EntitlementInputError, STRICT.ACCOUNT.LifecycleInputError,
             STRICT.StrictReplayInputError) as error:
         witness = pd.DataFrame(prefix, columns=["trade_date", "symbol", "shares"])
@@ -308,6 +406,7 @@ def run_case(inputs, variant, output, *, phase=0):
         else:
             events = held.to_dict("records")
         status = dict(status="input-failed", variant=variant, phase=phase, reason=type(error).__name__,
+            parameters=parameters,
             native_input_failure=native, blocking_event_keys=_event_keys(events),
             failure_cutoff_date=cutoff,
             prefix_held_action_conflicts=held.to_dict("records"), inputs=inputs.metadata)
@@ -320,6 +419,7 @@ def run_case(inputs, variant, output, *, phase=0):
     quote = MARKET.audit_executed_quote_validity(account["trades"], inputs.bars)
     if len(held) or len(blocked_lifecycle) or len(quote):
         status = dict(status="input-failed", variant=variant, phase=phase, reason="actual-held-path-input-unresolved",
+            parameters=parameters,
             blocking_event_keys=_event_keys(held.to_dict("records") + blocked_lifecycle.to_dict("records")),
             held_action_conflicts=held.to_dict("records"), lifecycle_conflicts=blocked_lifecycle.to_dict("records"),
             invalid_executed_quotes=quote.to_dict("records"), inputs=inputs.metadata)
@@ -328,10 +428,11 @@ def run_case(inputs, variant, output, *, phase=0):
     with tempfile.TemporaryDirectory(prefix="amihud-complete-ledger-") as folder:
         for name in ("equity", "trades", "cash", "holdings", "actions", "receivables", "lifecycle"):
             account[name].to_csv(Path(folder) / (name + ".csv"), index=False)
-        validation = STRICT.VALIDATE.validate_account(folder, parameters=PARAMETERS, raw_bars=inputs.bars,
+        validation = STRICT.VALIDATE.validate_account(folder, parameters=parameters, raw_bars=inputs.bars,
             expected_metrics=account["metrics"], require_full=True)
     if not validation["all_passed"]:
         status = dict(status="input-failed", variant=variant, phase=phase,
+            parameters=parameters,
             reason="independent-ledger-validation-failed", blocking_event_keys=[], validation=validation,
             inputs=inputs.metadata)
         _json(output / "failure.json", status)
@@ -344,7 +445,7 @@ def run_case(inputs, variant, output, *, phase=0):
     _json(output / "validation.json", validation)
     _json(output / "execution-audit.json", dict(blocking_action_events=[], lifecycle=lifecycle.to_dict("records"),
         held_symbols=account["holdings"].symbol.nunique(), executed_quote_issues=0))
-    status = dict(status="passed-private-account", variant=variant, phase=phase, parameters=PARAMETERS,
+    status = dict(status="passed-private-account", variant=variant, phase=phase, parameters=parameters,
         metrics=account["metrics"], inputs=inputs.metadata, published=False)
     write_local_result_manifest(output, status, source_paths=[Path(__file__), HERE / "strict_replay.py",
         ROOT / "studies/personal-active-quant/account.py", STRICT.RESEARCH.source_path(variant)], repo_root=ROOT)
@@ -357,18 +458,22 @@ def main():
     parser.add_argument("--ts-cache", type=Path, default=ACTION_AUDIT.DEFAULT_CACHE)
     parser.add_argument("--action-audit", type=Path, default=ROOT / "studies/factor-research/inputs/amihud-action-audit.json")
     parser.add_argument("--bars-cache", type=Path)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--cash-dividend-tax", type=float, choices=(0., .20), default=0.)
     parser.add_argument("--variants", nargs="+", choices=STRICT.VARIANTS, default=list(STRICT.VARIANTS))
     args = parser.parse_args()
+    args.output = args.output or (DEFAULT_OUTPUT if args.cash_dividend_tax == 0. else DEFAULT_OUTPUT / "cash-tax-20")
     LEGACY.forbid_network()
     inputs = prepare_inputs(ResearchDataStore(args.store), args.ts_cache, args.action_audit, bars_cache=args.bars_cache)
+    inputs.metadata["cash_dividend_tax_assumption"] = args.cash_dividend_tax
+    inputs.metadata["tax_model"] = "fixed reserve; not holding-period FIFO or actual broker debit timing"
     _json(args.output / "input-summary.json", inputs.metadata)
     _json(args.output / "unresolved-actions.json.gz", inputs.unresolved_actions)
     _json(args.output / "lifecycle-inputs.json.gz", inputs.lifecycle_events.to_dict("records"))
     print(json.dumps(dict(stage="inputs-ready", **inputs.metadata)), flush=True)
     missing_issuers, failures = set(), []
     for variant in args.variants:
-        status = run_case(inputs, variant, args.output / (variant + "__phase-0"))
+        status = run_case(inputs, variant, args.output / (variant + "__phase-0"), cash_dividend_tax=args.cash_dividend_tax)
         for row in status.get("prefix_held_action_conflicts", status.get("held_action_conflicts", [])):
             if "vendor-dividend-coverage-unresolved" in row["reasons"]:
                 missing_issuers.add(row["symbol"])

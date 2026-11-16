@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-16",
+  "study_stage": "S5-tradable-benchmark-input-readiness",
+  "status": "2014-onward-tradable-etf-inputs-materialized-with-explicit-old-gaps",
+  "review_scope": {
+    "evaluation_start": "2023-01-01",
+    "data_as_of": "2026-10-23",
+    "warmup_requested_start": "2014-01-02",
+    "purpose": "只核可交易ETF身份、现成原价与权益输入、费用和接口；不选择表现好的产品。",
+    "returns_computed": false,
+    "post2022_performance_summarized": false,
+    "deployment_performed": false,
+    "paid_service_used": false,
+    "new_market_download_performed": true
+  },
+  "verified_equity_etf_identities": [
+    {
+      "symbol": "SH515800",
+      "name": "中证800ETF汇添富",
+      "manager": "汇添富基金管理股份有限公司",
+      "listing_date": "2019-12-16",
+      "tracking_index": "中证800指数",
+      "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/2020-09-01/515800_20200901_1.pdf",
+      "corroborating_url": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20191213_4964984.shtml",
+      "source_scope": "上交所产品资料概要的代码/上市日期段及2019流动性服务公告；未提取基金历史收益表。",
+      "existing_raw_input": false
+    },
+    {
+      "symbol": "SH515810",
+      "name": "中证800ETF易方达",
+      "manager": "易方达基金管理有限公司",
+      "listing_date": "2019-10-25",
+      "tracking_index": "中证800指数",
+      "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-01-31/515810_20260131_737L.pdf",
+      "corroborating_url": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20191220_4969260.shtml",
+      "source_scope": "上交所招募说明书上市交易段的代码/上市日期及官方流动性服务公告；未提取基金历史收益表。",
+      "existing_raw_input": false
+    },
+    {
+      "symbol": "SH510500",
+      "name": "中证500ETF南方",
+      "manager": "南方基金管理股份有限公司",
+      "listing_date": "2013-03-15",
+      "tracking_index": "中证500指数",
+      "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2022-08-29/510500_20220829_1_5x5R2UAd.pdf",
+      "source_scope": "上交所2022产品资料概要代码/上市日期/跟踪标的段。",
+      "existing_raw_input": true,
+      "input_origin": "new-S5-free-acquisition"
+    }
+  ],
+  "existing_three_asset_input": {
+    "dataset": "personal-active-quant/audited-h2-raw-etf-inputs",
+    "input_version_sha256": "307200dc4f0fbb95bb0b5e61e8e76e6d5520cc78c2df1ef1517e4b51c211f8c4",
+    "review_reference": "studies/personal-active-quant/inputs/h2-review.json",
+    "audit_confirmation_ready": true,
+    "calendar_sha256": "245bb32a907fe942c1a4c3671e35c0c5f7ecbb73b5aae90bbbc4ff7e7e83ae46",
+    "fields": [
+      "symbol",
+      "trade_date",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume",
+      "amount",
+      "price_kind",
+      "volume_unit",
+      "price_source"
+    ],
+    "symbols": [
+      {
+        "symbol": "SH510300",
+        "listing_date": "2012-05-28",
+        "listing_verified": true,
+        "listing_source_url": "https://pdf.dfcfw.com/pdf/H2_AN201205230005255414_1.pdf",
+        "volume_unit_verified": true,
+        "volume_source_url": "https://finance.sina.com.cn/realstock/company/sh510300/hisdata_klc2/klc_kl.js",
+        "raw_first": "2012-05-28",
+        "raw_last": "2026-11-12",
+        "requested_sessions": 2135,
+        "in_scope_rows": 2135,
+        "missing_sessions": 0,
+        "duplicate_dates": 0,
+        "missing_open": 0,
+        "missing_close": 0,
+        "missing_volume": 0,
+        "nonpositive_open": 0,
+        "negative_volume": 0,
+        "zero_volume": 0,
+        "in_scope_cash_actions": 9,
+        "actions_missing_record_date": 0,
+        "actions_missing_pay_date": 0,
+        "price_kind": [
+          "raw-executable"
+        ],
+        "volume_unit": [
+          "fund-shares"
+        ],
+        "missing_amount_in_scope": 2135
+      },
+      {
+        "symbol": "SH511010",
+        "listing_date": "2013-03-25",
+        "listing_verified": true,
+        "listing_source_url": "https://basic.10jqka.com.cn/api/pdf/b5fd5aefcb265f71.pdf",
+        "volume_unit_verified": true,
+        "volume_source_url": "https://finance.sina.com.cn/realstock/company/sh511010/hisdata_klc2/klc_kl.js",
+        "raw_first": "2013-03-25",
+        "raw_last": "2026-11-12",
+        "requested_sessions": 2135,
+        "in_scope_rows": 2135,
+        "missing_sessions": 0,
+        "duplicate_dates": 0,
+        "missing_open": 0,
+        "missing_close": 0,
+        "missing_volume": 0,
+        "nonpositive_open": 0,
+        "negative_volume": 0,
+        "zero_volume": 0,
+        "in_scope_cash_actions": 5,
+        "actions_missing_record_date": 0,
+        "actions_missing_pay_date": 0,
+        "price_kind": [
+          "raw-executable"
+        ],
+        "volume_unit": [
+          "fund-shares"
+        ],
+        "missing_amount_in_scope": 2135
+      },
+      {
+        "symbol": "SH518880",
+        "listing_date": "2013-07-29",
+        "listing_verified": true,
+        "listing_source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/2013-07-23/518880_20130724_1.pdf",
+        "volume_unit_verified": true,
+        "volume_source_url": "https://finance.sina.com.cn/realstock/company/sh518880/hisdata_klc2/klc_kl.js",
+        "raw_first": "2013-07-29",
+        "raw_last": "2026-11-12",
+        "requested_sessions": 2135,
+        "in_scope_rows": 2135,
+        "missing_sessions": 0,
+        "duplicate_dates": 0,
+        "missing_open": 0,
+        "missing_close": 0,
+        "missing_volume": 0,
+        "nonpositive_open": 0,
+        "negative_volume": 0,
+        "zero_volume": 0,
+        "in_scope_cash_actions": 0,
+        "actions_missing_record_date": 0,
+        "actions_missing_pay_date": 0,
+        "price_kind": [
+          "raw-executable"
+        ],
+        "volume_unit": [
+          "fund-shares"
+        ],
+        "missing_amount_in_scope": 2135
+      }
+    ],
+    "scope_note": "日期、空值、重复、份额单位和权益日期覆盖验收；未计算累计收益、波动、Sharpe或排序。源缓存包含截止日之后行情，实际S5必须按2026-10-23严格裁切。",
+    "amount_note": "原H2缓存amount列全空；真实开盘、收盘及份额volume完备，不虚构成交额。native账户与价格风险预算不要求amount。"
+  },
+  "store_state": {
+    "etf_daily_manifest_present": false,
+    "etf_master_manifest_present": false,
+    "etf_profiles_manifest_present": false,
+    "benchmark_total_return_manifest_present": true,
+    "benchmark_total_return_fields": [
+      "symbol",
+      "trade_date",
+      "close"
+    ],
+    "benchmark_total_return_is_tradeable_account": false,
+    "reason": "现有benchmark_total_return是指数/总收益基准数据，仅有点位，缺ETF可成交开盘、份额成交量和明确分红；不能替代ETF账户。"
+  },
+  "benchmark_options": [
+    {
+      "id": "single-csi800-etf",
+      "unselected_candidates": [
+        "SH515800",
+        "SH515810"
+      ],
+      "selection_basis_required": "用可得性、身份、来源完整性和费用/交易条件事前固定；本审查未依据2023后表现择优。",
+      "evaluation_2023_feasible_after_acquisition": true,
+      "full_2018_history_feasible": false,
+      "warmup_note": "两只2019才上市；2023前已具备超过252个交易日历史，可用实际ETF历史做此前252日波动估计。2018空缺必须保留，不能以指数或复权价发明上市前可交易记录。",
+      "selected_for_primary": false
+    },
+    {
+      "id": "fixed-csi300-csi500-etf-combination",
+      "instruments": [
+        "SH510300",
+        "SH510500"
+      ],
+      "fixed_weights": {
+        "SH510300": 0.7,
+        "SH510500": 0.3
+      },
+      "weights_status": "在查看本次账户结果前固定70/30。",
+      "full_2018_history_feasible_after_acquisition": true,
+      "data_gap": "510500已免费恢复；仅2014-04-23 volume冲突未知、2015-04-13/14无报价保留NaN；2023起基本账户必需原价/量字段完整。",
+      "tracking_note": "固定300+500资产组合不是自动等于中证800市值加权指数，须以所冻结组合名义比较。"
+    }
+  ],
+  "three_asset_frozen_references": {
+    "original_platform_baseline": {
+      "source": "strategies/joinquant/stock-bond-gold-allocation/baseline.py",
+      "source_sha256": "002edec4134bf5e82f4a927ab0f6d156c4e53acb81ebba1b0a4344a879f6a8f6",
+      "actual_platform_source": "strategies/joinquant/stock-bond-gold-allocation/backtests/2026-11-13__baseline__official-minute/source.py",
+      "actual_platform_source_sha256": "002edec4134bf5e82f4a927ab0f6d156c4e53acb81ebba1b0a4344a879f6a8f6",
+      "source_exact_match": true,
+      "weights": {
+        "SH510300": 0.4,
+        "SH511010": 0.4,
+        "SH518880": 0.2
+      },
+      "cash_reserve": 0.005,
+      "observation_execution": "首次建仓及每周首个交易日10:30检查；未完成批次延续；10:35和10:45只重试既有目标。",
+      "absolute_weight_band": 0.03,
+      "minimum_trade_value_cny": 2000,
+      "buy_lot_shares": 100,
+      "target_price_basis": "盘中实际last_price；原价不复权",
+      "daily_input_match": "三只ETF原价及现金权益覆盖已齐。",
+      "exact_intraday_replay_ready": false,
+      "missing_for_exact_replication": [
+        "10:30/10:35/10:45各回调真实报价",
+        "该时点涨跌停、停牌/未结订单及可卖份额",
+        "盘中实际成交及拒单路径；日线开盘不能冒称10:30成交"
+      ]
+    },
+    "prior_h1_monthly_reference": {
+      "protocol": "studies/personal-active-quant/h1-protocol.json",
+      "entrypoint": "studies/personal-active-quant/h1_references.py",
+      "weights": {
+        "SH510300": 0.38,
+        "SH511010": 0.38,
+        "SH518880": 0.19
+      },
+      "cash_reserve": 0.05,
+      "schedule": "月初首交易日开盘；观察日为前一交易日；retry2",
+      "volatility_scaling": false,
+      "note": "这是已冻结的月度描述性参考，和上述周度盘中策略不同，不能互换名字或结果。"
+    },
+    "risk_budget_variant": {
+      "already_same_as_original_frozen_baseline": false,
+      "needed_declaration": "共同12%事前风险预算属于新增覆盖层；组合协议须在查看本次账户结果前固定估计窗口、年化、调仓时点、现金缓冲与失败处理。",
+      "long_only_unlevered_constraint": "只减仓至现金；风险缩放上限不超过1，实际总权重还须满足账户现金缓冲。",
+      "budget_interpretation": "若基础三资产预测波动低于12%，纯多头不杠杆下不能将其抬到12%；相同预算不保证相同实现波动。"
+    }
+  },
+  "usable_apis": [
+    {
+      "source": "studies/personal-active-quant/account.py",
+      "api": "run_account(bars, calendar, target_schedule, actions, asset_type=\"etf\", cash_dividend_tax=0, ...)",
+      "required_bars": [
+        "symbol",
+        "trade_date",
+        "open",
+        "close",
+        "volume",
+        "buy_blocked",
+        "sell_blocked"
+      ],
+      "actions_mapping": "H2 actions.action_date→ex_date，source_url→source_ref；cash_per_share、share_multiplier、record_date、pay_date保留。",
+      "constraints": "100份整手、现金不透支、保守T+1、前20可得成交量中位数的事前参与率、缺方向状态拒单；不运行本审查账户。"
+    },
+    {
+      "source": "studies/personal-active-quant/h2_research.py",
+      "api": "conservative_execution_bars(bars, actions)",
+      "scope": "从前收盘/已知权益及当前开盘构造方向拒单代理（1.095/0.905）；不是精确历史涨跌停或盘中排队证明。"
+    },
+    {
+      "source": "src/quant_research/portal.py",
+      "api": "FrameDailyBarSource(frame); LocalDataPortal.get_price(..., adjustment=\"raw\")",
+      "scope": "现成CSV可作小型日线源；PartitionedDailyBarSource(store,\"etf_daily\")需要先补不存在的规范化分区/manifest。get_price默认pre，执行调用必须显式raw。"
+    },
+    {
+      "source": "studies/personal-active-quant/h2_data.py",
+      "api": "eastmoney_url(symbol, begin, end); parse_eastmoney(payload, symbol); decode_sina_history(body, symbol, reviewed_decoder)",
+      "scope": "现有collect_inputs和tencent_url固定H2 DATA_SYMBOLS，不应通过修改旧冻结池偷偷纳入新800/500 ETF；新S5采集入口须显式声明证券范围。"
+    }
+  ],
+  "free_acquisition": {
+    "sina_raw_template": "https://finance.sina.com.cn/realstock/company/{symbol_lower}/hisdata_klc2/klc_kl.js",
+    "sina_fields": "原始OHLC、成交份额、成交额；固定已审纯解码函数，不能把行情字符串当任意代码执行。",
+    "eastmoney_raw_template": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.{code}&klt=101&fqt=0&beg={YYYYMMDD}&end=20261023&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",
+    "eastmoney_units": "fqt=0不复权；volume手×100变份，amount保留人民币；逐只用成交额/量级及第二源交叉核单位。",
+    "action_candidate_template": "https://fundf10.eastmoney.com/fhsp_{code}.html",
+    "cumulative_dividend_secondary_template": "https://finance.sina.com.cn/realstock/company/sh{code}/hfq.js",
+    "action_acceptance": "现金分红沿现有H2两公开源日期/金额交叉的B级规则；登记/支付日来自明确分红表，不提升为逐条原件认证。拆并份按本次发行人原件逐条核定。若升级现金证据，再补基金官网/上交所实施公告。明确空结果不自动等于从未分红。",
+    "official_listing_and_actions": "上交所基金公告 https://www.sse.com.cn/disclosure/fund/announcement/ ，或各基金管理人产品公告页；使用上列确切产品代码。",
+    "new_feed_liveness_probed": true,
+    "no_new_subscription_required_for_attempt": true,
+    "missing_unused_800_etf_fields": [
+      "仅未选用的515800/515810尚未采集原始OHLC/份额量/人民币amount；510500已另行完成。",
+      "逐次分红或拆并份的record/ex/pay、金额/倍率和原件",
+      "独立价格/成交量单位核对与完整交易日历缺口审计",
+      "ETF交易限制/状态，或事前明示并统一使用保守开盘代理"
+    ]
+  },
+  "cost_and_tax": {
+    "existing_frozen_research_model": {
+      "commission_each_side": 0.0003,
+      "minimum_commission_cny": 5.0,
+      "slippage_each_side": 0.001,
+      "etf_stamp_tax": 0.0,
+      "etf_transfer_fee": 0.0,
+      "individual_etf_cash_distribution_tax_at_holder": 0.0,
+      "cash_interest_rate": 0.0,
+      "note": "这些交易费率及滑点是已冻结研究假设；实际券商费率未知，不冒称真实报价。"
+    },
+    "tax_sources": [
+      {
+        "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202818/content.html",
+        "authority": "国家税务总局，财税〔2002〕128号",
+        "scope": "第二部分第3项的基金投资者分配收入税收口径；不将该旧文件其他已变更的股票税率搬到当前。"
+      },
+      {
+        "url": "https://app.xinhuanet.com/news/article.html?articleId=227849eb-e6dd-43bf-ae25-07bebba3e3d8",
+        "authority": "深交所基金部《深交所ETF投资者问答》2024版摘编",
+        "scope": "二级市场ETF买卖无印花税、无过户费，向券商支付佣金；不涉及一级市场申赎篮子成本。"
+      },
+      {
+        "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/charge/c/c_20250610_10781461.shtml",
+        "authority": "上证发〔2023〕137号，2023-08-28生效",
+        "scope": "交易所经手费是市场费用层；佣金是否已包含由券商合同确定，不在已有总佣金假设上无依据重复叠加。"
+      }
+    ],
+    "fund_operating_expenses": "管理/托管等基金资产内计提费用已经影响真实基金净值和市场定价；用真实ETF原价及分红回放时不再按基金年费率额外扣一次。若另以理论指数复制基金，才需要独立费用历史模型，本研究不采用该替代。",
+    "broker_specific_costs_known": false,
+    "primary_account_model": {
+      "commission_each_side": 0.0003,
+      "minimum_commission_cny": 5,
+      "stock_slippage_each_side": 0.0015,
+      "etf_slippage_each_side": 0.001,
+      "etf_stamp_tax": 0,
+      "etf_holder_cash_distribution_tax": 0,
+      "stock_tax_policy": "沿native历史股票印花税、过户费、现金股息税及送红股规则；不把ETF税率搬到股票。",
+      "fund_management_custody_fees_deducted_again": false,
+      "stress_scenarios": "组合协议冻结后另行压力测试，本审查不看收益。"
+    }
+  },
+  "conclusion": {
+    "three_asset_daily_reference_inputs": "可用：三只各2135个2018起交易日完整，14条范围内现金分红，登记/支付日无缺失；仍须显式提供方向代理并裁切日期。",
+    "single_csi800_etf": "代码/上市已核但未采集，未选为主被动基准；不以指数替代。",
+    "fixed_csi300_csi500_reference": "已按事前70/30决定恢复2014起完整请求格及明确权益，旧期个别未知保留；主2023区间账户必需原价和份额量齐全。",
+    "exact_existing_weekly_intraday_baseline": "缺相应盘中输入，现成日线可承接明确命名的日线执行变体；不能冒称逐笔匹配原平台基线。"
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/personal-active-quant/h2_data.py",
+      "studies/personal-active-quant/h2_research.py",
+      "studies/personal-active-quant/h2_run.py",
+      "studies/personal-active-quant/account.py",
+      "studies/personal-active-quant/h1_references.py",
+      "studies/personal-active-quant/h1-protocol.json",
+      "studies/personal-active-quant/inputs/h2-review.json",
+      "strategies/joinquant/stock-bond-gold-allocation/baseline.py",
+      "src/quant_research/portal.py",
+      "src/quant_research/backtest.py",
+      "studies/factor-research/build_benchmark_inputs.py"
+    ]
+  },
+  "materialized_input_bundle": {
+    "dataset": "factor-research/tradable-benchmark-inputs",
+    "builder": "studies/factor-research/build_benchmark_inputs.py",
+    "private_result_directory": "data/quant-research/experiments/factor-research/benchmark-inputs",
+    "period": {
+      "start": "2014-01-02",
+      "end": "2026-10-23"
+    },
+    "symbols": [
+      "SH510300",
+      "SH510500",
+      "SH511010",
+      "SH518880"
+    ],
+    "calendar_sessions": 3112,
+    "full_grid_rows": 12448,
+    "action_rows": 25,
+    "artifacts": [
+      "bars.parquet",
+      "actions.parquet",
+      "calendar.parquet",
+      "summary.json"
+    ],
+    "source_and_artifact_versions": "summary.json逐输入文件声明SHA-256及生成源码指纹；不保存收益/净值。",
+    "new_510500_source_scope": "Sina原价与腾讯逐年不复权OHLC/份额量3110报价日交叉；两close冲突由Eastmoney不复权第三源逐字段核定。",
+    "new_cash_action_scope": "4次现金分红的日期/金额由fundf10与Sina现金累计表交叉；record/pay来自明确分红表，不按现金收益反推。",
+    "unknown_inputs_preserved": [
+      {
+        "symbol": "SH510500",
+        "dates": [
+          "2015-04-13",
+          "2015-04-14"
+        ],
+        "fields": [
+          "open",
+          "high",
+          "low",
+          "close",
+          "volume",
+          "amount"
+        ],
+        "reason": "没有真实报价，不填价或量。"
+      },
+      {
+        "symbol": "SH510500",
+        "dates": [
+          "2014-04-23"
+        ],
+        "fields": [
+          "volume"
+        ],
+        "reason": "双源超容差且第三公开源暂不可得，保留未知。"
+      }
+    ],
+    "official_split_reviews": [
+      {
+        "record_date": "2015-04-13",
+        "official_conversion_date": "2015-04-14",
+        "first_new_unit_trade_date": "2015-04-15",
+        "share_multiplier": 0.28032483,
+        "holder_rounding": "floor",
+        "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/2015-04-15/510500_20150415_2.pdf"
+      },
+      {
+        "record_date": "2022-08-26",
+        "official_conversion_date": "2022-08-26",
+        "first_new_unit_trade_date": "2022-08-29",
+        "share_multiplier": 1.14539,
+        "holder_rounding": "ceil",
+        "source_publication_date": "2022-08-23",
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202208231577485269_1.pdf",
+        "result_source_url": "https://pdf.dfcfw.com/pdf/H2_AN202208291577764682_1.pdf"
+      }
+    ],
+    "split_source_note": "2022原件通过公开PDF文本视图核定；直接本地下载遭HTTP200脚本页拦截，未将该响应当作有效PDF或声称其字节验收通过。2015上交所原件已取得。",
+    "execution_state_note": "只在真实报价上构造已冻H2开盘方向代理，缺行拒单；不是精确盘中排队或原三资产10:30执行。",
+    "computed_returns": false,
+    "computed_accounts": false
+  },
+  "primary_benchmark_specification": {
+    "instruments": {
+      "SH510300": 0.7,
+      "SH510500": 0.3
+    },
+    "risk_lookback_sessions": 63,
+    "target_volatility_budget": 0.12,
+    "long_only": true,
+    "leverage": false,
+    "risk_rule": "按同一事前风险口径仅减仓至现金，缩放不超过1；最终组合协议再绑定精确时点与现金缓冲。",
+    "tracking_claim": "可交易300/500固定组合，不声称精确复制中证800指数市值权重。",
+    "selection_basis": "在查看本次账户表现前，按已有输入可复用性与历史可得性固定；不依据2023后收益选择。"
+  }
+}

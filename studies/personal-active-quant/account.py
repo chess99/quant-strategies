@@ -5,10 +5,12 @@ actions 的 cash_per_share 统一为除息前每份权益，share_multiplier 为
 股票送转的新增股份须有 share_available_date，除权后入账，到上市日才可出售。
 除息前持仓取得税后应收款，支付日（非交易日顺延）开盘前转现金；不自动再投资。
 目标份额在首个行情完整的执行日冻结，最多重试 retry_days 个后续交易日。
+ETF份额舍入须显式unit_rounding_policy及绑定该动作source_ref的unit_rounding_source_ref；
+floor/ceil只作用于个户份额。未声明时继续要求严格整数权益。
 """
 
 import math
-from decimal import Decimal, InvalidOperation, ROUND_FLOOR, localcontext
+from decimal import Decimal, InvalidOperation, ROUND_FLOOR, ROUND_CEILING, localcontext
 import re
 from types import SimpleNamespace
 
@@ -65,6 +67,27 @@ COMPONENT_COLUMNS = ["stock_bonus_rate_decimal", "capital_conversion_rate_decima
     "fractional_valuation_price", "fractional_valuation_price_source", "uncredited_fractional_value_cny",
     "fractional_value_upper_bound_cny", "fractional_pressure_value_cny", "fractional_pressure_upper_bound_cny",
     "share_fractional_policy"]
+
+ETF_UNIT_COLUMNS = ["unit_rounding_policy", "unit_rounding_source_ref", "unit_multiplier_decimal",
+    "unit_shares_exact_decimal", "unit_shares_credited", "unit_rounding_delta_decimal",
+    "unit_available_before", "unit_available_exact_decimal", "unit_available_credited",
+    "unit_available_rounding_delta_decimal", "unit_rounding_valuation_price",
+    "unit_rounding_valuation_price_source", "unit_rounding_value_cny", "unit_rounding_value_boundary_cny"]
+
+
+def _etf_units(quantity, event):
+    try:
+        ratio = Decimal(event.unit_multiplier_decimal)
+    except InvalidOperation:
+        raise ValueError("invalid precise ETF share multiplier") from None
+    if not ratio.is_finite() or ratio <= 0 or abs(float(ratio) - event.share_multiplier) > 1e-12:
+        raise ValueError("invalid precise ETF share multiplier")
+    with localcontext() as context:
+        context.prec = max(50, len(str(abs(quantity))) + len(ratio.as_tuple().digits) + 4)
+        exact = Decimal(quantity) * ratio
+        whole = int(exact.to_integral_value(rounding=ROUND_FLOOR if event.unit_rounding_policy == "floor" else ROUND_CEILING))
+        difference = Decimal(whole) - exact
+    return exact, whole, difference
 
 
 def _whole_exchange(shares, ratio):
@@ -146,6 +169,18 @@ def _prepare_actions(actions, asset_type="etf"):
     frame["share_available_date"] = pd.to_datetime(
         frame.get("share_available_date", pd.Series(pd.NaT, index=frame.index)),
         errors="coerce").dt.normalize()
+    if asset_type == "etf":
+        frame["unit_multiplier_decimal"] = frame.share_multiplier.map(str)
+        frame["unit_rounding_policy"] = frame.get("unit_rounding_policy", pd.Series(None, index=frame.index, dtype=object))
+        frame["unit_rounding_source_ref"] = frame.get("unit_rounding_source_ref", None)
+        for event in frame.to_dict("records"):
+            policy = event["unit_rounding_policy"]
+            if pd.isna(policy):
+                continue
+            if (policy not in {"floor", "ceil"} or not isinstance(event["unit_rounding_source_ref"], str)
+                    or not event["unit_rounding_source_ref"].strip()
+                    or event["unit_rounding_source_ref"] != event["source_ref"]):
+                raise ValueError("ETF unit rounding requires floor/ceil and its bound action source")
     for field in ("cash_per_share", "share_multiplier"):
         frame[field] = pd.to_numeric(frame[field], errors="raise")
     if (frame.ex_date.isna().any() or frame.source_ref.isna().any()
@@ -249,6 +284,8 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
     if frame.duplicated(["symbol", "trade_date"]).any():
         raise ValueError("duplicate raw bars")
     events = _prepare_actions(actions, asset_type=asset_type)
+    etf_unit_logging = (asset_type == "etf" and "unit_rounding_policy" in events
+                       and events.unit_rounding_policy.notna().any())
     exchanges = _prepare_lifecycle(lifecycle_events, asset_type)
     schedule_rows = (target_schedule.to_dict("records") if isinstance(target_schedule, pd.DataFrame)
                      else list(target_schedule))
@@ -507,6 +544,30 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                 fractional_value_upper_bound_cny=0., fractional_pressure_value_cny=0.,
                 fractional_pressure_upper_bound_cny=0., share_fractional_policy="component-floor-bonus-tax-ceil-conservative")
             bonus_fraction = capital_fraction = Decimal(0)
+            unit = {}
+            unit_policy = (event.get("unit_rounding_policy") if asset_type == "etf" else None)
+            explicit_unit = unit_policy is not None and pd.notna(unit_policy)
+            if explicit_unit:
+                exact_units, credited_units, unit_difference = _etf_units(shares, event)
+                old_available = 0 if position is None else position["available"]
+                exact_available, credited_available, available_difference = _etf_units(old_available, event)
+                unit = dict(unit_rounding_policy=unit_policy, unit_rounding_source_ref=event.unit_rounding_source_ref,
+                    unit_multiplier_decimal=event.unit_multiplier_decimal, unit_shares_exact_decimal=format(exact_units, "f"),
+                    unit_shares_credited=credited_units, unit_rounding_delta_decimal=format(unit_difference, "f"),
+                    unit_available_before=old_available, unit_available_exact_decimal=format(exact_available, "f"),
+                    unit_available_credited=credited_available, unit_available_rounding_delta_decimal=format(available_difference, "f"),
+                    unit_rounding_valuation_price=np.nan, unit_rounding_valuation_price_source="not-needed",
+                    unit_rounding_value_cny=0., unit_rounding_value_boundary_cny=0.)
+                if unit_difference:
+                    opened = bar(date, symbol).get("open", np.nan)
+                    reference = (position["last_price"] - event.cash_per_share) / event.share_multiplier
+                    mark = opened if _valid(opened) else reference
+                    if not _valid(mark):
+                        raise ValueError("ETF unit rounding requires raw open or known ex-reference")
+                    unit.update(unit_rounding_valuation_price=float(mark),
+                        unit_rounding_valuation_price_source="raw-open" if _valid(opened) else "known-ex-reference",
+                        unit_rounding_value_cny=float(unit_difference) * float(mark),
+                        unit_rounding_value_boundary_cny=float(mark))
             if asset_type == "stock":
                 action_has_rights = event.cash_per_share > 0 or event.share_multiplier != 1
                 potential = shares > 0 or symbol in ever_held
@@ -623,7 +684,10 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                 position = positions.setdefault(symbol, dict(shares=0, available=0, average_cost=0.,
                                                              last_price=registered_price))
             if position is not None:
-                new_shares = shares + delivered if asset_type == "stock" else shares * event.share_multiplier
+                new_shares = (shares + delivered if asset_type == "stock" else
+                              credited_units if explicit_unit else shares * event.share_multiplier)
+                if explicit_unit and new_shares <= 0:
+                    raise ValueError("ETF rounding to zero units requires separate documented settlement")
                 if abs(new_shares - round(new_shares)) > 1e-7:
                     if asset_type == "stock":
                         raise EntitlementInputError(event, "fractional-entitlement-unresolved",
@@ -636,9 +700,10 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                     position["share_available_date"] = event.share_available_date
                 else:
                     position["available"] = (position["available"] + int(round(delivered)) if asset_type == "stock"
+                                             else credited_available if explicit_unit
                                              else int(round(position["available"] * event.share_multiplier)))
                 position["average_cost"] = (position["average_cost"] * shares / new_shares if asset_type == "stock"
-                                            else position["average_cost"] / event.share_multiplier)
+                                            or explicit_unit else position["average_cost"] / event.share_multiplier)
                 position["last_price"] = (position["last_price"] - event.cash_per_share) / event.share_multiplier
                 if not _valid(position["last_price"]):
                     if asset_type == "stock":
@@ -663,6 +728,7 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                                              bonus_shares=bonus_shares, bonus_taxable_amount=bonus_taxable_amount,
                                              bonus_tax_amount=bonus_tax_amount, bonus_tax_pay_date=bonus_tax_date,
                                              **component,
+                                             **unit,
                                              stock_bonus_rate_decimal=event.get("stock_bonus_rate_decimal", None),
                                              capital_conversion_rate_decimal=event.get("capital_conversion_rate_decimal", None),
                                              source_ref=event.source_ref))
@@ -825,6 +891,8 @@ def run_account(bars, calendar, target_schedule, actions=None, initial_cash=1_00
                                "capital_conversion_rate", "bonus_shares", "bonus_taxable_amount",
                                "bonus_tax_amount", "bonus_tax_pay_date"]
         columns["actions"] += COMPONENT_COLUMNS
+    elif etf_unit_logging:
+        columns["actions"] += ETF_UNIT_COLUMNS
     result = {name: pd.DataFrame(rows, columns=columns[name]) for name, rows in logs.items()}
     claim_columns = ["symbol", "ex_date", "pay_date", "entitled_shares", "gross_amount", "tax_amount",
                      "amount", "paid_date", "source_ref"]

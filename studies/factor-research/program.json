@@ -119,13 +119,22 @@
     {
       "id": "S5",
       "name": "frozen-strategies-and-ablation-specifications",
-      "status": "pending",
-      "completion": "Score-to-portfolio rules and family/model/execution/risk ablation specifications frozen; standardized gross diagnostics do not establish net economic increment."
+      "status": "completed",
+      "completion": "Score-to-portfolio rules and family/model/execution/risk ablation specifications frozen; standardized gross diagnostics do not establish net economic increment.",
+      "evidence": [
+        "strategy-contract.json",
+        "src/quant_research/factors/portfolio.py",
+        "src/quant_research/factors/execution.py",
+        "src/quant_research/factors/rolling.py",
+        "studies/factor-research/generate_outer_scores.py",
+        "studies/factor-research/run_strategy_accounts.py"
+      ],
+      "current_limit": "完整股票、风险/执行、可交易基准、六家族及模型/缓冲/风险消融、成本容量档已冻结并绑定源码及数据版本；冻结时未读取本组合2023+外层绩效。"
     },
     {
       "id": "S6",
       "name": "net-ablations-capacity-and-independent-reconciliation",
-      "status": "pending",
+      "status": "in-progress",
       "completion": "Dated shares, cash, actions, fees, execution delay, net ablations and multiple capital scenarios reconciled; no linear scaling of account returns.",
       "evidence": [
         "studies/amihud-liquidity-premium/strict_replay.py",
@@ -134,7 +143,7 @@
         "inputs/amihud-replay-readiness.json",
         "inputs/amihud-action-audit.json"
       ],
-      "current_limit": "Amihud原prepare/execute动态接成熟账户；原两版本×六相位合成等价已过。真实全3409原价8449017行已构，两phase0按原规格推进但仍在输入缺口重跑，无净值导出。旧58权益键已补齐；新增真实持仓缺口按固定键补TS/原件，不能把旧58或某次prefix当六相位全覆盖。 已按实际路径追加54+11+51+3发行人cache并精确核三新原件，总61键投影；两phase0推进到2016年8月但仍未通过全程，正在固定全3409请求范围补齐。"
+      "current_limit": "股票S5真实输入1403证券、完整983×1403风险网格、64538观察格已独立接受；ETF12448格与25行动接受。原3409全史dividend下载完成：3402成功、4空、3潜在截断、0请求失败，不证明发行人历史完整。Amihud旧停牌全空占位错误结果撤回，同投资实验正用仅实际行情容量窗重跑；以有效独立验账清单为准。"
     },
     {
       "id": "S7",
@@ -144,9 +153,9 @@
     }
   ],
   "next_actions": [
-    "先读两个新报告：simple家族等权资金方案在验证失败；ridge:.01仅为弱学习挑战者，不追加模型、反转分数或按已见验证挑分组。下一步在2023+外层释放前冻结并实现score到持仓/调仓、风险与可交易基准、手续费税费滑点、执行延迟与组级消融；随后按固定年度past36m train+24m valid流程实际回放。",
-    "Amihud真实冻结两phase0目前共同停在SH600833@2016-08-12的权益资料缺口，已越过795/727/601011三个原件修正键。root已启动原3409历史主板池全史dividend补齐（固定原池、不改选股；复用缓存、约1.1秒间隔）。先poll私有controller记录的原进程，勿重复下载；缓存已到首错issuer或全域结束后，用既有project_amihud_execution_actions.py在同frozen-primary目录按原规格续跑。未知条款只按实际持仓首错找原件，不能发布缺事件净值。",
-    "当两phase0完整通过源输入、持仓行动/lifecycle/真实量及独立账户验账后，完成两版本各六相位、费用滑点/延迟压力与多个资金档独立回放，不把输入验收用100万元当发现前置限制。",
+    "S5已冻结。先确认outer-scores是否有正在运行的根进程或完整summary，勿重复启动；生成all和六drop族四年度预测后运行四主账户及所有合同内消融、成本/延迟/税/参与率/容量。只修输入/实现错误，不读外层后改信号。",
+    "冻结后运行run_strategy_accounts.py四主账户：family-simple、validation-selected-learning、market-etf、three-asset-monthly-reference。执行权益/lifecycle/真实报价及独立全账本均通过才输出绩效；缺输入修同投资实验，不更改信号或择优起点。",
+    "Amihud原3409分红下载已经完成，不重启下载。next_research_repo_audit负责修后四个phase0税场景的权威清单/归档及后续六相位、费用/延迟/参与率/容量。旧全空停牌占位导致锁仓的数字无效，不当有效负实验保存；新结果以独立验账通过为准。",
     "完成初始16的策略净值、组级消融、交易换手、水下期、相近风险基准和容量曲线；没有这些证据不作资金采用。保留当前真实负结果，不以训练IC、模型验证或工程绿测结束目标。",
     "若本轮交易层无净优势，依据经济机制选择有限新批次：优先补此前缺数据的资产负债/现金流质量、投资、事件/供需或市场状态信息；先核接口、原始版本与样例，再登记，不围绕同16特征无限调窗口或叠模型。全A价格自身轨按来源覆盖继续，缺失不悄悄删除。",
     "复盘当前负结果的经济定义与目标：训练短窗学方向可能追随风格，结果秩目标未必对应多头均值收益。只有存在独立经济依据时，另行登记固定先验/不同收益目标或状态交互对照；保留旧失败，不把已看2021—2022验证当新的未见样本，不以反转亏损分数制造赢家。"
@@ -170,11 +179,11 @@
     },
     {
       "path": "studies/amihud-liquidity-premium/run_strict_cases.py",
-      "status": "frozen-real-phase0-input-replay-in-progress-no-performance"
+      "status": "same-experiment-replay-after-empty-placeholder-capacity-window-correction"
     },
     {
       "path": "studies/amihud-liquidity-premium/collect_dividend_inputs.py",
-      "status": "live-original3409-scope-cache-completion-existing-subscription"
+      "status": "completed-original3409-scope;three-potential-truncation-four-empty-retained"
     }
   ],
   "open_questions": [
@@ -215,12 +224,33 @@
     },
     "amihud_strict": {
       "private_output": "data/quant-research/experiments/amihud-strict-cases/frozen-primary",
-      "status": "both-phase0-stopped-on-input-SH600833-2016-08-12;full-original-scope-dividend-collection-live",
+      "status": "phase0-replay-after-native-empty-placeholder-correction;authoritative-manifests-required",
       "entry": "studies/amihud-liquidity-premium/run_strict_cases.py",
-      "resume": "Read failures and needed-dividend-scope; source caches have grown after original54+11+51 extensions. Do not restart duplicate live run; inspect subagent/actual handle. No valid performance exported yet.",
+      "resume": "Contact next_research_repo_audit/current controller; frozen-primary input and valid manifests are authoritative. Prior empty-placeholder wealth withdrawn. Full3409 dividend collection completed; no duplicate live request.",
       "action_projection": ".venv/bin/python studies/factor-research/project_amihud_execution_actions.py",
       "dividend_collection": ".venv/bin/python studies/amihud-liquidity-premium/collect_dividend_inputs.py --execute --endpoint <existing authorized HTTPS endpoint>",
-      "private_collection": "data/quant-research/experiments/amihud-strict-cases/dividend-collection/controller.json"
+      "private_collection": "data/quant-research/experiments/amihud-strict-cases/dividend-collection/controller.json",
+      "dividend_collection_status": {
+        "status_counts": {
+          "success": 3402,
+          "empty": 4,
+          "potential_truncation": 3
+        },
+        "failures": 0,
+        "complete_issuer_history_proven": false
+      }
+    },
+    "s5_execution": {
+      "status": "frozen-before-outer-evaluation",
+      "contract": "studies/factor-research/strategy-contract.json",
+      "trading_input": "data/quant-research/experiments/factor-research/trading-inputs",
+      "trading_run_signature": "0432d85d8105e4ceb0f992bbd7b0dca73e7e5ac743fe9db22ad274798d4cd781",
+      "benchmark_input": "data/quant-research/experiments/factor-research/benchmark-inputs",
+      "outer_scores_command": ".venv/bin/python studies/factor-research/generate_outer_scores.py",
+      "account_command": ".venv/bin/python studies/factor-research/run_strategy_accounts.py --case <registered-case>",
+      "outer_statistics_consumed": false,
+      "entry_rule": "No inference from IC or code tests to funding. Freeze all signal/portfolio/execution rules before outer prediction/account run.",
+      "frozen_contract_sha256": "8f37291af1f98dfede6cdbe5677d4d27cef38d8dd3af3b2081219d123933dbc6"
     }
   },
   "research_history_visibility": [
@@ -245,7 +275,7 @@
     "learning_capital_decision": "not-adopted-pending-fixed-trading-test",
     "net_strategy_or_capacity": false,
     "deployment": false,
-    "verification": "581 factor/collection/initial-runner tests and two repository checks passed; full1403 independent input validation accepted. Amihud841 related tests plus real frozen input-failure iterations; no performance exported."
+    "verification": "1158 repository tests passed; final targeted suite passed. Complete strategy source and real input bindings frozen before this combination outer prediction/account results."
   },
   "bounded_execution_scope": {
     "initial_batch": "16 registered representatives, complete own/common diagnostics and planned simple/learned combinations followed by strategy/cost/capacity decision; four activity factors do not complete it.",

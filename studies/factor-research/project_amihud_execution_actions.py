@@ -95,10 +95,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--review", type=Path, default=DEFAULT_REVIEW)
     parser.add_argument("--originals", type=Path, default=RUNNER.ACTION_AUDIT.DEFAULT_WORK / "originals")
-    parser.add_argument("--output", type=Path, default=RUNNER.DEFAULT_OUTPUT)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--cash-dividend-tax", type=float, choices=(0., .20), default=0.)
     parser.add_argument("--variants", nargs="+", choices=RUNNER.STRICT.VARIANTS, default=list(RUNNER.STRICT.VARIANTS))
     parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()
+    args.output = args.output or (RUNNER.DEFAULT_OUTPUT if args.cash_dividend_tax == 0.
+                                  else RUNNER.DEFAULT_OUTPUT / "cash-tax-20")
     RUNNER.LEGACY.forbid_network()
     review = json.loads(args.review.read_text())
     checks = self_test(review, args.originals)
@@ -108,12 +111,15 @@ def main():
     inputs = RUNNER.prepare_inputs(RUNNER.ResearchDataStore(), RUNNER.ACTION_AUDIT.DEFAULT_CACHE,
         HERE / "inputs/amihud-action-audit.json")
     project(inputs, review, args.originals, args.review)
+    inputs.metadata["cash_dividend_tax_assumption"] = args.cash_dividend_tax
+    inputs.metadata["tax_model"] = "fixed reserve; not holding-period FIFO or actual broker debit timing"
     RUNNER._json(args.output / "input-summary.json", inputs.metadata)
     RUNNER._json(args.output / "unresolved-actions.json.gz", inputs.unresolved_actions)
     RUNNER._json(args.output / "lifecycle-inputs.json.gz", inputs.lifecycle_events.to_dict("records"))
     missing, cases = set(), []
     for variant in args.variants:
-        status = RUNNER.run_case(inputs, variant, args.output / (variant + "__phase-0"))
+        status = RUNNER.run_case(inputs, variant, args.output / (variant + "__phase-0"),
+                                 cash_dividend_tax=args.cash_dividend_tax)
         if status["status"] == "passed-private-account":
             RUNNER.write_local_result_manifest(args.output / (variant + "__phase-0"), status,
                 source_paths=[RUNNER_PATH, Path(__file__), RUNNER.HERE / "strict_replay.py",

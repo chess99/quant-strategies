@@ -46,6 +46,32 @@ def fit():
         frame.subset(DATES[4:]), labels[labels.forecast_date.isin(DATES[4:])], DEFINITIONS)
 
 
+def test_family_ablation_keeps_full_common_input_cohort_and_only_removes_registered_family():
+    frame, labels = ranked()
+    before = frame.values.copy()
+    family = 'trading-activity'
+    fitted = fit_combinations(frame.subset(DATES[:4]), labels[labels.forecast_date.isin(DATES[:4])],
+        frame.subset(DATES[4:]), labels[labels.forecast_date.isin(DATES[4:])], DEFINITIONS,
+        excluded_families=[family])
+    assert all(fitted.factor_families[name] != family for name in fitted.representatives)
+    assert fitted.audit['excluded_families'] == [family]
+    pd.testing.assert_frame_equal(frame.values,before)
+    output = predict_combinations(fitted,frame)
+    assert len(output) == len(frame.eligibility)
+    refitted=outer_refit(fitted,frame,labels)
+    assert refitted.representatives == fitted.representatives
+    assert refitted.audit['excluded_families'] == [family]
+
+
+def test_family_ablation_rejects_unknown_or_empty_predictor_specification():
+    frame, labels = ranked()
+    train=frame.subset(DATES[:4]);valid=frame.subset(DATES[4:])
+    y1=labels[labels.forecast_date.isin(DATES[:4])];y2=labels[labels.forecast_date.isin(DATES[4:])]
+    for excluded in (['invented'],sorted({d.family for d in DEFINITIONS})):
+        with pytest.raises(ValueError,match='family'):
+            fit_combinations(train,y1,valid,y2,DEFINITIONS,excluded_families=excluded)
+
+
 def test_future_missing_labels_never_change_x_percentile_ranks():
     frame, labels = ranked()
     labels.loc[labels.symbol.eq("S0000"), "gross_return"] = np.nan

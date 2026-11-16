@@ -168,3 +168,181 @@ def test_native_entitlement_failure_only_exports_event_reasons(module, tmp_path)
 def test_stage_only_accepts_two_original_phase_zero_cases(module, tmp_path, variant, phase):
     with pytest.raises(ValueError):
         module.run_case(toy(module), variant, tmp_path / "bad", phase=phase)
+
+
+def qualification_inputs():
+    dates = pd.bdate_range("2024-01-02", periods=25)
+    symbol, ex, record = "SH600000", dates[23], dates[22]
+    action = dict(symbol=symbol, ex_date=ex, record_date=pd.NaT, pay_date=pd.NaT,
+        cash_per_share=0., share_multiplier=1.3, stock_bonus_rate=float("nan"),
+        capital_conversion_rate=float("nan"), share_available_date=pd.NaT,
+        vendor_cash_per_share=float("nan"), vendor_share_multiplier=float("nan"),
+        source_ref="local/unknown-terms", action_requires_manual_review=True,
+        action_audit_flags=("vendor-unknown-or-invalid-terms",))
+    version = dict(record_date=str(record.date()), source_ref="tushare-compatible/dividend/600000.SH/event",
+                   raw=dict(div_proc="实施"))
+    candidate = dict(symbol=symbol, ex_date=str(ex.date()), record_date=None,
+        reasons=["vendor-unknown-or-invalid-terms", "record-date-missing-or-invalid"], vendor_versions=[version])
+    return dates, pd.DataFrame([action]), [candidate]
+
+
+@pytest.mark.parametrize("owns_on_record", [False, True])
+def test_unique_known_record_date_only_qualifies_rights_without_repairing_unknown_economics(module, owns_on_record):
+    dates, actions, candidates = qualification_inputs()
+    original = actions.copy(deep=True)
+    recovered, remaining, audit = module.restore_registration_dates(actions, candidates, dates)
+    pd.testing.assert_frame_equal(actions, original)
+    assert recovered.iloc[0].record_date == dates[22]
+    assert recovered.iloc[0].action_requires_manual_review
+    assert recovered.iloc[0].cash_per_share == 0.
+    assert pd.isna(recovered.iloc[0].stock_bonus_rate) and pd.isna(recovered.iloc[0].capital_conversion_rate)
+    assert pd.isna(recovered.iloc[0].vendor_cash_per_share) and pd.isna(recovered.iloc[0].vendor_share_multiplier)
+    assert recovered.iloc[0].action_audit_flags == original.iloc[0].action_audit_flags
+    assert remaining[0]["reasons"] == candidates[0]["reasons"]
+    assert remaining[0]["record_date"] == str(dates[22].date())
+    assert audit[0]["economic_fields_changed"] is False
+    bars = pd.DataFrame(dict(symbol="SH600000", trade_date=dates, open=10., close=10., volume=100_000.,
+                             paused=False, buy_blocked=False, sell_blocked=False))
+    plans = [dict(execution_date=dates[20], observation_date=dates[19], weights={"SH600000": .5})]
+    plans.append(dict(execution_date=dates[23] if owns_on_record else dates[21],
+                      observation_date=dates[22] if owns_on_record else dates[20], weights={}))
+    kwargs = dict(initial_cash=10_000., commission=0., min_commission=0., slippage=0., asset_type="stock")
+    # 原未知登记日即使早已卖光也阻断；恢复有据登记日后只检查真实收盘资格。
+    with pytest.raises(module.STRICT.ACCOUNT.EntitlementInputError):
+        module.STRICT.ACCOUNT.run_account(bars, dates, plans, actions=actions, **kwargs)
+    if owns_on_record:
+        with pytest.raises(module.STRICT.ACCOUNT.EntitlementInputError) as error:
+            module.STRICT.ACCOUNT.run_account(bars, dates, plans, actions=recovered, **kwargs)
+        assert error.value.audit["reason_code"] == "corporate-action-manual-review"
+        assert error.value.audit["record_date"] == str(dates[22].date())
+    else:
+        result = module.STRICT.ACCOUNT.run_account(bars, dates, plans, actions=recovered, **kwargs)
+        held = module.MARKET.audit_held_action_conflicts(result["holdings"], remaining, dates)
+        assert held.empty and result["receivables"].empty
+        assert result["actions"].iloc[0].entitled_shares == 0
+
+
+@pytest.mark.parametrize("bad", ["version-conflict", "comparison-version-conflict", "local-conflict", "official-conflict", "missing-version-date",
+                                "non-session-date", "not-before-ex", "complex-event", "not-implemented"])
+def test_registration_date_projection_rejects_ambiguous_or_complex_eligibility(module, bad):
+    dates, actions, candidates = qualification_inputs()
+    options = {}
+    key = candidates[0]["symbol"] + "@" + candidates[0]["ex_date"]
+    if bad == "version-conflict":
+        candidates[0]["vendor_versions"].append(dict(candidates[0]["vendor_versions"][0], record_date=str(dates[21].date())))
+    elif bad == "comparison-version-conflict":
+        options["comparisons"] = [dict(candidates[0], vendor_versions=[candidates[0]["vendor_versions"][0],
+            dict(candidates[0]["vendor_versions"][0], record_date=str(dates[21].date()))])]
+    elif bad == "local-conflict":
+        actions.loc[0, "record_date"] = dates[21]
+    elif bad == "official-conflict":
+        options["known_dates"] = {key: {str(dates[21].date())}}
+    elif bad == "missing-version-date":
+        candidates[0]["vendor_versions"].append(dict(candidates[0]["vendor_versions"][0], record_date=None))
+    elif bad == "non-session-date":
+        candidates[0]["vendor_versions"][0]["record_date"] = "2024-01-27"
+    elif bad == "not-before-ex":
+        candidates[0]["vendor_versions"][0]["record_date"] = candidates[0]["ex_date"]
+    elif bad == "complex-event":
+        options["complex_keys"] = {key}
+    else:
+        candidates[0]["vendor_versions"][0]["raw"]["div_proc"] = "预案"
+    original = actions.copy(deep=True)
+    restored, remaining, audit = module.restore_registration_dates(actions, candidates, dates, **options)
+    pd.testing.assert_frame_equal(restored, original)
+    assert remaining[0]["record_date"] is None and audit == []
+
+
+def test_registered_cash_tax_pressure_uses_its_own_previous_close_nav_budget(module, tmp_path, monkeypatch):
+    inputs = toy(module, sessions=60)
+    code = inputs.market.policies.load_models()["baseline"].build_plan(inputs.market.base, 1_000_000.)["names"][0]
+    symbol = normalize_symbol(code)
+    ex = inputs.market.calendar[22]
+    inputs.bars.loc[inputs.bars.symbol.eq(symbol) & inputs.bars.trade_date.ge(ex), ["open", "close"]] = 5.
+    inputs.actions = pd.DataFrame([dict(symbol=symbol, record_date=inputs.market.calendar[21], ex_date=ex,
+        pay_date=inputs.market.calendar[23], cash_per_share=5., share_multiplier=1., source_ref="synthetic/official-dividend")])
+    original = module.STRICT.FrozenAmihudPolicy
+    policies = []
+    def spawn(*args, **kwargs):
+        policy = original(*args, **kwargs); policies.append(policy); return policy
+    monkeypatch.setattr(module.STRICT, "FrozenAmihudPolicy", spawn)
+    gross = module.run_case(inputs, "baseline", tmp_path / "cash-tax-0", cash_dividend_tax=0.)
+    pressure = module.run_case(inputs, "baseline", tmp_path / "cash-tax-20", cash_dividend_tax=.2)
+    assert gross["status"] == pressure["status"] == "passed-private-account"
+    assert policies[0] is not policies[1]
+    refresh = inputs.market.calendar[51]
+    budgets = []
+    for i, folder in enumerate(("cash-tax-0", "cash-tax-20")):
+        equity = pd.read_csv(tmp_path / folder / "raw/equity.csv.gz", parse_dates=["trade_date"]).set_index("trade_date")
+        trace = next(row for row in policies[i].trace if row["trade_date"] == refresh)
+        assert trace["plan_nav"] == equity.loc[inputs.market.calendar[50], "total_value"]
+        budgets.append(trace["plan_nav"])
+    assert budgets[0] > budgets[1]
+    assert gross["parameters"]["cash_dividend_tax"] == 0.
+    assert pressure["parameters"]["cash_dividend_tax"] == .2
+    assert module.PARAMETERS["cash_dividend_tax"] == 0.  # No global stress override.
+    with pytest.raises(ValueError, match="separate"):
+        module.run_case(inputs, "baseline", tmp_path / "cash-tax-0", cash_dividend_tax=.2)
+    assert json.loads((tmp_path / "cash-tax-0/manifest.json").read_text())["parameters"]["cash_dividend_tax"] == 0.
+
+
+@pytest.mark.parametrize("tax", [-.2, .1, True, "0.2"])
+def test_cash_tax_interface_only_accepts_registered_zero_or_twenty_percent(module, tmp_path, tax):
+    with pytest.raises(ValueError, match="tax"):
+        module.run_case(toy(module), "baseline", tmp_path / "bad-tax", cash_dividend_tax=tax)
+
+
+def test_empty_calendar_placeholders_are_not_quote_observations_and_resumption_matches_sparse_input(module):
+    dates = pd.bdate_range("2024-01-02", periods=30)
+    bars = pd.DataFrame(dict(symbol="SH600000", trade_date=dates, open=10., close=10., volume=100_000.,
+                             paused=False, buy_blocked=False, sell_blocked=False))
+    paused = bars.trade_date.isin(dates[21:25])
+    bars.loc[paused, ["open", "close", "volume"]] = float("nan")
+    bars.loc[paused, "paused"] = True
+    plans = [dict(execution_date=dates[20], observation_date=dates[19], weights={"SH600000": .5}),
+             dict(execution_date=dates[25], observation_date=dates[24], weights={})]
+    kwargs = dict(initial_cash=10_000., commission=0., min_commission=0., slippage=0., asset_type="stock")
+    represented = module.STRICT.ACCOUNT.run_account(bars, dates, plans, **kwargs)
+    assert represented["orders"].query("side == 'sell'").filled_shares.eq(0).all()
+    corrected = module.drop_empty_quote_rows(bars)
+    assert len(corrected) == len(bars) - 4
+    actual = module.STRICT.ACCOUNT.run_account(corrected, dates, plans, **kwargs)
+    reference = module.STRICT.ACCOUNT.run_account(bars.loc[~paused], dates, plans, **kwargs)
+    for key in actual:
+        if isinstance(actual[key], pd.DataFrame):
+            pd.testing.assert_frame_equal(actual[key], reference[key], check_exact=True)
+        else:
+            assert actual[key] == reference[key]
+    assert actual["trades"].iloc[-1].trade_date == dates[25]
+    assert actual["trades"].iloc[-1].filled_shares == 500
+    assert actual["equity"].trade_date.tolist() == list(dates)
+    suspended = actual["holdings"].query("trade_date >= @dates[21] and trade_date <= @dates[24]")
+    assert len(suspended) == 4 and suspended.stale_quote.all() and suspended.shares.eq(500).all()
+
+
+def test_quote_with_unknown_volume_and_zero_real_volume_are_retained(module):
+    dates = pd.bdate_range("2024-01-02", periods=25)
+    bars = pd.DataFrame(dict(symbol="SH600000", trade_date=dates, open=10., close=10., volume=100_000.,
+                             paused=False, buy_blocked=False, sell_blocked=False))
+    bars.loc[10, "volume"] = float("nan")
+    bars.loc[11, "volume"] = 0.
+    corrected = module.drop_empty_quote_rows(bars)
+    assert len(corrected) == len(bars) and pd.isna(corrected.loc[10, "volume"])
+    assert corrected.loc[11, "volume"] == 0.
+    plan = dict(execution_date=dates[20], observation_date=dates[19], weights={"SH600000": .5})
+    result = module.STRICT.ACCOUNT.run_account(corrected, dates[:21], [plan], asset_type="stock")
+    assert result["trades"].empty and result["orders"].reason.eq("missing_lag_volume").all()
+
+
+def test_quote_compaction_does_not_use_current_day_volume_for_open_budget(module):
+    dates = pd.bdate_range("2024-01-02", periods=22)
+    bars = pd.DataFrame(dict(symbol="SH600000", trade_date=dates, open=10., close=10., volume=100_000.,
+                             paused=False, buy_blocked=False, sell_blocked=False))
+    plan = dict(execution_date=dates[20], observation_date=dates[19], weights={"SH600000": .9})
+    fills = []
+    for current_volume in (10_000., 1_000_000_000.):
+        changed = bars.copy(); changed.loc[changed.trade_date.eq(dates[20]), "volume"] = current_volume
+        result = module.STRICT.ACCOUNT.run_account(module.drop_empty_quote_rows(changed), dates[:21], [plan],
+            asset_type="stock", initial_cash=100_000., max_adv=.01)
+        fills.append(result["trades"].iloc[0].filled_shares)
+    assert fills == [1000, 1000]

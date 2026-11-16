@@ -268,8 +268,12 @@ def select_model(means):
     return min((name for name, value in finite.items() if best-value <= 1e-6), key=preference.__getitem__)
 
 
-def fit_combinations(train_X, train_labels, valid_X, valid_labels, definitions):
+def fit_combinations(train_X, train_labels, valid_X, valid_labels, definitions, *, excluded_families=()):
     definitions = _definitions(definitions)
+    excluded=tuple(sorted(set(excluded_families)))
+    known_families={row['family'] for row in definitions}
+    if set(excluded).difference(known_families) or set(excluded)==known_families:
+        raise ValueError('family ablation must leave registered predictor families')
     if set(train_X.eligibility.forecast_date).intersection(valid_X.eligibility.forecast_date):
         raise ValueError("train and validation dates must be disjoint")
     if train_X.eligibility.forecast_date.max() >= valid_X.eligibility.forecast_date.min():
@@ -277,6 +281,9 @@ def fit_combinations(train_X, train_labels, valid_X, valid_labels, definitions):
     signs, sign_audit = estimate_signs(train_X, train_labels, definitions)
     stats = representative_statistics(train_X, signs)
     representatives, clusters = cluster_representatives(train_X, definitions, stats)
+    families={row['id']:row['family'] for row in definitions}
+    representatives=tuple(name for name in representatives if families[name] not in excluded)
+    clusters=[row for row in clusters if row['family'] not in excluded]
     x, y, weights = training_sample(train_X, train_labels)
     models = _fit(_models(), x.loc[:, representatives], y, weights)
     valid, target, _ = training_sample(valid_X, valid_labels, allow_empty=True)
@@ -294,7 +301,8 @@ def fit_combinations(train_X, train_labels, valid_X, valid_labels, definitions):
     return CombinationFit(signs, representatives, {item["id"]: item["family"] for item in definitions},
         models, selected, "identified" if selected is not None else "not-identifiable",
         pd.concat(outputs, ignore_index=True), dict(signs=sign_audit, representative_statistics=stats,
-            clusters=clusters, training_rows=len(x), training_dates=x.index.get_level_values("forecast_date").nunique(),
+            clusters=clusters, excluded_families=list(excluded),
+            training_rows=len(x), training_dates=x.index.get_level_values("forecast_date").nunique(),
             row_weight_mean=float(weights.mean()), validation_mean_ic=means, refitted=False,
             predictor_basis="raw-common16-average-percentile-ranks; signs-only-for-simple-and-turnover",
             caller_temporal_responsibility="Already-purged mature train/validation; this module does not infer fit cutoffs."))

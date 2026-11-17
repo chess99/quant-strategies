@@ -1,0 +1,134 @@
+{
+  "status": "passed-independent-joint-account",
+  "case": {
+    "id": "common-low-touch-20-core-80",
+    "mode": "low_touch",
+    "phase": 0,
+    "stock_slippage_bps": 30,
+    "group": "common-listed-period",
+    "initial_cash": 1000000,
+    "period": {
+      "start": "2017-01-03",
+      "end": "2026-10-23"
+    },
+    "run_required": true,
+    "signal_origin": "2015-01-05",
+    "signal_nominal_capital": 200000
+  },
+  "parameters": {
+    "initial_cash": 1000000.0,
+    "asset_type": "stock",
+    "commission": 0.0003,
+    "min_commission": 5.0,
+    "slippage": 0.003,
+    "max_adv": 0.01,
+    "cash_rate": 0.0,
+    "cash_dividend_tax": 0.2,
+    "stock_bonus_tax": 0.2,
+    "retry_days": 2
+  },
+  "metrics": {
+    "total_return": 0.9601133151705228,
+    "annualized_return": 0.0732841351507798,
+    "maximum_drawdown": 0.1355707717801612,
+    "sharpe": 0.7808128379229515,
+    "annualized_volatility": 0.0965663972809409,
+    "turnover": 57.20799674101358,
+    "average_cash_ratio": 0.0713973951787976,
+    "maximum_cash_ratio": 0.25079228645193385,
+    "longest_underwater_trading_days": 281,
+    "yearly_returns": {
+      "2017": 0.07133205392256037,
+      "2018": -0.09717145852637399,
+      "2019": 0.23663602270631912,
+      "2020": 0.10365023306072785,
+      "2021": 0.04292777100513989,
+      "2022": 0.01514210664273885,
+      "2023": 0.03635972445754376,
+      "2024": 0.1315532984011598,
+      "2025": 0.22653891978284246,
+      "2026": -0.02494189236583122
+    },
+    "annualized_turnover": 6.0117693086395105,
+    "turnover_definition": "two-sided gross traded value / average NAV",
+    "accounting": "raw-price; ex-date receivable; pay-date cash; zero cash rate by default; historical transaction taxes; conservative fixed-rate dividend tax reserve 0.2; sourced-face-value stock-bonus tax reserve 0.2; bonus tax cash on explicit date or share listing; conversion excluded; non-dilutive compensation shares; credit-date recognition; input-declared whole-share and market-value reserve scenarios; explicit per-instrument costs, taxes and corporate-action types; see instrument_rules"
+  },
+  "capital_approved": false,
+  "published_bundle": {
+    "schema_version": 1,
+    "encoding": "uncompressed-utf8",
+    "uncompressed_content_sha256": {
+      "equity.csv.gz": "3bb2927dd6b15d327f08578d0b40ac69d6def6622f287c0c0082a327a5bc86ae",
+      "orders.csv.gz": "7868008cfb9d1d6bfa036b0d051a150301f4dee3f4adc688990cdd5b5eb369c4",
+      "trades.csv.gz": "22da244d79369738c8f9f04ea3fcf7f4f1059fdd52d0dfea75004257af7cbb89",
+      "cash.csv.gz": "632af7a038eef34dba377792e28625440e7072d22f6f35d6a07224fa4abb49c4",
+      "holdings.csv.gz": "d0f824b5244cb4e003d47ffc717c5dccd7d1f7b3ee97072af0e01f26899b1e48",
+      "actions.csv.gz": "a15443dc697df6caa921ffb1ce0ef5097f2bb5360ffd9b610347e120342512fe",
+      "plans.csv.gz": "a11448a40d4ebfb20061fa8c1b26f341c299dd6bb01ff3dc47d51f385e976a26",
+      "receivables.csv.gz": "0c15740cb5afbc89ed2227ee24c9a43a7d7cba3349785f119ac59bfcc17ec994",
+      "lifecycle.csv.gz": "7c0f6f90a5e23027b66d8dd49134e1cfe7ed16edc9588482131f183011039a58",
+      "instrument_rules.csv.gz": "ed62101ede4cf09e47dd2b34349f5aee8b08a881fdd51a981dc28302fed49aaf",
+      "share_credit_inputs.csv.gz": "00b1c366e5c6e9d2c456723d8c3f74f735e05fce687ebf260cc42c78d181bf2a",
+      "share_credits.csv.gz": "b73ba752c263d3008827360259c8c8e8845e7f2d8fbf50ec8aa00b5e63033666",
+      "sleeve_cash.csv.gz": "a81b85a7cf40b1b4e5cf420e31ceddc9450cc23b5c00f34d9d2f52b5091fa461",
+      "sleeve_orders.csv.gz": "6d795c5e1c4958e82cef88b862b4bf561eb83a8cdb13dc77a21340a0f4f5f4ed",
+      "sleeve_claims.csv.gz": "23075cfb737208edeee84fc13f7faf14646899cb12d4bf53a21c3b096a12a23b",
+      "capital_transfers.csv.gz": "4b9077ee6ff396e54e27c3d411eca1f299c35a1400af17ce860cad12f6572f29",
+      "sleeve_equity.csv.gz": "a636365ecb7f9f18cf37436b3a4a3d8bbd3cbb7d527971dbb0f3855bd8b61a04",
+      "sleeve_holdings.csv.gz": "883a856431141585e627b881b45305e9dd5c483c47c8ea15a4715cb092fcfd3b",
+      "target_intents.csv.gz": "7eb5c328d5583bc5eb5c415564c9aec1b8e99b5be383a55d793ddacf8b03322f",
+      "capital_plans.csv.gz": "f0abd1dc5662b1149e9a694821832e9062f4cb40f33cf2e47dbd24ae36730d51",
+      "funding_plans.csv.gz": "06f9118dca8b9c51e24d47f7afede940ee32414be671c1020f2dad6567b7c9c5",
+      "execution_gates.csv.gz": "a1ef9cedc46ca26d604b32dd74d503326daf320f09ab5c6dd3bc7f60c82654f4",
+      "stock_signal_targets.csv.gz": "a7507c83cc13c145e6744ad99c7d13f3f1c3b5dd2f342308849e263ad760e014",
+      "signal_priming.csv.gz": "d9315c6e00287db9cf2edd8d1eb8328670f433cf90fa450d2a6d404ac16aa29e",
+      "native-events.jsonl.gz": "3bedf8ea75d150608fe7e7c39f68b446cff1231ef3ca92958d128bf87b9264de"
+    },
+    "bundle_sha256": "5607c98cb8ad57c2f2ebd222a85123ea535c591d16621c8b5dd59519e2d44fe5"
+  },
+  "audit_artifact_sha256": {
+    "physical-validation.json": "687ae8ef4d720b0f30295315aefd2b10bdced3527c8eee422b648cc658a94c1a",
+    "capital-validation.json": "ed3561fb5ccefc9aa804d5ac60fb627c5024f6df1c95b1c79bb82e86e7040a70"
+  },
+  "execution_source_sha256": {
+    "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
+    "studies/personal-active-quant/h1_validate.py": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db",
+    "studies/personal-active-quant/h1_market.py": "6e95cfe728a720f24a9558c35044c5b860827043a4a12b54c467985e0bb09c7c",
+    "studies/personal-active-quant/h1_tushare.py": "9b44a36f4d983fd82501a8bdec0959a939dc3de72e9fe619333dee7066833b8a",
+    "src/quant_research/backtest.py": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007",
+    "src/quant_research/share_credits.py": "906e86cfcf7536b26d8491cba4a248ea2b34a16ca186bda0799c603c6cbd312d",
+    "strategies/joinquant/amihud-liquidity-premium/variants/low_touch.py": "9c14aa359735131efbc44506c817c501a8a6ac93ffe0d8469d3a834ea572d53e",
+    "studies/factor-research/audit_amihud_actions.py": "0a2b2bbfcb4baba0a13dd748906fec5f6d4d1d78c3acaf7504d7eae76cbc71df",
+    "studies/factor-research/project_amihud_execution_actions.py": "ef8f310688045219807ff24e88394ac8ae1e724779a4043c8c6ea8448c0599ec",
+    "studies/factor-research/run_strategy_accounts.py": "3fbb30c546dfe636ded6656323512faaeb4cc1a3277a050599259fd8e74afbc1",
+    "studies/amihud-liquidity-premium/research.py": "ef6892887dbd2aa069b9e2f6f4dcddec89a1e269a684f16c650cb7c55e13613a",
+    "studies/amihud-liquidity-premium/local_backtest.py": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93",
+    "studies/amihud-liquidity-premium/strict_replay.py": "3e55edf701d4235176de035edd31fd20beecbcc848c7e5ab06084e0a411da6bf",
+    "studies/amihud-liquidity-premium/run_strict_cases.py": "1016087d1639c802ed397556622b838dd44358dc23f184f32f59e9f93d23bae5",
+    "studies/amihud-liquidity-premium/run_matrix.py": "905d35ecc2a722a7bea28a44f5e86146b6b6982bac33afc4f44e43a735836038",
+    "studies/amihud-liquidity-premium/project_compensation.py": "3986db565cb3d27d59f8d2c303927f2f930b6129e427efc9c301317ed5b067ca",
+    "studies/amihud-liquidity-premium/old_history_scope.py": "41893a6136b54f09d4a2c6904f6e6e4c7c6c06f606dc738035656523e12102c8",
+    "studies/amihud-liquidity-premium/satellite_book.py": "187f8a60f1fbe19abf552af4cb867e8d8645e6b9d7e46cc1ba84a521996bf91d",
+    "studies/amihud-liquidity-premium/satellite_controller.py": "591cdc2337298bb9d8005d47fbdc653973294faf12bd43e0eff53cbf7004bc9c",
+    "studies/amihud-liquidity-premium/satellite_validate.py": "a0c46399b2d5942bc75650141b50528b93f3313e0a9eb625b34b27a9571be52b",
+    "studies/amihud-liquidity-premium/satellite_inputs.py": "7251923104afa2052bb5724d03a8811c507f4ab5d538c2cda89335bf37a24c09",
+    "studies/amihud-liquidity-premium/collect_smallcap_etf_inputs.py": "f9599e85c8bb7251f7754a08ca2311abce820698b64fbe93503e0492037cfdcc",
+    "studies/amihud-liquidity-premium/freeze_satellite_protocol.py": "01015cc507fa392ed8993a5935679993523885b8a7a03d42aad1511b74a34d29",
+    "studies/amihud-liquidity-premium/run_satellite_matrix.py": "52288b09aa965ea4310fa9c58f74f3f47ffd71d30c56833be9bb80f9144d57c0"
+  },
+  "inputs": [
+    {
+      "dataset": "frozen-capital-study-inputs",
+      "version": "afaf58e81ac4d882a13a71d7c6de747c83a2ac2324a2b135669cc98e1559e3e4"
+    }
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/amihud-liquidity-premium/run_satellite_matrix.py",
+      "studies/amihud-liquidity-premium/satellite_controller.py",
+      "studies/amihud-liquidity-premium/satellite_book.py",
+      "studies/amihud-liquidity-premium/satellite_validate.py"
+    ]
+  }
+}

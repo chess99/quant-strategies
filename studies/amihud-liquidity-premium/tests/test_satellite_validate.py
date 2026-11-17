@@ -240,18 +240,33 @@ def test_internal_shared_ownership_cross_has_no_physical_order_and_uses_known_op
 
 def production_fixture(tmp_path, mode="market", *, real_stock=False, rising=None, phase=0, slippage_bps=30, combined_events=False,
                        blocked_exit=False, unpriced_exit=False, hard_funding=False, market_weights=None,
-                       signal_origin_index=None, smallcap_event=False):
+                       signal_origin_index=None, smallcap_event=False, unpriced_retained=False, unpriced_initial=False,
+                       unsafe_incomplete_gate=False,synthetic_price_changes=None,
+                       unsafe_funding_rebuy=False,unsafe_reductions=False):
     def load(name, path):
         spec = importlib.util.spec_from_file_location(name, path)
         module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
         return module
     c = load("full_plan_synthetic_actor", HERE / "satellite_controller.py")
+    if unsafe_funding_rebuy:
+        execute=c.JointController._execute_targets
+        def bypass_native_rebuy_gate(self,*args,**kwargs):
+            saved=self.funding_sold
+            if kwargs.get("side")=="buy":self.funding_sold=set()
+            try:return execute(self,*args,**kwargs)
+            finally:self.funding_sold=saved
+        c.JointController._execute_targets=bypass_native_rebuy_gate
+    if unsafe_reductions:
+        c.JointController._remaining_reductions=lambda self,targets,strict=False:[]
+    if unsafe_incomplete_gate:
+        # 复现旧producer放行的反例；独立审不能只依赖producer报告的gate。
+        c.JointController._unresolved_stock_plan=lambda self,native,planning_nav:[]
     example = load("full_plan_synthetic_inputs", HERE / "tests/test_satellite_controller.py")
     if real_stock:
         source = load("full_plan_original_stock_inputs", HERE / "tests/test_strict_replay.py")
         market = source.SyntheticMarket(sessions=100 if signal_origin_index is not None else 45 if combined_events else 64)
         full = market.calendar
-        if combined_events or blocked_exit or unpriced_exit:
+        if combined_events or blocked_exit or unpriced_exit or unpriced_retained or unpriced_initial:
             model = market.policies.load_models()["low_touch"]
             old_code = model.build_plan(market.base, 20000.)["names"][0]
             old = "SH"+old_code[:6] if old_code.endswith(".XSHG") else "SZ"+old_code[:6]
@@ -260,7 +275,7 @@ def production_fixture(tmp_path, mode="market", *, real_stock=False, rising=None
                 market.arrays["open"][24:, j] = (10.-.1)/1.044
                 market.arrays["close"][24:, j] = (10.-.1)/1.044
                 market.removed_code, market.removed_from = old_code, full[27]
-            else:
+            elif blocked_exit or unpriced_exit:
                 market.removed_code, market.removed_from = old_code, full[23]
                 if blocked_exit:
                     market.arrays["paused"][24, j] = True
@@ -270,11 +285,18 @@ def production_fixture(tmp_path, mode="market", *, real_stock=False, rising=None
                     replacement = next(code for code in ranking if code not in initial)
                     new_symbol = "SH"+replacement[:6] if replacement.endswith(".XSHG") else "SZ"+replacement[:6]
                     market.arrays["open"][24, market.symbol_index[new_symbol]] = np.nan
+            else:
+                initial=model.build_plan(market.base,20000.)["names"]
+                missing=initial[1] if unpriced_retained else initial[0]
+                missing_symbol="SH"+missing[:6] if missing.endswith(".XSHG") else "SZ"+missing[:6]
+                market.arrays["open"][22 if unpriced_retained else 21,market.symbol_index[missing_symbol]]=np.nan
         bars = market.bars()
         etfs = pd.DataFrame([dict(symbol=symbol, trade_date=day, open=10., close=10., volume=1_000_000.,
             paused=False, buy_blocked=False, sell_blocked=False, is_st=False, state_known=True, high_limit=100., low_limit=1.)
             for symbol in set(c.CORE_WEIGHTS)|set(c.MARKET_WEIGHTS) for day in full])
         bars = pd.concat([bars, etfs], ignore_index=True)
+        if unpriced_retained:
+            bars.loc[bars.symbol.isin(c.CORE_WEIGHTS)&bars.trade_date.ge(full[22]),["open","close"]]=5.
         kwargs = dict(market=market)
     else:
         full, bars = example.sample(43)
@@ -291,6 +313,8 @@ def production_fixture(tmp_path, mode="market", *, real_stock=False, rising=None
         kwargs["market_weights"] = market_weights
     if rising is not None:
         bars.loc[bars.symbol.eq(rising) & bars.trade_date.ge(full[22]), ["open", "close"]] = 20.
+    for symbol,multiplier in (synthetic_price_changes or {}).items():
+        bars.loc[bars.symbol.eq(symbol)&bars.trade_date.ge(full[22]),["open","close"]]=10.*multiplier
     if hard_funding:
         bars.loc[bars.symbol.eq("SH510500") & bars.trade_date.eq(full[22]), ["paused", "sell_blocked"]] = True
     actions = pd.DataFrame()
@@ -350,13 +374,43 @@ def production_fixture(tmp_path, mode="market", *, real_stock=False, rising=None
         native_events=result["native_events"], **{name: result[name] for name in ("target_intents", "funding_plans", "stock_signal_targets", "capital_plans")})
     physical = h1.validate_account(folder, parameters=params, instrument_overrides=overrides, execution_context=context,
         raw_bars=bars, source_actions=actions, expected_metrics=result["metrics"], require_full=True)
-    assert physical["all_passed"], physical["issues"]
+    if unsafe_funding_rebuy:
+        assert not physical["all_passed"] and "staged-no-reversal" in {r["code"] for r in physical["issues"]}
+    else:assert physical["all_passed"], physical["issues"]
     options = dict(initial_weights={"satellite":0.,"core":1.} if mode == "core" else {"satellite":.2,"core":.8},
         stock_symbols=set(market.symbols) if real_stock else set(), mode=mode, parameters=params,
         instrument_overrides=overrides, raw_bars=bars, source_actions=actions, physical_audit=physical, full_calendar=full,
         phase=phase if real_stock else None, market_weights=market_weights,
         signal_origin=full[signal_origin_index] if signal_origin_index is not None else None)
     return result, options
+
+
+def test_funding_sale_allows_cash_conserving_internal_ownership_cross(validator,tmp_path):
+    result,options=production_fixture(tmp_path,synthetic_price_changes={"SH510500":2.,"SH511010":.5})
+    crossing=result["sleeve_orders"][result["sleeve_orders"].internal_cross_id.notna()]
+    funding=result["funding_plans"].query("target_sell_shares > 0")[["trade_date","symbol"]]
+    overlap=crossing.merge(funding,on=["trade_date","symbol"])
+    assert not overlap.empty
+    assert result["trades"].query("side == 'buy'").merge(funding,on=["trade_date","symbol"]).empty
+    checked=validator.validate_satellite(result,result,result["native_events"],**options)
+    assert checked["all_passed"],checked["issues"]
+    assert checked["checks"]["funding-no-same-day-reversal"]
+
+
+def test_funding_sale_still_rejects_same_ticker_external_rebuy(validator,tmp_path):
+    result,options=production_fixture(tmp_path,synthetic_price_changes={"SH510500":2.},unsafe_funding_rebuy=True)
+    checked=validator.validate_satellite(result,result,result["native_events"],**options)
+    assert not checked["all_passed"]
+    assert "funding-no-same-day-reversal" in {r["code"] for r in checked["issues"]}
+
+
+def test_unfinished_funding_reduction_still_blocks_internal_cross(validator,tmp_path):
+    result,options=production_fixture(tmp_path,synthetic_price_changes={"SH510500":2.,"SH511010":.5},
+        hard_funding=True,unsafe_reductions=True)
+    assert result["sleeve_orders"].internal_cross_id.notna().any()
+    checked=validator.validate_satellite(result,result,result["native_events"],**options)
+    assert not checked["all_passed"]
+    assert "global-failed-sell-no-buys" in {r["code"] for r in checked["issues"]}
 
 
 @pytest.mark.parametrize("mode,real_stock", [("core", False), ("market", False), ("low_touch", True)])
@@ -450,6 +504,60 @@ def test_full_csv_json_roundtrip_preserves_container_null_and_credit_decimals(va
     assert checked["all_passed"], checked["issues"][:20]
 
 
+@pytest.mark.parametrize("field",["stock_bonus_rate_decimal","capital_conversion_rate_decimal"])
+def test_only_optional_source_rate_legacy_nan_is_missing_not_zero(validator,field):
+    assert validator._equal(pd.NA,"nan",field,1e-6)
+    assert validator._equal("nan",None,field,1e-6)
+    assert not validator._equal("nan","0",field,1e-6)
+    assert not validator._equal("NaN",None,field,1e-6)
+    assert not validator._equal("Infinity",None,field,1e-6)
+    assert validator._equal(".125","0.1250",field,1e-6)
+    assert not validator._equal(".125",".125000000000001",field,1e-6)
+    assert not validator._equal(None,"nan","tax_reserve_cny_decimal",1e-6)
+    assert not validator._equal(None,"nan","credited_shares",1e-6)
+
+
+def test_mixed_nullable_rate_publish_roundtrip_keeps_strict_action_facts(validator,tmp_path):
+    result,options=production_fixture(tmp_path,"low_touch",real_stock=True,combined_events=True)
+    # 模拟合法宽表中的缺失源率：原生JSON保留旧str(nan)，CSV默认NA读回为缺失。
+    field="stock_bonus_rate_decimal"
+    selected=result["actions"].symbol.eq("SH511010")
+    assert selected.any()
+    result["actions"].loc[selected,field]="nan"
+    for event in result["native_events"]:
+        if event["kind"]=="corporate_action" and event.get("record") is not None and event["record"]["symbol"]=="SH511010":
+            event["record"][field]="nan"
+    path=write_audit_bundle(result,tmp_path/"optional-rate")
+    checked=validator.validate_satellite(path.parent,path.parent,path,**options)
+    assert checked["all_passed"],checked["issues"][:10]
+    for changed,value in ((field,".25"),("shares_after",999999),("cash_per_share",999.),("entitled_shares",999999)):
+        frame=pd.read_csv(path.parent/"actions.csv",dtype={field:"string"})
+        original=frame.copy(deep=True);frame.loc[frame.symbol.eq("SH511010"),changed]=value
+        frame.to_csv(path.parent/"actions.csv",index=False)
+        rejected=validator.validate_satellite(path.parent,path.parent,path,**options)
+        assert not rejected["all_passed"]
+        differences=[r for r in rejected["issues"] if r["code"]=="native-actions-coverage" and r.get("field")==changed]
+        assert differences and differences[0].get("symbol")=="SH511010"
+        assert "left" in differences[0] and "right" in differences[0] and "trade_date" in differences[0]
+        original.to_csv(path.parent/"actions.csv",index=False)
+
+
+def test_many_bad_native_actions_keep_total_count_but_only_five_field_examples(validator,tmp_path):
+    result,options=production_fixture(tmp_path,"low_touch",real_stock=True,combined_events=True)
+    action=result["actions"].iloc[0].to_dict()
+    originals=[e for e in result["native_events"] if e["kind"]=="corporate_action" and e.get("record") is not None]
+    event=next(e for e in originals if e["record"]["symbol"]==action["symbol"])
+    result["actions"]=pd.DataFrame([dict(action,stock_bonus_rate_decimal=".999") for _ in range(30)])
+    events=[copy.deepcopy(e) for e in result["native_events"] if e["kind"]!="corporate_action"]
+    events.extend(copy.deepcopy(event) for _ in range(30))
+    for n,e in enumerate(events,1):e["sequence"]=n
+    checked=validator.validate_satellite(result,result,events,**options)
+    assert not checked["all_passed"]
+    assert checked["issue_counts"]["native-actions-coverage"]==30
+    examples=[r for r in checked["issues"] if r["code"]=="native-actions-coverage"]
+    assert len(examples)==5 and all(r.get("field")=="stock_bonus_rate_decimal" for r in examples)
+
+
 @pytest.mark.parametrize("damage", ["no-audit", "old-audit", "missing-volume", "missing-actions", "unverified-h1-volume"])
 def test_production_requires_independent_physical_source_evidence(validator, tmp_path, damage):
     result, options = production_fixture(tmp_path)
@@ -487,6 +595,60 @@ def test_unsubmitted_stock_reduction_is_required_even_without_physical_sell(vali
     rejected = validator.validate_satellite(damaged, damaged, damaged["native_events"], **options)
     assert not rejected["all_passed"]
     assert "execution-gate-derived" in {issue["code"] for issue in rejected["issues"]}
+
+
+def test_retained_old_stock_with_incomplete_plan_blocks_executable_core_buy_and_independent_tamper(validator,tmp_path):
+    result,options=production_fixture(tmp_path,"low_touch",real_stock=True,unpriced_retained=True)
+    checked=validator.validate_satellite(result,result,result["native_events"],**options)
+    assert checked["all_passed"],checked["issues"][:20]
+    incomplete=result["stock_signal_targets"].query("pending and data_ok and not has_current_targets")
+    assert not incomplete.empty
+    day=incomplete.trade_date.iloc[0]
+    names={code[:6] for code in incomplete.iloc[0].names}
+    old=result["sleeve_holdings"].query("trade_date == @day and sleeve == 'satellite'")
+    assert not old.empty and all(symbol[2:] in names for symbol in old.symbol)
+    assert result["execution_gates"].set_index("trade_date").loc[day].buys_blocked
+    assert result["trades"].query("trade_date == @day and side == 'buy'").empty
+    # 原2日重试仍在；次日股票目标可定后，真实核心补仓得以执行。
+    next_day=options["full_calendar"][options["full_calendar"].get_loc(day)+1]
+    core_codes=["SH510300","SH511010","SH518880"]
+    assert not result["trades"].query("trade_date == @next_day and side == 'buy' and symbol in @core_codes").empty
+    damaged=copy.deepcopy(result)
+    targeted=damaged["target_intents"].trade_date.eq(day)&damaged["target_intents"].skip_reason.eq("stock-plan-incomplete")
+    assert targeted.any()
+    damaged["target_intents"]=damaged["target_intents"][~targeted].copy()
+    for index in damaged["execution_gates"].index[damaged["execution_gates"].trade_date.eq(day)]:
+        damaged["execution_gates"].at[index,"buys_blocked"]=False
+        damaged["execution_gates"].at[index,"unfinished_reductions"]=[]
+    rejected=validator.validate_satellite(damaged,damaged,damaged["native_events"],**options)
+    assert not rejected["all_passed"]
+    assert "execution-gate-derived" in {issue["code"] for issue in rejected["issues"]}
+    path=write_audit_bundle(result,tmp_path/"retained-portable")
+    portable=validator.validate_satellite(path.parent,path.parent,path,**options)
+    assert portable["all_passed"],portable["issues"][:20]
+
+
+def test_independent_gate_rejects_legacy_core_buy_while_stock_plan_is_incomplete(validator,tmp_path):
+    result,options=production_fixture(tmp_path,"low_touch",real_stock=True,unpriced_retained=True,unsafe_incomplete_gate=True)
+    incomplete=result["stock_signal_targets"].query("pending and data_ok and not has_current_targets")
+    day=incomplete.trade_date.iloc[0]
+    assert not result["trades"].query("trade_date == @day and side == 'buy'").empty
+    rejected=validator.validate_satellite(result,result,result["native_events"],**options)
+    assert not rejected["all_passed"]
+    assert "global-failed-sell-no-buys" in {issue["code"] for issue in rejected["issues"]}
+
+
+def test_incomplete_stock_plan_without_stock_holdings_does_not_block_h1(validator,tmp_path):
+    result,options=production_fixture(tmp_path,"low_touch",real_stock=True,unpriced_initial=True)
+    checked=validator.validate_satellite(result,result,result["native_events"],**options)
+    assert checked["all_passed"],checked["issues"][:20]
+    day=result["equity"].trade_date.iloc[0]
+    snapshot=result["stock_signal_targets"].iloc[0]
+    assert snapshot.pending and snapshot.target_shares is None
+    assert result["sleeve_holdings"].query("trade_date == @day and sleeve == 'satellite'").empty
+    assert not result["execution_gates"].set_index("trade_date").loc[day].buys_blocked
+    buys=result["trades"].query("trade_date == @day and side == 'buy'")
+    assert not buys.empty and buys.symbol.isin(["SH510300","SH511010","SH518880"]).all()
 
 
 def test_funding_cannot_omit_blocked_donor_or_change_fixed_symbol_order(validator, tmp_path):

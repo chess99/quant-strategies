@@ -337,15 +337,37 @@ class JointController:
 
     def _intent(self, native, symbol, owner, target, stage, planning_nav, source_kind, *, execution_request=0, expected=None):
         before = self.book.owned(owner, symbol)
+        target_value=None if target is None else int(target)
         plan_id = (self.stock_signal.plan_id if source_kind == "stock-g" else
                    "funding-"+str(self.date.date()) if source_kind == "capital-funding" else self.etf_plans[owner]["plan_id"])
         self.target_intents.append(dict(plan_id=plan_id,
             trade_date=self.date, observation_date=self.observation, sleeve=owner, symbol=symbol,
-            target_shares=int(target), owned_before=before, signed_request=int(target)-before,
+            target_shares=target_value, owned_before=before, signed_request=0 if target_value is None else target_value-before,
             execution_request_shares=int(execution_request), stage=stage, planning_nav=planning_nav,
             source_kind=source_kind, expected_native_sequence=expected,
             native_sequence_before=self.book.native_sequence,sleeve_cash_sequence_before=self.book.sequence,
             dispatch_status="submitted" if expected is not None else "not-submitted"))
+
+    def _unresolved_stock_plan(self,native,planning_nav):
+        if self.mode != "low_touch" or self.stock_targets is not None:
+            return []
+        snapshot=self.stock_signal.snapshots[-1]
+        if not snapshot.get("pending"):
+            return []
+        names={normalize_symbol(code) for code in snapshot.get("names",[])}
+        unresolved=[]
+        for symbol in native.positions():
+            quantity=self.book.owned("satellite",symbol)
+            if not quantity or symbol not in self.book.stock_symbols:
+                continue
+            known_exit=bool(snapshot.get("data_ok")) and symbol not in names
+            unresolved.append((symbol,"stock-target-unresolved-old-exit" if known_exit
+                else "stock-target-unresolved-old-position",quantity))
+            # 只有已移出有效名单的旧仓才有已知0目标；保留名单的数量仍然未知。
+            self._intent(native,symbol,"satellite",0 if known_exit else None,
+                "stock-reductions",planning_nav,"stock-g")
+            self.target_intents[-1]["skip_reason"]="stock-plan-price-unresolved" if known_exit else "stock-plan-incomplete"
+        return unresolved
 
     def _send(self, native, symbol, requests, stage, planning_nav, source_kind, *, desired_targets=None):
         requests = {owner: int(quantity) for owner, quantity in requests.items() if quantity}
@@ -604,17 +626,7 @@ class JointController:
                 and row["target_sell_shares"] > 0}
         stock = {symbol:{"satellite":quantity} for symbol,quantity in (self.stock_targets or {}).items()}
         stock_plan_nav = (self.stock_signal.snapshots[-1]["original_plan_nav"] if self.mode == "low_touch" and self.stock_signal.snapshots else None)
-        unresolved_stock_exits=[]
-        if self.mode == "low_touch" and self.stock_targets is None:
-            snapshot=self.stock_signal.snapshots[-1]
-            if snapshot.get("pending") and snapshot.get("data_ok"):
-                names={normalize_symbol(code) for code in snapshot.get("names",[])}
-                for symbol in native.positions():
-                    quantity=self.book.owned("satellite",symbol)
-                    if quantity and symbol in self.book.stock_symbols and symbol not in names:
-                        unresolved_stock_exits.append((symbol,"stock-target-unresolved-old-exit",quantity))
-                        self._intent(native,symbol,"satellite",0,"stock-reductions",stock_plan_nav,"stock-g")
-                        self.target_intents[-1]["skip_reason"]="stock-plan-price-unresolved"
+        unresolved_stock_exits=self._unresolved_stock_plan(native,stock_plan_nav)
         if stock:
             self._execute_targets(native,stock,side="sell",stage="stock-reductions",planning_nav=stock_plan_nav,source_kind="stock-g")
         if month_start:

@@ -1,0 +1,50 @@
+{
+  "study_id": "amihud-low-touch-satellite-capital",
+  "platform": "local-python",
+  "status": "complete-registered-capital-comparison",
+  "capital_decision_status": "passed",
+  "period": {
+    "start": "2015-01-05",
+    "end": "2026-10-23"
+  },
+  "registered_entries": 42,
+  "new_accounts": 41,
+  "existing_references": 1,
+  "protocol_sha256": "4bc4d27a6f2e0e4f697029611a11b24b44c4ad69f1dc26a9e44a205f543cbd8b",
+  "contract_sha256": "f9895cfd83571cbf57c1546da080813cc5b29b9b8663a7ca1a46e355d771dd66",
+  "frozen_input_version": "afaf58e81ac4d882a13a71d7c6de747c83a2ac2324a2b135669cc98e1559e3e4",
+  "capital_approved": false,
+  "deployment": false,
+  "metrics": "account-summary.csv",
+  "report": "report.md",
+  "capital_decision": "capital-decision.json",
+  "provenance": "execution-provenance.json",
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/amihud-liquidity-premium/summarize_satellite.py",
+      "studies/amihud-liquidity-premium/summarize_controls.py",
+      "studies/amihud-liquidity-premium/summarize_matrix.py",
+      "studies/amihud-liquidity-premium/risk_diagnostics.py",
+      "studies/amihud-liquidity-premium/run_satellite_matrix.py",
+      "studies/amihud-liquidity-premium/satellite-capital-protocol.json"
+    ]
+  },
+  "research_capital_assessment": {
+    "decision": "adopt-fixed20pct-research-candidate",
+    "scope": "20% month-start satellite capital budget,80% monthly core; no weight/phase search or full-stock adoption",
+    "document": "decision.md",
+    "document_sha256": "979eb4830327a50eefe37ba356336ace89ab47715ba45667c8bf3e6f3ae5270a",
+    "independent_review": "independent-review.json",
+    "independent_review_sha256": "bff61cc091cf978ed8198c9b2b9529fb78f5d9a12080fe8f1cb260bf0558209e",
+    "figure": "assets/nav-risk-exposure.png",
+    "figure_sha256": "86a581424a2f4b7aac2598e995bb4ddc3a8a808b65b179e270309fa2626a42b1",
+    "figure_source": {
+      "kind": "local-reference",
+      "files": [
+        "studies/amihud-liquidity-premium/plot_satellite_capital.py"
+      ]
+    },
+    "deployed": false
+  }
+}

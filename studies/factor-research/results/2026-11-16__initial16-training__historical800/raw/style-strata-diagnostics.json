@@ -1,0 +1,73 @@
+{
+  "status": "completed-old-training-descriptive-supplement",
+  "period": {
+    "start": "2018-01-02",
+    "end": "2020-12-31",
+    "label_end_strictly_before": "2021-01-01T00:00:00+08:00"
+  },
+  "input_run_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+  "input_summary_sha256": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+  "evaluation_contract_sha256": "b2bc9c91d22377b184c987b950a95a12647312ce29eda73cceacf2439fac3712",
+  "factor_ids": [
+    "amount_level_20",
+    "amount_cv_20",
+    "turnover_level_20",
+    "turnover_cv_20",
+    "amihud_20",
+    "return_20",
+    "return_63",
+    "return_252",
+    "momentum_252_skip20",
+    "volatility_63",
+    "earnings_yield_ttm",
+    "sales_yield_ttm",
+    "operating_profit_yield_ttm",
+    "operating_margin_ttm",
+    "gross_margin_ttm",
+    "net_margin_ttm"
+  ],
+  "cohorts": [
+    "own",
+    "common16"
+  ],
+  "horizon": 20,
+  "min_ic_pairs": 50,
+  "dates": 37,
+  "strata_rows": 43808,
+  "exposure_rows": 1184,
+  "rules": {
+    "strata": "Contemporaneous pre-common16 historical ordinary members; no outcome filter. Industry categories plus unknown; positive market cap and visible positive amount20 use three average-rank bins, preserving ties. All empty/unknown requested groups retained.",
+    "group_returns": "Within each date/cohort/stratum, raw unsigned factor quintiles use average percentile ranks and equal-weight gross labels; no borrow, execution, cost or account claim.",
+    "exposure": "X only: pairwise Spearman rank correlations with positive cap and amount20, and unadjusted R-squared of factor percentile ranks on industry dummies; category count and sample counts retained.",
+    "maturity": "Label metadata retained on training h20; gross_return read only for label_end strictly before cutoff."
+  },
+  "restrictions": [
+    "Description of already consumed2018-2020 training history; no new factor selection, signs, model or strategy changes.",
+    "Amount20 is a liquidity proxy, not spread/depth. Industry R-squared is not adjusted for category count and is not a complete risk model.",
+    "No p-values or multiple-comparison search; stratum means do not establish conditional alpha.",
+    "Historical CSI800/B-grade vintage limits remain; no full-A or final funding conclusion."
+  ],
+  "new_economic_y_read": false,
+  "outer_y_read": false,
+  "selection_performed": false,
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/diagnose_initial_style_strata.py"
+    ]
+  },
+  "artifacts_sha256": {
+    "style-strata-per-date.csv.gz": "7c137f48c953d6047f4cc0455207c2e443a8f7f2141956c899e178b84fb3ffc0",
+    "style-strata-summary.csv": "0f6a32121841f63c340c29e0c4dbc6d75c572092e08e76ef6849a5a298124508",
+    "x-style-exposures-per-date.csv": "0071eaa59601fab7d98ce6663b7cf76491d5bc391afbe91f4feabd5361095db0"
+  },
+  "source_sha256": "13b1c78f71bb2fce328d86121b09868fe40f6aff3147b681ea854fef35157425",
+  "archive_storage": {
+    "style-strata-per-date.csv": {
+      "stored_as": "style-strata-per-date.csv.gz",
+      "uncompressed_sha256": "0ccc2d3981e4e3f81a05c695d17bd5b6dd4050f22596229f8721e8dc113cbb3b",
+      "uncompressed_bytes": 8690986,
+      "compression": "gzip;mtime=0"
+    }
+  }
+}

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import sys
 
+import pandas as pd
 import pytest
 
 
@@ -59,3 +60,19 @@ def test_bind_rejects_changed_stock_and_etf_bytes_and_never_calls_account(source
     (benchmark / "bars.bin").write_bytes(b"tampered")
     with pytest.raises(ValueError, match="ETF artifact fingerprint"):
         source.bind_metadata(store.root, benchmark, stock_symbols=[])
+
+
+def test_absent_legacy_etf_pause_column_keeps_original_semantics_in_mixed_rows(source):
+    legacy=pd.DataFrame(dict(symbol=sorted(source.ETFS),buy_blocked=[False,True,False,False],
+                             sell_blocked=[False,False,True,False]))
+    fixed=source.legacy_etf_execution_state(legacy)
+    stock=pd.DataFrame([dict(symbol="SZ000001",paused=pd.NA,buy_blocked=pd.NA,sell_blocked=pd.NA)])
+    small=pd.DataFrame([dict(symbol="SH512100",paused=True,buy_blocked=True,sell_blocked=True)])
+    mixed=pd.concat([stock,fixed,small],ignore_index=True).set_index("symbol")
+    assert "paused" not in legacy
+    assert mixed.loc[sorted(source.ETFS),"paused"].eq(False).all()
+    assert mixed.loc["SH512100","paused"] == True
+    assert pd.isna(mixed.loc["SZ000001","paused"])
+    pd.testing.assert_frame_equal(fixed.drop(columns="paused"),legacy)
+    explicit=legacy.assign(paused=[True,False,pd.NA,False])
+    pd.testing.assert_frame_equal(source.legacy_etf_execution_state(explicit),explicit)

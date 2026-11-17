@@ -209,6 +209,42 @@ def test_unpriced_new_stock_plan_does_not_hide_known_old_exit_gate(controller):
     assert result["target_intents"].skip_reason.eq("stock-plan-price-unresolved").any()
 
 
+@pytest.mark.parametrize("held",[True,False])
+@pytest.mark.parametrize("data_ok",[True,False])
+def test_incomplete_pending_stock_plan_blocks_core_only_when_stock_inventory_remains(controller,held,data_ok):
+    full,bars=sample()
+    day=full[22]
+    missing=bars[bars.symbol.eq("SZ000001")].copy();missing["symbol"]="SH600000"
+    missing.loc[missing.trade_date.eq(day),"open"]=np.nan
+    bars=pd.concat([bars,missing],ignore_index=True)
+    # 核心价格回落，月首存在真实可执行的补仓，而不是只检查一个空买单集。
+    bars.loc[bars.symbol.isin(controller.CORE_WEIGHTS)&bars.trade_date.ge(day),["open","close"]]=5.
+    class RetainedUnpriced(FixedSignal):
+        def prepare(self,date,view,monthly_budget=None):
+            if date>=day or not held:
+                self.plan_id="retained-unpriced-"+str(date.date())
+                self.snapshots.append(dict(trade_date=date,original_plan_nav=view.previous_close_nav,
+                    plan_id=self.plan_id,target_shares=None,names=["SZ000001","SH600000"],
+                    weights={"SZ000001":.5,"SH600000":.5},completed=[],pending=True,data_ok=data_ok))
+                return None
+            return super().prepare(date,view,monthly_budget)
+    result=controller.run_joint_account(bars,full[20:],full_calendar=full,mode="low_touch",
+        stock_signal=RetainedUnpriced(),initial_cash=100000.)
+    buys=result["trades"].query("trade_date == @day and side == 'buy'")
+    gate=result["execution_gates"].set_index("trade_date").loc[day]
+    if held:
+        assert buys.empty
+        assert gate.buys_blocked
+        assert any(row[1]=="stock-target-unresolved-old-position" for row in gate.unfinished_reductions)
+        assert not result["sleeve_orders"].query("trade_date == @day").internal_cross_id.notna().any()
+        intents=result["target_intents"].query("trade_date == @day and skip_reason == 'stock-plan-incomplete'")
+        assert intents.symbol.tolist()==["SZ000001"]
+        assert intents.target_shares.isna().all()  # 保留名录不等于已知应清零。
+    else:
+        assert not gate.buys_blocked
+        assert not buys.empty and buys.symbol.isin(controller.CORE_WEIGHTS).all()
+
+
 @pytest.mark.parametrize("buyer_cash,expected_cross",[(4000.,50),(200.,20)])
 def test_opposite_shared_targets_cross_only_actual_cash_without_physical_trade(controller,buyer_cash,expected_cross):
     full,_=sample()
@@ -426,6 +462,9 @@ def test_smallcap_pending_plan_crosses_announced_merge_halt_and_resumption(contr
     adjustment=result["capital_plans"].query("sleeve == 'satellite' and status == 'unit-adjustment'").iloc[0]
     assert adjustment.target_shares["SH512100"]==int(np.floor(freeze.target_shares["SH512100"]*ratio+1e-9))
     assert adjustment.trade_date==halt and adjustment.unit_target_policy=="floor-economic-target"
+    missing_intents=result["target_intents"].query("trade_date == @halt and source_kind == 'monthly-etf' and skip_reason == 'missing-open'")
+    assert not missing_intents.empty and missing_intents.planning_nav.notna().all()
+    assert missing_intents.planning_nav.eq(freeze.planning_nav).all()
     action_row=result["actions"].query("symbol == 'SH512100'").iloc[0]
     assert action_row.unit_shares_credited==int(np.ceil(action_row.shares_before*ratio))
     held_halt=result["holdings"].query("symbol == 'SH512100' and trade_date == @halt").iloc[0]

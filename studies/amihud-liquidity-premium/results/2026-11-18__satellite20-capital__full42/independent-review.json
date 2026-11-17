@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "passed-independent-42-account-metrics-and-nine-capital-gates",
+  "protocol_sha256": "4bc4d27a6f2e0e4f697029611a11b24b44c4ad69f1dc26a9e44a205f543cbd8b",
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/personal-active-quant/h1_validate.py",
+      "studies/amihud-liquidity-premium/satellite-capital-protocol.json"
+    ]
+  },
+  "independent_metric_method": "h1_validate._metrics on original equity/trades with actual initial_cash; annualized turnover separately recomputed; no native replay",
+  "independent_helper_sha256": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db",
+  "runtime": {
+    "python": "3.14.6",
+    "pandas": "3.0.3",
+    "numpy": "2.4.6"
+  },
+  "cases_checked": 42,
+  "raw_scalar_values_compared": 832,
+  "raw_maximum_absolute_differences": {
+    "annualized_return": 0.0,
+    "maximum_drawdown": 0.0,
+    "sharpe": 2.220446049250313e-16,
+    "annualized_volatility": 0.0,
+    "total_return": 4.440892098500626e-16,
+    "turnover": 0.0,
+    "longest_underwater_trading_days": 0.0,
+    "yearly_returns/2015": 0.0,
+    "yearly_returns/2016": 0.0,
+    "yearly_returns/2017": 0.0,
+    "yearly_returns/2018": 0.0,
+    "yearly_returns/2019": 0.0,
+    "yearly_returns/2020": 0.0,
+    "yearly_returns/2021": 0.0,
+    "yearly_returns/2022": 0.0,
+    "yearly_returns/2023": 0.0,
+    "yearly_returns/2024": 0.0,
+    "yearly_returns/2025": 0.0,
+    "yearly_returns/2026": 0.0,
+    "annualized_turnover": 0.0
+  },
+  "raw_failures": [],
+  "undefined": [],
+  "archive_scalar_values_compared": 420,
+  "archive_maximum_absolute_differences": {
+    "total_return": 4.440892098500626e-16,
+    "annualized_return": 0.0,
+    "maximum_drawdown": 0.0,
+    "sharpe": 2.220446049250313e-16,
+    "annualized_volatility": 0.0,
+    "longest_underwater_trading_days": 0.0,
+    "annualized_two_sided_turnover": 3.552713678800501e-15,
+    "average_cash_ratio": 0.0,
+    "maximum_cash_ratio": 0.0,
+    "calendar_cagr_first_to_last_record": 0.0
+  },
+  "archive_failures": [],
+  "gate_method": "Decimal numeric strings from full CSV; frozen inclusive thresholds; no new thresholds",
+  "checks": {
+    "cagr_vs_h1": true,
+    "cagr_vs_market": true,
+    "sharpe_vs_both": true,
+    "drawdown_vs_h1": true,
+    "positive_phases": true,
+    "median_phase_increment": true,
+    "stress_cagr": true,
+    "stress_drawdown": true,
+    "not_dominated_by_smallcap_etf": true
+  },
+  "positive_30bp_phases": 6,
+  "phase30_median_increment_vs_market": "0.025594576215308255",
+  "source_result_sha256": {
+    "account-summary.csv": "e2bc96354025eb349b274c23921b256a41b69c905193130afc8e1b3b2f633c67",
+    "capital-decision.json": "05f37d33b348b51ad166b0fc3ef7e3f1900700439d879f5a0c83794bc2ff7d00",
+    "block-intervals.csv": "83be2c75ba4bb5c6f7063516afaa98142f7165b349f8d7706daddb883722611d",
+    "stale-snapshot-pressure.csv": "0750821440797da838f853b8867bd7e7ba87e56563734a058a986b5da4678414"
+  },
+  "cash_explanation": {
+    "all_requested_signal_data_ok": true,
+    "pretrade_reduction_skip_counts": [
+      {
+        "case_id": "common-low-touch-20-core-80",
+        "year": 2017,
+        "cause": "dated-pause-A-or-B",
+        "n_pretrade_reduction_skips": 207
+      },
+      {
+        "case_id": "common-low-touch-20-core-80",
+        "year": 2018,
+        "cause": "dated-pause-A-or-B",
+        "n_pretrade_reduction_skips": 44
+      },
+      {
+        "case_id": "common-low-touch-20-core-80",
+        "year": 2018,
+        "cause": "sell-limit-or-slippage-buffer",
+        "n_pretrade_reduction_skips": 2
+      },
+      {
+        "case_id": "joint-low-touch-20-core-80__phase-00__slip-30bp__capital-1000000",
+        "year": 2015,
+        "cause": "dated-pause-A-or-B",
+        "n_pretrade_reduction_skips": 163
+      },
+      {
+        "case_id": "joint-low-touch-20-core-80__phase-00__slip-30bp__capital-1000000",
+        "year": 2015,
+        "cause": "sell-limit-or-slippage-buffer",
+        "n_pretrade_reduction_skips": 4
+      },
+      {
+        "case_id": "joint-low-touch-20-core-80__phase-00__slip-30bp__capital-1000000",
+        "year": 2016,
+        "cause": "dated-pause-A-or-B",
+        "n_pretrade_reduction_skips": 140
+      },
+      {
+        "case_id": "joint-low-touch-20-core-80__phase-00__slip-30bp__capital-1000000",
+        "year": 2017,
+        "cause": "dated-pause-A-or-B",
+        "n_pretrade_reduction_skips": 207
+      },
+      {
+        "case_id": "joint-low-touch-20-core-80__phase-00__slip-30bp__capital-1000000",
+        "year": 2018,
+        "cause": "dated-pause-A-or-B",
+        "n_pretrade_reduction_skips": 44
+      },
+      {
+        "case_id": "joint-low-touch-20-core-80__phase-00__slip-30bp__capital-1000000",
+        "year": 2018,
+        "cause": "sell-limit-or-slippage-buffer",
+        "n_pretrade_reduction_skips": 2
+      }
+    ],
+    "unknown_dated_state_rows": 0,
+    "individual_official_halt_notice_certification": false,
+    "interpretation": "High early cash mainly follows known dated suspension/limit restrictions plus the original global stop-buy-on-any-unfinished-reduction rule, rather than failed prepare or a deliberate low-stock target. B-grade dated state is not full official-notice certification.",
+    "risk_consequence": "20% is month-start sleeve capital, not fixed stock exposure. Early low exposure cannot promise future full-stock drawdown. No counterfactual return attribution or new threshold."
+  },
+  "receipt_sha256": {
+    "receipt.json": "8ad26c81a1fe5ed2cfa1aca47888f85168cb1be2261212df141d1df4e25e8f4f",
+    "archive-and-capital-gates-receipt.json": "3eb390a56bc43bad01d8189b0cfa436aadd16455049921a10558949a20a3ef2f",
+    "early-cash-investigation-receipt.json": "0e1e424d7e8840bffa31fe092c3bc52228f7d6a6176b6cca1a5a20b78e953ef5"
+  },
+  "artifacts_sha256": {
+    "early-cash-yearly.csv": "51e71301c34e3d3203822b417207fd72c67fb6a40d6a063c67b1d54e46643fc5",
+    "early-policy-gate-reasons.csv": "f26243a0a193d10f6fe6f10b339fea48b65d5633f29da4d5eb2b370564f95b10"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "research-range-known-capacity-operator",
+  "registered_on": "2026-11-17",
+  "status": "frozen-before-operator-adoption",
+  "operator_sha256": "d0f6208450469a5192673f8d73cc3948cce7562e5c1b24f43e568ccf2f86b324",
+  "operator_adaptation_sha256": "e965ea4d6b0ae31456b46c17ab6f94558c85f0b694170c8da686dbaa3c4c7cae",
+  "source_core": {
+    "path": "studies/factor-research/collect_economic_research_range.py",
+    "sha256": "7fe95c6beaa29bb3916964010a05e78b95db9cc0c64f73696ba3bfbc1682f4d3",
+    "original_mode_unchanged": true
+  },
+  "source_plan": {
+    "path": "studies/factor-research/economic-research-range-plan.json",
+    "sha256": "db5ddbfb0cbdc8a68ffaa459dffdb274368ccb570ea4d960fbeb199273188665",
+    "requests_sha256": "4b15d7860e4af14daa0df1e6ad3528b3778a4efbdb668260e9ed7396b1c869af",
+    "logical_requests": 4896
+  },
+  "source_snapshot": {
+    "dataset": "source-snapshots/research-range-111-terminal",
+    "evidence_sha256": "f24d84c7fb8e1cbea51b6c8b87f521e11ec0a2aaa44349887282f4ddd8dd4589",
+    "metadata_sha256": {
+      "scope.json": "a034f3f83c5ed19eac5e75447af95e9f00c2baca62ea1f4cfa7dbd6e3f05acd7",
+      "checkpoint.json": "6bf8d98a2f4e935e4ffdbfbdff10a1ac5d222272e10046aadfab388efa292c76",
+      "request-windows.json": "c67892fe3c52cde770b7e15bac199a1a545760b3a2b60aecdfce674fb46a53ab",
+      "receipt.json": "2e55edd999decb69059c04c301d6d3f84baa3053ffef33b976961547782c9089",
+      "controller.json": "2e55edd999decb69059c04c301d6d3f84baa3053ffef33b976961547782c9089",
+      "http-attempt-history.jsonl": "f452e5651ae17b4cc921a00dd6d99764d7c3bcd6ea32380b0000a4a34d22d29b"
+    },
+    "response_inventory_sha256": "fb1fe8d002c4ea8a2b0121ed916c72716637d752ba6f75cb5fbf8646eced54f1",
+    "complete_roots": 111,
+    "recorded_transport_attempts": 113,
+    "recorded_http429": 3,
+    "inherited_request_id": "ca86b60f2915a20b33a4a1c3b20da1e24b2c85b03e4c620ca8aad208ef8cd807",
+    "inherited_request": {
+      "api_name": "cashflow",
+      "params": {
+        "ts_code": "300661.SZ",
+        "report_type": "1",
+        "limit": 1000
+      },
+      "fields": "ts_code,ann_date,f_ann_date,end_date,report_type,comp_type,update_flag,n_cashflow_act,net_profit"
+    },
+    "inherited_capacity_failures": 1,
+    "previous_response_closed_at_utc": "2026-11-16T17:59:14.605171+00:00",
+    "minimum_inherited_wait_seconds": 30,
+    "remaining_logical_requests": 4785
+  },
+  "policy": {
+    "id": "known-upstream-capacity-per-request",
+    "max_consecutive_capacity_failures": 3,
+    "backoff_seconds": [
+      30,
+      60
+    ],
+    "max_transport_attempts_per_run": 4897,
+    "minimum_completion_gap_seconds": 8,
+    "retry_only_failure_class": "upstream-scheduling-capacity",
+    "automatic_new_run": false,
+    "financial_queries_changed": false
+  },
+  "additional_logical_requests": 0,
+  "repair_query_budget": 0,
+  "financial_queries_changed": false,
+  "investment_parameters_changed": false,
+  "computed_ic": false,
+  "computed_strategy_returns": false,
+  "spending": "existing authorized Datahubco card only; no new fee or official-source budget",
+  "migration": "Independent operator directory; cache/raw bytes copied and verified, original metadata archived, checkpoint binding explicitly records old core and new operator. Source snapshot remains unchanged.",
+  "budget_stop": "Before an additional HTTP would exceed4897, keep the root queued and retain any last real response. Report stopped-on-operation-budget; do not fabricate an input failure.",
+  "capacity_sequence": "Only recognized upstream-scheduling-capacity429 increments this request sequence. Existing trailing capacity failures and close-time wait are inherited. Qualified success or observed cap resets the request sequence; cumulative run and historical429 remain recorded."
+}

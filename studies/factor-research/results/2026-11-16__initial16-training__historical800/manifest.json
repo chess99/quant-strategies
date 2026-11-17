@@ -722,5 +722,72 @@
   ],
   "primary_tests": 192,
   "multiplicity": "Benjamini-Yekutieli across192 predeclared factor/horizon/style/cohort primary-block tests in this training matrix. Earlier four-factor staged results remain exploratory; this is not global search-adjusted or unseen confirmation.",
-  "selection_rule": "Only raw20 inner-training diagnostics may inform registered sign selection. Other horizons/styles/cohorts are diagnostic, not a post-hoc winner menu."
+  "selection_rule": "Only raw20 inner-training diagnostics may inform registered sign selection. Other horizons/styles/cohorts are diagnostic, not a post-hoc winner menu.",
+  "descriptive_supplements": {
+    "factor_returns": {
+      "added_on": "2026-11-18",
+      "status": "completed-descriptive-training-supplement",
+      "source": {
+        "kind": "local-reference",
+        "files": [
+          "studies/factor-research/describe_initial_factor_returns.py"
+        ]
+      },
+      "source_sha256": "287e461f37d987228c6190577d91a72ee1d5391b21b8c076d8b4cd54a08200ae",
+      "input_artifact": "raw/per-date.csv",
+      "input_artifact_sha256": "4b4b175e25a3a7d69926af36c862661d1becb7fb9adfddf9a65d995a532f7b8c",
+      "summary": "raw/factor-return-summary.json",
+      "summary_sha256": "ba3d5cfa83702b47758d1490ff2f58da2e7e25d3b8f0dff7f753415799e3569d",
+      "artifacts_sha256": {
+        "factor-return-spreads.csv": "0b53099a688d59dda6c487c7509690a2ffdbbb214d0512d8c04d65570119c98c",
+        "factor-return-pairs.csv": "474f8281094148417320aff68e4ec8640fc449ad1ed87fc37b896fb865accb02",
+        "factor-return-annual.csv": "39932a58de526fb62a2ed1c55fd62afe5b92fa51e61085120f26db469c756f04",
+        "factor-return-own-pearson.csv": "f639ef28fca3885a86ececefaedb00037c0d8c08b359bffa90fb71c320d84944",
+        "factor-return-own-pair-counts.csv": "1c303aa71c3f03b51f0d6d9032c3f75f03f8ca89f5801ae4e8312f247e7a9e4e",
+        "factor-return-common16-pearson.csv": "9445fc649002bb747e7d5bfbbbd949a444eba3ed79ae73ca6cd1da2bd98bdb95",
+        "factor-return-common16-pair-counts.csv": "1c303aa71c3f03b51f0d6d9032c3f75f03f8ca89f5801ae4e8312f247e7a9e4e"
+      },
+      "selection_performed": false,
+      "account_decision_changed": false
+    },
+    "style_strata": {
+      "status": "completed-old-training-descriptive-supplement",
+      "source_sha256": "13b1c78f71bb2fce328d86121b09868fe40f6aff3147b681ea854fef35157425",
+      "horizon": 20,
+      "strata_rows": 43808,
+      "x_exposure_rows": 1184,
+      "ic_status_counts": {
+        "ok": 8728,
+        "insufficient_pairs": 35080
+      },
+      "n_requested_and_pair_count_checks": 3552,
+      "independent_fixed_cross_section": {
+        "date": "2018-01-05",
+        "cohort": "common16",
+        "factor_id": "earnings_yield_ttm",
+        "partition": "size",
+        "stratum": "low",
+        "n_pairs": 150,
+        "raw_ic": 0.2654891328503489
+      },
+      "selection_performed": false,
+      "new_full_economic_targets_accessed": false,
+      "outer_targets_accessed": false,
+      "artifacts_sha256": {
+        "style-strata-per-date.csv.gz": "7c137f48c953d6047f4cc0455207c2e443a8f7f2141956c899e178b84fb3ffc0",
+        "style-strata-summary.csv": "0f6a32121841f63c340c29e0c4dbc6d75c572092e08e76ef6849a5a298124508",
+        "x-style-exposures-per-date.csv": "0071eaa59601fab7d98ce6663b7cf76491d5bc391afbe91f4feabd5361095db0"
+      },
+      "added_on": "2026-11-18",
+      "source": {
+        "kind": "local-reference",
+        "files": [
+          "studies/factor-research/diagnose_initial_style_strata.py"
+        ]
+      },
+      "summary": "raw/style-strata-diagnostics.json",
+      "summary_sha256": "587e99a6260eee6d72cb66e63ba55a7015f7d198732dae59bfada297b7166aee",
+      "account_decision_changed": false
+    }
+  }
 }

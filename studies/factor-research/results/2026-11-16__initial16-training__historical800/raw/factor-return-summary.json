@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "completed-descriptive-training-supplement",
+  "period": {
+    "start": "2018-01-02",
+    "end": "2020-12-31",
+    "fit_cutoff": "2021-01-01T00:00:00+08:00"
+  },
+  "horizon": 20,
+  "factors": [
+    "amount_level_20",
+    "amount_cv_20",
+    "turnover_level_20",
+    "turnover_cv_20",
+    "amihud_20",
+    "return_20",
+    "return_63",
+    "return_252",
+    "momentum_252_skip20",
+    "volatility_63",
+    "earnings_yield_ttm",
+    "sales_yield_ttm",
+    "operating_profit_yield_ttm",
+    "operating_margin_ttm",
+    "gross_margin_ttm",
+    "net_margin_ttm"
+  ],
+  "cohorts": [
+    "own",
+    "common16"
+  ],
+  "input_artifact": "raw/per-date.csv",
+  "input_artifact_sha256": "4b4b175e25a3a7d69926af36c862661d1becb7fb9adfddf9a65d995a532f7b8c",
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/describe_initial_factor_returns.py"
+    ]
+  },
+  "source_sha256": "287e461f37d987228c6190577d91a72ee1d5391b21b8c076d8b4cd54a08200ae",
+  "definition": "Raw high-value Q5 mean gross forward label minus raw low-value Q1 mean; unsigned original factor direction; date-equal time Pearson on pairwise finite spreads.",
+  "qualification": "Source group_status=ok, positive counts in both tails and finite tail means; all other date/factor cells retained as unknown.",
+  "correlation_missing_rule": "Fewer than2 shared finite dates, constant series or undefined numeric result is null, including diagonal; no zero/one fill.",
+  "annual_rule": "Within calendar year, equal-weight mean of finite observation spreads; not compounded or annualized.",
+  "selection_performed": false,
+  "new_full_economic_labels_accessed": false,
+  "risk_evidence": {
+    "existing": "raw and industry/size-adjusted IC with regression rank and sample counts",
+    "not_established": "industry/size/liquidity stratification and factor risk-exposure tables"
+  },
+  "limitations": [
+    "Gross hypothetical long-short group spreads are descriptive labels, not executable net account returns; no borrowing, fees, tax, delay or capacity adjustment.",
+    "Own cohorts differ by factor and date; common16 uses the same accepted feature cohort but tail memberships differ. Pairwise finite dates are reported, not silently treated as a common balanced covariance estimate.",
+    "Pairwise deletion can produce a matrix that is not positive semidefinite. No optimization or factor reselection is authorized by this supplement.",
+    "Only36 finite h20 dates exist in this historical training experiment; correlations are noisy and have no significance or independent confirmation claim.",
+    "The subsequent outer results are already consumed. This retrospective supplement does not restore unseen status or alter frozen signs, representatives, models or account decisions."
+  ],
+  "artifacts_sha256": {
+    "factor-return-spreads.csv": "0b53099a688d59dda6c487c7509690a2ffdbbb214d0512d8c04d65570119c98c",
+    "factor-return-pairs.csv": "474f8281094148417320aff68e4ec8640fc449ad1ed87fc37b896fb865accb02",
+    "factor-return-annual.csv": "39932a58de526fb62a2ed1c55fd62afe5b92fa51e61085120f26db469c756f04",
+    "factor-return-own-pearson.csv": "f639ef28fca3885a86ececefaedb00037c0d8c08b359bffa90fb71c320d84944",
+    "factor-return-own-pair-counts.csv": "1c303aa71c3f03b51f0d6d9032c3f75f03f8ca89f5801ae4e8312f247e7a9e4e",
+    "factor-return-common16-pearson.csv": "9445fc649002bb747e7d5bfbbbd949a444eba3ed79ae73ca6cd1da2bd98bdb95",
+    "factor-return-common16-pair-counts.csv": "1c303aa71c3f03b51f0d6d9032c3f75f03f8ca89f5801ae4e8312f247e7a9e4e"
+  }
+}

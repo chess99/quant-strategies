@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "experiment_id": "economic-matched16-vs20-net",
+  "status": "procedure-defined-awaiting-accepted-full-input-and-source-freeze",
+  "registered_on": "2026-11-17",
+  "question": "在同一个先于Y形成的common20中，四项财务经济因子能否改善原16因子的净可交易策略，而非由换股票范围或资金规模制造差异。",
+  "capital_is_discovery_filter": false,
+  "execution_authorized": false,
+  "combination_procedure": {
+    "path": "studies/factor-research/economic-combination-plan.json",
+    "sha256": "422f11ed8d6a28ef6f33721c9651d1f3bcc1f5a453b02d4c6a67b1958831ec3b",
+    "priors_and_models_changed": false
+  },
+  "evaluation": {
+    "start": "2023-01-01",
+    "end": "2026-10-23",
+    "history_kind": "time-isolated-retrospective; true forward evidence starts after full rule freeze",
+    "outer_statistics_allowed": false
+  },
+  "matched_design": {
+    "cohort": "1403历史成员完整请求网格；逐观察日原普通股票资格及20项完整可见条件在读取Y前固定。",
+    "ranks": "baseline16、augmented20及消融共用common20百分位秩和成熟目标；不因删除家族扩大截面。",
+    "new_families": [
+      "investment",
+      "asset-profitability",
+      "cashflow-quality"
+    ],
+    "controls": "旧16在相同输入及36+24窗口重训；旧账户5.59%只作既有证据，不作新组合配对基线。",
+    "outer_history": "2023—2026为已见历史的时间隔离回溯；新增模型不恢复未见身份。",
+    "primary_candidate": "augmented20-selected；simple及baseline16都完整报告，不按外层收益切换主候选。"
+  },
+  "inherited_execution": {
+    "path": "studies/factor-research/strategy-contract.json",
+    "sha256": "e1f1c93ce7af6e96185b580cbdc8ff9219ac0c2685a3aea963f344d13ed3fc34",
+    "sections": [
+      "portfolio",
+      "risk",
+      "execution",
+      "cost",
+      "benchmarks"
+    ],
+    "parameter_change": "qualification中complete16替换为common20；其它组合持仓、缓冲、风险、成交、税费不变。原初始资金只是账户主档，非因子发现门。"
+  },
+  "portfolio": {
+    "seats": 50,
+    "base_weight_per_security": 0.02,
+    "buffer_original_score_rank": 75,
+    "industry_max_seats": 12,
+    "rank_before_eligibility": true,
+    "maximum_gross": 0.99,
+    "qualification": "observation-date cohort+complete20+known industry+ST explicitlyFalse with accepted quality; next-open gates reject orders only",
+    "rebalancing": "20-session registered observation anchor2014-01-02; next-session open; no winning phase search"
+  },
+  "risk": {
+    "lookback_sessions": 63,
+    "minimum_common_days": 60,
+    "annualization": 250,
+    "covariance": "sample ddof1;20% diagonal shrinkage",
+    "base_weights": "unnormalized .02 per selected stock; missing seats remain cash",
+    "target_volatility": 0.12,
+    "allocation": "min(.99,.12/base_sigma), zero genuine sigma=.99; insufficient history=>cash target",
+    "held_unsellable": "Target cash is not actual cash; stranded positions remain valued/audited, no fabricated liquidation."
+  },
+  "execution": {
+    "budget": "each independent account own prior-close NAV at actual execution start",
+    "order_proxy": "one raw open execution per day, no auction-queue claim",
+    "retry_sessions_after_initial": 2,
+    "pending": "only unfinished targets reprice with current open and registered slippage; completed targets do not drift",
+    "sell_before_buy": true,
+    "failed_reduction_blocks_all_new_buys": true,
+    "lot": "native100 increment, STAR min200; true full odd exit allowed",
+    "capacity": "native prior20 available raw-volume median, no same-day full volume in decision; 1% primary and0.5% sensitivity",
+    "missing_price": "no fabricated target shares; held unknown-price pending blocks new buys",
+    "new_plan": "supersedes pending; expired plan retains actual holdings until next scheduled action"
+  },
+  "cost": {
+    "commission": 0.0003,
+    "min_commission": 5.0,
+    "stock_one_way_slippage": 0.0015,
+    "etf_one_way_slippage": 0.001,
+    "stock_tax_rules": "native dated sell stamp and two-way transfer fees",
+    "cash_dividend_tax_primary": 0.2,
+    "stock_bonus_tax_primary": 0.2,
+    "tax_model": "fixed20% cash-and-stock-bonus tax reserve stress, not FIFO or actual broker debit timestamps; both tax0 and tax20 are independent scenarios, not monotonic wealth bounds",
+    "etf_investor_tax": 0.0,
+    "etf_fund_expenses": "already reflected in actual fund prices/NAV; do not double charge",
+    "cash_rate": 0.0,
+    "primary_capital": 1000000
+  },
+  "benchmarks": {
+    "market": {
+      "symbols": {
+        "SH510300": 0.7,
+        "SH510500": 0.3
+      },
+      "risk": "same63/60/250/20%/.12/.99 procedure; same20-session dates",
+      "not_exact_csi800_weight_replica": true
+    },
+    "three_asset_reference": {
+      "symbols": {
+        "SH510300": 0.38,
+        "SH511010": 0.38,
+        "SH518880": 0.19
+      },
+      "source": "studies/personal-active-quant/h1_references.py; fixed monthly open static schedule/retry2",
+      "risk_overlay": false,
+      "distinct_from_platform_weekly_40_40_20": true,
+      "comparison": "Report actual risk; no retrospective leverage to pretend equal volatility."
+    }
+  },
+  "experiments": {
+    "primary_signal_accounts": [
+      {
+        "id": "baseline16-simple",
+        "score_case": "baseline16",
+        "score_column": "simple"
+      },
+      {
+        "id": "baseline16-selected",
+        "score_case": "baseline16",
+        "score_column": "selected"
+      },
+      {
+        "id": "augmented20-simple",
+        "score_case": "augmented20",
+        "score_column": "simple"
+      },
+      {
+        "id": "augmented20-selected",
+        "score_case": "augmented20",
+        "score_column": "selected"
+      }
+    ],
+    "new_family_ablations": [
+      {
+        "id": "drop-investment-selected",
+        "score_case": "drop-investment",
+        "score_column": "selected"
+      },
+      {
+        "id": "drop-asset-profitability-selected",
+        "score_case": "drop-asset-profitability",
+        "score_column": "selected"
+      },
+      {
+        "id": "drop-cashflow-quality-selected",
+        "score_case": "drop-cashflow-quality",
+        "score_column": "selected"
+      }
+    ],
+    "execution_ablations": [
+      "augmented20-selected-no-buffer",
+      "augmented20-selected-no-risk-overlay"
+    ],
+    "paired_stress": {
+      "cases": [
+        "baseline16-selected",
+        "augmented20-selected"
+      ],
+      "one_way_slippage": [
+        0.003,
+        0.005
+      ],
+      "entry_delay_sessions": [
+        1,
+        2
+      ],
+      "participation": [
+        0.005
+      ],
+      "cash_dividend_tax": [
+        0.0
+      ]
+    },
+    "capacity": {
+      "cases": [
+        "baseline16-simple",
+        "baseline16-selected",
+        "augmented20-simple",
+        "augmented20-selected"
+      ],
+      "capitals": [
+        100000,
+        300000,
+        1000000,
+        3000000,
+        10000000,
+        30000000
+      ],
+      "method": "各资金档独立整数股/最低费/真实现金及成交重放，不缩放净值。"
+    },
+    "benchmark_references": {
+      "cases": [
+        "market-etf",
+        "three-asset-monthly-reference"
+      ],
+      "capitals": [
+        100000,
+        300000,
+        1000000,
+        3000000,
+        10000000,
+        30000000
+      ],
+      "reuse_gate": "仅在区间、输入artifact、全部规则参数与独立验账均匹配时复用已归档账户；不得仅因名称相同就复用。否则实际重跑并记真实数量。"
+    },
+    "expected_new_signal_accounts": 41,
+    "expected_existing_reference_accounts": 12,
+    "count_arithmetic": "4主信号+3新增族消融+2执行消融+2×6成对压力+4×5非主资金档=41；基准2×6=12。"
+  },
+  "reporting": {
+    "required": [
+      "年化收益",
+      "最大回撤",
+      "Sharpe",
+      "换手",
+      "最长水下期",
+      "逐年及固定阶段",
+      "实际风险/现金/持仓覆盖",
+      "费用/延迟/容量",
+      "同样本净增量",
+      "三新族消融",
+      "缺失与原值无法恢复敏感性"
+    ],
+    "paired_comparison": "同一日期及真实账户收益配对；时间不确定性按登记块法，不把股票或相位当独立市场历史。",
+    "no_outer_search": "保留全部有效结果；不翻先验、不改窗口、风险目标、持股数或成本来救本轮曲线。",
+    "account_summary": {
+      "registered_on": "2026-11-18",
+      "paired_definitions": "economic-fixed-pairs-2026-11-18",
+      "pairs": [
+        {
+          "left": "augmented20-selected",
+          "right": "baseline16-selected",
+          "kind": "increment"
+        },
+        {
+          "left": "augmented20-simple",
+          "right": "baseline16-simple",
+          "kind": "increment"
+        },
+        {
+          "left": "augmented20-selected",
+          "right": "augmented20-simple",
+          "kind": "model"
+        },
+        {
+          "left": "baseline16-simple",
+          "right": "market-etf__capital-1000000",
+          "kind": "primary-reference"
+        },
+        {
+          "left": "baseline16-simple",
+          "right": "three-asset-monthly-reference__capital-1000000",
+          "kind": "primary-reference"
+        },
+        {
+          "left": "baseline16-selected",
+          "right": "market-etf__capital-1000000",
+          "kind": "primary-reference"
+        },
+        {
+          "left": "baseline16-selected",
+          "right": "three-asset-monthly-reference__capital-1000000",
+          "kind": "primary-reference"
+        },
+        {
+          "left": "augmented20-simple",
+          "right": "market-etf__capital-1000000",
+          "kind": "primary-reference"
+        },
+        {
+          "left": "augmented20-simple",
+          "right": "three-asset-monthly-reference__capital-1000000",
+          "kind": "primary-reference"
+        },
+        {
+          "left": "augmented20-selected",
+          "right": "market-etf__capital-1000000",
+          "kind": "primary-reference"
+        },
+        {
+          "left": "augmented20-selected",
+          "right": "three-asset-monthly-reference__capital-1000000",
+          "kind": "primary-reference"
+        },
+        {
+          "left": "drop-investment-selected",
+          "right": "augmented20-selected",
+          "kind": "ablation"
+        },
+        {
+          "left": "drop-asset-profitability-selected",
+          "right": "augmented20-selected",
+          "kind": "ablation"
+        },
+        {
+          "left": "drop-cashflow-quality-selected",
+          "right": "augmented20-selected",
+          "kind": "ablation"
+        },
+        {
+          "left": "augmented20-selected-no-buffer",
+          "right": "augmented20-selected",
+          "kind": "ablation"
+        },
+        {
+          "left": "augmented20-selected-no-risk-overlay",
+          "right": "augmented20-selected",
+          "kind": "ablation"
+        },
+        {
+          "left": "augmented20-selected__slippage-0.003",
+          "right": "baseline16-selected__slippage-0.003",
+          "kind": "matched-stress"
+        },
+        {
+          "left": "augmented20-selected__slippage-0.005",
+          "right": "baseline16-selected__slippage-0.005",
+          "kind": "matched-stress"
+        },
+        {
+          "left": "augmented20-selected__delay-1",
+          "right": "baseline16-selected__delay-1",
+          "kind": "matched-stress"
+        },
+        {
+          "left": "augmented20-selected__delay-2",
+          "right": "baseline16-selected__delay-2",
+          "kind": "matched-stress"
+        },
+        {
+          "left": "augmented20-selected__max_adv-0.005",
+          "right": "baseline16-selected__max_adv-0.005",
+          "kind": "matched-stress"
+        },
+        {
+          "left": "augmented20-selected__cash_tax-0.0",
+          "right": "baseline16-selected__cash_tax-0.0",
+          "kind": "matched-stress"
+        },
+        {
+          "left": "augmented20-simple__capital-100000",
+          "right": "baseline16-simple__capital-100000",
+          "kind": "matched-capacity"
+        },
+        {
+          "left": "augmented20-simple__capital-300000",
+          "right": "baseline16-simple__capital-300000",
+          "kind": "matched-capacity"
+        },
+        {
+          "left": "augmented20-simple__capital-3000000",
+          "right": "baseline16-simple__capital-3000000",
+          "kind": "matched-capacity"
+        },
+        {
+          "left": "augmented20-simple__capital-10000000",
+          "right": "baseline16-simple__capital-10000000",
+          "kind": "matched-capacity"
+        },
+        {
+          "left": "augmented20-simple__capital-30000000",
+          "right": "baseline16-simple__capital-30000000",
+          "kind": "matched-capacity"
+        },
+        {
+          "left": "augmented20-selected__capital-100000",
+          "right": "baseline16-selected__capital-100000",
+          "kind": "matched-capacity"
+        },
+        {
+          "left": "augmented20-selected__capital-300000",
+          "right": "baseline16-selected__capital-300000",
+          "kind": "matched-capacity"
+        },
+        {
+          "left": "augmented20-selected__capital-3000000",
+          "right": "baseline16-selected__capital-3000000",
+          "kind": "matched-capacity"
+        },
+        {
+          "left": "augmented20-selected__capital-10000000",
+          "right": "baseline16-selected__capital-10000000",
+          "kind": "matched-capacity"
+        },
+        {
+          "left": "augmented20-selected__capital-30000000",
+          "right": "baseline16-selected__capital-30000000",
+          "kind": "matched-capacity"
+        }
+      ],
+      "paired_statistics": {
+        "blocks_sessions": [
+          20,
+          60
+        ],
+        "replications": 2000,
+        "seed": 20261116,
+        "annualization": 250,
+        "statistic": "annual_mean_daily_return_difference",
+        "interpretation": "Realized same-day account return differences conditional on this frozen retrospective procedure; not CAGR differences, not strategy-selection uncertainty or simultaneous confidence across pairs."
+      },
+      "fixed_stages": [
+        {
+          "id": "2023-2024",
+          "start": "2023-01-01",
+          "end": "2024-12-31"
+        },
+        {
+          "id": "2025-2026",
+          "start": "2025-01-01",
+          "end": "2026-10-23"
+        }
+      ],
+      "missingness_reconstruction_policy": "required-separate-X-only-coverage-and-selected-vintage-audit;no-imputed-financial-values;counterfactual-net-returns-not-evaluated",
+      "adoption": "No automatic funding or switching primary candidate; aggregate all53 cases and retain undefined metrics and all valid negative results."
+    }
+  },
+  "release_requirements": [
+    "扩大财务来源终态/完整快照接受，缺采、封顶、原值和修订限制逐格保留；不得读取活采集目录。",
+    "完整full输入summary/partition与独立可见日/公式验收绑定，old16和执行输入版本不变；common20先于Y保存。",
+    "真实入口、策略映射、输出验账和实际数据版本完整冻结，并由独立源审通过后才允许读取新full目标及执行。",
+    "实际持仓权益/退出/报价路径及完整独立账本通过后才输出绩效；新路径错误修复更新同一实验。"
+  ],
+  "adoption": {
+    "alpha_claim": "先检验相对同样本baseline16的净增量，再看市场和三资产的风险收益；因子IC或模型赢验证集均不构成资金采用。",
+    "cost_robustness": "30bp及50bp、延迟和0.5%参与率完整对照，增量依赖某一低成本假设须明确降级。",
+    "scope": "本轮不承诺阳性；结论可以是全部淘汰。策略形成后根据容量和风险建议资金，暂不部署。"
+  },
+  "source_freeze": null,
+  "accepted_full_input": null,
+  "real_new_targets_read": false,
+  "deployment": false
+}

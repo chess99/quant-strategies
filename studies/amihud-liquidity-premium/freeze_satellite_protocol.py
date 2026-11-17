@@ -22,30 +22,40 @@ def load(name,path):
 
 
 INPUTS=load("satellite_final_input_binding",HERE/"satellite_inputs.py")
+CONTRACT_KEYS=("period","capital","h1_core_reference","stock_sleeve",
+    "registered_scope_proposal","monthly_capital_rule_proposal","nav_definitions","acceptance_gates","smallcap_style_extension")
+VERIFICATION_FILES=("satellite-default-equivalence.json","satellite-core-reference-equivalence.json","satellite-implementation-validation.json")
 
 
 def registry(plan):
     cases=[]
-    for phase in [0,5,10,15,20,25]:
-        for cost in [15,30,50]:
-            identity=f"standalone-low-touch__phase-{phase:02d}__slip-{cost}bp__capital-200000"
+    scope=plan["registered_scope_proposal"]
+    stock_cash=plan["capital"]["standalone_stock_initial_cash_cny"]
+    joint_cash=plan["capital"]["joint_initial_cash_cny"]
+    reference=scope["standalone_existing_reference"]
+    if reference["initial_cash_cny"]!=stock_cash:
+        raise ValueError("reused stock reference capital differs from frozen contract")
+    for phase in scope["phases"]:
+        for cost in scope["stock_slippage_bps"]:
+            identity=f"standalone-low-touch__phase-{phase:02d}__slip-{cost}bp__capital-{stock_cash}"
             case=dict(id=identity,group="standalone-stock",mode="low_touch",phase=phase,
-                stock_slippage_bps=cost,initial_cash=200000,period=dict(plan["period"]),run_required=True)
-            if phase==0 and cost==15:
-                case.update(run_required=False,existing_reference=plan["registered_scope_proposal"]["standalone_existing_reference"]["source"])
+                stock_slippage_bps=cost,initial_cash=stock_cash,period=dict(plan["period"]),run_required=True)
+            if phase==reference["phase"] and cost==reference["slippage_bps"]:
+                case.update(run_required=False,existing_reference=reference["source"])
             cases.append(case)
-            cases.append(dict(id=f"joint-low-touch-20-core-80__phase-{phase:02d}__slip-{cost}bp__capital-1000000",
+            cases.append(dict(id=f"joint-low-touch-20-core-80__phase-{phase:02d}__slip-{cost}bp__capital-{joint_cash}",
                 group="joint-original-period",mode="low_touch",phase=phase,stock_slippage_bps=cost,
-                initial_cash=1000000,period=dict(plan["period"]),run_required=True))
-    for mode,identity in [("market","joint-market-20-core-80__capital-1000000"),("core","h1-core-100__capital-1000000")]:
-        cases.append(dict(id=identity,group="joint-controls",mode=mode,initial_cash=1000000,
+                initial_cash=joint_cash,period=dict(plan["period"]),run_required=True))
+    for mode,control in zip(("market","core"),scope["joint_tradable_controls"]):
+        cases.append(dict(id=control["id"],group="joint-controls",mode=mode,initial_cash=joint_cash,
             period=dict(plan["period"]),run_required=True))
     extension=plan["smallcap_style_extension"]
     for spec in extension["cases"]:
-        case=dict(spec,id=spec["id"],group="common-listed-period",initial_cash=1000000,
-            period=dict(start="2017-01-03",end=extension["common_end"]),run_required=True)
+        case=dict(spec,id=spec["id"],group="common-listed-period",initial_cash=extension["fresh_capital_each_account_cny"],
+            period=dict(start=extension["fixed_common_start"],end=extension["common_end"]),run_required=True)
         if case["mode"]=="low_touch":
-            case.update(signal_origin="2015-01-05",signal_nominal_capital=200000)
+            priming=extension["stock_signal_priming"]
+            case.update(signal_origin=priming["origin"],signal_nominal_capital=priming["nominal_planning_capital_cny"])
         cases.append(case)
     if len(cases)!=42 or len({row["id"] for row in cases})!=42 or sum(row["run_required"] for row in cases)!=41:
         raise ValueError("fixed capital registry must contain 41 new and one existing reference")
@@ -74,7 +84,7 @@ def freeze(plan_path,output,*,store=None,benchmark=None):
         raise ValueError("pre-execution source review requires zero new investment accounts")
     files=code_files(); hashes={path.relative_to(ROOT).as_posix():hashlib.sha256(path.read_bytes()).hexdigest() for path in files}
     proofs={}
-    for name in ("satellite-default-equivalence.json","satellite-core-reference-equivalence.json","satellite-implementation-validation.json"):
+    for name in VERIFICATION_FILES:
         path=HERE/name
         if not path.is_file():raise ValueError("implementation/calibration proof is missing: "+name)
         value=json.loads(path.read_text())
@@ -87,8 +97,7 @@ def freeze(plan_path,output,*,store=None,benchmark=None):
     if validation.get("full_intent_production_gate")!="passed":
         raise ValueError("partial ownership audit cannot authorize a capital experiment")
     data=INPUTS.prepare(store,benchmark,include_smallcap=True).binding
-    contract={key:plan[key] for key in ("capital","h1_core_reference","stock_sleeve",
-        "registered_scope_proposal","monthly_capital_rule_proposal","nav_definitions","acceptance_gates","smallcap_style_extension")}
+    contract={key:plan[key] for key in CONTRACT_KEYS}
     protocol=dict(schema_version=1,study_id=plan["study_id"],status="frozen-awaiting-source-review",
         frozen_at_utc=datetime.now(timezone.utc).isoformat(),execution_authorized=False,
         new_investment_accounts_run=0,new_combination_returns_read=False,

@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "historical_utility_gates_passed": true,
+  "known_numeric_thresholds_passed": true,
+  "checks": {
+    "cagr_vs_h1": true,
+    "cagr_vs_market": true,
+    "sharpe_vs_both": true,
+    "drawdown_vs_h1": true,
+    "positive_phases": true,
+    "median_phase_increment": true,
+    "stress_cagr": true,
+    "stress_drawdown": true,
+    "not_dominated_by_smallcap_etf": true
+  },
+  "smallcap_etf_dominates_active": false,
+  "positive_30bp_phase_count": 6,
+  "smallcap_style_comparison_defined": true,
+  "median_30bp_cagr_increment_vs_market": 0.025594576215308255,
+  "frozen_thresholds": {
+    "publication": "先公布完整注册组及失败原因，资金判断不依据已通过子集；独立账户失格只保留原因，不交付错误财富。",
+    "hard_accounting_gates": [
+      "主/子账逐事件现金、股份及应收守恒",
+      "股票和ETF各自税费及股份模型正确",
+      "无未来信息、融资或非月首跨袖套借款",
+      "卖出失败全局停买",
+      "来源可定位且原50全部保留",
+      "None旧20表精确等价与ETF参考校准"
+    ],
+    "primary_phase0_30bp": {
+      "cagr_increment_vs_h1_min": 0.01,
+      "cagr_increment_vs_market20_core80_min": 0.005,
+      "sharpe_not_lower_than_either_control": true,
+      "maximum_drawdown_extra_vs_h1_max": 0.03,
+      "note": "资金效用门，不是统计显著性声明；通过只支持固定20%资本候选。"
+    },
+    "phase_distribution_30bp": {
+      "positive_cagr_increment_vs_market_control_at_least": 4,
+      "phase_count": 6,
+      "median_cagr_increment_vs_market_control_positive": true,
+      "report_worst_phase_and_all_drift": true
+    },
+    "phase0_50bp_stress": {
+      "cagr_increment_vs_h1_min": 0,
+      "maximum_drawdown_extra_vs_h1_max": 0.05
+    },
+    "stale_pressure": "逐账户报告30%/50%旧价单时点折价及联合NAV损失；不造清算现金、不改历史收益或与历史最大回撤直接相加。",
+    "mandatory_diagnostics": [
+      "250日年化、日历年化、最大回撤、Sharpe、真实双边换手及水下期",
+      "2015–2017/2018–2020/2021–2023/2024–2026固定阶段及逐年",
+      "相对两个控制的同步月差、12月循环块5000次区间，种子20261116，所有对照共用重抽月份、不把相位当独立历史；区间跨零不单独决定资金采用",
+      "股票和核心实际权重、现金、费用、旧价及共同水下",
+      "未完成目标与所有跨袖套现金调拨"
+    ],
+    "if_gates_fail": "保留原50与追加实验全部有效负证据，停止本轮资本规则；不据同段历史改权重、版本或相位补救。",
+    "cagr_convention": "250 trading days; calendar CAGR is descriptive only"
+  },
+  "capital_approved": false,
+  "deployment": false,
+  "interpretation": "固定历史资金效用门；相位并非独立历史，完成比较不构成新的未见历史或前向实绩。"
+}

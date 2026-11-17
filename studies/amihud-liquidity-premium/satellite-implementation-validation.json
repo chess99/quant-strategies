@@ -1,21 +1,25 @@
 {
   "study_id": "amihud-satellite-implementation-validation",
   "status": "passed",
-  "validated_at_utc": "2026-11-16T19:41:11.241750+00:00",
+  "validated_at_utc": "2026-11-17T17:28:24.594785+00:00",
   "full_intent_production_gate": "passed",
-  "new_investment_accounts_run": 0,
+  "new_investment_accounts_run": 26,
   "new_combination_returns_read": false,
   "repository_default_suite": {
     "command": ".venv/bin/python -m pytest -q",
-    "passed": 1398,
+    "passed": 1577,
     "testpaths": [
       "strategies",
       "tests"
-    ]
+    ],
+    "last_full_verification_commit": "658c7ec",
+    "repeated_for_optional_rate_fix": false
   },
   "research_study_suites": {
     "command": ".venv/bin/python -m pytest studies/personal-active-quant/tests studies/amihud-liquidity-premium/tests -q",
-    "passed": 1098
+    "passed": 1173,
+    "last_full_verification_commit": "658c7ec",
+    "repeated_for_optional_rate_fix": false
   },
   "repository_validation": {
     "full": true,
@@ -34,7 +38,7 @@
     ]
   },
   "capital_independent": {
-    "tests": 29,
+    "tests": 39,
     "default_require_intents": true,
     "positive_and_negative_cases": true,
     "checks": [
@@ -48,14 +52,25 @@
       "ETF fixed targets and until-complete lifecycle",
       "2015 anchored nominal prepare priming",
       "units/locks/exchanges/late-credit/old-claims",
-      "CSV/JSON reread and prefix invariance"
+      "CSV/JSON reread and prefix invariance",
+      "pending unknown stock target blocks all sleeve additions for any retained inventory",
+      "unknown stock targets remain unknown instead of fabricated zero targets"
     ]
   },
   "real_old_specifications": {
     "stock_default_csv_exact_tables": 20,
     "pure_h1_csv_exact_tables": 8,
     "economic_parameters_and_metrics_exact": true,
-    "new_market_evidence": false
+    "new_market_evidence": false,
+    "pure_h1_rerun_with_current_controller": true,
+    "pure_h1_full_mixed_input_used": true,
+    "stock_default_source_unchanged": true,
+    "stock_default_not_rerun_this_correction": true,
+    "pure_h1_production_publish_reread": true,
+    "pure_h1_production_full_intent_capital_audit": true,
+    "pure_h1_real_success_manifest_and_audit_seal_verified": true,
+    "private_h1_current_source_bundle_equals_preserved_registered_core": true,
+    "registered_controls_original_source_preserved": true
   },
   "execution_source_window_sha256": {
     "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
@@ -76,12 +91,12 @@
     "studies/amihud-liquidity-premium/project_compensation.py": "3986db565cb3d27d59f8d2c303927f2f930b6129e427efc9c301317ed5b067ca",
     "studies/amihud-liquidity-premium/old_history_scope.py": "41893a6136b54f09d4a2c6904f6e6e4c7c6c06f606dc738035656523e12102c8",
     "studies/amihud-liquidity-premium/satellite_book.py": "187f8a60f1fbe19abf552af4cb867e8d8645e6b9d7e46cc1ba84a521996bf91d",
-    "studies/amihud-liquidity-premium/satellite_controller.py": "5a1f66035884abbae2fb8ac8373d4a4cdc1ad40bb56d54061b035506912c54b8",
-    "studies/amihud-liquidity-premium/satellite_validate.py": "c29dfaf9e08f1e8a55106754515f50f6b4d321788d098b4e5e599ee9e0e8383b",
-    "studies/amihud-liquidity-premium/satellite_inputs.py": "a43958c800cce82901ddcf451faef345d832c9b2f401f5bc1774a3f929e26309",
+    "studies/amihud-liquidity-premium/satellite_controller.py": "591cdc2337298bb9d8005d47fbdc653973294faf12bd43e0eff53cbf7004bc9c",
+    "studies/amihud-liquidity-premium/satellite_validate.py": "a0c46399b2d5942bc75650141b50528b93f3313e0a9eb625b34b27a9571be52b",
+    "studies/amihud-liquidity-premium/satellite_inputs.py": "7251923104afa2052bb5724d03a8811c507f4ab5d538c2cda89335bf37a24c09",
     "studies/amihud-liquidity-premium/collect_smallcap_etf_inputs.py": "f9599e85c8bb7251f7754a08ca2311abce820698b64fbe93503e0492037cfdcc",
-    "studies/amihud-liquidity-premium/freeze_satellite_protocol.py": "5b9ae1c979d9399dab8799d75695d312a3798fafd34843ba8388e581cfb01c9c",
-    "studies/amihud-liquidity-premium/run_satellite_matrix.py": "eeb87006db2dfad58e986cc9824f2a9d9c308b98f72d1da497aba16ccd76aab3"
+    "studies/amihud-liquidity-premium/freeze_satellite_protocol.py": "01015cc507fa392ed8993a5935679993523885b8a7a03d42aad1511b74a34d29",
+    "studies/amihud-liquidity-premium/run_satellite_matrix.py": "52288b09aa965ea4310fa9c58f74f3f47ffd71d30c56833be9bb80f9144d57c0"
   },
   "source": {
     "kind": "local-reference",
@@ -90,8 +105,158 @@
       "studies/amihud-liquidity-premium/satellite_book.py",
       "studies/amihud-liquidity-premium/satellite_validate.py",
       "studies/personal-active-quant/account.py",
-      "studies/personal-active-quant/h1_validate.py"
+      "studies/personal-active-quant/h1_validate.py",
+      "studies/amihud-liquidity-premium/run_satellite_matrix.py",
+      "studies/amihud-liquidity-premium/freeze_satellite_protocol.py",
+      "studies/amihud-liquidity-premium/satellite_inputs.py",
+      "studies/amihud-liquidity-premium/verify_satellite_core.py"
     ]
   },
-  "runner_gate_regression": "fixed registered execution order verified by new regression test; full explicit study suites rerun"
+  "runner_gate_regression": "registered execution order, contract/evidence self-verification and complete published-plan production gate passed; explicit study suites include retained-inventory and legacy-bug rejection counterexamples",
+  "published_bundle_production_gate": {
+    "status": "passed",
+    "damaged_published_plan_cases": 30,
+    "plan_tables": [
+      "target_intents",
+      "stock_signal_targets",
+      "capital_plans",
+      "funding_plans",
+      "execution_gates",
+      "signal_priming"
+    ],
+    "physical_context": "published-reread-only",
+    "capital_intents": "published-reread-only",
+    "uncompressed_content_integrity": "all-native-dataframes-and-json-events",
+    "original_publish_expected_bound_in_manifest_and_both_audits": true,
+    "audit_files_sha256_bound_in_manifest": true,
+    "original_expected_rechecked_after_all_audits": true,
+    "changed_raw_after_all_audits_rejected": true
+  },
+  "protocol_entry_regression": {
+    "command": ".venv/bin/python -m pytest studies/amihud-liquidity-premium/tests/test_satellite_runner.py studies/amihud-liquidity-premium/tests/test_satellite_protocol.py -q",
+    "passed": 69,
+    "checks": [
+      "contract digest",
+      "42 exact cases derived from contract including honest reference reuse",
+      "source and three proof digests",
+      "proof execution source windows",
+      "read-only complete input binding",
+      "publication-only CSV corruption rejection",
+      "preserved original manifest, independent validation, execution audit and execution source binding"
+    ]
+  },
+  "qualified_standalone_accounts_retained": 17,
+  "additional_investment_accounts_run_for_this_validation": 0,
+  "etf_input_adapter_correction": {
+    "status": "passed",
+    "original_four_etf_missing_paused_column_restores_legacy_false": true,
+    "explicit_unknown_stock_and_smallcap_halt_preserved": true,
+    "market_overrides_match_actual_declared_scope": true,
+    "original_stock_manifests_not_rewritten": true,
+    "invalid_core_and_market_wealth_withdrawn": true,
+    "new_investment_specifications_added": 0
+  },
+  "pure_etf_claim_schema_regression": {
+    "status": "passed",
+    "native_legacy_claim_columns": 9,
+    "missing_kind_canonical_value": "cash_dividend",
+    "scope": "registered ETF rows with kind column absent only",
+    "source_amount_qualification_and_pay_dates_unchanged": true,
+    "tamper_rejections": [
+      "amount",
+      "qualification_weight",
+      "paid_date",
+      "claim_kind"
+    ],
+    "real_h1_production_physical_and_capital_audits_passed": true
+  },
+  "qualified_new_accounts_before_latest_correction": 19,
+  "funding_reversal_semantics_regression": {
+    "status": "passed",
+    "trade_controller_unchanged": true,
+    "first_frozen_production_and_buy_sequence_preserved": true,
+    "prior_independent_gate_conflict_resolved": true,
+    "blocked": "same-ticker native/external rebuy",
+    "internal_cross": "original real cash, owned shares, plan, price and conservation checks",
+    "global_unfinished_reduction_or_unknown_stock_target_blocks_external_and_internal_additions": true,
+    "counterexamples": [
+      "funding-sale-with-valid-cross-passes",
+      "external-rebuy-rejected",
+      "unfinished-reduction-cross-rejected"
+    ]
+  },
+  "preserved_sealed_controls": 2,
+  "lifecycle_execution_routing_regression": {
+    "status": "passed",
+    "mature_account_and_controller_unchanged": true,
+    "source_schema": {
+      "actions_rows": 28579,
+      "actions_new_symbol_column": false,
+      "share_credit_rows": 1,
+      "share_credit_new_symbol_column": false,
+      "full_lifecycle_rows": 213,
+      "unresolved_rows": 210,
+      "unresolved_new_symbol_null": 210,
+      "documented_rows": 3,
+      "documented_new_symbol_null": 0
+    },
+    "native_execution": "documented-share-exchange only for low_touch",
+    "full_original_lifecycle_preserved_for_actual_held_audit": true,
+    "checks": [
+      "unheld unknown does not abort initialization",
+      "held unknown still blocks publication",
+      "documented exchange actually executes",
+      "control arguments unchanged",
+      "preserved controls exact pins"
+    ],
+    "actual_startup_smoke": {
+      "status": "passed",
+      "engineering_smoke_only": true,
+      "registered_case_id": "joint-low-touch-20-core-80__phase-00__slip-15bp__capital-1000000",
+      "formal_calendar_and_all_events_preserved": true,
+      "completed_sessions": 2,
+      "active_stock_signal_sessions": 2,
+      "actual_stock_order_rows": 10,
+      "positive_stock_fill_rows": 10,
+      "stock_ownership_rows": 20,
+      "native_initialization_type_error": false,
+      "account_wealth_published": false,
+      "returns_read_or_analyzed": false,
+      "full213_lifecycle_formal_audit_not_replaced": true,
+      "input_binding_sha256": "afaf58e81ac4d882a13a71d7c6de747c83a2ac2324a2b135669cc98e1559e3e4"
+    }
+  },
+  "optional_source_rate_compatibility": {
+    "status": "passed",
+    "fields": [
+      "stock_bonus_rate_decimal",
+      "capital_conversion_rate_decimal"
+    ],
+    "exact_legacy_missing_text": "nan",
+    "missing_not_zero": true,
+    "other_precise_fields_unchanged": true,
+    "known_decimal_rates_still_exact": true,
+    "original_accepted_stock_actions_rows": 26984,
+    "legacy_missing_rows_per_field": 24059,
+    "original_wealth_columns_read": false,
+    "issue_totals_retained": true,
+    "maximum_examples_per_code": 5,
+    "first_difference_fields": [
+      "trade_date",
+      "symbol",
+      "field",
+      "left",
+      "right"
+    ],
+    "tamper_rejections": [
+      "known rate",
+      "share quantity",
+      "cash amount",
+      "entitled shares"
+    ]
+  },
+  "current_targeted_suite": {
+    "command": ".venv/bin/python -m pytest studies/amihud-liquidity-premium/tests/test_satellite_validate.py studies/amihud-liquidity-premium/tests/test_satellite_runner.py studies/amihud-liquidity-premium/tests/test_satellite_core_calibration.py studies/amihud-liquidity-premium/tests/test_satellite_protocol.py -q",
+    "passed": 109
+  }
 }

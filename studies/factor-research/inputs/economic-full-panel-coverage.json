@@ -1,0 +1,280 @@
+{
+  "run_signature": "bf710ae1f639f89b86c2003f9ac70f6b8e40098291c1e7eea1c4075033bf3b57",
+  "finished_at_utc": "2026-11-16T14:38:28.038397+00:00",
+  "requested_symbols": 1403,
+  "observations": 107,
+  "input_rows": 150121,
+  "factor_rows": 600484,
+  "lineage_rows": 1175250,
+  "observation_grid": {
+    "first": "2018-01-05T00:00:00",
+    "last": "2026-10-08T00:00:00",
+    "anchor": "2014-01-02",
+    "stride_sessions": 20,
+    "needed_warmup_start": "2016-12-26T00:00:00",
+    "source_end": "2026-10-23T00:00:00"
+  },
+  "request_coverage": {
+    "legacy": {
+      "by_api_report_type": {
+        "balancesheet:1": {
+          "returned_rows": 43232,
+          "success": 568,
+          "http_error": 1,
+          "unattempted": 834
+        },
+        "balancesheet:4": {
+          "returned_rows": 12142,
+          "success": 568,
+          "unattempted": 835
+        },
+        "balancesheet:5": {
+          "returned_rows": 765,
+          "empty": 373,
+          "success": 195,
+          "unattempted": 835
+        },
+        "cashflow:1": {
+          "returned_rows": 39138,
+          "success": 568,
+          "unattempted": 835
+        },
+        "cashflow:4": {
+          "returned_rows": 25027,
+          "success": 568,
+          "unattempted": 835
+        },
+        "cashflow:5": {
+          "returned_rows": 237,
+          "empty": 437,
+          "success": 131,
+          "unattempted": 835
+        }
+      },
+      "complete_six_request_symbols": 568,
+      "uncollected_symbols": 835,
+      "complete_six_by_exchange": {
+        "SZ": 568
+      },
+      "uncollected_by_exchange": {
+        "SH": 745,
+        "SZ": 90
+      },
+      "legacy_cashflow_range_nonconforming_responses": 1704,
+      "response_inventory_sha256": "fb93ce7e616b9f2c69a9f606d760753fa35be21af35571b7d3fa451dd7d69c4c",
+      "complete_financial_versions_certified": false
+    },
+    "complement": {
+      "root_requests": 5010,
+      "complete_roots": 110,
+      "failed_roots": 1,
+      "unattempted_roots": 4899,
+      "complete_six_request_symbols": 18,
+      "uncollected_symbols": 816,
+      "by_api_report_type": {
+        "balancesheet:1": {
+          "returned_rows": 1416,
+          "success": 19,
+          "unattempted": 816
+        },
+        "balancesheet:4": {
+          "returned_rows": 316,
+          "success": 19,
+          "unattempted": 816
+        },
+        "balancesheet:5": {
+          "returned_rows": 10,
+          "empty": 15,
+          "success": 3,
+          "http_error": 1,
+          "unattempted": 816
+        },
+        "cashflow:1": {
+          "returned_rows": 1251,
+          "success": 18,
+          "unattempted": 817
+        },
+        "cashflow:4": {
+          "returned_rows": 664,
+          "success": 18,
+          "unattempted": 817
+        },
+        "cashflow:5": {
+          "returned_rows": 3,
+          "empty": 16,
+          "success": 2,
+          "unattempted": 817
+        }
+      },
+      "raw_rows_after_research_cutoff": 60,
+      "unqualified_response_rows_retained_only_in_source": 0,
+      "default_date_range_certified": false,
+      "full_financial_history_certified": false
+    }
+  },
+  "input_field_status_counts": {
+    "total_assets": {
+      "unrecoverable_disclosed_period": 82984,
+      "missing_statement_history": 4924,
+      "unsupported_company_type": 2577,
+      "ok": 59633,
+      "conflicting_versions": 3
+    },
+    "total_assets_lag4q": {
+      "missing_component": 83520,
+      "missing_statement_history": 4924,
+      "unrecoverable_disclosed_period": 8,
+      "unsupported_company_type": 2493,
+      "ok": 59172,
+      "conflicting_versions": 4
+    },
+    "average_total_assets": {
+      "unrecoverable_disclosed_period": 82954,
+      "missing_statement_history": 4924,
+      "unsupported_company_type": 2618,
+      "ok": 59077,
+      "missing_component": 541,
+      "conflicting_versions": 7
+    },
+    "operating_cashflow_ttm": {
+      "unrecoverable_disclosed_period": 83240,
+      "missing_statement_history": 4924,
+      "unsupported_company_type": 2523,
+      "ok": 59123,
+      "missing_component": 285,
+      "conflicting_versions": 26
+    },
+    "net_income_ttm": {
+      "unsupported_company_type": 9951,
+      "ok": 132065,
+      "missing_component": 1553,
+      "unrecoverable_disclosed_period": 386,
+      "missing_income_history": 4924,
+      "missing_field": 1207,
+      "conflicting_versions": 8,
+      "inconsistent_report_periods": 27
+    },
+    "gross_profit_ttm": {
+      "unsupported_company_type": 9951,
+      "ok": 131641,
+      "conflicting_versions": 66,
+      "missing_field": 1685,
+      "missing_component": 1441,
+      "unrecoverable_disclosed_period": 386,
+      "missing_income_history": 4924,
+      "inconsistent_report_periods": 27
+    },
+    "net_income_minus_cashflow_ttm": {
+      "unsupported_company_type": 9961,
+      "unrecoverable_disclosed_period": 75954,
+      "missing_statement_history": 4924,
+      "ok": 58967,
+      "missing_component": 285,
+      "conflicting_versions": 28,
+      "inconsistent_report_periods": 2
+    },
+    "total_market_cap": {
+      "ok": 133069,
+      "invalid_market_cap": 17052
+    }
+  },
+  "factor_status_counts": {
+    "accruals_to_assets": {
+      "unsupported_company_type": 9983,
+      "unrecoverable_disclosed_period": 75855,
+      "missing_statement_history": 4908,
+      "unsupported_instrument_units": 107,
+      "ok": 58752,
+      "missing_component": 479,
+      "conflicting_versions": 35,
+      "inconsistent_report_periods": 2
+    },
+    "asset_growth_yoy": {
+      "unrecoverable_disclosed_period": 82863,
+      "missing_statement_history": 4908,
+      "unsupported_instrument_units": 107,
+      "unsupported_company_type": 2618,
+      "ok": 59077,
+      "missing_component": 541,
+      "conflicting_versions": 7
+    },
+    "cashflow_yield_ttm": {
+      "unrecoverable_disclosed_period": 83149,
+      "invalid_market_cap": 9128,
+      "unsupported_instrument_units": 107,
+      "unsupported_company_type": 2523,
+      "ok": 55107,
+      "missing_component": 81,
+      "conflicting_versions": 26
+    },
+    "gross_profit_to_assets": {
+      "unsupported_company_type": 9951,
+      "unrecoverable_disclosed_period": 75618,
+      "missing_statement_history": 4908,
+      "unsupported_instrument_units": 107,
+      "ok": 59011,
+      "missing_field": 214,
+      "conflicting_versions": 33,
+      "missing_component": 252,
+      "inconsistent_report_periods": 27
+    }
+  },
+  "full_financial_history_certified": false,
+  "default_date_range_certified": false,
+  "statistics_released": false,
+  "computed_ic": false,
+  "computed_models": false,
+  "computed_strategy_returns": false,
+  "old_prefix_panel_modified": false,
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/build_economic_full_panel.py",
+      "studies/factor-research/build_economic_panel.py",
+      "src/quant_research/factors/economic.py",
+      "src/quant_research/factors/financial.py",
+      "src/quant_research/factors/features.py",
+      "studies/factor-research/collect_economic_complement.py",
+      "studies/factor-research/probe_economic_annual_contract.py",
+      "studies/factor-research/probe_economic_default_pages.py"
+    ]
+  },
+  "schema_version": 1,
+  "status": "full-request-grid-with-partial-collected-sources",
+  "datasets": [
+    "accepted-initial-panel",
+    "legacy-economic568",
+    "bounded-default-complement-terminal110"
+  ],
+  "independent_verification": {
+    "status": "passed-input-arithmetic-time-and-grid",
+    "run_signature": "bf710ae1f639f89b86c2003f9ac70f6b8e40098291c1e7eea1c4075033bf3b57",
+    "requested_symbols": 1403,
+    "observations": 107,
+    "input_rows": 150121,
+    "factor_cells": 600484,
+    "ok_factor_cells": 231947,
+    "checked_partition_files": 9821,
+    "retained_raw_statement_rows": 124201,
+    "ok_by_factor": {
+      "asset_growth_yoy": 59077,
+      "gross_profit_to_assets": 59011,
+      "cashflow_yield_ttm": 55107,
+      "accruals_to_assets": 58752
+    },
+    "old_prefix_signature_unchanged": true,
+    "read_label_tables": false,
+    "computed_ic": false,
+    "computed_strategy_returns": false,
+    "complete_financial_versions_certified": false
+  },
+  "complete_six_request_securities": 586,
+  "partially_collected_securities": 1,
+  "uncollected_securities": 816,
+  "limitations": [
+    "完整网格仍含816家未采证券及1家部分缺采；已采证券仍均在深圳。",
+    "累计124201条原财报行保留，其中新补集60行晚于研究截止，按因果时点不进入相应观察。",
+    "本次验收覆盖给定版本的网格、公式与可见时点；没有释放新IC、组合或账户统计。"
+  ],
+  "reproduction_source_snapshot": "data/quant-research/experiments/factor-research/source-snapshots/datahub-default-110-terminal"
+}

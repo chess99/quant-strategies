@@ -29,6 +29,7 @@ PRECISE_FIELDS = ("ratio", "uncredited_fractional_shares_decimal", "stock_bonus_
     "rounding_difference_shares_decimal", "tax_reserve_cny_decimal")
 INTEGER_TEXT_FIELDS = ("quantity_numerator", "quantity_denominator", "eligible_shares", "proportional_whole_shares",
     "proportional_remainder_numerator", "proportional_remainder_denominator", "credited_shares")
+OPTIONAL_SOURCE_RATE_FIELDS = frozenset(("stock_bonus_rate_decimal","capital_conversion_rate_decimal"))
 
 
 def _frame(source, name):
@@ -65,6 +66,10 @@ def _equal(left, right, field, tolerance):
     if field.endswith("_date") or field in {"recorded_on", "freeze_date", "entry", "origin", "priming_start", "last_observation", "last_rebalance", "execution_day"}:
         return _day(left) == _day(right)
     left, right = _scalar(left), _scalar(right)
+    if field in OPTIONAL_SOURCE_RATE_FIELDS:
+        # 原生宽表仅这两列以str(np.nan)保留未知率；CSV默认NA读回仍是未知，绝不补0。
+        left = None if isinstance(left,str) and left == "nan" else left
+        right = None if isinstance(right,str) and right == "nan" else right
     if left is None or right is None:
         return left is None and right is None
     if field in PRECISE_FIELDS or field in INTEGER_TEXT_FIELDS:
@@ -196,7 +201,11 @@ class _Replay:
         self.month_first = set(self.dates[~self.dates.to_period("M").duplicated()])
         self.initial = float(master["cash"].loc[master["cash"].event.eq("initial_cash"), "amount"].sum())
         self.equity_by_day = {_day(row["trade_date"]): row for row in _rows(master["equity"])}
-        self.master_claims = {_claim_id(row): row for row in _rows(master["receivables"])}
+        # 原纯ETF公开应收合同为9列，省略kind即现金股息；主键与待比对行须同一规范。
+        # 只补缺列的ETF类型，不替代显式未知类型，不改金额、实权或支付日期。
+        self.master_claims = {_claim_id(row): (dict(row,claim_kind="cash_dividend")
+            if row["symbol"] in ETF_SYMBOLS and "claim_kind" not in row else row)
+            for row in _rows(master["receivables"])}
         self.holdings_by_day = defaultdict(dict)
         for row in _rows(master["holdings"]):
             self.holdings_by_day[_day(row["trade_date"])][row["symbol"]] = row
@@ -600,7 +609,19 @@ def _native_coverage(master, events, check, tolerance):
             fields = list(master[name])
             if name == "lifecycle":
                 fields = [field for field in fields if field not in {"new_shares_bought_after_conversion", "new_shares_sold_after_conversion", "new_shares_end_of_day"}]
-            check("native-"+name+"-coverage", all(_equal(row.get(field), record.get(field), field, tolerance) for field in fields))
+            different=[field for field in fields if not _equal(row.get(field),record.get(field),field,tolerance)]
+            details={}
+            if different:
+                field=different[0]
+                def diagnostic(value):
+                    value=_scalar(value)
+                    if isinstance(value,str):return value[:160]
+                    if isinstance(value,(int,float,bool)) or value is None:return value
+                    return str(value)[:160]
+                details=dict(trade_date=str(_day(row.get("trade_date")) or _day(row.get("ex_date"))),
+                    symbol=diagnostic(row.get("symbol")),field=field,
+                    left=diagnostic(row.get(field)),right=diagnostic(record.get(field)))
+            check("native-"+name+"-coverage",not different,**details)
     claims_paid = [_claim_id(row) for row in _rows(master["receivables"]) if _day(row.get("paid_date")) is not None]
     check("native-payment-coverage", len(set(payment_keys)) == len(payment_keys) and set(payment_keys) == set(claims_paid))
 
@@ -998,6 +1019,15 @@ class _Plans:
                 self.check("stock-monthly-budget", day in self.r.month_first
                     and abs(row["original_plan_nav"]-.2*self.month_reference(day)) <= self.tol)
 
+    def _incomplete_stock_inventory(self,signal,state):
+        """完整目标未定时，现存股票不能被名单或data_ok标记默认为无需减仓。"""
+        if signal.get("target_shares") is not None or not signal.get("pending"):
+            return []
+        names={_symbol(code) for code in signal.get("names",[])}
+        return [(symbol,owners["satellite"],bool(signal.get("data_ok")) and symbol not in names)
+            for symbol,owners in state["positions"].items()
+            if symbol in self.r.stock_symbols and owners.get("satellite",0)>0]
+
     def _source_target(self, row, sequence):
         day, symbol, owner = _day(row["trade_date"]), row["symbol"], row["sleeve"]
         source = row["source_kind"]
@@ -1039,7 +1069,7 @@ class _Plans:
             self.same("intent-owned-before", row, dict(owned_before=before))
             self.check("intent-causal-observation", _day(row["observation_date"]) is not None and _day(row["observation_date"]) < day)
             if target is None:
-                self.check("intent-empty-audit-only", row.get("skip_reason") == "missing-open" and quantity == 0)
+                self.check("intent-empty-audit-only", row.get("skip_reason") in {"missing-open","stock-plan-incomplete"} and quantity == 0)
             else:
                 self.check("intent-target-source", self._source_target(row, int(row["native_sequence_before"])) == target)
                 self.same("intent-request-derivation", row, dict(signed_request=target-before))
@@ -1074,6 +1104,13 @@ class _Plans:
                     signal = self.stock.get(day, {})
                     self.check("intent-unresolved-stock-reason", signal.get("target_shares") is None and signal.get("pending") and signal.get("data_ok")
                         and symbol not in {_symbol(code) for code in signal.get("names", [])} and before > 0 and target == 0)
+                elif reason == "stock-plan-incomplete":
+                    signal=self.stock.get(day,{})
+                    inventory={code:(q,known_exit) for code,q,known_exit in self._incomplete_stock_inventory(signal,state)}
+                    self.check("intent-incomplete-stock-reason", row["source_kind"] == "stock-g" and owner == "satellite"
+                        and symbol in inventory and not inventory[symbol][1] and before>0 and target is None
+                        and quantity == 0 and _scalar(row.get("signed_request")) == 0 and expected_n is None)
+                    self.same("stock-intent-budget",row,dict(planning_nav=signal.get("original_plan_nav")))
                 elif reason != "sleeve-cash":
                     self.check("intent-known-skip-reason", False)
         for sequence, event in self.native_orders.items():
@@ -1170,13 +1207,12 @@ class _Plans:
                         expected_stock.append((symbol, {"satellite": min(quantity-target, available[symbol])}))
             else:
                 signal = self.stock.get(day, {})
-                names = {_symbol(symbol) for symbol in signal.get("names", [])}
-                if signal.get("pending") and signal.get("data_ok"):
-                    for symbol, owners in owned.items():
-                        if symbol in self.r.stock_symbols and owners.get("satellite", 0) and symbol not in names:
-                            skips = [row for row in self.rows["target_intents"] if _day(row["trade_date"]) == day and row["symbol"] == symbol
-                                and row["stage"] == "stock-reductions" and row.get("skip_reason") == "stock-plan-price-unresolved"]
-                            self.check("unpriced-old-exit-intent", len(skips) == 1 and skips[0]["target_shares"] == 0)
+                for symbol,quantity,known_exit in self._incomplete_stock_inventory(signal,{"positions":owned}):
+                    reason="stock-plan-price-unresolved" if known_exit else "stock-plan-incomplete"
+                    skips=[row for row in self.rows["target_intents"] if _day(row["trade_date"])==day and row["symbol"]==symbol
+                        and row["stage"]=="stock-reductions" and row.get("skip_reason")==reason]
+                    self.check("unpriced-old-exit-intent" if known_exit else "unpriced-retained-inventory-intent",
+                        len(skips)==1 and _scalar(skips[0]["target_shares"]) == (0 if known_exit else None))
             actual_stock = by_stage["stock-reductions"]
             self.check("stock-reduction-dispatch-order", [event["record"]["symbol"] for _, event, _ in actual_stock] == [symbol for symbol, _ in expected_stock])
             for (_, event, intents), (symbol, request) in zip(actual_stock, expected_stock):
@@ -1223,11 +1259,9 @@ class _Plans:
                     if excess > 0 and (strict or total_target == 0 or excess >= 100):
                         unresolved.append((symbol, "master-net", excess))
             signal = self.stock.get(day, {})
-            if signal.get("target_shares") is None and signal.get("pending") and signal.get("data_ok"):
-                names = {_symbol(code) for code in signal.get("names", [])}
-                for symbol, owners in state["positions"].items():
-                    if symbol in self.r.stock_symbols and owners.get("satellite", 0) and symbol not in names:
-                        unresolved.append((symbol, "stock-target-unresolved-old-exit", owners["satellite"]))
+            for symbol,quantity,known_exit in self._incomplete_stock_inventory(signal,state):
+                unresolved.append((symbol,"stock-target-unresolved-old-exit" if known_exit
+                    else "stock-target-unresolved-old-position",quantity))
             if self.mode != "core":
                 row = rows.get(day, {})
                 reported = [tuple(value) for value in (row.get("unfinished_reductions") or [])]
@@ -1236,8 +1270,8 @@ class _Plans:
             self.check("global-failed-sell-no-buys", not unresolved or not buys and not crosses)
             self.derived_unfinished[day] = unresolved
             funding_codes = {symbol for symbol in self.funding_targets.get(day, {})}
-            self.check("funding-no-same-day-reversal", all(self.native_orders[n]["record"]["symbol"] not in funding_codes for n, _ in buys)
-                and all(item["rows"][0]["symbol"] not in funding_codes for item in self.r.pre_crosses if item["state"]["trade_date"] == day))
+            # 禁真实主账反买；内部交收不增加主账持份，仍受实cash/持份/计划和上面的全局停买门。
+            self.check("funding-no-same-day-reversal", all(self.native_orders[n]["record"]["symbol"] not in funding_codes for n, _ in buys))
             if self.mode != "core":
                 self.check("funding-sold-binding", sorted(rows.get(day, {}).get("funding_sold") or []) == sorted(funding_codes))
             if not unresolved:
@@ -1437,11 +1471,13 @@ def validate_satellite(master, sleeves, native_events, *, initial_weights=None, 
                        physical_audit=None, source_actions=None, full_calendar=None, phase=None, market_weights=None,
                        signal_origin=None, require_intents=True, tolerance=1e-6):
     """只返回独立审计。生产须提供上游意图，基础归属测试可显式降低为partial scope。"""
-    audit = dict(all_passed=False, scope="ownership-ledger", checks={}, issues=[], not_checked=[])
+    audit = dict(all_passed=False, scope="ownership-ledger", checks={}, issues=[],issue_counts={}, not_checked=[])
     def check(code, passed, **details):
         audit["checks"][code] = audit["checks"].get(code, True) and bool(passed)
         if not passed:
-            audit["issues"].append(dict(code=code, **details))
+            audit["issue_counts"][code]=audit["issue_counts"].get(code,0)+1
+            if audit["issue_counts"][code]<=5:
+                audit["issues"].append(dict(code=code, **details))
     try:
         source_master, source_sleeves = master, sleeves
         profile_table = _frame(source_master, "instrument_rules")

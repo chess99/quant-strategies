@@ -39,6 +39,17 @@ REVIEWS = (ROOT / "studies/factor-research/inputs/amihud-action-audit.json",
     ROOT / "studies/factor-research/inputs/gross-reorganization-review.json",
     MATRIX.RUNNER.ACTION_AUDIT.READINESS)
 ETFS = {"SH510300", "SH510500", "SH511010", "SH518880"}
+LEGACY_ETF_STATE = dict(policy="legacy-absent-paused-default-false",symbols=sorted(ETFS),
+    condition="only when the accepted four-ETF table has no paused column",
+    preserved="explicit paused values, buy/sell blocks, stock unknown states and SH512100 halt states")
+
+
+def legacy_etf_execution_state(bars):
+    """先恢复原ETF缺列语义，再合并股票；不填充显式未知状态。"""
+    frame=bars.copy()
+    if "paused" not in frame:
+        frame["paused"]=False
+    return frame
 
 
 def canonical_digest(value):
@@ -124,6 +135,7 @@ def bind_metadata(store=None, benchmark=None, *, stock_symbols=None, verify_file
         source_calendar_sha256=sha256_file(qlib / "calendars/day.txt"),
         etf_benchmark_summary_sha256=sha256_file(benchmark / "summary.json"),
         etf_artifact_sha256=artifacts, etf_symbols=sorted(ETFS), period=summary["period"],
+        etf_execution_state_adapter=dict(LEGACY_ETF_STATE),
         stock_data_files_verified=bool(verify_files),
         actual_path_entitlement_audit_still_required=True)
     if include_smallcap:
@@ -148,6 +160,7 @@ def prepare(store=None, benchmark=None, *, include_smallcap=False):
         raise ValueError("ETF input identity differs from the fixed four-asset scope")
     if set(stock.bars.symbol) & ETFS:
         raise ValueError("stock and ETF raw quotes overlap")
+    bars = legacy_etf_execution_state(bars)
     if include_smallcap:
         smallcap_binding()
         directory = ROOT/"data/quant-research/experiments/amihud-satellite/512100-inputs"

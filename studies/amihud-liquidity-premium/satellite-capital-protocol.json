@@ -2,9 +2,9 @@
   "schema_version": 1,
   "study_id": "amihud-low-touch-satellite-capital",
   "status": "frozen-awaiting-source-review",
-  "frozen_at_utc": "2026-11-16T19:52:54.756745+00:00",
-  "execution_authorized": false,
-  "new_investment_accounts_run": 0,
+  "frozen_at_utc": "2026-11-17T17:30:25.994928+00:00",
+  "execution_authorized": true,
+  "new_investment_accounts_run": 26,
   "new_combination_returns_read": false,
   "cases": [
     {
@@ -558,6 +558,10 @@
   "new_account_limit": 41,
   "all_entries": 42,
   "investment_contract": {
+    "period": {
+      "start": "2015-01-05",
+      "end": "2026-10-23"
+    },
     "capital": {
       "joint_initial_cash_cny": 1000000,
       "standalone_stock_initial_cash_cny": 200000,
@@ -953,7 +957,7 @@
       }
     }
   },
-  "contract_sha256": "2ec5adb804a8ac56a1e340b94e0d008bca3007b244a91418697c6fd5013f742f",
+  "contract_sha256": "f9895cfd83571cbf57c1546da080813cc5b29b9b8663a7ca1a46e355d771dd66",
   "frozen_source_sha256": {
     "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
     "studies/personal-active-quant/h1_validate.py": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db",
@@ -973,12 +977,12 @@
     "studies/amihud-liquidity-premium/project_compensation.py": "3986db565cb3d27d59f8d2c303927f2f930b6129e427efc9c301317ed5b067ca",
     "studies/amihud-liquidity-premium/old_history_scope.py": "41893a6136b54f09d4a2c6904f6e6e4c7c6c06f606dc738035656523e12102c8",
     "studies/amihud-liquidity-premium/satellite_book.py": "187f8a60f1fbe19abf552af4cb867e8d8645e6b9d7e46cc1ba84a521996bf91d",
-    "studies/amihud-liquidity-premium/satellite_controller.py": "5a1f66035884abbae2fb8ac8373d4a4cdc1ad40bb56d54061b035506912c54b8",
-    "studies/amihud-liquidity-premium/satellite_validate.py": "c29dfaf9e08f1e8a55106754515f50f6b4d321788d098b4e5e599ee9e0e8383b",
-    "studies/amihud-liquidity-premium/satellite_inputs.py": "a43958c800cce82901ddcf451faef345d832c9b2f401f5bc1774a3f929e26309",
+    "studies/amihud-liquidity-premium/satellite_controller.py": "591cdc2337298bb9d8005d47fbdc653973294faf12bd43e0eff53cbf7004bc9c",
+    "studies/amihud-liquidity-premium/satellite_validate.py": "a0c46399b2d5942bc75650141b50528b93f3313e0a9eb625b34b27a9571be52b",
+    "studies/amihud-liquidity-premium/satellite_inputs.py": "7251923104afa2052bb5724d03a8811c507f4ab5d538c2cda89335bf37a24c09",
     "studies/amihud-liquidity-premium/collect_smallcap_etf_inputs.py": "f9599e85c8bb7251f7754a08ca2311abce820698b64fbe93503e0492037cfdcc",
-    "studies/amihud-liquidity-premium/freeze_satellite_protocol.py": "5b9ae1c979d9399dab8799d75695d312a3798fafd34843ba8388e581cfb01c9c",
-    "studies/amihud-liquidity-premium/run_satellite_matrix.py": "eeb87006db2dfad58e986cc9824f2a9d9c308b98f72d1da497aba16ccd76aab3"
+    "studies/amihud-liquidity-premium/freeze_satellite_protocol.py": "01015cc507fa392ed8993a5935679993523885b8a7a03d42aad1511b74a34d29",
+    "studies/amihud-liquidity-premium/run_satellite_matrix.py": "52288b09aa965ea4310fa9c58f74f3f47ffd71d30c56833be9bb80f9144d57c0"
   },
   "frozen_inputs": {
     "status": "read-only-input-binding",
@@ -1076,6 +1080,17 @@
       "start": "2014-01-02",
       "end": "2026-10-23"
     },
+    "etf_execution_state_adapter": {
+      "policy": "legacy-absent-paused-default-false",
+      "symbols": [
+        "SH510300",
+        "SH510500",
+        "SH511010",
+        "SH518880"
+      ],
+      "condition": "only when the accepted four-ETF table has no paused column",
+      "preserved": "explicit paused values, buy/sell blocks, stock unknown states and SH512100 halt states"
+    },
     "stock_data_files_verified": true,
     "actual_path_entitlement_audit_still_required": true,
     "smallcap_style_input": {
@@ -1101,8 +1116,8 @@
   },
   "verification_evidence_sha256": {
     "satellite-default-equivalence.json": "a151a3e783765be8cb172bb15dffbac7fe318e12cd88e83d7f7f5125b3eeadd5",
-    "satellite-core-reference-equivalence.json": "307cc43fe42ef0fac474899cc44cd59f5ec50d8acb77d04ad2e2f58b2cbb7b0a",
-    "satellite-implementation-validation.json": "dff12988c3f9a2cc168c4fe76cc4db1347336a164e023d6f032001fdb231f328"
+    "satellite-core-reference-equivalence.json": "d1d3ba47d40e613f97e1ddb266c60b5312392d773e7fff1e82b88563c3e3efcd",
+    "satellite-implementation-validation.json": "ca6dce976329496a47d144598f09dd449f625a4c2212c69cb85d52aa1f79f745"
   },
   "code_entries": {
     "standalone": "run_strict_cases.run_case",
@@ -1139,5 +1154,714 @@
       "studies/amihud-liquidity-premium/freeze_satellite_protocol.py",
       "studies/amihud-liquidity-premium/run_satellite_matrix.py"
     ]
-  }
+  },
+  "source_correction": {
+    "kind": "same-experiment-execution-input-adapter-repair",
+    "prior_source_protocol_sha256": "8fc56ea8f816c8377407039d852fca900e348ec923a96b91dbc5a8b7022c3dc6",
+    "original_authorized_protocol_sha256": "d172f825eddda8330a030a963c5b0939fb7621600cc87cc93827c2a5ab212dfd",
+    "investment_contract_and_all_42_cases_unchanged": true,
+    "registered_new_account_specifications": 41,
+    "attempted_registered_accounts_before_correction": 26,
+    "qualified_standalone_accounts_retained": 17,
+    "invalid_account_ids": [
+      "h1-core-100__capital-1000000",
+      "joint-market-20-core-80__capital-1000000"
+    ],
+    "invalid_wealth_not_evidence": true,
+    "qualified_joint_results_read_before_correction": false,
+    "standalone_results_already_observed": true,
+    "new_unseen_history_claim": false,
+    "input_semantics_change": {
+      "policy": "legacy-absent-paused-default-false",
+      "symbols": [
+        "SH510300",
+        "SH510500",
+        "SH511010",
+        "SH518880"
+      ],
+      "condition": "only when the accepted four-ETF table has no paused column",
+      "preserved": "explicit paused values, buy/sell blocks, stock unknown states and SH512100 halt states"
+    },
+    "source_fields_changed": [
+      "studies/amihud-liquidity-premium/satellite_inputs.py",
+      "studies/amihud-liquidity-premium/run_satellite_matrix.py"
+    ],
+    "mature_engine_source_sha256_unchanged": {
+      "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
+      "studies/personal-active-quant/h1_validate.py": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db"
+    },
+    "original_input_artifact_and_stock_binding_unchanged": true,
+    "preserved_standalone_accounts": {
+      "standalone-low-touch__phase-00__slip-30bp__capital-200000": {
+        "manifest_sha256": "f2d7fee31d7bf646ae82447102697c81ca8192f318b6b29f5a495e7f7d003c09",
+        "validation_sha256": "15aed41b519080459737a59e2ce7e572757014cd7b74ae6b1d819dc5482898d4",
+        "execution_audit_sha256": "102543b1c45b90f0df310753bc50713d61454dceac660f237ea10f24cdc43889",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "4508b4645f546c046a69c7a7f76c91363bb33496cc5f44e9850c0f6d9ef7de20",
+          "cash.csv.gz": "1f6307cc8d7fb4729d9815cff2d1bc2ab48dee1258e8052dfb215a18701d1015",
+          "equity.csv.gz": "889d77673b0117f2b35ee244a8853b99b1495d7e588eff06b4fb27812fc7bcb9",
+          "holdings.csv.gz": "00dc88136b4a3a4d89a744167fd79c471108400a5ac07af558702c2d4303ce3c",
+          "lifecycle.csv.gz": "d2fba1a1f289b2152ac0445a7f728fdd42451a34e957fe3e462d07081854e3a5",
+          "orders.csv.gz": "c24f1eedfb7cf63e038bfbe6b332a274b2bf98d81951946d63784f58e213b7ab",
+          "plans.csv.gz": "3c7666987a97268ec42f47e987943c67b69dcde5d53e6fe3d71c5c72093221c9",
+          "receivables.csv.gz": "ca78b5ae42c6c45b01ea1bb901ab393172638772ace575a996260ed4232e6d78",
+          "share_credit_inputs.csv.gz": "a8fe84b067689ee01655d55681434e6b4d352e034aefbe428201f1f99dc6492b",
+          "share_credits.csv.gz": "fb87a648cd5873ee6c64f833fb6c5a89d18c9357393ece5695526a25507cae90",
+          "signals.csv.gz": "f23e5e9b7ece600e2b4c460e1cf7312736c3f3e8f4b6f46e481e84cb83b6295e",
+          "trades.csv.gz": "bdb1ae3f385779e4bb679d7900cf2ad865cab59a75dd1cb100f15064379c4c4f"
+        }
+      },
+      "standalone-low-touch__phase-00__slip-50bp__capital-200000": {
+        "manifest_sha256": "78260485fc7e14e41535005789d829b714105f6f529c9397b5a81e1171055ffb",
+        "validation_sha256": "0feb4830293b97c125901be646a6fa248727f554a079cde8dceb2cbbb762c09d",
+        "execution_audit_sha256": "41a63d285abf1c1b1044404b7024914f09f8168b76a4eac028b4603c1586a533",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "84d8e26f27a48c95eb94230eb5124c1860a236ebf91f5bc6e997bd7f84acc86e",
+          "cash.csv.gz": "86d9b177ccf5e692375ec3ce6a35c73292e5421aa32bf9630049265557debf09",
+          "equity.csv.gz": "420e06d94c66222daf0fe1fd5ba1d10b65adbe00923dc3c751d145e3c6859e58",
+          "holdings.csv.gz": "bb51a91709ebc1c3aa4d146a7c291aaea8b9efb68422e00fb7a553a14454dba1",
+          "lifecycle.csv.gz": "72e4ea25b5339f26308072fde09e9340b6da46c3587b2a406adae7efc13ed81b",
+          "orders.csv.gz": "4f74cb5402d3cede7f32236909caae56894aedb319815e19d9037b6d7272cab3",
+          "plans.csv.gz": "90e5233d88317b411f46308b3b8cc6d7480272ba43f9a53987bc19ea78d190e3",
+          "receivables.csv.gz": "ae5b48debe80364e83dc6ecfc3bcb7ad938eb76d0889018f58231f5c81ebf716",
+          "share_credit_inputs.csv.gz": "66cddd0f1ed370bf79059782b7c3958d1c4b6938c21f330f2183fd14ecfcd4df",
+          "share_credits.csv.gz": "8436f32aa417fcbb8af94bba70d4cceb3fb3bb99ab64ecb1c016327736757fdf",
+          "signals.csv.gz": "4d7b332206404be12b8f87cfff6b13b512c98cd92cf9fe3913b15ba113399bff",
+          "trades.csv.gz": "168594620f625b84490a15d33637edac3bf6553afc68008ee6c1d5df4d105bc2"
+        }
+      },
+      "standalone-low-touch__phase-05__slip-15bp__capital-200000": {
+        "manifest_sha256": "6f6effb998ca0f339ba9356f2ba70fd3f80ce4e7c0fb1849ccb3e83c4cb28993",
+        "validation_sha256": "947e3832be6a7573a5e7cbb16a8351b80cbcd4f79b326a9cf659131092cf3cf4",
+        "execution_audit_sha256": "c39ba28c1eac568cba7da1b95e67199e89888e75549daeb2b848c278b7ab9bf5",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "bd300c18fe06d193782132cb9fd42154404cd7a4efb22bf7d72bf0be1f5c9cc8",
+          "cash.csv.gz": "cf76db53f8a3db63aa1ca824439802971823128352346250797b2902eac4ad0a",
+          "equity.csv.gz": "e00332f02bb04fe944284e3af6e09ac7f51b4564f426eb269d44486044d92daa",
+          "holdings.csv.gz": "8b8bd53c7beb30e49eb1f1457055630743461918567eb5df58a63eb8d5a38c38",
+          "lifecycle.csv.gz": "f405c89451104cd38da750a786cb276df4368f5918fed32fe08cf851940ccf24",
+          "orders.csv.gz": "cf7dcb671ccdf9f218468832c4d03e07cf75a382ef454c39a00ddea398f21bcd",
+          "plans.csv.gz": "a1e90a728770e3359ea50e17e543d2e81ae84b93217ff1fb7caffd0016afef4e",
+          "receivables.csv.gz": "26dfddc6639bdfca04f8c6a5cf876f0c273171e025a36ee02c8df06bf9cf76c0",
+          "share_credit_inputs.csv.gz": "e5243bea96d2a08db3e24ea08fd164769e87c7e3bf7f0b8402ea9312a751b7f1",
+          "share_credits.csv.gz": "fef322143899970611ed64e2279ad5ff75dd089a3b453d7f0d48d1e1c07984b5",
+          "signals.csv.gz": "acb147361a0f385b623ef8e9d1e508aeea7364f2b134e0caad26f85de2cbae52",
+          "trades.csv.gz": "87e6baec626b90722e01b81fc2831f4aa65e638821fbcdca1235469af3a40e75"
+        }
+      },
+      "standalone-low-touch__phase-05__slip-30bp__capital-200000": {
+        "manifest_sha256": "51e165e94f9aca74db8b64d9affdee58a5b34e11f60e0a55686f9c2b6590ea8c",
+        "validation_sha256": "15189e80232dbbacf245210f399bd53d6e1542ccf4aaff5103de9ecdb47b74f8",
+        "execution_audit_sha256": "1c6179baa64076fe0f279672f376210a69f37d9616ecac4a1080724b280f9363",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "49aa068e30a67e0f338147775eb68c27d3aa899900752def467d2c791ba7377f",
+          "cash.csv.gz": "2ed2bb2a74dbdc0ec16719d3689f68330dbb50813ac1b19c6505b8bbf027961e",
+          "equity.csv.gz": "89c727232d84e1952a492760813f0f9ac82310103ec845fe889109b6699b7359",
+          "holdings.csv.gz": "69a647e781796a6a262bc83d17972fae321597d916e77ef3e4521fdc10f904fd",
+          "lifecycle.csv.gz": "f49c9d04059d44d65e3faa945e07332c59b24d56b3a022606a5ee148f7ef88ea",
+          "orders.csv.gz": "fcd2ac74c6dbb5cefae2cc5ea614cf96c925301a24cd6bb1ceb74636ce79f601",
+          "plans.csv.gz": "c53118e4d3cebe0db8a36b7ea63dca04a0c15c7e59562745e8772b40ed03949b",
+          "receivables.csv.gz": "9ad410023884a2b0a6423d8dc6c38356692d6ec5acadca9feb5d5a5351710409",
+          "share_credit_inputs.csv.gz": "ea86bbb29808d6b28c7de603aacd3eca7847a7ffe422a10475b28099d3ff4e63",
+          "share_credits.csv.gz": "4b6436bc55ad48f220ee32ff6ed323926b20b8a74f8b5f0e60a1075da1069d39",
+          "signals.csv.gz": "5969816bf49804b5798d3a34b2b8239424bd96cb0b25122d3dbe157e882c4717",
+          "trades.csv.gz": "1fa62c13f9bbe8a354e13a1b51abe1e82e59ead2bbfae17bd5e1f62f14bf1261"
+        }
+      },
+      "standalone-low-touch__phase-05__slip-50bp__capital-200000": {
+        "manifest_sha256": "575dbcd3e2d710ccb1fff2c940e7a46b781d861a2ae5765597ced6873f186b4a",
+        "validation_sha256": "8fd7434ed0762e484272831ea4ad048651d6c225a654fbfb7cf79f5849ddbf47",
+        "execution_audit_sha256": "c39ba28c1eac568cba7da1b95e67199e89888e75549daeb2b848c278b7ab9bf5",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "c86299f2778cb75948d86871ffc0e9afd85c50a6a3a5c8fde6404b031fcb44f5",
+          "cash.csv.gz": "d2c85477fce5a43f4f858dc9fc7706dc8012adfd6c28ac97bec33d48e96c6902",
+          "equity.csv.gz": "4746c144f621c806097bdfce884d62ea808b42cd1481dd9d3aa820004a3c1caa",
+          "holdings.csv.gz": "1d271f862ddd6ea67963e77d5511a7e6cfe927ba8c306d5fb1efd2934ecc863e",
+          "lifecycle.csv.gz": "d224acb10ddc3efccbc6af231a517d7ac152beff9e5d8d7e974df08db2da704b",
+          "orders.csv.gz": "88a7dc9a0257af5025926d31714280516a8bf14cf6b6a81fd3e5406587e41c38",
+          "plans.csv.gz": "3c9424565e0017f139014208cc9839fe9c9318b2fafd768daf412ffedb42a1a0",
+          "receivables.csv.gz": "aefab2df790650cfc6a31a13ed1322f3c39b8cad1fd6fb1d6f9d29db6f966283",
+          "share_credit_inputs.csv.gz": "84e984f65e283f8f8ccc1d33bf9b46f2c4dfe72df2d7e3a877a3aa4ae76e269e",
+          "share_credits.csv.gz": "0ecb5fa62ec5302a9c139cc4f9c1539dc97acfa1b8dfd5498a2ea004a28ec7e7",
+          "signals.csv.gz": "0407153516b832e7b99fc071a34b6f5e82b1fe4c668ca6d32521910a9c9044bc",
+          "trades.csv.gz": "3f4179057097af9b33a486309701b1598e6daefd7f839748db7965e8fb5dff5d"
+        }
+      },
+      "standalone-low-touch__phase-10__slip-15bp__capital-200000": {
+        "manifest_sha256": "7387af2db9b41fbca91217267dd3b114deb1eb223c24e44364378da15536331c",
+        "validation_sha256": "e3fe400bcc62a48ee1873fb0eb6b48ee2c8291db710b2e4e4baf963cd0b36718",
+        "execution_audit_sha256": "5913966970105952c783ba386d78c22a555e75d2a6dc46459f3b753765f5a179",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "7433652db2806a78ca3eeb146c87561f98b044c6d82d12d37d5c392bd0d31f6b",
+          "cash.csv.gz": "00ff35196bcf6882b6134238712dcbd9061ccc9e2be8264ebd3de5af279d2ad8",
+          "equity.csv.gz": "8619334d72dc306fd965aa81ccfe5374bc506ab1fe6b91062e74291408227a27",
+          "holdings.csv.gz": "20f49a909e2d0969940b4a58d1837cac13305cdca5de838663b1aae2e14c0d23",
+          "lifecycle.csv.gz": "666e73e2db8db1e3a4d85a40fefb4527cecb9ff58e46dfcfef62d6879d97eed7",
+          "orders.csv.gz": "298ed4de147ffede1bf8ab54d9dc17170d6f4d1fab30e10cc8d600051ef2bf3d",
+          "plans.csv.gz": "62dfb0cc1ef0597276b2e894e4519746406152d2d6aa83d769db7ffa3224b492",
+          "receivables.csv.gz": "7d803d99453395143e14f8b0f0143ae44d5709fe61a9ed7a08648d6cf57e88e5",
+          "share_credit_inputs.csv.gz": "cfe578f39710876780905a2f42f40700d44b1442d49ba713a54d3179f1c95a72",
+          "share_credits.csv.gz": "2a1c37876c30acfbcc410d907fbe7712fc21655812bb14eefe66f876d98a755f",
+          "signals.csv.gz": "d6b6a74beb371873eaa0d3a1c0c376e1ec31a9179e6060a26814ff87ceb8fc45",
+          "trades.csv.gz": "1d5e14bfbb8bc2a93be96399f695cd08e0262cdb2c4d6e31f4e0c5a6c45ada32"
+        }
+      },
+      "standalone-low-touch__phase-10__slip-30bp__capital-200000": {
+        "manifest_sha256": "aacd4c9ecb24dd2fef419025a12693f9638f96d14720c481fb580b3550971158",
+        "validation_sha256": "e4472d413064880165ba1f0944e83bb67c0518df8703cacba213f0b8eb45df2b",
+        "execution_audit_sha256": "5913966970105952c783ba386d78c22a555e75d2a6dc46459f3b753765f5a179",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "9603c6df6ae1113eb86c1610afb0588c051d4356cfd3dd51426f67b9ae0b9eaa",
+          "cash.csv.gz": "72610540187370fbe70f3074f56bd4c3e8fbcd5a098efafce240f3b0312db6d0",
+          "equity.csv.gz": "773524da3d3459bca300578f9f1a0fac9454bb4922487f7993e3013196038925",
+          "holdings.csv.gz": "e6eaf9669dd323fb15c3bbc716c42164a39ad1fd108594c801853f8d8f167099",
+          "lifecycle.csv.gz": "5373de092db096ba5a07657791d3ed69b939a4b3d8168722907bb65db19d2979",
+          "orders.csv.gz": "07eace890206d1549679bcb85a20f68407db124c96e85692aad9944c0e180e1d",
+          "plans.csv.gz": "ba886151ba19ad54c40f5eccd69ef169a702b2971b78a6f584850d398d879d13",
+          "receivables.csv.gz": "c921845f5cb09e5927ab36906b265dc72be8596acc5735b2c646ad3965d1861d",
+          "share_credit_inputs.csv.gz": "3dfbd85e029c565e4c6504fb20ed83775d4ee3833b6ecfeeebed47496fd8cdd9",
+          "share_credits.csv.gz": "70f17f5096fd24b3b047f2dbb79ce32d1f9e8ecfd54cf8b96b30bb26d83d62e8",
+          "signals.csv.gz": "6ed8712bbbde4b5cdd763dfec3b86f174a88e57d28ea88e238a79140ea2ad411",
+          "trades.csv.gz": "a7592dc30135296870a4c7496adf59c578383add421ca0afbbad5601a6b9c80d"
+        }
+      },
+      "standalone-low-touch__phase-10__slip-50bp__capital-200000": {
+        "manifest_sha256": "ee80b8f3c30e7d31403fabb8f73ca068f87cbec83a40a1b91b78b4238633fa11",
+        "validation_sha256": "0440cbaa566891b76201994913c0bb3a930742d172b30d4d89a6214294edec1e",
+        "execution_audit_sha256": "5913966970105952c783ba386d78c22a555e75d2a6dc46459f3b753765f5a179",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "d92f801581518f12001fabcdd7b7ccdcfd8318c4cfb5b94abf450786ef85c31b",
+          "cash.csv.gz": "e9a395360d2cd92e6aadcbb6bfac86245f7b3d018228599c7b0427ca64e00374",
+          "equity.csv.gz": "9cc837cf546886f1e27e42055cab520ffb99b3d136a19ab5649fcd16665b6f0d",
+          "holdings.csv.gz": "2ec0022a468c4dd0d3457591626eb3a5e729e5c79216b34b63ecd95a48d8fd89",
+          "lifecycle.csv.gz": "a966211ebdca6e7ab1340e9b9548bb4743893130bdb752ad6cb80589e4203194",
+          "orders.csv.gz": "d3359328353b946aafe953a165345d63fffa3249ad8013ce3eca77effaa9ed41",
+          "plans.csv.gz": "5c688c72ec3d2e4688186a3e498e6f0d2bbf3c2d26357abe73033598682c151b",
+          "receivables.csv.gz": "9b747e1879eafc816de5d528fedcc515acad03b6ae6f3e3161682f3d67eb3bee",
+          "share_credit_inputs.csv.gz": "59a4931c762c407f26fd8b43f2787719ff32907cda6813cf8851b8ed30517fec",
+          "share_credits.csv.gz": "d9eec7f819d4e5892744ad812048556f3f22cc7a13b9b15fd9eeede5481cf9c3",
+          "signals.csv.gz": "5e2f62135efcd45087d46fa20c5d285c0fa34b93c1c37d0c650792c86cd18e48",
+          "trades.csv.gz": "646108103edb8f14381b76b9b223d4465c739a73b8b291752faa2dc9b512392e"
+        }
+      },
+      "standalone-low-touch__phase-15__slip-15bp__capital-200000": {
+        "manifest_sha256": "53a16a53b5ecf473b77d2350684c96d310365f447fb90e368062c821aceaaa81",
+        "validation_sha256": "042b3c748ad6bb7e54cbbe52dc4f4c4fa3817a3fc4ee2aadb310ca2157f6e512",
+        "execution_audit_sha256": "faa0b019b6de533c34e93c8f3b7452a3c0f2300a71ff6818a7a49ddfaa5634fb",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "5e46506b2b2f802d0f13bcecdc45b4f1620b7661a19ca74e8526070b13911983",
+          "cash.csv.gz": "1965fb250519089ea396d04aecd58016d8115dee32c8771579f1ed81a1aedcdb",
+          "equity.csv.gz": "5f76ca225292322504fa0339287464e6f14cfb1576ee5b4bb93e9cc900b20b67",
+          "holdings.csv.gz": "32a323cfadaa55ad3baaf2ebc4ea947e98f87b5c1091d448c484e124b140df6b",
+          "lifecycle.csv.gz": "0a0fff1d0d5b830ad02f786d90413c12019f990152d662c9fb261897d400086d",
+          "orders.csv.gz": "886c1a4cf8175fe64a603719d1b671971738fabedb83a7b68d89e838dcbe19ad",
+          "plans.csv.gz": "326d0a737e145c14e916d52d2ed48334a41430ccb2666dd2fbd9048509597d90",
+          "receivables.csv.gz": "da0b460bd5ba4b513f0150f496213b14f4043e849971dd08462eb1fe4661bfcf",
+          "share_credit_inputs.csv.gz": "fdb1730e919426838160a9d6605bb90316ac5d595a2bfce8f499948787313b90",
+          "share_credits.csv.gz": "f89a7beb3f3ba15c72240957ff33a5f700173e47d936e396deb4d9f8eba9dba7",
+          "signals.csv.gz": "f0846b38bc624bc094a0f8480b617aec4767eaea419681e319e04abb5d013f75",
+          "trades.csv.gz": "6af94f1b266c988ec22fefdae705a793a4206fe35fcff2aad31df2cd2a0fb925"
+        }
+      },
+      "standalone-low-touch__phase-15__slip-30bp__capital-200000": {
+        "manifest_sha256": "08a8fe31576b6ae1c8484b654459cf09c1e99714e846f7337cb36f507b267211",
+        "validation_sha256": "454048dcb817b5f277691d61ce20a5459b6b8f88476b114462447152f53ad171",
+        "execution_audit_sha256": "faa0b019b6de533c34e93c8f3b7452a3c0f2300a71ff6818a7a49ddfaa5634fb",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "a4836ec682b3b45fd0957a7ccda26cc89ad53942ac53537a0973e4061a239963",
+          "cash.csv.gz": "a93179c0e948d86f9f1d767d532c56d6de6102e43a4401d2ef1f609cbde6a2df",
+          "equity.csv.gz": "d5ba5e25921a78e7546606a16945aaaa7687b6ae677d01c11b43a07ed4acb020",
+          "holdings.csv.gz": "5e45ecaffde722142cc32ae1bf0219570194217e58457ff07245fbed91705295",
+          "lifecycle.csv.gz": "9f1733f85c76bdd9f93a1fa34ee70092339d30485301abb0edc7137f3546f7f5",
+          "orders.csv.gz": "da1fa9faafbef9d0f0251dba52a77b5742634546ecc309266438a6de1c3fc77d",
+          "plans.csv.gz": "726a42c4662581f8a88b204dcdb9199011e832eeb244f302799052e118c5102f",
+          "receivables.csv.gz": "beba2630de0cc2928375dcc42ae66c4d959fbe0a1f0bc976c7f37eba5a06f218",
+          "share_credit_inputs.csv.gz": "a8229e739b62c212798f8d19ca79b9e2d97a2c2c778638e6668d8a6e6617ec81",
+          "share_credits.csv.gz": "91119c0d4821083fae3a2f4c91c314f86975483b802950bc17dcb2f3b3ab075d",
+          "signals.csv.gz": "29037c2b763bf3e189b33e5bb7c1d1653d9be37596e2585d72938832d1d092c3",
+          "trades.csv.gz": "29db4ef70d91ce616f9ef751177f0e1de9485eb54ccc66f73d01d247e3c5a64f"
+        }
+      },
+      "standalone-low-touch__phase-15__slip-50bp__capital-200000": {
+        "manifest_sha256": "9f75d3cdb654afd92b80457bf1276356bbce868cb5f7ae2574d39200872c39d3",
+        "validation_sha256": "1c0bca2ecd2b46ae95f45f08b68bd211bbd0022d37fef03e460c7d827c4a73ab",
+        "execution_audit_sha256": "faa0b019b6de533c34e93c8f3b7452a3c0f2300a71ff6818a7a49ddfaa5634fb",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "7c79d71a3451cf976f16c6307164ec9d6811e0d2db95f5adcf0b5c8ee14d1ac4",
+          "cash.csv.gz": "f683b2eabe4dd4d290198cfe49b054d9e371e19eef381a256eba214419041146",
+          "equity.csv.gz": "c6a928ab7173f74f49d3c64c305a2190383a031c0e026ff810783968086cdcfd",
+          "holdings.csv.gz": "13fbb052693f1d993a635905916f517ef6df8ed90ae7d3bc9f54242d782e46d7",
+          "lifecycle.csv.gz": "0bafcda31706328c7a3f76174611cdce1694a6300268b5bb642f5e3210854036",
+          "orders.csv.gz": "8d1a063734e3b350b00b83cb688b1caee14274c9a5b3c200b28c9b55d48a215e",
+          "plans.csv.gz": "1baf441621dd6c81aaff57fa23deec9d34ac0753773ad5b53077c5d03329e80b",
+          "receivables.csv.gz": "85c8a6b9731e896d249cb1e61eff2c1f49a9a6cfbd5011d519e5c8348acbf55a",
+          "share_credit_inputs.csv.gz": "1d22127af6ddb7d7c61916d86b57b8b25548ae8a067b11f5e3c0914da3248790",
+          "share_credits.csv.gz": "07ebe96b4cc2072e36bb1c7b9f52f904718575fd346e2663ef1422e936f3fecf",
+          "signals.csv.gz": "ab7d4b6044535e5da525e20c1a73109bdc96a2c0ed26334997d0c7c9d2758354",
+          "trades.csv.gz": "8265b9fc17c0e7f6f961c99438d0ca156130bf8733d126d88a95db73b7286e0b"
+        }
+      },
+      "standalone-low-touch__phase-20__slip-15bp__capital-200000": {
+        "manifest_sha256": "98c69319361e63893ae67e5fc88d15178956eaf51da39b312aea3f00c59742d3",
+        "validation_sha256": "d27bea8301638b8a068357e78bfb22701af08f8415bccc7b61ea09ad8779e137",
+        "execution_audit_sha256": "faa0b019b6de533c34e93c8f3b7452a3c0f2300a71ff6818a7a49ddfaa5634fb",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "a2f8564632a99710abd51f8e563c6b6d985c68bd107c212e6a4150bb15ba0795",
+          "cash.csv.gz": "18ca07e303f355c131f3588da85d46d3fbe0d986d8514473a7b485b3db28eb4e",
+          "equity.csv.gz": "c3234d672d5a14117ce5a67bad7f7bdb266a7a57307f10f792d2c90b99451a18",
+          "holdings.csv.gz": "632fd17e14988482c334ec7525d9fd7bdaea2f392a9919efbfc54a680dd3be0e",
+          "lifecycle.csv.gz": "b7b959c91ddeb1428056eb6f29fee75c3b9630b54787f54dbf2fc3b4a4ccdb3d",
+          "orders.csv.gz": "d86a1d00b24f827792eb39e74530dfa3ec6df86640512b8449fa7241c6c425e7",
+          "plans.csv.gz": "d238104092deb903147b293666b0a32fb8aba0e21eea7bd5029f6bb731ef7690",
+          "receivables.csv.gz": "1dbe79a7c1e5d290f5f2ed00915476a791cbd17430f623ca18fd3b27cca923ab",
+          "share_credit_inputs.csv.gz": "781b53f3add90908c574b959b53dbf520db11a6a65523aa98db479c1378e264a",
+          "share_credits.csv.gz": "7350ee11a755dbf1ed0f49ec5273cfa37cd34bcfe748c5065272d9d9c9979b77",
+          "signals.csv.gz": "92a99254994e875a12d33cfff4ef1fc137d4a86118da27b5a3816a754ee289b1",
+          "trades.csv.gz": "067f42566cf37ce64c9f2c122a838c6dc0eea3f08648d242284a82fcf816db6c"
+        }
+      },
+      "standalone-low-touch__phase-20__slip-30bp__capital-200000": {
+        "manifest_sha256": "c506897eed1ed7c13893297da42e5282a1eb043747a7a7ed380c888ebed2dc57",
+        "validation_sha256": "5c1232a4bbf18f457b843ae064c88d835dc65a6fbb26cd3aabfebd4e9f2a0e77",
+        "execution_audit_sha256": "faa0b019b6de533c34e93c8f3b7452a3c0f2300a71ff6818a7a49ddfaa5634fb",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "35a817146d10d667f640bf0cebc37e1d1cf3655230b7d405719ce7b9abf901fd",
+          "cash.csv.gz": "9bfa2183ff906adc2d37a5890611ceb42eebe959c2a15e188e9517e684e21421",
+          "equity.csv.gz": "7b47bb04f5ca312df3d2303afb7f3c2fc1d3f0cc642d0b7d0ee139f7ef8ea265",
+          "holdings.csv.gz": "700bc119fcc38f96bc8dd549bd63903cd45569707515ec81939f7451b8ac758a",
+          "lifecycle.csv.gz": "51a1a760105671a6748bf581be8aed8ad69a270ef8da15595b829135d33ad2fb",
+          "orders.csv.gz": "0b2539119dc065fcb77f563de65b9f7b34e7467882a4430f3bd59dad3f382bc5",
+          "plans.csv.gz": "fc27add57277b0df0a4e980e1d04bdd931d35b758f30a388fcdc330e18836c46",
+          "receivables.csv.gz": "f615f408122cb3edab8c9f82de4c5addfbae674aa4ff48c7f31bbffff018b18e",
+          "share_credit_inputs.csv.gz": "60bcd1c86c35e4b587e185999c656784aea298af2ca14f5aa28e6f3e78cc8d84",
+          "share_credits.csv.gz": "dfea33bc10952cbed1511ab0db63f536cdc18d84e09e358105e51696e39d5a88",
+          "signals.csv.gz": "6da54a34fe4623fde9a55e9a1e281a4a24ba6d15ceba90d7a1948e9509baac5e",
+          "trades.csv.gz": "6434efc353507eb55bc491c2b9c412bb8d30db080bf9b739c810378d21070f1c"
+        }
+      },
+      "standalone-low-touch__phase-20__slip-50bp__capital-200000": {
+        "manifest_sha256": "1cd48a20cb2a75ce0003fdb91e2c5df924da2d25d34136f7337f16e2ac5e15cd",
+        "validation_sha256": "c97b0e3d2199a023026fcb299ef13c8be1af409c7ffaca8bc71c5fef2e9a4bea",
+        "execution_audit_sha256": "4f1fef442dd8ba32e6217355120b6cba29147b40988b1b3ade16d16a02a42cca",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "30d53fe7912e0da3722b2e5f9ecb11d68c2854df590276631619e844156ad7e5",
+          "cash.csv.gz": "98171c268c2b876b8fc8cf5c963b28aaf73ed9c6cb100639b5b7ffbac874d003",
+          "equity.csv.gz": "cca4c41ce48291ec2466abbc29337a21fbffda6edb7cc5ab1bff386f85e8af49",
+          "holdings.csv.gz": "690f5a5950b9872f2c89bd730ec335596e2d5e979c88e12ab7b8d013ae4d8741",
+          "lifecycle.csv.gz": "e8a3a9b1d515a265c8514647c7c5ee9bdfc499a9e260d9faabdaf782b32b10c0",
+          "orders.csv.gz": "5cb0ccc45bb84d03612fb4885fea855e484699c948878cd7b5844960b6aa123d",
+          "plans.csv.gz": "66f6220699324a3d28d6d51cd2d934d5a7053f1ec18173af29cef8180f38a5f5",
+          "receivables.csv.gz": "42349b1f9fa852647e07c32249a9480b0382f929fdb8b055f7cf8fe7f1a70606",
+          "share_credit_inputs.csv.gz": "212842b3578a90a99e5940a3e754bd189291bf6498043db2e4927426ae84aa05",
+          "share_credits.csv.gz": "b5f82bd830bda87446fe582acf721e4ed003cade6ed08cb53776afa257b642a8",
+          "signals.csv.gz": "bd2618b603b9fa7a4e62aec25a8d56564037b7dd6d5c03b9c617ad9d4681a744",
+          "trades.csv.gz": "8d6b67de4eb703157ba5ea803a718d0dac2e81c97064759aee61c6db0a42b370"
+        }
+      },
+      "standalone-low-touch__phase-25__slip-15bp__capital-200000": {
+        "manifest_sha256": "118ea3154b8b65e01abc16f6a2bf044945e39d06ebb2120995d9c0a3bf577665",
+        "validation_sha256": "e618807c1b82037889024ce067a827df06b1a456295e257645fc3d3456e112d3",
+        "execution_audit_sha256": "c57b73b31404b91e0fa462926e28062577d6b906a7b6382c387409cbc91abd24",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "639ea9d6da816f5ac7b3c74f8dfb6b51c83cf813d327cd08b5f40fed8d353726",
+          "cash.csv.gz": "077eb777d8525687588d023742c1e2869cd516f24d1609ada725cb8a0d4009fc",
+          "equity.csv.gz": "76c851fb4045f4774465e2b9fab198662017caf280026e9cd80977812bd17c7e",
+          "holdings.csv.gz": "77b5cf0d0fb5899284f9b17945da965881b7fbe6369c30b6bd30fb9939429d0f",
+          "lifecycle.csv.gz": "981701ef1aaeb3a922a97afe8b182b653c925858a109f4ac8cc254d489291efb",
+          "orders.csv.gz": "f36a55d116e673555d66a31342834d4df23d8bee6bcfdd1c2670977dc4482957",
+          "plans.csv.gz": "013aa07c5093d66cfc8d6e61366741741f30b5b71fcc1f4212ea6eba11b92074",
+          "receivables.csv.gz": "2b1c0b34bb3fbb5ddea7865f56387e608df8d9012a286bfa6069dd8ee97076ee",
+          "share_credit_inputs.csv.gz": "f8874372d6c4e5b55bd6f14e458d84d1cb882d9168ed76baa36aa189a6c05a84",
+          "share_credits.csv.gz": "8de64926db5b978efe24d1dbc20a799f02dd7b65f5ff25ec6af8502b09cf7372",
+          "signals.csv.gz": "81c55a1f89af95779c07f0229817c3c9da2e75635bf7c9b56f33438c4069b2d5",
+          "trades.csv.gz": "94d58f7b2b012936c27d544ee09e4ebe87f4a28aea5037ae7d6e0d347dd9fe0e"
+        }
+      },
+      "standalone-low-touch__phase-25__slip-30bp__capital-200000": {
+        "manifest_sha256": "2c0dc9c2bfb42b9f2250a837404823bdd0a1aa1464ec56badfc981daba4b5da5",
+        "validation_sha256": "dc8443ed0373901df57f592f9df69ca799501f85b6fdd0e8875c3d5fb4078da7",
+        "execution_audit_sha256": "8c22400a09d9d634aa84fb5e18f100e49da22fe694674f7741974fa50cc2286c",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "c6a065e44ce386f67471ac1a79880f2c3141bc436553aa1a9b7e9c6b317ed252",
+          "cash.csv.gz": "564644858a88da0c6e29440a6e960352a5807037a58a73471a1e0f62f3a910f7",
+          "equity.csv.gz": "16fdd4ebd3c7eb73b4065c093af1be074f2bda6e6cf5f7547b5cabbf75bb5491",
+          "holdings.csv.gz": "082abb003befcbdd20176b1abd25f8a76d97151f7b91b21d1a624f1e623b6685",
+          "lifecycle.csv.gz": "319b0afcd1562e18d8b924923b5a5561907ab3b90c282ae7c5550a3b3c0c861c",
+          "orders.csv.gz": "d85077405f81a4b8dc65f1931e4b83921c2ecbec030576a374a440e481db7cd0",
+          "plans.csv.gz": "83b1ab6df498847b4049bdfb755dea89871a9e6b1028d55d8e713b2662c494a3",
+          "receivables.csv.gz": "270828edb2d410cab3a9efe3f4cdcd49d1aa416f4b12ad2d0e4f57e93cd7dd5d",
+          "share_credit_inputs.csv.gz": "44a48c364b249864e67446ecf6821f32ea632fa1102031b9003be7ddb8c0d326",
+          "share_credits.csv.gz": "a71964bdf342f41326f31976ed299f4590109dd38bf4b556725e633278a5762c",
+          "signals.csv.gz": "75717484b071c334620951917b2bbd6f7e248794b7884a4b8a113a6ccc78b761",
+          "trades.csv.gz": "05712e98b3cea594763055a037fb51639b8ef04c1072608e0daaa7655d4e3635"
+        }
+      },
+      "standalone-low-touch__phase-25__slip-50bp__capital-200000": {
+        "manifest_sha256": "672a307350abf702c5f1cde22b617c584637f63fe06de855747bb2dda6881bca",
+        "validation_sha256": "2872e37145ab9c98ecf87458e91fe3cd9e52a6feac06400224db909f1ebb3fff",
+        "execution_audit_sha256": "8c22400a09d9d634aa84fb5e18f100e49da22fe694674f7741974fa50cc2286c",
+        "execution_source_window_sha256": "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755",
+        "execution_input_audit_sha256": "04b12b650e41a3bb3e4cf5c29b0b4f5a2dd251a4fe3855f588a7e4bcefad4213",
+        "raw_artifact_sha256": {
+          "actions.csv.gz": "3f0a6bc120afaf0a1d0c7a456c236d41de77e3bb68e05040bf52f9c85060a38a",
+          "cash.csv.gz": "2b3b435481b5e2b9db7ea03cc7ae34e6a3788207e4d25c8bbf7826341feb4ae8",
+          "equity.csv.gz": "a81d0e2d2b51a54a12f3a9dbb3f914f60264bfd30f0524867791c74a33d4e21c",
+          "holdings.csv.gz": "9dd93b5e7d8d789517aefd07003fce857c2fb98f2bd6bacecf4c292e286f0647",
+          "lifecycle.csv.gz": "0effd46658fe21be84eb23543a36d7f36b2f8e311593e25f38943d61db48ff42",
+          "orders.csv.gz": "d03e2970637bb91487879b950f34c0164a34d85cbca0dc26b474dd6c1e07ed93",
+          "plans.csv.gz": "40677304184bea9adf55c8ff58a1b2d4f435389bdf49a40c03ca739db821d8a9",
+          "receivables.csv.gz": "bcec4f1d96bce582e48d416de850129f29c9ce6c4a407e750dc16c915c02e32d",
+          "share_credit_inputs.csv.gz": "51ced62718f07a3ba0a0d8bacf7a4f9c918d1bf10eae3117ea8eb554f9070e04",
+          "share_credits.csv.gz": "900e84578e424a0bf7f1f4e7701a8d0b18ff7568b1295bb966e595970a686ab4",
+          "signals.csv.gz": "c9fdedf09785915f9d42ed3ae6fb2be4e40c583c749278a9aa9d1a75f9ef0e14",
+          "trades.csv.gz": "aaf167fe96c960fb27c26d7efcb4af0104ecb23b3e015a74e5083f23102cd0ac"
+        }
+      }
+    },
+    "preserved_original_execution_source_windows": {
+      "f389b92b13cd55225f6fb42eb83990ef42300ae4a801d96f884f7d5bb3bf6755": {
+        "studies/amihud-liquidity-premium/run_strict_cases.py": "1016087d1639c802ed397556622b838dd44358dc23f184f32f59e9f93d23bae5",
+        "studies/amihud-liquidity-premium/strict_replay.py": "3e55edf701d4235176de035edd31fd20beecbcc848c7e5ab06084e0a411da6bf",
+        "studies/amihud-liquidity-premium/local_backtest.py": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93",
+        "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
+        "studies/personal-active-quant/h1_market.py": "6e95cfe728a720f24a9558c35044c5b860827043a4a12b54c467985e0bb09c7c",
+        "studies/personal-active-quant/h1_tushare.py": "9b44a36f4d983fd82501a8bdec0959a939dc3de72e9fe619333dee7066833b8a",
+        "studies/personal-active-quant/h1_validate.py": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db",
+        "src/quant_research/share_credits.py": "906e86cfcf7536b26d8491cba4a248ea2b34a16ca186bda0799c603c6cbd312d",
+        "strategies/joinquant/amihud-liquidity-premium/baseline.py": "347e38c6f823dd2aad9dacae02abf96278aedbaab743ab623ab55dc0bbbda038",
+        "strategies/joinquant/amihud-liquidity-premium/variants/low_touch.py": "9c14aa359735131efbc44506c817c501a8a6ac93ffe0d8469d3a834ea572d53e",
+        "studies/amihud-liquidity-premium/run_matrix.py": "905d35ecc2a722a7bea28a44f5e86146b6b6982bac33afc4f44e43a735836038",
+        "studies/amihud-liquidity-premium/strict_controls.py": "24204df66823d8e11850e6b9d8de8e3cdbbf8108881d918fca429118dd0a9ee9",
+        "studies/amihud-liquidity-premium/old_history_scope.py": "41893a6136b54f09d4a2c6904f6e6e4c7c6c06f606dc738035656523e12102c8",
+        "studies/amihud-liquidity-premium/project_compensation.py": "3986db565cb3d27d59f8d2c303927f2f930b6129e427efc9c301317ed5b067ca",
+        "studies/factor-research/project_amihud_execution_actions.py": "ef8f310688045219807ff24e88394ac8ae1e724779a4043c8c6ea8448c0599ec"
+      }
+    },
+    "remaining_required_case_ids": [
+      "joint-low-touch-20-core-80__phase-00__slip-15bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-00__slip-30bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-00__slip-50bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-05__slip-15bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-05__slip-30bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-05__slip-50bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-10__slip-15bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-10__slip-30bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-10__slip-50bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-15__slip-15bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-15__slip-30bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-15__slip-50bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-20__slip-15bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-20__slip-30bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-20__slip-50bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-25__slip-15bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-25__slip-30bp__capital-1000000",
+      "joint-low-touch-20-core-80__phase-25__slip-50bp__capital-1000000",
+      "common-low-touch-20-core-80",
+      "common-market-20-core-80",
+      "common-h1-core-100",
+      "common-smallcap-etf-20-core-80"
+    ],
+    "continuation": "Resume only remaining24 registered cases; preserved17 manifests, raw, audits and original source windows must not be rewritten.",
+    "unique_registered_account_ids_attempted_before_correction": 20,
+    "invalid_account_attempts_before_correction": 6,
+    "claim_schema_correction": {
+      "kind": "same-experiment-independent-audit-schema-normalization",
+      "prior_source_protocol_sha256": "59899d873388d5c2fdb48385e8a14a8107bc119c58e8ab936118bc6bbbb868d6",
+      "prior_authorized_protocol_sha256": "4dd46cc2ac2a4fb1696103cf705bdbd44c0d8ebf2b42c14bb98c786da42b6458",
+      "source_fields_changed": [
+        "studies/amihud-liquidity-premium/satellite_validate.py"
+      ],
+      "execution_inputs_unchanged": true,
+      "investment_contract_and_all42_cases_unchanged": true,
+      "pure_etf_legacy_receivable_columns": 9,
+      "absent_etf_kind_canonical_value": "cash_dividend",
+      "explicit_unknown_kind_not_filled": true,
+      "amount_qualification_and_pay_date_checks_unchanged": true,
+      "real_h1_full_production_publish_reread_physical_and_capital_audits_passed": true,
+      "mature_account_and_h1_validate_sources_unchanged": true,
+      "new_unseen_history_claim": false
+    },
+    "qualified_registered_account_attempts_before_correction": 20,
+    "previously_passed_unsealed_core_replayed_under_current_producer": false,
+    "funding_gate_and_bundle_correction": {
+      "kind": "same-experiment-original-production-semantics-and-audit-evidence-binding",
+      "prior_source_protocol_sha256": "d45477e24ea9747aade135c0f391d6e311a1c3d38609582cc60be4df7ef06ecb",
+      "prior_authorized_protocol_sha256": "c1fced02fbfd7051bd74a21ce6964a7ecc4ad976cf137c765c68eb72897b75c2",
+      "source_fields_changed": [
+        "studies/amihud-liquidity-premium/satellite_validate.py",
+        "studies/amihud-liquidity-premium/run_satellite_matrix.py"
+      ],
+      "execution_inputs_unchanged": true,
+      "investment_contract_and_all42_cases_unchanged": true,
+      "original_controller_and_independent_buy_sequence_preserved": true,
+      "prior_gate_conflicted_with_internal_cross_production_semantics": true,
+      "reversal_restriction": "native/external same-ticker rebuy only",
+      "internal_cross_checks_preserved": [
+        "real owned shares",
+        "real buyer cash",
+        "original plan",
+        "known open price",
+        "master cash and share conservation"
+      ],
+      "unfinished_reduction_or_unknown_stock_target_still_blocks_external_and_internal_additions": true,
+      "original_publish_expected_content_sha_bound_in_both_audits_and_manifest": true,
+      "original_expected_rechecked_after_all_audits": true,
+      "audit_files_sha_bound_in_manifest": true,
+      "old_core_not_relabelled_as_sealed": true,
+      "remaining_current_producer_case_count": 24,
+      "new_unseen_history_claim": false
+    },
+    "preserved_control_accounts": {
+      "joint-market-20-core-80__capital-1000000": {
+        "manifest_sha256": "9f39654f6f5beafd1578ab462238dcd5ffd38f362128c1b8c5603ff1bfe72a9d",
+        "physical_validation_sha256": "61fd7b0fe6a99273aad32a9dea5f9683be66bcb6a5c5981b0331515eacff66bd",
+        "capital_validation_sha256": "b5ba5c62f9ac187a25386693a5dfc4261db3b6c9585836133637f625f9842908",
+        "execution_source_window_sha256": "f005b907b7b58a9f3cfe18f519a20c61b164903a52b5ad045f3e9999014ebfd0",
+        "published_bundle": {
+          "schema_version": 1,
+          "encoding": "uncompressed-utf8",
+          "uncompressed_content_sha256": {
+            "equity.csv.gz": "a8582796e8899909fdba93710c6a53b8e71cdd26cac3829a29a90dc0f2578a14",
+            "orders.csv.gz": "3a369cf7644cf6578087d9a92de61c02a9f26d7010b362626c49e937661f8221",
+            "trades.csv.gz": "90da1ff87e11a688d6421ea163d1276e230fc1cc7d79bf78a74036ad6d42f0cd",
+            "cash.csv.gz": "d68f4b7ddcff94895479d115fea04c3dec215f7f87fdde0d25654c4dbc58cf36",
+            "holdings.csv.gz": "bff6bc1ee01dc8cb400ed9f2a63099cccc6def8501513e3f9874d81d6dab9c39",
+            "actions.csv.gz": "63ed75f4358750b78744614db778ec9311c9a72eaff1f599cb22e5250ad89964",
+            "plans.csv.gz": "a11448a40d4ebfb20061fa8c1b26f341c299dd6bb01ff3dc47d51f385e976a26",
+            "receivables.csv.gz": "13c98e6c57a49952b3b508eea63c38c9cc9883e5842ee7f1a21104ac7c851d96",
+            "lifecycle.csv.gz": "7c0f6f90a5e23027b66d8dd49134e1cfe7ed16edc9588482131f183011039a58",
+            "instrument_rules.csv.gz": "918828472e49be2db62cd9c144236a0c99cf60fe31a7a74a2835a0550872eacc",
+            "sleeve_cash.csv.gz": "8718da41e034cd9d9f441c8055d864d92307fab90ee7f4862f366493edd5876c",
+            "sleeve_orders.csv.gz": "0fe6aeb15514f025503166645709aced3e5f4ce36c1608aaa9d0ecad5b6b3bc2",
+            "sleeve_claims.csv.gz": "bba7a36c4066327f0867822ec2c4345cd283ad9583c2f4d224990d12e4cc28f2",
+            "capital_transfers.csv.gz": "f76a875916d179c21edfe4f7fc9e129189d0546adbd0a6966bebd40efa9be21d",
+            "sleeve_equity.csv.gz": "71e092f6fc0308e80fe21af73ff1fd7fded259d8de87a4a24069c3f2913dc67b",
+            "sleeve_holdings.csv.gz": "d53e14d81f49ae09782b9fee3910a93545673dff880cd3a6d632427c10e7d6fe",
+            "target_intents.csv.gz": "034ab7fd501317470c730c5add0e73a7e2376c2f313939c342d8952c715c3ff0",
+            "capital_plans.csv.gz": "9ef7e64530e9bbd55abd4063a749754b205e38da097d0be167ab4faad96714ab",
+            "funding_plans.csv.gz": "41679f8da7d509990239cc6386d380688f32d99c570a40c8f24e7bf36e2800df",
+            "execution_gates.csv.gz": "0bef2421ee596fe5e972e3788d00775e287282baf799a94567bd4d792a9cf444",
+            "stock_signal_targets.csv.gz": "a92a5efffd1a38b94253c5809b0b1783788400d8bbc5cf0ac41975302257b9f1",
+            "signal_priming.csv.gz": "b5dec7c2c5dae262ef5d0d17ab0a970fc648753dd66d4cf88a8ea1b0a7f032e7",
+            "native-events.jsonl.gz": "7cebd7bf7be82de1dd0ebdbbb41a2e22f1fe3e733e5c68b2763889fb06cfadcb"
+          },
+          "bundle_sha256": "2f780151c7a16aeee3cfdff867f8a0a84dc46e6618975281f1ee57ba685d9150"
+        },
+        "frozen_input_version": "afaf58e81ac4d882a13a71d7c6de747c83a2ac2324a2b135669cc98e1559e3e4",
+        "raw_artifact_sha256": {
+          "sleeve_cash.csv.gz": "e661ea97b1a8dd38fec182da4740d7df7ea67a7aa6fb5d2de1193cbee12e123b",
+          "cash.csv.gz": "fdd362673ed61523a5ea0915d664bc4cc709285c325bf84b75bb0ee9d2ffb1f2",
+          "lifecycle.csv.gz": "4453b0c85776f7010109e71f2db5f2d706f5ca52e162328b05b43e627bb5c699",
+          "plans.csv.gz": "b4281efcbbb2369b95c9924986cb412ec66ea054ecf2b0abc43e45afa975b906",
+          "sleeve_orders.csv.gz": "9c4085a5af69e9f88d0c08f1d4b39ce2b605ba5c9edfbea769d21731c2315c82",
+          "equity.csv.gz": "0daf8b73adeb2c3ef2c18c79e3c2de7ea9f2f40c6f5b151cbf5662b3f6a23381",
+          "signal_priming.csv.gz": "0a2e8c28c26f6d4e7138136373393c5a08edd71918ee674f9af34c6b9ceb0a3b",
+          "native-events.jsonl.gz": "83eaf012d4c354fc52fc063ceb4b617dbdab92c8d94be49eba3355b6d6bd0f94",
+          "stock_signal_targets.csv.gz": "1526ef21a0eb06a9d6b3f1cdd7e6e2f7cf70ba7e6393969867ec9ea7cd17c940",
+          "capital_plans.csv.gz": "ec27e432ef43e9605a6cda7713dba5e36a3d1903b9eeca49a690f90b101698bc",
+          "sleeve_equity.csv.gz": "94deed5882cfff2422a6249ffab2c218d5e15f0e5fe37fde550abcc14f557bc3",
+          "receivables.csv.gz": "1e078be819d66e0e6bc09b85d4c68e62b85a73f175ac9dbbe58f6776574b2b76",
+          "target_intents.csv.gz": "f309cd5dc79d8ac58ec305e57261a76e68fdb0074ff2a41943df486361574298",
+          "execution_gates.csv.gz": "77799fe3bade7c2c1d7909f6a20adbee007631a1bd3692b08c479b84842e3da4",
+          "instrument_rules.csv.gz": "807cc6e3e5c904198ec6fb3a96999a726ca1e3ac3ab31bdf8df21d522041285f",
+          "sleeve_claims.csv.gz": "11d7952614920fd36fbd2c56937f9cf14988f21ebc3e16a71093d3f277a9c53a",
+          "capital_transfers.csv.gz": "77abd16f565f1a65b8481c5f39896eef4b19a4998078628277dc029de64eeb8f",
+          "funding_plans.csv.gz": "97778bb7be1d62f8caedf0249ca3ab4a1b5d12dfef6dce93de6553430c8d318c",
+          "holdings.csv.gz": "8afce245508a1fc43176b480f619298f9dd91d44043fbfd6a3c23aba949df7b4",
+          "orders.csv.gz": "cc18a8a0d589c90edc89966d220f422ee623f26bab7abdded0b9114b8534b737",
+          "trades.csv.gz": "d96c57c542af9190d257568f28adbd68e47df106bf0a7404c3583ccc3e8a4da2",
+          "sleeve_holdings.csv.gz": "879943621908936d3a5bca0da5756bdce7995f9f4954afebaea4c7450477da0d",
+          "actions.csv.gz": "dbc69c639e551183806f6701ceee95fb824b5ca1771fa1cc75cebc7c8cf347a0"
+        }
+      },
+      "h1-core-100__capital-1000000": {
+        "manifest_sha256": "7ffec7635fa93d17763c22d0ecbeb94acf1bc9f05532cf54e0607c8e46e16f17",
+        "physical_validation_sha256": "abf079a07223bd718a3aee472d7239c03a8155d1edb33325c7dd73034286f6b8",
+        "capital_validation_sha256": "7485a73966ceee8bd8696a04462a3cca67ea4ed7fef8203af143ccae81d96574",
+        "execution_source_window_sha256": "f005b907b7b58a9f3cfe18f519a20c61b164903a52b5ad045f3e9999014ebfd0",
+        "published_bundle": {
+          "schema_version": 1,
+          "encoding": "uncompressed-utf8",
+          "uncompressed_content_sha256": {
+            "equity.csv.gz": "5dfc8beda6c2d3021f1caf6dcacf8b4894a8d59428fdd024e304119c830706c7",
+            "orders.csv.gz": "da1c0b7ec57601042d7fb40ed915fed546dde8bd52d541793a21edeb148defa7",
+            "trades.csv.gz": "44fe293971158439071b61fa906632d2ba8b5e290cac58aceb1348be0ad36115",
+            "cash.csv.gz": "d027a1199231627e596e367dc6a019418aaf0357f2c3a8a6aa52c0d6ad5d4d78",
+            "holdings.csv.gz": "8d205d340068861597712e59e07454308503b68cab2c3c43ff36dfbb58060536",
+            "actions.csv.gz": "1c7ae8ef7d087c1abdc70a95440baae1d522e7d99a1b77702f723a96c2da5ce2",
+            "plans.csv.gz": "6d890391c43c595cda82113a10d391d9bd938e7b2c0cdeef7adf3b9624cbc13a",
+            "receivables.csv.gz": "5e59afb61188f986172ae230b0c66bbf48531552d3daa7a6ff3364100af5c67e",
+            "sleeve_cash.csv.gz": "f21f5a837e6b42b81de4cf539f4f5ed223a5d5f88ba9ec35ee14acc73a9cdea8",
+            "sleeve_orders.csv.gz": "a43cddfa98fb7d9e878b0e1c7f21cc5dcd48947a4976fc142f4cd7b55b67303a",
+            "sleeve_claims.csv.gz": "b14a2e37ad51460a1545d85212601233f43184c9688982d3dc4bb0b4f50a8f6b",
+            "capital_transfers.csv.gz": "14b090615d9978f2af89cb3d078aff6a4476deefc38682977652acf411373abd",
+            "sleeve_equity.csv.gz": "747528f683e0582a5eaad3573a8260493cb38ef02ea57cf6f2ec4cf557f4cfd7",
+            "sleeve_holdings.csv.gz": "c29a251968120fb85f93cd759d9cb7f6ca5587a39af0cc74fe7cd69a0d647aae",
+            "target_intents.csv.gz": "e0890494d4675dad338e54c614598e3ba5a5cd183f13e82f8ca6351b83bf5dff",
+            "capital_plans.csv.gz": "767de6f3b093c084fc1cb5393f7d9988e0ba8a882b86704d26587e0d8057baa5",
+            "funding_plans.csv.gz": "fdd335200a6cfe96d8ff6b3ab3a006674515af8c94ff8e7d0fb592d0d50ca320",
+            "execution_gates.csv.gz": "aa45da4c129173d4d5155b8fc87c2f6f231562be7564a6aa87f0be1ee5146d19",
+            "stock_signal_targets.csv.gz": "a92a5efffd1a38b94253c5809b0b1783788400d8bbc5cf0ac41975302257b9f1",
+            "signal_priming.csv.gz": "b5dec7c2c5dae262ef5d0d17ab0a970fc648753dd66d4cf88a8ea1b0a7f032e7",
+            "native-events.jsonl.gz": "60c0ef95a26cca02f7922de901e259122ad6348f67e368a15479de0f455e415f"
+          },
+          "bundle_sha256": "8d6f6bd8d248c28ab92334364a828fff3ced29bcf7e8190bbbbd0f27bcde1b12"
+        },
+        "frozen_input_version": "afaf58e81ac4d882a13a71d7c6de747c83a2ac2324a2b135669cc98e1559e3e4",
+        "raw_artifact_sha256": {
+          "sleeve_cash.csv.gz": "2cd0cebb268a46880e8213fc5bc7fd43516402208485e2d8679cece82d8fe1f0",
+          "cash.csv.gz": "eac6bfd4df64a66bf4814b9795c8e62704557a0c59af167fccb37dcf8b7085bf",
+          "plans.csv.gz": "50a713b4c2eac21c70b21dd468203c0822ca9e831963ab3d9e574781a511abbf",
+          "sleeve_orders.csv.gz": "c8d27ae3592a07b48a1ed0cc250421ca6df53fee2c6044fef90d24dbf8df0c0b",
+          "equity.csv.gz": "2dee30ff662b73372133e99ba61ad1d380f0bbdf4cd9b5a5cf64eead6aef01d4",
+          "signal_priming.csv.gz": "9bf9e23b9246a74408394b2cbd1318150dae081f9eb9774e2789409bfc622570",
+          "native-events.jsonl.gz": "8d372cdb0caa0b4cb9df0651f92dba73ce490f1dbb30f56072c7014acddbd47b",
+          "stock_signal_targets.csv.gz": "a1ff84bb5258f022299a22580f5ae1ae4cbdba3779f5916f3f517dc06ade8c02",
+          "capital_plans.csv.gz": "669423c9bf4bfa3b68ee62330d9c712ca650fd3b1f4b4948f07da401fef83fc8",
+          "sleeve_equity.csv.gz": "9109c65f316cf7104c0154f80cd225a63a75e2ac6480ee99d96a248ddfe19e8a",
+          "receivables.csv.gz": "e938d5ed3a5b9fb5c95d28e535e133b2dc12adbadf3430e61a3b9524422c8041",
+          "target_intents.csv.gz": "7cce804b696f905548ed3d9a7b1d96c61c913ab29ed614069e942b03f52a0eb4",
+          "execution_gates.csv.gz": "384c218a6e4665dfd5e4dd370bab0267b3e4ac4ce72d5c85cb1d3faa5c8464ed",
+          "sleeve_claims.csv.gz": "ae464cc5fe757f2542d24d0dcc8e564db998b413f80d15f6a2ddaf0c52a68b19",
+          "capital_transfers.csv.gz": "e8c27d270e8ee3e2dbfab2a3bbbbb4f98190fd5999fe4f9675149b5e03315849",
+          "funding_plans.csv.gz": "5c932b4250e5a5e74f9a0da840f00f1589560de959af6e801a97820b0b5c4644",
+          "holdings.csv.gz": "119bbae463d15cb979a4da52a622c8112f131da5dd22b03ee401203ef42e656c",
+          "orders.csv.gz": "c854451c828283c52623aa77944cb64215e0391f4b6e6ee471a9f04b4c1572eb",
+          "trades.csv.gz": "0c798230af095c1761054d7e875183d80b8dcaabd790775442f7271a26bcdf0f",
+          "sleeve_holdings.csv.gz": "db0849842da7a36a1e10adffa6e3d8c3f55c080f61237fecfe66a3c7f36c2507",
+          "actions.csv.gz": "5bdaeb97f3e4f6e3de446144510d6b200c26822fe01b2ab4fb5798a52cce2d0f"
+        }
+      }
+    },
+    "preserved_control_execution_source_windows": {
+      "f005b907b7b58a9f3cfe18f519a20c61b164903a52b5ad045f3e9999014ebfd0": {
+        "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
+        "studies/personal-active-quant/h1_validate.py": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db",
+        "studies/personal-active-quant/h1_market.py": "6e95cfe728a720f24a9558c35044c5b860827043a4a12b54c467985e0bb09c7c",
+        "studies/personal-active-quant/h1_tushare.py": "9b44a36f4d983fd82501a8bdec0959a939dc3de72e9fe619333dee7066833b8a",
+        "src/quant_research/backtest.py": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007",
+        "src/quant_research/share_credits.py": "906e86cfcf7536b26d8491cba4a248ea2b34a16ca186bda0799c603c6cbd312d",
+        "strategies/joinquant/amihud-liquidity-premium/variants/low_touch.py": "9c14aa359735131efbc44506c817c501a8a6ac93ffe0d8469d3a834ea572d53e",
+        "studies/factor-research/audit_amihud_actions.py": "0a2b2bbfcb4baba0a13dd748906fec5f6d4d1d78c3acaf7504d7eae76cbc71df",
+        "studies/factor-research/project_amihud_execution_actions.py": "ef8f310688045219807ff24e88394ac8ae1e724779a4043c8c6ea8448c0599ec",
+        "studies/factor-research/run_strategy_accounts.py": "3fbb30c546dfe636ded6656323512faaeb4cc1a3277a050599259fd8e74afbc1",
+        "studies/amihud-liquidity-premium/research.py": "ef6892887dbd2aa069b9e2f6f4dcddec89a1e269a684f16c650cb7c55e13613a",
+        "studies/amihud-liquidity-premium/local_backtest.py": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93",
+        "studies/amihud-liquidity-premium/strict_replay.py": "3e55edf701d4235176de035edd31fd20beecbcc848c7e5ab06084e0a411da6bf",
+        "studies/amihud-liquidity-premium/run_strict_cases.py": "1016087d1639c802ed397556622b838dd44358dc23f184f32f59e9f93d23bae5",
+        "studies/amihud-liquidity-premium/run_matrix.py": "905d35ecc2a722a7bea28a44f5e86146b6b6982bac33afc4f44e43a735836038",
+        "studies/amihud-liquidity-premium/project_compensation.py": "3986db565cb3d27d59f8d2c303927f2f930b6129e427efc9c301317ed5b067ca",
+        "studies/amihud-liquidity-premium/old_history_scope.py": "41893a6136b54f09d4a2c6904f6e6e4c7c6c06f606dc738035656523e12102c8",
+        "studies/amihud-liquidity-premium/satellite_book.py": "187f8a60f1fbe19abf552af4cb867e8d8645e6b9d7e46cc1ba84a521996bf91d",
+        "studies/amihud-liquidity-premium/satellite_controller.py": "591cdc2337298bb9d8005d47fbdc653973294faf12bd43e0eff53cbf7004bc9c",
+        "studies/amihud-liquidity-premium/satellite_validate.py": "3677832399a6cf7d30451add1c312a7f968607dca671a4ce02ec733cfdc357c8",
+        "studies/amihud-liquidity-premium/satellite_inputs.py": "7251923104afa2052bb5724d03a8811c507f4ab5d538c2cda89335bf37a24c09",
+        "studies/amihud-liquidity-premium/collect_smallcap_etf_inputs.py": "f9599e85c8bb7251f7754a08ca2311abce820698b64fbe93503e0492037cfdcc",
+        "studies/amihud-liquidity-premium/freeze_satellite_protocol.py": "01015cc507fa392ed8993a5935679993523885b8a7a03d42aad1511b74a34d29",
+        "studies/amihud-liquidity-premium/run_satellite_matrix.py": "1981f76f2e2a7e9867f066030dd837a8a8e9e15332f1ba1571df2f1113e2e61d"
+      }
+    },
+    "qualified_unique_account_ids_before_correction": 19,
+    "lifecycle_execution_routing_correction": {
+      "kind": "same-experiment-native-execution-and-full-held-audit-routing",
+      "prior_source_protocol_sha256": "fed5b83a4ea3ca39f1648817e58b1a65d0b7fd9d83e04e226f7ccfcdab08cb3d",
+      "prior_authorized_protocol_sha256": "1d046ff3cd37b22cb47cf89aa758a465748c7c790472258d15a422fb9e5797b5",
+      "source_fields_changed": [
+        "studies/amihud-liquidity-premium/run_satellite_matrix.py"
+      ],
+      "frozen_input_artifacts_unchanged": true,
+      "investment_contract_and_all42_cases_unchanged": true,
+      "native_low_touch_lifecycle_rows": "documented-share-exchange only;3 valid successors",
+      "full213_original_lifecycle_still_actual_held_audited": true,
+      "mature_account_and_controller_unchanged": true,
+      "control_parameter_paths_unchanged": true,
+      "preserved19_original_source_windows_not_relabelled": true,
+      "private_current_source_h1_calibration_only": true,
+      "registered_controls_not_rerun_or_modified": true,
+      "startup_smoke": {
+        "status": "passed",
+        "engineering_smoke_only": true,
+        "registered_case_id": "joint-low-touch-20-core-80__phase-00__slip-15bp__capital-1000000",
+        "formal_calendar_and_all_events_preserved": true,
+        "completed_sessions": 2,
+        "active_stock_signal_sessions": 2,
+        "actual_stock_order_rows": 10,
+        "positive_stock_fill_rows": 10,
+        "stock_ownership_rows": 20,
+        "native_initialization_type_error": false,
+        "account_wealth_published": false,
+        "returns_read_or_analyzed": false,
+        "full213_lifecycle_formal_audit_not_replaced": true,
+        "input_binding_sha256": "afaf58e81ac4d882a13a71d7c6de747c83a2ac2324a2b135669cc98e1559e3e4"
+      },
+      "remaining_current_source_accounts": 22,
+      "new_unseen_history_claim": false
+    },
+    "optional_source_rate_encoding_correction": {
+      "kind": "same-experiment-audit-encoding-compatibility",
+      "prior_source_protocol_sha256": "c1501c0bffceaa3edec02ebef706acb95f0ad66c2c9cfe88ca4d4a82dfcab419",
+      "prior_authorized_protocol_sha256": "9baf3c763c8db2998eeb3f108ef659847b7e9d53bb89ed7def5b4362a15bba63",
+      "source_fields_changed": [
+        "studies/amihud-liquidity-premium/satellite_validate.py"
+      ],
+      "fields": [
+        "stock_bonus_rate_decimal",
+        "capital_conversion_rate_decimal"
+      ],
+      "exact_legacy_missing_text": "nan",
+      "missing_not_zero": true,
+      "other_precise_fields_unchanged": true,
+      "known_rate_quantity_amount_and_entitlement_checks_preserved": true,
+      "native_event_counts_preserved": true,
+      "failure_counts_retained": true,
+      "maximum_examples_per_code": 5,
+      "diagnostic_fields": [
+        "trade_date",
+        "symbol",
+        "field",
+        "left",
+        "right"
+      ],
+      "observed_legacy_missing_rows_per_rate": 24059,
+      "observed_accepted_stock_actions_rows": 26984,
+      "producer_controller_mature_engine_unchanged": true,
+      "frozen_inputs_and_all42_cases_and_contract_unchanged": true,
+      "preserved19_original_sources_not_relabelled": true,
+      "registered_accounts_rerun_for_this_fix": 0,
+      "new_unseen_history_claim": false
+    }
+  },
+  "qualified_new_accounts_before_source_correction": 19
 }

@@ -788,6 +788,50 @@
       "summary": "raw/style-strata-diagnostics.json",
       "summary_sha256": "587e99a6260eee6d72cb66e63ba55a7015f7d198732dae59bfada297b7166aee",
       "account_decision_changed": false
+    },
+    "x_tail_target_changes": {
+      "added_on": "2026-11-18",
+      "status": "completed-old-training-X-only-target-change-description",
+      "source": {
+        "kind": "local-reference",
+        "files": [
+          "studies/factor-research/diagnose_initial_tail_turnover.py"
+        ]
+      },
+      "source_sha256": "668c97597afa7dbc0dd8f3146d5fb8ffa8e40a19af8f4699bcd22340f5fc9635",
+      "input_run_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+      "input_bindings": {
+        "summary_sha256": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+        "acceptance_sha256": "2a3c32d2ed12c008b7de17afb389c162ea7eea674ec511fcf996fec48dd5b89c",
+        "verifier_sha256": "c63aee39552af5efe669c46ffb236a4a2c270b5cb4473188a951d4ce1cacd132",
+        "contract_sha256": "b2bc9c91d22377b184c987b950a95a12647312ce29eda73cceacf2439fac3712"
+      },
+      "summary": "raw/tail-turnover-diagnostics.json",
+      "summary_sha256": "5cb26c59a6319581f27f4b9f5a28463524dccfd2dd416f14284a56f54122736e",
+      "artifacts_sha256": {
+        "tail-snapshots.csv": "6523bc8f4e26a51dc71e4ae5ec8e81811dd2a5642d0056b1fe21f5796d0674bc",
+        "tail-transitions.csv": "4f4d2c9ec187cf1c2087f16d6d899f82b50e04115c49daccd198a09f90253e3c",
+        "tail-turnover-summary.csv": "d447f520f1e64dd17a866500aa6b677c14bee8ebc60b02eb0fd6443acb8f1222"
+      },
+      "snapshot_cells": 2368,
+      "transition_cells": 2368,
+      "finite_transitions": 2304,
+      "undefined_first_observation": 64,
+      "root_exact_decomposition_checks": 2304,
+      "root_independent_visible_counts": 1184,
+      "root_independent_scipy_case": {
+        "factor": "amount_cv_20",
+        "cohort": "common16",
+        "tail": "Q5",
+        "previous_date": "2018-01-05",
+        "current_date": "2018-02-02",
+        "previous_members": 87,
+        "current_members": 88,
+        "half_l1_exact": "71/88"
+      },
+      "selection_performed": false,
+      "account_decision_changed": false,
+      "read_label_tables": false
     }
   }
 }

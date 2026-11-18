@@ -81,7 +81,7 @@ Rank IC是在每个观察日，对当日股票因子值与其后持有期收益�
 | 实验 | 范围与结论 | 证据 |
 | --- | --- | --- |
 | 交易活跃度训练开发 | 四个因子、2018—2020历史800、36个有效市场截面。低换手有排序信息但分组均值不单调；两个稳定性因子2018方向反转。保留待组合检验，无策略采用、年化或容量结论 | [报告](results/2026-11-16__activity-development__inner-training/report.md)、[清单](results/2026-11-16__activity-development__inner-training/manifest.json) |
-| 首批16训练矩阵 | 完成192项训练诊断、512项毛分组收益相关及43,808项分层格；共同样本raw20没有强单因子依据，矩阵BY最小q=1。重复收益和规模差异明显，不能把16定义当独立收益源 | [报告](results/2026-11-16__initial16-training__historical800/report.md)、[清单](results/2026-11-16__initial16-training__historical800/manifest.json) |
+| 首批16训练矩阵 | 完成IC、毛分组收益相关、风格分层与X-only尾组目标变化；共同样本raw20没有强单因子依据，矩阵BY最小q=1。重复收益、规模差异和信号变化速度均影响组合判断 | [报告](results/2026-11-16__initial16-training__historical800/report.md)、[清单](results/2026-11-16__initial16-training__historical800/manifest.json) |
 | 首批16组合验证 | 去重保留12代表、六经济族；2021—2022验证中simple IC−0.044，Ridge约+0.029、浅树约+0.026，后两者区间跨零且最高组均值弱。当前不分配资金 | [报告](results/2026-11-16__initial16-combinations__inner-validation/report.md)、[清单](results/2026-11-16__initial16-combinations__inner-validation/manifest.json) |
 | 首批16冻结纯多头账户 | 2023—2026-10-23，38账户及成本/消融/10万—3000万元独立容量均过账；简单年化4.18%、夏普0.384，学习5.59%、0.443，学习50bp滑点降至2.80%。当前两规格均不配置资金 | [报告](results/2026-11-16__initial16-longonly__outer-account/report.md)、[资金判断](results/2026-11-16__initial16-longonly__outer-account/decision.md) |
 | Amihud严格执行矩阵 | 原50规格全部完成；低触板15bp六相位年化14.07%—19.85%，30bp中位14.33%，50bp中位9.61%、最差回撤60.68%。20万元独立账户为正面证据，全额不采用；20%资金用途见下一项 | [执行与容量报告](../amihud-liquidity-premium/results/2026-11-16__strict-execution-matrix/report.md)、[卫星资本设计](../amihud-liquidity-premium/satellite-capital-design.md) |
@@ -94,7 +94,9 @@ Rank IC是在每个观察日，对当日股票因子值与其后持有期收益�
 
 下一步完成[四个财务经济因子的输入扩展](next-economic-batch-feasibility.md)：终态来源必须保留截断页已知的披露时点，避免用旧报告期错误恢复有效值；经过独立接受后，在同一common20内重训旧16与增补20，再做[成对净交易和消融](economic-net-plan.json)。固定20%资本候选维持原规则与权重，不根据已见结果改成新的相位或配置搜索。
 
-既有中转订阅仍可取数；目前观察到的是间歇性上游容量错误。原宽日期请求图不再恢复；[研究公告窗采集](economic-research-range-plan.json)及[逐请求容量运营模式](economic-capacity-operator-plan.json)保留全部成功页，按同请求连续失败退避，并继续独立请求。已收到但未闭合的页保留为待修复，不当作完整财务历史。官方订阅仅为未批准费用的备用方案。实时进度、实际运行句柄、来源版本与下一步以`program.json`为准，研究总目标保持进行中。
+既有中转订阅本轮取得4,109项合格响应、227项截断页，随后因一条无响应连接错误停止；另559项未尝试。当前终态来源已通过独立来源审查和完整字节冻结，不修改原协议重试未知错误。560项剩余请求涉及94只证券，集中在科创证券及一只CDR，不能当作随机缺失；实际按日期和因子的样本损失须由X审计计量。四次有限样例支持按报告期筛选，但未证明完整历史版本，本批不纳入其局部正文、不扩采。详见[终态来源审查](inputs/economic-terminal-source-review.json)。
+
+保留缺采、截断及正面披露时点的完整请求网格已完成独立输入验证与X审计：44.4万个可用因子格、9,821个输入分区及12,627个X分区通过，共同20因子样本为51,590格。2023起每期500—533只证券；比较限定在这个先于收益形成的可得样本内。最终程序、软件和输入已冻结，下一步依次运行五组模型、完整60项因子检验及53个净交易账户。官方订阅仍为未批准费用的备用方案。实时进度、实际运行句柄、来源版本与下一步以`program.json`为准，研究总目标保持进行中。
 
 ## 方法与公开实现依据
 

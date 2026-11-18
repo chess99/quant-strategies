@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-18",
+  "study_id": "factor-research",
+  "scope": "registered financial complement, observed versions only",
+  "terminal_state": "stopped-on-access-or-input-failure",
+  "collection_revision": "b5c72b790a08516899ae2395e46cd12e7c0aefcf",
+  "registered_requests": 4896,
+  "qualified_requests": 4109,
+  "unresolved_cap_requests": 227,
+  "failed_requests": 1,
+  "unattempted_requests": 559,
+  "source_file_count": 8781,
+  "inventory_sha256": "c5affb7f37077cccbf1483df0598446150148aa3041c27d57787fc22e69caa85",
+  "inventory_file_sha256": "9c5441918514ba1b85cd615878219129cb0b4d38a5bb96b848ef19af4e89a940",
+  "source_bytes_independently_matched": true,
+  "failure": {
+    "ts_code": "688100.SH",
+    "table": "cashflow",
+    "report_type": "4",
+    "exception_type": "ConnectionError",
+    "closed_http_response": false,
+    "unknown_under_registered_protocol": true,
+    "resumed": false
+  },
+  "remaining_scope": {
+    "whole_six_request_star_securities": 92,
+    "whole_six_request_cdr_securities": 1,
+    "partially_missing_star_security": "688100.SH",
+    "partial_missing": [
+      "cashflow:4 failed",
+      "cashflow:5 unattempted"
+    ],
+    "total_securities": 94,
+    "balancesheet_requests": 279,
+    "cashflow_requests": 281,
+    "random_missingness": false,
+    "observation_cell_loss": "X audit: old16 68495 -> common20 51590; 16905 additional incomplete cells. Source request counts are not a causal attribution of that X loss."
+  },
+  "pilot": {
+    "registered_selectors": 4,
+    "http_attempts": 4,
+    "plan_sha256": "dfd0885248f95ff39b06050524cd096a6ab5d4badcc05d082e9d1625a00aac8c",
+    "ts_code": "600004.SH",
+    "report_type": "1",
+    "periods": [
+      "20170930",
+      "20161231",
+      "20160930"
+    ],
+    "announcement_window": [
+      "20171231",
+      "20180105"
+    ],
+    "returned_rows": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "common_domain_multisets_passed": true,
+    "common_snapshot_proven": false,
+    "child_amounts_admitted": false,
+    "remaining_expansion_http_budget": 0
+  },
+  "input_policy": "Preserve missing, cap and timing evidence in the full requested grid; no partial child amounts and no assumption of complete issuer vintages.",
+  "input_acceptance_complete": true,
+  "read_new_target_tables": false,
+  "deployment": false,
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/operate_economic_resilient.py",
+      "studies/factor-research/probe_economic_component_repair.py",
+      "studies/factor-research/build_economic_terminal_timing_panel.py",
+      "studies/factor-research/verify_economic_terminal_timing.py"
+    ]
+  },
+  "input_proof": {
+    "path": "studies/factor-research/inputs/economic-terminal-input-acceptance.json",
+    "sha256": "e8a58dfec14a095f385dcf6b3c9a98ed3faa1b36398e5933b9cb7c967851674c",
+    "run_signature": "665dc940e012c2f30b459b4f04c10339f46d2c4fe092d5f77538e48dc9310827"
+  },
+  "x_availability": {
+    "dataset": "economic-terminal-x-availability",
+    "summary_sha256": "1816f72c5cd485aa72c543aa15c41e5f67c085dceea545e1891a64cf2096a604",
+    "checked_partition_files": 12627,
+    "grid_counts": {
+      "all-requested": 150121,
+      "ordinary-base": 85566,
+      "old16": 68495,
+      "common20": 51590
+    },
+    "phase_common20": {
+      "2018-2020": {
+        "observations": 37,
+        "cells": 15549,
+        "minimum_securities": 321,
+        "maximum_securities": 492
+      },
+      "2021-2022": {
+        "observations": 24,
+        "cells": 12155,
+        "minimum_securities": 492,
+        "maximum_securities": 523
+      },
+      "2023-2026-10-23": {
+        "observations": 46,
+        "cells": 23886,
+        "minimum_securities": 500,
+        "maximum_securities": 533
+      }
+    }
+  },
+  "source_scope_acceptance": "observed-version scope accepted for preregistered matched retrospective comparison",
+  "financial_vintage_completeness_certified": false,
+  "alternative_value_recoverability_evaluated": false,
+  "counterfactual_net_returns_evaluated": false,
+  "retained_limitations": [
+    "共同20池先于Y形成；比较只解释该可得样本内的新增信息，不外推全部历史800或全A。",
+    "科创/CDR缺采及CF截断非随机；缺格继续保留，不补造金额，不用新Y选择补采对象。",
+    "已观察版本的时点与算术通过，不认证发行人首版、完整修订历史或全部可恢复替代值。",
+    "历史已经被研究使用，仍为时间隔离回溯；资金采用必须等待全部预定净账户和压力比较。"
+  ]
+}

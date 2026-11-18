@@ -24,6 +24,7 @@ def module():
 def test_unaccepted_procedure_rejects_before_opening_model_inputs(monkeypatch):
     m = module()
     plan = json.loads((ROOT / 'studies/factor-research/economic-net-plan.json').read_text())
+    plan['execution_authorized'] = False
     monkeypatch.setattr(m.pd, 'read_parquet', lambda *a, **kw: pytest.fail('must reject before data read'))
     with pytest.raises(ValueError, match='freeze'):
         m.generate(Path('nonexistent-old'), Path('nonexistent-new'), Path('nonexistent-output'), plan)

@@ -56,7 +56,7 @@
     {
       "id": "S2",
       "name": "causal-panels-and-mature-labels",
-      "status": "in-progress",
+      "status": "completed",
       "evidence": [
         "src/quant_research/factors/features.py",
         "src/quant_research/factors/labels.py",
@@ -83,7 +83,7 @@
         "inputs/type5-q3-original-review.json",
         "inputs/price-warmup-dividend-review.json"
       ],
-      "current_limit": "历史800首批16输入已真实物化并独立验收：1403证券×107观察，2401936特征/450363标签，792364 TTM、765349 ratio、400892财富算术（43147行动行）；十个非ratio全格核状态/窗口时点，数值独立重算仅固定样本。type5全1403请求351非空/1052空、940新增投影版本；H1/Q3原件及更正链gold已核。全A自身范围、完整发行人vintage、复杂退出/执行仍未全域完成。",
+      "current_limit": "本批历史1403×107的原16与新增4因子输入、独立公式/时点、9821分区及12627 X分区已实际通过；common20为51590格，2023起每期500–533证券。227cap与560失败/未采请求及非随机科创缺口保留；不认证完整issuer vintage，不外推全A。",
       "completion": "Point-in-time feature and independent label audits pass, including exits and missing outcomes; all coverage losses explained."
     },
     {
@@ -101,9 +101,10 @@
         "studies/factor-research/results/2026-11-16__initial16-training__historical800/report.md",
         "studies/factor-research/evaluate_initial_factors.py",
         "studies/factor-research/describe_initial_factor_returns.py",
-        "studies/factor-research/diagnose_initial_style_strata.py"
+        "studies/factor-research/diagnose_initial_style_strata.py",
+        "studies/factor-research/diagnose_initial_tail_turnover.py"
       ],
-      "current_limit": "首批16×5/20/60×raw/adjusted×own/common的历史800训练矩阵192项已实际完成，192个有限主区块p值，BY最小q=1；是开发性信息而非全局搜索或采用确认。全A价格主轨自身覆盖仍未完成，方向不能由其他预测期或口径择优替换。 新四项固定568训练开发20格已真实执行，四条件区间均跨0；完整60检验账本另40未执行/q暂空，不作全A或资金结论。 旧训练h20毛分组收益相关及行业/规模/成交额分层、仅X暴露现已实际补齐，不改变已见外层或冻结组合；全A范围仍未完成。"
+      "current_limit": "首批16×5/20/60×raw/adjusted×own/common的历史800训练矩阵192项已实际完成，192个有限主区块p值，BY最小q=1；是开发性信息而非全局搜索或采用确认。全A价格主轨自身覆盖仍未完成，方向不能由其他预测期或口径择优替换。 新四项固定568训练开发20格已真实执行，四条件区间均跨0；完整60检验账本另40未执行/q暂空，不作全A或资金结论。 旧训练h20毛分组收益相关及行业/规模/成交额分层、仅X暴露现已实际补齐，不改变已见外层或冻结组合；全A范围仍未完成。 旧X原方向双尾目标变化及覆盖拆分已补齐，既有定向own均值保留；该纯X描述不代替新经济批实际净交易。"
     },
     {
       "id": "S4",
@@ -168,8 +169,8 @@
     "首批16本轮已完成：先读已归档report.md和decision.md，不重复运行旧输入错误或把训练/IC当最终成果。38账户全部过验账且独立重算，当前简单/学习均不配置资金；所有外层已消费，不能恢复未见身份。",
     "固定20%资本全42已完成：41新包+1旧引用，默认源门、原全账本与独立832/420标量及9门均过；正式report/decision已归档，研究建议20%卫星/80%核心，保留早期低实际股票暴露、成本/旧价/月差跨零反证。此分支不再调权重/相位或重跑，未部署。",
     "两条undated旧资格已完成并在当前资本协议冻结：strict-old-history-scope-review/validation及old_history_scope.py；实际两缓存、唯一原行与5份原件已另核，10专测过。仅对2015全现金起步的新买入排除两条精确旧资格阻断，600238保留B级转载/未恢复record-ex-pay且无法证明全部结清的限制；不再重复调查或重抓。",
-    "b5c72b7普通连接故障有限重试协议已由根完整源审、336父链及18Git依赖自检后真实起root39456/PID53044。看resilient-run/controller实际进度，进程活跃时禁止重复起/改源；明确终态才按同协议显式resume。原336/317和manual唯一恢复历史保留，0新费用；终态全来源/输入接受之前真实full Y仍关。",
-    "经济新full Y继续关闭。即使不采用repair child，原operating投影也会丢cap正面timing，错误救旧AG/GPA；不能直接接受旧投影+算术proof。新terminal timing builder/verifier/tests已17合成/52相关，先根完整源审及X-audit真实verifier绑定，再终态source冻结/有限4HTTP pilot/必要域裁决→timing-aware materialize/独立verify/X审计→最终freeze→scores五case四年度→full60两stage→53账户及汇总/资金判断。",
+    "root39456已exit1确认：4109合格、227cap、1ConnectionError、559未采；原unknown停止规则生效，不直接resume、不再改下载协议。完整源8781文件已独立audit与字节复制到resilient-final-terminal，inventory两SHA见checkpoint；560剩余请求集中科创/CDR，保留非随机覆盖限制。",
+    "新timing-aware输入及独立X验收均已完成，signature665dc940；根接受受限common20=51590格。最终plan SHA841f9df1、43源码/.venv/两输入证明/执行摘要/四诊断绑定已冻结，尚未新Y读取。先提交并启动五case×四年度scores；随后full60默认两stage、完整53账户、32配对汇总与最终资金判断。启动后冻结plan不再改字节。",
     "首批16训练解释性补充现已完成：512相关及43808分层格/1184仅X暴露保存于原实验，所有负值与undefined保留。特征相异≠收益独立；规模异质性不授权事后改股票范围。下一步做既定新20同样本增量，而非围绕旧16调参。",
     "剩余研究只完成已登记经济批，不无限耗尽73目录或另开全A轨。终态时点/版本/缺格接受必须先过新cap-timing链，之后走已备好的模型/53矩阵/32配对汇总。原值反事实净收益和完整issuer vintage仍是明确限制，不能把X可用性计数说成收益稳健；最终综合比较两工作线再结束总目标。"
   ],
@@ -230,7 +231,27 @@
       "status": "completed",
       "result": "studies/factor-research/results/2026-11-16__initial16-training__historical800/report.md",
       "command": ".venv/bin/python studies/factor-research/evaluate_initial_factors.py",
-      "descriptive_supplement": "512毛Q5-Q1时间相关/逐对有效日期、43808行业/规模/成交额分层及1184仅X暴露已实际归档；旧训练标签范围不变，无新p/方向/模型或资金决策。"
+      "descriptive_supplement": "512毛Q5-Q1时间相关/逐对有效日期、43808行业/规模/成交额分层及1184仅X暴露已实际归档；旧训练标签范围不变，无新p/方向/模型或资金决策。",
+      "x_tail_target_change_supplement": {
+        "status": "complete-old-training-X-only-description",
+        "source": "studies/factor-research/diagnose_initial_tail_turnover.py",
+        "source_commit": "49c0b0e",
+        "tests": "tests/test_initial_factor_tail_turnover.py",
+        "targeted_tests": 14,
+        "result": "studies/factor-research/results/2026-11-16__initial16-training__historical800/report.md",
+        "snapshot_cells": 2368,
+        "transition_cells": 2368,
+        "finite_transitions": 2304,
+        "first_observation_undefined": 64,
+        "root_exact_decomposition_checks": 2304,
+        "root_independent_visible_counts": 1184,
+        "root_scipy_fixed_transition": "amount_cv/common16/Q5,2018-01-05 to2018-02-02,87 to88 names,half-L1 exactly71/88",
+        "prior_evidence_preserved": "Sign-oriented own top20 average from existing combination fit_audit not overwritten. New rawQ1/Q5 and common16/coverage views supplement it.",
+        "interpretation": "X target weight changes, not actual traded turnover or cost lower bound. Additive pool/eligibility/common-weight terms separate from ex-post visible-intersection reranking; no selection/model changes or Y reads.",
+        "default_suite_passed": 1731,
+        "root_targeted_tests": 14,
+        "repository_validation": "passed"
+      }
     },
     "initial16_validation": {
       "status": "completed-no-capital-adoption",
@@ -1127,7 +1148,7 @@
       }
     },
     "economic_resilient_operating": {
-      "status": "root-started-after-independent-source-and-parent-review",
+      "status": "terminal-source-frozen-after-unknown-connection-failure",
       "owner": "/root",
       "parent_snapshot": "data/quant-research/experiments/factor-research/source-snapshots/resilient-parent-336-terminal",
       "inventory_sha256": "373625412a561c3b7d103d076f21bb27ada3810a9928d924f2a1a3121e7ae6f8",
@@ -1137,7 +1158,7 @@
       "policy": "新固定通用运营协议；旧090d8cf/4fa9f61及adapter d011冻结保留。历史源按其历史身份审，当前执行版本另绑。成功336不重发；当前父ReadTimeout已计1次；noHTTP(ReadTimeout/ConnectTimeout/SSLError)与known capacity在同一未成功请求分别累计3，交替不能清对方计数；30/60退避、完成后8秒、4897/run，timeout10/90，TLS验证/不跳转与原query/评估不变，未知HTTP/权限/额度/partial首止，无自动新run。",
       "network_performed": true,
       "new_y_read": false,
-      "next": "当前进程禁止重起/改执行源码。查看root39456与resilient-run/controller；仅明确终态且无exhausted/unknown阻断才显式--resume，同一协议无需另注册模式。终态audit/来源接受后用build_economic_operating_panel物化新源，再独立verify。",
+      "next": "原协议把ConnectionError归unknown，禁止直接resume；不再修改下载协议。终态已audit_parent并按8781文件SHA冻结，4HTTP pilot完成但不接正文；真实timing-aware面板已生成，独立核验及X覆盖审计后裁定来源范围，新full Y仍关闭。",
       "commit": "b5c72b7",
       "source": "studies/factor-research/operate_economic_resilient.py",
       "adapter": "studies/factor-research/build_economic_operating_panel.py",
@@ -1155,11 +1176,27 @@
       "output": "data/quant-research/experiments/factor-research/economic-research-range-capacity",
       "root_review": "根完整读wrapper及独立adapter，默认无网络/真实336 --check-parent及18当前Git源码身份自检独立通过；68定向测试和两validator通过，旧op/manual/d011未改。",
       "started_at_utc": "2026-11-17T15:38:00.900948+00:00",
-      "runtime_state": "root39456-live-confirmed;no-duplicate-start",
-      "last_observed_completed_roots": 2080,
-      "last_observed_runtime_status": "collecting",
-      "last_controller_update_utc": "2026-11-17T22:25:35.550693+00:00",
-      "last_observed_unresolved_caps": 184
+      "runtime_state": "root39456-exit1-confirmed",
+      "last_observed_completed_roots": 4109,
+      "last_observed_runtime_status": "stopped-on-access-or-input-failure",
+      "last_controller_update_utc": "2026-11-18T06:03:02.731191+00:00",
+      "last_observed_unresolved_caps": 227,
+      "source_snapshot": "data/quant-research/experiments/factor-research/source-snapshots/resilient-final-terminal",
+      "terminal_inventory": "data/quant-research/experiments/factor-research/source-snapshots/resilient-final-inventory.json",
+      "terminal_inventory_sha256": "c5affb7f37077cccbf1483df0598446150148aa3041c27d57787fc22e69caa85",
+      "terminal_inventory_file_sha256": "9c5441918514ba1b85cd615878219129cb0b4d38a5bb96b848ef19af4e89a940",
+      "terminal_file_count": 8781,
+      "terminal_failed_roots": 1,
+      "terminal_unattempted_roots": 559,
+      "terminal_failure": {
+        "request_id": "747afa6ca9e9aadcf229584721962c30a828da018db54131e10861ac93ac4eae",
+        "ts_code": "688100.SH",
+        "api_name": "cashflow",
+        "report_type": "4",
+        "exception_type": "ConnectionError",
+        "http_response_received": false
+      },
+      "remaining_source_scope": "560请求涉及92科创证券六槽全未采、688100.SH仅CF4失败/CF5未采、689009.SH六槽未采；非随机科技成长缺口，不等同560个X格或资金权重。"
     },
     "completed_capital_controls": {
       "status": "complete-two-controls-sealed-and-independently-recomputed;preserved-original-sources",
@@ -1187,7 +1224,7 @@
       "capital_adopted": false
     },
     "economic_component_repair": {
-      "status": "thin-pilot-engineering-and-independent-source-review-complete;real-selectors-unbound",
+      "status": "four-http-pilot-complete-contract-evidence-only",
       "owner": "/root/next_research_structural",
       "protocol": "studies/factor-research/economic-repair-protocol.md",
       "protocol_commit": "a75fe34",
@@ -1198,15 +1235,33 @@
       "source_policy": "最终父source/inventory与P依赖须终态后重算并冻结；按四因子own分别建金额需求，独立latest-period/reannouncement/correction timing屏障；不能以common20/旧16完整或当前公司类型省略历史需求。未闭父cap/负缺格保留，unknown不叫empty。",
       "selector_policy": "period有书面合同但未真实验证，首轮仅单财政期，不混公告窗；CF公告窗≤370天，offset预算0。父子共同域逐字段及重复数Counter，一条记录唯一入模所有者，未闭timing域不准救旧值。",
       "thin_entry_interface": "probe_economic_component_repair.py: default plan only; --check-plan offline exact≤4 terminal-bound selectors, --execute requires reviewed frozen plan and independent output. Single selector once, no pagination/split/automatic run; unknown/partial/identity/Counter contradiction stops. No panel/model/Y output.",
-      "network_performed": false,
+      "network_performed": true,
       "new_y_read": false,
-      "next": "活采集HTTP仍0；终态绑定完整父inventory/raw及已接受X后重算P与最多4 selectors，root先离线check-plan/完整源审具体manifest，再亲自执行；当前工程不授权真实请求或扩大预算。",
+      "next": "pilot仅作选择器合同证据，未证明完整issuer vintage；本批不接child正文、不扩请求。227cap和560缺采原状态保留，继续既有timing-aware输入/X验收。",
       "source": "studies/factor-research/probe_economic_component_repair.py",
       "tests": "tests/test_economic_component_repair_probe.py",
       "targeted_tests": 23,
       "independent_review": "根完整源审；独立审复现并闭合parent/sibling OBS/CAP已知generation矛盾，以及未选同issuer cap较新期漏读；23专测另跑通过。",
       "commit": "c60b162",
-      "terminal_preparation": "现有工具足够，无新生成器；600004.SH六关闭页及accepted X仅证明2018-01-05正面P下界2017Q3，候选3period+1短timing窗保持。真实父inventory/demand/plan仍须终态重核并一次绑定，当前0HTTP。"
+      "terminal_preparation": "终态实际六页与accepted X已重核P下界2017Q3；固定3period+1短timing窗已一次绑定并执行，4HTTP全部终态，无剩余扩采预算。",
+      "plan_sha256": "dfd0885248f95ff39b06050524cd096a6ab5d4badcc05d082e9d1625a00aac8c",
+      "plan": "data/quant-research/experiments/factor-research/economic-component-repair/plan.json",
+      "demand": "data/quant-research/experiments/factor-research/economic-component-repair/demand.json",
+      "output": "data/quant-research/experiments/factor-research/economic-component-repair/pilot",
+      "session_id": 7312,
+      "session_terminal": "7312-exit0-confirmed",
+      "http_attempts": 4,
+      "qualified_child_pages": 4,
+      "child_rows": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "period_filter_evidence": "three nonempty exact-period pages match their periods and parent common-domain Counter",
+      "snapshot_generation": "unproven-no-common-snapshot",
+      "child_amounts_admitted": false,
+      "actual_pilot_independent_review": "独立核全部4raw SHA/request/selector域，三period各1行并全部9字段Counter=1/1；frontier空且vacuous=0/0，count0冲突原状态保留，共同snapshot未证明；仅合同证据，不接正文。"
     },
     "old_entitlement_scope": {
       "status": "accepted-and-frozen;obsolete-pending-action-corrected",
@@ -1266,23 +1321,131 @@
       "all5_csv_hashes_verified": true,
       "read_label_tables": false,
       "alternative_versions_or_counterfactual_net_returns": "not-evaluated",
-      "interpretation": "Old partial-source X calibration only. Loader unrecoverable status does not prove collection completeness; selected type5 use is not proof no alternate vintage can be recovered."
+      "interpretation": "Old partial-source X calibration only. Loader unrecoverable status does not prove collection completeness; selected type5 use is not proof no alternate vintage can be recovered.",
+      "proof_consumer_update": {
+        "commit": "df9e6a6",
+        "targeted_tests": 48,
+        "root_source_review": "passed",
+        "kind_policy": "Legacy base proof and explicit terminal timing extension are separate; new path verifies allcurrent method/evidence/source-consistency flags before X tables.",
+        "real_new_source_read": false
+      }
     },
     "economic_cap_timing_preservation": {
-      "status": "real-source-acceptance-blocker-confirmed;independent-terminal-adapters-synthetic-engineering-complete-pending-root-review",
+      "status": "engineering-and-root-source-review-passed;new-real-terminal-source-not-yet-accepted",
       "owner": "/root/next_research_structural",
       "source": "studies/factor-research/build_economic_terminal_timing_panel.py",
       "verifier": "studies/factor-research/verify_economic_terminal_timing.py",
       "tests": "tests/test_economic_terminal_timing.py",
-      "synthetic_tests": 17,
-      "related_tests": 52,
+      "synthetic_tests": 24,
+      "related_tests": 59,
       "failure_demonstrated": "Original operating projection drops cap positive timing: CF cap announces2020Q1 on2020-04-25, body2020-06-01; observations2020-04-30/05-29 incorrectly keep2019FY AG/GPA ok. Legal original timing notice alone correctly advancesP and blocks old values.",
       "required_even_without_repair_child": true,
       "policy": "Original cap amounts/raw/coverage remain unchanged. Type1 uses original disclosure barriers;4/5 retain native availability/kind/priority as metadata-only versions; no cap money accepted, type1 not revision floor.",
       "root_release_gate": "Do not accept new full input using old operating projection plus old arithmetic proof alone. Root-review3 files+independent tests, explicitly wire X-audit to honest new verifier_kind/SHA/baseSHA; terminal only then real materialize/verify.",
       "runtime_live_dependencies_modified": false,
       "real_new_input_or_y_read": false,
-      "new_http_requests": 0
+      "new_http_requests": 0,
+      "commit": "25b922b",
+      "root_review": "Read complete builder/verifier/tests; original timing vs revision/type5 semantics preserved. Found identity-only cap-body restoration defect, amended with all8/9 fields and duplicate Counter in true common query domain; independent verifier reconstructs raw money consistency separately.",
+      "consumer_commit": "df9e6a6",
+      "consumer_source": "studies/factor-research/audit_economic_x_availability.py",
+      "consumer_tests": 48,
+      "root_related_tests": 87,
+      "default_suite_passed": 1717,
+      "live_dependencies_unchanged": "18 current files exactly match execution Git revision b5c72b7; root static SHA audit passed without input or network reads",
+      "next": "Do not rerun old bf710 calibration. Confirm collector39456 terminal first; freeze source/inventory, run bounded4HTTP pilot if needed, decide unresolved coverage/child use before Y. Materialize via timing builder, run independent timing verifier, then X-audit with exact new kind/current wrapper+base+builder/evidence bindings. Only accepted input/procedure freeze releases scores→full60→53.",
+      "source_sha256": {
+        "studies/factor-research/build_economic_terminal_timing_panel.py": "cbc4b427170b3569e443735ddd8af5c28204698589aaa8bcb9aad6e971673133",
+        "studies/factor-research/verify_economic_terminal_timing.py": "5eb7284abf170c146098904c23bfa3ad84d1bdc332923942b9bb78dbcca7ef2f",
+        "studies/factor-research/audit_economic_x_availability.py": "529e10c52ccd7502ace2c3321104cd88d235d3d31336585fbae2b4b6ff2ff239"
+      }
+    },
+    "economic_account_execution_operation": {
+      "status": "existing-entry-read-only-reviewed;conditional-two-group-operation-not-executed",
+      "groups": {
+        "A": [
+          "primary",
+          "ablation",
+          "stress"
+        ],
+        "B": [
+          "capacity",
+          "reference"
+        ]
+      },
+      "counts": {
+        "A_signals": 21,
+        "B_signals": 20,
+        "B_references": 12,
+        "all_distinct_cases": 53
+      },
+      "invariant": "Same frozen software/plan/scores/trading/benchmark; two independent new output roots; no shared matrix-summary; no investment/model/parameter changes.",
+      "reference_policy": "When starting fresh use empty/nonexistent external reference-root to make native reference creation explicit; report actual per-call new/reused counts.",
+      "consolidation": "After both groups actually terminal and complete, retain original A/B bundles and receipts; byte-verified copy unique53 case directories, then full matrix strict resume/full-ledger review; never hand-merge group summaries or choose cases by returns.",
+      "normal_counts": "A/B first native41signals+12refs; final consolidation new0/reuse41signals,new0/reuse12refs. These are current-batch B refs, not external old references; if actual strict resume reruns anything count it.",
+      "performance_tradeoff": "Extra serial audit and double prepared-input memory may offset native speedup. Choose standard single full53 invocation if resources/timing do not justify grouping; no new scheduler required.",
+      "root_static_registry_check": "21/32 IDs disjoint, union exact53 verified without data/targets",
+      "real_cases_started": 0
+    },
+    "economic_terminal_input": {
+      "status": "accepted-observed-source-for-registered-matched-comparison",
+      "owner": "/root",
+      "session_id": 35707,
+      "source": "studies/factor-research/build_economic_terminal_timing_panel.py",
+      "output": "data/quant-research/experiments/factor-research/economic-terminal-timing-panel",
+      "source_contract": "data/quant-research/experiments/factor-research/economic-terminal-source-contract.json",
+      "range_snapshot": "data/quant-research/experiments/factor-research/source-snapshots/resilient-final-terminal",
+      "anchor_snapshot": "data/quant-research/experiments/factor-research/source-snapshots/datahub-default-114-terminal",
+      "legacy": "data/quant-research/experiments/factor-research/next-economic-collection",
+      "child_amounts_admitted": false,
+      "new_y_read": false,
+      "next": "来源、时点、公式及X已实际独立通过，根接受明确受限common20；提交完整冻结后先运行generate_economic_scores，再full60默认两stage、53矩阵和完整汇总。冻结plan开始消费Y后不再改字节，进度仅更新program。",
+      "materialization_terminal": "35707-exit0-confirmed",
+      "run_signature": "665dc940e012c2f30b459b4f04c10339f46d2c4fe092d5f77538e48dc9310827",
+      "requested_symbols": 1403,
+      "observations": 107,
+      "input_rows": 150121,
+      "factor_rows": 600484,
+      "verification_session_id": 31989,
+      "verification_output": "data/quant-research/experiments/factor-research/economic-terminal-input-verification",
+      "verification_terminal": "31989-exit0-confirmed",
+      "independent_proof": "studies/factor-research/inputs/economic-terminal-input-acceptance.json",
+      "ok_factor_cells": 444124,
+      "checked_partition_files": 9821,
+      "statement_components": 725313,
+      "x_audit_session_id": 90542,
+      "x_audit_output": "data/quant-research/experiments/factor-research/economic-terminal-x-availability",
+      "x_audit_terminal": "90542-exit0-confirmed",
+      "x_grid_counts": {
+        "all-requested": 150121,
+        "ordinary-base": 85566,
+        "old16": 68495,
+        "common20": 51590
+      },
+      "checked_x_partition_files": 12627,
+      "x_summary_sha256": "1816f72c5cd485aa72c543aa15c41e5f67c085dceea545e1891a64cf2096a604",
+      "source_scope_review": "studies/factor-research/inputs/economic-terminal-source-review.json",
+      "source_scope_review_sha256": "a090517b2acc0de79b6f2472647e85b1f548c16475a27444485fac6b699b65e0"
+    },
+    "economic_final_freeze": {
+      "status": "pre-target-freeze-complete-awaiting-score-start",
+      "plan": "studies/factor-research/economic-net-plan.json",
+      "plan_sha256": "841f9df1b72093d0d3fc0f71f6d2b7bae88be0a4dbf6057e40c1e200a98a9d36",
+      "algorithm_sources": 43,
+      "source_scope": "1403×107请求网格；同common20有限可见X，非全历史800/全A完整财务覆盖。",
+      "software_environment": {
+        "python": "3.12.9",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "pyarrow": "19.0.1",
+        "scipy": "1.13.1",
+        "sklearn": "1.6.1"
+      },
+      "header_gates": "root and independent reviewer pass; description-only X audit correction rechecked before Y",
+      "x_description_correction": "旧bf710句改为通用X-only不放行Y说明；原数值/来源字段及5CSV SHA逐项完全不变，没有重算或读取Y。",
+      "default_suite_passed": 1731,
+      "new_targets_read": false,
+      "deployment": false
     }
   },
   "research_history_visibility": [
@@ -1436,6 +1599,13 @@
         "changed_result_validation": "passed",
         "all_original_and_supplement_artifact_hashes": "verified",
         "gzip_uncompressed_content": "verified"
+      },
+      "x_tail_target_change": {
+        "finite_transitions": 2304,
+        "undefined_first": 64,
+        "source_commit": "49c0b0e",
+        "selection_changed": false,
+        "labels_read": false
       }
     },
     "capital42": {

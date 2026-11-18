@@ -146,3 +146,119 @@ def test_initial_acceptance_run_identity_must_match_summary():
     with pytest.raises(ValueError,match='initial independent acceptance'):
         AUDIT.check_proofs(initial,accepted,economic,{},dict(initial_summary='ih',initial_verifier='iv'),
             expected_initial='i',expected_economic='e')
+
+
+def proof_fixture(timing=False):
+    initial=dict(run_signature='i',requested_symbols=1403,observations=107)
+    accepted=dict(passed=True,run_signature='i',summary_sha256='ih',verifier_sha256='iv')
+    economic=dict(run_signature='e',requested_symbols=1403,observations=107,versions=dict(
+        initial_summary_sha256='ih',initial_acceptance_sha256='ia',initial_run_signature='i'))
+    proof=dict(passed=True,status='passed-input-arithmetic-time-and-grid',run_signature='e',
+        summary_sha256='eh',input_binding_sha256='ib',verifier_sha256='ev',
+        source_summaries=dict(initial_summary_sha256='ih',initial_acceptance_sha256='ia'),
+        read_label_tables=False,computed_strategy_returns=False)
+    hashes=dict(initial_summary='ih',initial_acceptance='ia',initial_verifier='iv',economic_summary='eh',
+        economic_binding='ib',economic_verifier='ev')
+    evidence=None
+    if timing:
+        evidence=dict(schema_version=1,scope='terminal-cap-positive-timing-only',
+            baseline_source_fingerprints={'source':'frozen'},entries=[dict(used_for_timing=True),dict(used_for_timing=False)])
+        digest=AUDIT.identity(evidence['entries'])
+        artifact=dict(path='cap-timing-evidence.json',sha256='cap-sha',entries_sha256=digest,schema_version=1)
+        economic['cap_timing_evidence']=artifact.copy()
+        economic['versions']['complement']=dict(evidence['baseline_source_fingerprints'],terminal_cap_timing=dict(
+            schema_version=1,entries_sha256=digest,entry_count=2,builder_sha256='builder-sha'))
+        proof.update(verifier_kind='terminal-cap-timing-extension',verifier_sha256='wrapper-sha',base_verifier_sha256='ev',
+            cap_timing_evidence=artifact.copy(),cap_timing_entries=2,used_cap_timing_entries=1,
+            terminal_source_fingerprints_sha256=AUDIT.identity(evidence['baseline_source_fingerprints']),
+            source_coverage_unchanged=True,cap_amounts_read_as_inputs=False,
+            cap_source_consistency_checked=True,cap_qualified_common_domain_checks=0)
+        hashes.update(economic_verifier='wrapper-sha',economic_base_verifier='ev',
+            economic_timing_builder='builder-sha',cap_timing_evidence='cap-sha')
+    return initial,accepted,economic,proof,hashes,evidence
+
+
+def check_fixture(f):
+    initial,accepted,economic,proof,hashes,evidence=f
+    return AUDIT.check_proofs(initial,accepted,economic,proof,hashes,
+        expected_initial='i',expected_economic='e',cap_timing_evidence=evidence)
+
+
+def test_valid_legacy_and_explicit_timing_extension_have_distinct_verifiers():
+    check_fixture(proof_fixture())
+    check_fixture(proof_fixture(True))
+
+
+@pytest.mark.parametrize('mutation',['unknown-kind','explicit-null-kind','wrong-wrapper','wrong-base','wrong-builder',
+    'summary-evidence','proof-evidence','actual-file-sha','actual-entries','proof-count','tag-count','artifact-schema-bool',
+    'used-count','entry-used-not-bool','scope-changed','amounts-used','baseline-mismatch','noncanonical-path',
+    'consistency-flag-missing','consistency-flag-false','consistency-flag-nonbool',
+    'consistency-count-missing','consistency-count-negative','consistency-count-false',
+    'consistency-count-true','consistency-count-float'])
+def test_timing_proof_binding_contradictions_fail_before_x_reads(monkeypatch,mutation):
+    f=proof_fixture(True);_,_,economic,proof,hashes,evidence=f
+    def fail(*args,**kwargs):raise AssertionError('opened X partition before rejection')
+    monkeypatch.setattr(AUDIT,'read_x',fail)
+    if mutation=='unknown-kind':proof['verifier_kind']='other-verifier'
+    elif mutation=='explicit-null-kind':proof['verifier_kind']=None
+    elif mutation=='wrong-wrapper':proof['verifier_sha256']='ev'
+    elif mutation=='wrong-base':proof['base_verifier_sha256']='wrong'
+    elif mutation=='wrong-builder':hashes['economic_timing_builder']='wrong'
+    elif mutation=='summary-evidence':economic['cap_timing_evidence']['entries_sha256']='wrong'
+    elif mutation=='proof-evidence':proof['cap_timing_evidence']['sha256']='wrong'
+    elif mutation=='actual-file-sha':hashes['cap_timing_evidence']='wrong'
+    elif mutation=='actual-entries':evidence['entries'].append(dict(used_for_timing=True))
+    elif mutation=='proof-count':proof['cap_timing_entries']=1
+    elif mutation=='tag-count':economic['versions']['complement']['terminal_cap_timing']['entry_count']=1
+    elif mutation=='artifact-schema-bool':
+        economic['cap_timing_evidence']['schema_version']=True;proof['cap_timing_evidence']['schema_version']=True
+    elif mutation=='used-count':proof['used_cap_timing_entries']=2
+    elif mutation=='entry-used-not-bool':evidence['entries'][0]['used_for_timing']=1
+    elif mutation=='scope-changed':proof['source_coverage_unchanged']=False
+    elif mutation=='amounts-used':proof['cap_amounts_read_as_inputs']=True
+    elif mutation=='consistency-flag-missing':proof.pop('cap_source_consistency_checked')
+    elif mutation=='consistency-flag-false':proof['cap_source_consistency_checked']=False
+    elif mutation=='consistency-flag-nonbool':proof['cap_source_consistency_checked']=1
+    elif mutation=='consistency-count-missing':proof.pop('cap_qualified_common_domain_checks')
+    elif mutation=='consistency-count-negative':proof['cap_qualified_common_domain_checks']=-1
+    elif mutation=='consistency-count-false':proof['cap_qualified_common_domain_checks']=False
+    elif mutation=='consistency-count-true':proof['cap_qualified_common_domain_checks']=True
+    elif mutation=='consistency-count-float':proof['cap_qualified_common_domain_checks']=0.0
+    elif mutation=='baseline-mismatch':evidence['baseline_source_fingerprints']['source']='changed'
+    elif mutation=='noncanonical-path':
+        economic['cap_timing_evidence']['path']='elsewhere.json';proof['cap_timing_evidence']['path']='elsewhere.json'
+    with pytest.raises(ValueError):check_fixture(f)
+
+
+def test_timing_evidence_cannot_be_downgraded_to_legacy_proof():
+    f=proof_fixture(True);f[3].pop('verifier_kind');f[3]['verifier_sha256']='ev';f[4]['economic_verifier']='ev'
+    with pytest.raises(ValueError,match='legacy'):
+        check_fixture(f)
+
+
+def test_unknown_kind_run_rejects_before_hashing_sources_or_opening_x(tmp_path,monkeypatch):
+    proof=tmp_path/'proof/acceptance.json'
+    def read(path):
+        assert Path(path)==proof
+        return dict(verifier_kind='unregistered')
+    def fail(*args,**kwargs):raise AssertionError('source opened before kind rejection')
+    monkeypatch.setattr(AUDIT,'read_json',read);monkeypatch.setattr(AUDIT,'sha',fail);monkeypatch.setattr(AUDIT,'read_x',fail)
+    with pytest.raises(ValueError,match='verifier kind'):
+        AUDIT.run(tmp_path/'initial',tmp_path/'economic',proof,tmp_path/'output')
+
+
+def test_only_timing_kind_binds_wrapper_base_and_canonical_evidence(tmp_path):
+    legacy=AUDIT.economic_proof_paths(tmp_path,{})
+    assert legacy==dict(economic_verifier=AUDIT.HERE/'verify_economic_inputs.py')
+    timing=AUDIT.economic_proof_paths(tmp_path,dict(verifier_kind='terminal-cap-timing-extension'))
+    assert timing['economic_verifier']==AUDIT.HERE/'verify_economic_terminal_timing.py'
+    assert timing['economic_base_verifier']==AUDIT.HERE/'verify_economic_inputs.py'
+    assert timing['economic_timing_builder']==AUDIT.HERE/'build_economic_terminal_timing_panel.py'
+    assert timing['cap_timing_evidence']==tmp_path/'cap-timing-evidence.json'
+
+
+def test_canonical_timing_evidence_cannot_resolve_to_another_file(tmp_path):
+    other=tmp_path/'another.json';other.write_text('{}')
+    (tmp_path/'cap-timing-evidence.json').symlink_to(other)
+    with pytest.raises(ValueError,match='canonical'):
+        AUDIT.economic_proof_paths(tmp_path,dict(verifier_kind='terminal-cap-timing-extension'))

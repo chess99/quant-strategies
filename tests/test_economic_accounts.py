@@ -66,7 +66,10 @@ def fixture(tmp_path,monkeypatch):
 
 
 def test_unreleased_account_entry_stops_before_reading_execution_or_prediction_data(tmp_path,monkeypatch):
-    m=module();plan=ROOT/'studies/factor-research/economic-net-plan.json'
+    m=module();plan=tmp_path/'unreleased-net-plan.json'
+    value=json.loads((ROOT/'studies/factor-research/economic-net-plan.json').read_text())
+    value['execution_authorized']=False
+    plan.write_text(json.dumps(value))
     monkeypatch.setattr(m.pd,'read_parquet',lambda *a,**k:pytest.fail('must stop before data read'))
     with pytest.raises(ValueError,match='freeze'):
         m.prepare_inputs(plan_path=plan,trading_dir=tmp_path,scores_dir=tmp_path,benchmark_dir=tmp_path)

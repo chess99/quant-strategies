@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "status": "passed-input-arithmetic-time-and-grid",
+  "run_signature": "665dc940e012c2f30b459b4f04c10339f46d2c4fe092d5f77538e48dc9310827",
+  "summary_sha256": "eb4b09a749bf1cf1827da0b2afa8d8abfb53185c1b18f55aa9a78f82fb520564",
+  "input_binding_sha256": "a4b85afcdf3e9a9f120ee2d5d7c7bca4f2533961f599d1e21e6b154380064b65",
+  "verifier_sha256": "5eb7284abf170c146098904c23bfa3ad84d1bdc332923942b9bb78dbcca7ef2f",
+  "finished_at_utc": "2026-11-18T06:56:29.440816+00:00",
+  "requested_symbols": 1403,
+  "observations": 107,
+  "ok_factor_cells": 444124,
+  "statement_components": 725313,
+  "income_dependency_checks": 396829,
+  "checked_partition_files": 9821,
+  "checked_source_partition_files": 4209,
+  "input_rows": 150121,
+  "factor_cells": 600484,
+  "lineage_rows": 1175676,
+  "retained_raw_statement_rows": 264465,
+  "ok_by_factor": {
+    "asset_growth_yoy": 124419,
+    "gross_profit_to_assets": 125077,
+    "cashflow_yield_ttm": 94752,
+    "accruals_to_assets": 99876
+  },
+  "source_summaries": {
+    "initial_summary_sha256": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+    "initial_acceptance_sha256": "2a3c32d2ed12c008b7de17afb389c162ea7eea674ec511fcf996fec48dd5b89c",
+    "correction_source_sha256": "692144bfe63e4cdd4570a8e92d078496de7f14b61743a093a668cece5d816159"
+  },
+  "read_label_tables": false,
+  "computed_ic": false,
+  "computed_models": false,
+  "computed_strategy_returns": false,
+  "complete_financial_versions_certified": false,
+  "full_financial_history_certified": false,
+  "scope": "given generated grid, independently audited terminal source, cap ordinal metadata, supplied component versions, arithmetic and causal dependency times only",
+  "limitations": [
+    "不认证发行人首版、完整更正历史或采集完整性；income依赖复核以已接受的组件lineage为来源。",
+    "原始JSON金额经Parquet发生的null/NaN与整值float编码差异仅作有限等价身份匹配；不变更金额或日期。",
+    "cap仅提供已见原件的披露时点；未把截断页金额或未观测记录恢复为可用输入。"
+  ],
+  "base_verifier_sha256": "80d3c75eb0eaf4eff6692ab94925b7609cb5ef4da3d164deae37adb60434a308",
+  "verifier_kind": "terminal-cap-timing-extension",
+  "cap_timing_evidence": {
+    "path": "cap-timing-evidence.json",
+    "sha256": "d015c53c4954cd198af48d767474c7497987075197f18855bcea849c59383845",
+    "entries_sha256": "2f8cc7d3e0e229f8af90a8322079c226bd5ce91f60c351754b91e0b3d0db71f0",
+    "schema_version": 1
+  },
+  "cap_timing_entries": 22800,
+  "used_cap_timing_entries": 22800,
+  "terminal_source_fingerprints_sha256": "aecdf11b7077ca12ac57116e6520959206333822e691ea4c43ce3baa2edb50c1",
+  "source_coverage_unchanged": true,
+  "cap_amounts_read_as_inputs": false,
+  "cap_source_consistency_checked": true,
+  "cap_qualified_common_domain_checks": 1
+}

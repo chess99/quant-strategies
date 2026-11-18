@@ -1,0 +1,71 @@
+{
+  "status": "completed-old-training-X-only-target-change-description",
+  "input_run_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+  "input_bindings": {
+    "summary_sha256": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+    "acceptance_sha256": "2a3c32d2ed12c008b7de17afb389c162ea7eea674ec511fcf996fec48dd5b89c",
+    "verifier_sha256": "c63aee39552af5efe669c46ffb236a4a2c270b5cb4473188a951d4ce1cacd132",
+    "contract_sha256": "b2bc9c91d22377b184c987b950a95a12647312ce29eda73cceacf2439fac3712"
+  },
+  "period": {
+    "start": "2018-01-02",
+    "end": "2020-12-31"
+  },
+  "observation_dates": 37,
+  "factor_ids": [
+    "amount_level_20",
+    "amount_cv_20",
+    "turnover_level_20",
+    "turnover_cv_20",
+    "amihud_20",
+    "return_20",
+    "return_63",
+    "return_252",
+    "momentum_252_skip20",
+    "volatility_63",
+    "earnings_yield_ttm",
+    "sales_yield_ttm",
+    "operating_profit_yield_ttm",
+    "operating_margin_ttm",
+    "gross_margin_ttm",
+    "net_margin_ttm"
+  ],
+  "snapshot_cells": 2368,
+  "transition_cells": 2368,
+  "transition_status_counts": {
+    "ok": 2304,
+    "first_observation": 64
+  },
+  "snapshot_status_counts": {
+    "ok": 2368
+  },
+  "all_exact_decompositions_closed": true,
+  "read_label_tables": false,
+  "new_economic_y_read": false,
+  "changed_signs_representatives_or_models": false,
+  "previous_partial_evidence": "Existing initial16 inner-validation comparison fit_audit retains sign-oriented own top20 average turnover/transition counts; not overwritten or used for new selection.",
+  "rules": {
+    "tails": "Raw unsigned X only; average-rank ties preserved; ceil(rank percentile*5)-1, Q1/Q5 separately equal weighted.",
+    "changes": "Adjacent registered20-session observation targets; half-L1 with exact rational decomposition into pool-boundary, eligibility-boundary and common-visible-symbol weight changes.",
+    "common_view": "Independently rerank each date on the two-date visible intersection and reconstruct each tail. Separate descriptive view; not additive to full-target changes and not causal attribution.",
+    "undefined": "First observation, missing date, insufficient/constant X or empty tail is undefined; no bridging, no empty-tail cash liquidation."
+  },
+  "limitations": [
+    "Pure-X tail groups differ from prior valid-Y-conditioned gross-return groups.",
+    "Target changes contain no price drift, orders, execution or fees; neither actual turnover nor a transaction-cost lower bound.",
+    "Common-visible weight changes in the additive partition include normalization/cutpoint effects; they are not pure ranking changes.",
+    "Own and common16 feature coverage can change. Historical800 and input-vintage limitations remain; no capital admission filter.",
+    "All16/each cohort/both raw tails retained. No p-value search, annualization, return or investment adoption conclusion."
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/diagnose_initial_tail_turnover.py"
+    ]
+  },
+  "artifacts_sha256": {
+    "tail-snapshots.csv": "6523bc8f4e26a51dc71e4ae5ec8e81811dd2a5642d0056b1fe21f5796d0674bc",
+    "tail-transitions.csv": "4f4d2c9ec187cf1c2087f16d6d899f82b50e04115c49daccd198a09f90253e3c",
+    "tail-turnover-summary.csv": "d447f520f1e64dd17a866500aa6b677c14bee8ebc60b02eb0fd6443acb8f1222"
+  }
+}

@@ -30,6 +30,8 @@ FACTOR_FIELDS={
     'accruals_to_assets':('net_income_minus_cashflow_ttm','average_total_assets')}
 ECONOMIC_FACTORS=tuple(FACTOR_FIELDS)[-4:]
 SCOPES=('all-requested','ordinary-base','factor-own','old16','common20')
+TIMING_KIND='terminal-cap-timing-extension'
+TIMING_EVIDENCE='cap-timing-evidence.json'
 
 
 def require(condition,message):
@@ -147,7 +149,64 @@ def loss_patterns(old16,eligible,states):
     return patterns
 
 
-def check_proofs(initial,accepted,economic,proof,hashes,*,expected_initial,expected_economic):
+def proof_kind(proof):
+    if 'verifier_kind' not in proof:return 'legacy-base-verifier'
+    require(proof['verifier_kind']==TIMING_KIND,'economic verifier kind is not registered')
+    return TIMING_KIND
+
+
+def economic_proof_paths(directory,proof):
+    if proof_kind(proof)=='legacy-base-verifier':
+        return dict(economic_verifier=HERE/'verify_economic_inputs.py')
+    directory=Path(directory).resolve();evidence=directory/TIMING_EVIDENCE
+    require(evidence.resolve()==evidence,'cap timing evidence is not the canonical file')
+    return dict(economic_verifier=HERE/'verify_economic_terminal_timing.py',
+        economic_base_verifier=HERE/'verify_economic_inputs.py',
+        economic_timing_builder=HERE/'build_economic_terminal_timing_panel.py',cap_timing_evidence=evidence)
+
+
+def check_timing_evidence(economic,proof,hashes,evidence):
+    require(proof.get('base_verifier_sha256')==hashes.get('economic_base_verifier')
+        and bool(hashes.get('economic_base_verifier')),'terminal timing base verifier mismatch')
+    require(proof.get('source_coverage_unchanged') is True and proof.get('cap_amounts_read_as_inputs') is False,
+        'terminal timing source coverage/amount isolation mismatch')
+    require(proof.get('cap_source_consistency_checked') is True
+        and type(proof.get('cap_qualified_common_domain_checks')) is int
+        and proof['cap_qualified_common_domain_checks']>=0,
+        'terminal timing cap/qualified source consistency check is missing or invalid')
+    require(isinstance(evidence,dict) and type(evidence.get('schema_version')) is int
+        and evidence['schema_version']==1 and evidence.get('scope')=='terminal-cap-positive-timing-only'
+        and isinstance(evidence.get('entries'),list),'terminal timing evidence schema mismatch')
+    entries=evidence['entries']
+    require(all(isinstance(e,dict) and type(e.get('used_for_timing')) is bool for e in entries),
+        'terminal timing entry use flags must be explicit booleans')
+    entry_sha=identity(entries)
+    artifact=dict(path=TIMING_EVIDENCE,sha256=hashes.get('cap_timing_evidence'),entries_sha256=entry_sha,schema_version=1)
+    require(bool(artifact['sha256']) and isinstance(economic.get('cap_timing_evidence'),dict)
+        and isinstance(proof.get('cap_timing_evidence'),dict)
+        and identity(economic['cap_timing_evidence'])==identity(artifact)
+        and identity(proof['cap_timing_evidence'])==identity(artifact),
+        'terminal timing summary/proof/actual evidence mismatch')
+    require(type(proof.get('cap_timing_entries')) is int and proof['cap_timing_entries']==len(entries)
+        and type(proof.get('used_cap_timing_entries')) is int
+        and proof['used_cap_timing_entries']==sum(e['used_for_timing'] for e in entries),
+        'terminal timing proof entry count mismatch')
+    complement=economic['versions'].get('complement')
+    require(isinstance(complement,dict),'terminal timing source complement missing')
+    baseline=dict(complement);tag=baseline.pop('terminal_cap_timing',None)
+    expected_tag=dict(schema_version=1,entries_sha256=entry_sha,entry_count=len(entries),
+        builder_sha256=hashes.get('economic_timing_builder'))
+    require(isinstance(tag,dict) and type(tag.get('schema_version')) is int
+        and type(tag.get('entry_count')) is int and bool(expected_tag['builder_sha256']) and tag==expected_tag,
+        'terminal timing summary tag/current builder mismatch')
+    require(isinstance(evidence.get('baseline_source_fingerprints'),dict)
+        and identity(evidence['baseline_source_fingerprints'])==identity(baseline)
+        and proof.get('terminal_source_fingerprints_sha256')==identity(baseline),
+        'terminal timing baseline source fingerprint mismatch')
+
+
+def check_proofs(initial,accepted,economic,proof,hashes,*,expected_initial,expected_economic,cap_timing_evidence=None):
+    kind=proof_kind(proof)
     require(initial['run_signature']==expected_initial and economic['run_signature']==expected_economic,'expected input run mismatch')
     require(accepted.get('passed') is True and accepted.get('run_signature')==initial['run_signature']
         and accepted.get('summary_sha256')==hashes['initial_summary']
@@ -165,6 +224,15 @@ def check_proofs(initial,accepted,economic,proof,hashes,*,expected_initial,expec
         'economic proof initial source binding mismatch')
     require(proof.get('read_label_tables') is False and proof.get('computed_strategy_returns') is False,
         'economic acceptance must be an X-only independent proof')
+    if kind==TIMING_KIND:
+        check_timing_evidence(economic,proof,hashes,cap_timing_evidence)
+    else:
+        extension_fields={'base_verifier_sha256','cap_timing_evidence','cap_timing_entries','used_cap_timing_entries',
+            'terminal_source_fingerprints_sha256','source_coverage_unchanged','cap_amounts_read_as_inputs',
+            'cap_source_consistency_checked','cap_qualified_common_domain_checks'}
+        require(not (extension_fields & set(proof)) and 'cap_timing_evidence' not in economic
+            and 'terminal_cap_timing' not in versions.get('complement',{}),
+            'legacy proof cannot stand in for terminal timing evidence')
     require(initial['requested_symbols']==economic['requested_symbols']==1403
         and initial['observations']==economic['observations']==107,'full registered X grid required')
 
@@ -196,12 +264,17 @@ def reject_output_overlap(initial_dir,economic_dir,proof_path,output):
 def run(initial_dir,economic_dir,proof_path,output,*,expected_initial=INITIAL_RUN,expected_economic=CALIBRATION_RUN):
     reject_output_overlap(initial_dir,economic_dir,proof_path,output)
     initial_dir,economic_dir=Path(initial_dir),Path(economic_dir)
+    proof=read_json(proof_path)
     paths=dict(initial_summary=initial_dir/'summary.json',initial_acceptance=initial_dir/'acceptance.json',
         initial_verifier=HERE/'verify_initial_panel.py',economic_summary=economic_dir/'summary.json',
-        economic_binding=economic_dir/'input-binding.json',economic_verifier=HERE/'verify_economic_inputs.py',economic_proof=Path(proof_path))
+        economic_binding=economic_dir/'input-binding.json',economic_proof=Path(proof_path))
+    paths.update(economic_proof_paths(economic_dir,proof))
     hashes={name:sha(path) for name,path in paths.items()}
-    initial,accepted,economic,proof=(read_json(paths[k]) for k in ['initial_summary','initial_acceptance','economic_summary','economic_proof'])
-    check_proofs(initial,accepted,economic,proof,hashes,expected_initial=expected_initial,expected_economic=expected_economic)
+    require(read_json(paths['economic_proof'])==proof,'economic proof changed during header binding')
+    initial,accepted,economic=(read_json(paths[k]) for k in ['initial_summary','initial_acceptance','economic_summary'])
+    timing_evidence=read_json(paths['cap_timing_evidence']) if proof_kind(proof)==TIMING_KIND else None
+    check_proofs(initial,accepted,economic,proof,hashes,expected_initial=expected_initial,
+        expected_economic=expected_economic,cap_timing_evidence=timing_evidence)
     require(read_json(paths['economic_binding'])==dict(run_signature=economic['run_signature'],versions=economic['versions'])
         and identity(economic['versions'])==economic['run_signature'],'economic input binding identity mismatch')
     old_factors=initial['factors'];factor_ids=old_factors+list(ECONOMIC_FACTORS)
@@ -295,6 +368,7 @@ def run(initial_dir,economic_dir,proof_path,output,*,expected_initial=INITIAL_RU
     for name,table in tables.items():table.to_csv(output/name,index=False)
     result=dict(status='completed-x-availability-description',initial_run_signature=initial['run_signature'],economic_run_signature=economic['run_signature'],
         source_proof_sha256=hashes,checked_x_partition_files=files_checked,requested_symbols=1403,observations=107,
+        economic_verifier_kind=proof_kind(proof),
         grid_counts={scope:sum(n for (day,label),n in coverage.items() if label==scope) for scope in ['all-requested','ordinary-base','old16','common20']},
         factor_ids=factor_ids,scopes=list(SCOPES),source_collection_completeness='not-evaluated-by-this-audit',
         supplied_full_financial_history_certified=economic.get('full_financial_history_certified') is True,
@@ -309,7 +383,7 @@ def run(initial_dir,economic_dir,proof_path,output,*,expected_initial=INITIAL_RU
             'Unavailable aggregate income and incompatible periods retain blocking reasons without invented version dependencies.',
             'Input statuses and version component counts can overlap; only grid-loss patterns are mutually exclusive.',
             'No financial lineage is fabricated for nonfinancial factors; no missing amounts, fallback versions or financial values are imputed.',
-            'Calibration on bf710 is a partial-source X description, not acceptance of the pending expanded source or release of new Y.'],
+            'This X-only audit does not release target statistics or account execution; source-scope acceptance is a separate decision.'],
         source=dict(kind='local-reference',files=['studies/factor-research/audit_economic_x_availability.py']),
         artifacts_sha256={name:sha(output/name) for name in tables})
     (output/'x-coverage-summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n')

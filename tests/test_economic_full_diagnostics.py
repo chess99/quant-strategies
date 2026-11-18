@@ -44,11 +44,15 @@ def synthetic():
     return plan,*frames
 
 
-def test_full_gate_rejects_before_any_model_or_target_input(monkeypatch):
+def test_full_gate_rejects_before_any_model_or_target_input(tmp_path,monkeypatch):
     m=module()
+    plan=json.loads((ROOT/'studies/factor-research/economic-net-plan.json').read_text())
+    plan['execution_authorized']=False
+    unreleased=tmp_path/'unreleased-net-plan.json'
+    unreleased.write_text(json.dumps(plan))
     monkeypatch.setattr(m.pd,'read_parquet',lambda *a,**kw:pytest.fail('no input before full procedure freeze'))
     with pytest.raises(ValueError,match='freeze'):
-        m.load_release(ROOT/'studies/factor-research/economic-net-plan.json')
+        m.load_release(unreleased)
 
 
 @pytest.mark.parametrize('damage',[None,'missing-source','changed-prefix','changed-definition-path'])

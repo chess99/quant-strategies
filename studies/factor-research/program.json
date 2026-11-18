@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "study_id": "factor-research",
-  "updated_on": "2026-11-18",
-  "status": "active",
+  "updated_on": "2026-11-19",
+  "status": "completed",
   "objective": "实际执行可复验的因子发现、去重与条件增量、简单/学习组合、策略映射、组级消融和成本容量研究，形成可采用候选或有证据的淘汰结论；资金规模不作为因子发现前置限制。",
   "execution_authority": {
     "plan": "README.md",
@@ -13,8 +13,8 @@
   },
   "artifact_path_convention": "Paths beginning src/, tests/ or studies/ are repository-relative; local filenames are relative to this program directory.",
   "system_goal_handoff": {
-    "status": "active",
-    "objective_text_update": "unavailable-through-current-tools-while-goal-is-unfinished",
+    "status": "completed-registered-batch",
+    "objective_text_update": "Original wording retained; effective user-approved batch completed with actual positive and negative evidence.",
     "effective_scope": "The latest user steering and this program supersede the legacy one-million-CNY and two-workstream wording in the system goal. Keep doing research; do not falsely complete the goal to replace its text.",
     "successor_first_read": [
       "studies/factor-research/program.json",
@@ -89,7 +89,7 @@
     {
       "id": "S3",
       "name": "single-factor-and-redundancy-diagnostics",
-      "status": "in-progress",
+      "status": "completed",
       "completion": "IC, groups, decay, turnover, style and correlation evidence retained for all registered trials on own and common-coverage samples; selection nested in past windows; non-alpha roles judged by their intended use.",
       "evidence": [
         "studies/factor-research/results/2026-11-16__activity-development__inner-training/manifest.json",
@@ -102,23 +102,25 @@
         "studies/factor-research/evaluate_initial_factors.py",
         "studies/factor-research/describe_initial_factor_returns.py",
         "studies/factor-research/diagnose_initial_style_strata.py",
-        "studies/factor-research/diagnose_initial_tail_turnover.py"
+        "studies/factor-research/diagnose_initial_tail_turnover.py",
+        "studies/factor-research/results/2026-11-19__economic20-longonly__matched16-vs20/assessment.json"
       ],
-      "current_limit": "首批16×5/20/60×raw/adjusted×own/common的历史800训练矩阵192项已实际完成，192个有限主区块p值，BY最小q=1；是开发性信息而非全局搜索或采用确认。全A价格主轨自身覆盖仍未完成，方向不能由其他预测期或口径择优替换。 新四项固定568训练开发20格已真实执行，四条件区间均跨0；完整60检验账本另40未执行/q暂空，不作全A或资金结论。 旧训练h20毛分组收益相关及行业/规模/成交额分层、仅X暴露现已实际补齐，不改变已见外层或冻结组合；全A范围仍未完成。 旧X原方向双尾目标变化及覆盖拆分已补齐，既有定向own均值保留；该纯X描述不代替新经济批实际净交易。"
+      "current_limit": "首16训练192格及新增四项完整60账本、相关/条件/换手/风格诊断均已实际完成。新批BY最小q0.140326；现金流信息有增量，GP/A训练优势未延续，不外推全A。"
     },
     {
       "id": "S4",
       "name": "simple-and-learned-combinations",
-      "status": "in-progress",
+      "status": "completed",
       "completion": "Simple family-balanced baseline and bounded learned alternatives compared under identical inputs and time isolation.",
       "evidence": [
         "src/quant_research/factors/combinations.py",
         "studies/factor-research/run_initial_combinations.py",
         "initial-combination-plan.json",
         "studies/factor-research/results/2026-11-16__initial16-combinations__inner-validation/manifest.json",
-        "studies/factor-research/results/2026-11-16__initial16-combinations__inner-validation/report.md"
+        "studies/factor-research/results/2026-11-16__initial16-combinations__inner-validation/report.md",
+        "studies/factor-research/results/2026-11-19__economic20-longonly__matched16-vs20/assessment.json"
       ],
-      "current_limit": "首批16年度滚动与交易已完成：2023/24选ridge:.01，2025选ridge:1，2026选ridge:.1；simple与学习规格均不配置资金。外层已消费，不再以调参或删除外层较差因子重造赢家。新经济家族组合尚未开始。"
+      "current_limit": "五case、四年度、20fit已真实完成并独立核同资格/过去切点；新增20简单有改善，学习复杂度未赚回成本。两规格均不配置资金，全部历史保持已见。"
     },
     {
       "id": "S5",
@@ -131,14 +133,15 @@
         "src/quant_research/factors/execution.py",
         "src/quant_research/factors/rolling.py",
         "studies/factor-research/generate_outer_scores.py",
-        "studies/factor-research/run_strategy_accounts.py"
+        "studies/factor-research/run_strategy_accounts.py",
+        "studies/factor-research/results/2026-11-19__economic20-longonly__matched16-vs20/assessment.json"
       ],
-      "current_limit": "完整股票、风险/执行、可交易基准、六家族及模型/缓冲/风险消融、成本容量档已冻结并绑定源码及数据版本；冻结时未读取本组合2023+外层绩效。"
+      "current_limit": "原841规则在新Y前冻结；送股税基机械修复后9eff执行绑定及51source固定，原43模型/账户源及所有投资参数不变，同五预测/20fit/7统计原件已证。"
     },
     {
       "id": "S6",
       "name": "net-ablations-capacity-and-independent-reconciliation",
-      "status": "in-progress",
+      "status": "completed",
       "completion": "Dated shares, cash, actions, fees, execution delay, net ablations and multiple capital scenarios reconciled; no linear scaling of account returns.",
       "evidence": [
         "studies/amihud-liquidity-premium/strict_replay.py",
@@ -149,30 +152,30 @@
         "studies/factor-research/results/2026-11-16__initial16-longonly__outer-account/manifest.json",
         "studies/factor-research/results/2026-11-16__initial16-longonly__outer-account/report.md",
         "studies/factor-research/results/2026-11-16__initial16-longonly__outer-account/case-metrics.csv",
-        "studies/amihud-liquidity-premium/results/2026-11-18__satellite20-capital__full42/report.md"
+        "studies/amihud-liquidity-premium/results/2026-11-18__satellite20-capital__full42/report.md",
+        "studies/factor-research/results/2026-11-19__economic20-longonly__matched16-vs20/assessment.json"
       ],
-      "current_limit": "首批16的38账户、Amihud原50、M5/9会计敏感性及固定20%资本完整42均完成并归档。新20因子同样本净比较仍待新timing-aware来源接受与实际53账户；不是工程通过即完成。"
+      "current_limit": "首16原38、Amihud原50/9会计敏感性/42资本与本轮新53均已完成既定范围。本轮41新信号+12新参考、0复用，53重验账与指标重算、32配对/成本/容量/阶段齐；原值反事实及未注册simple额外压力未测，不冒称通过。"
     },
     {
       "id": "S7",
       "name": "research-and-capital-decision",
-      "status": "in-progress",
+      "status": "completed",
       "completion": "Reproducible candidate/negative findings, risk/cost/capacity limits and forward evidence plan delivered; code/results/docs committed; no deployment.",
       "evidence": [
         "studies/factor-research/results/2026-11-16__initial16-longonly__outer-account/decision.md",
-        "studies/amihud-liquidity-premium/results/2026-11-18__satellite20-capital__full42/report.md"
+        "studies/amihud-liquidity-premium/results/2026-11-18__satellite20-capital__full42/report.md",
+        "studies/factor-research/results/2026-11-19__economic20-longonly__matched16-vs20/assessment.json"
       ],
-      "current_limit": "首批16简单/学习两规格拒资金；固定20%低触板+80%核心通过9门并形成研究资金采用建议，不采用全额股票，不部署。新四经济full尚未执行，须完成同样本净比较后形成总研究最终判断。"
+      "current_limit": "已形成明确资金判断：拒本轮20学习及simple配置；维持既有20%低触板预算/80%核心，不增仓、不部署。全部有效正负结果、代码、输入证据、统计与账本已归档；目录库存与全A轨不属本批穷尽范围。"
     }
   ],
   "next_actions": [
-    "首批16本轮已完成：先读已归档report.md和decision.md，不重复运行旧输入错误或把训练/IC当最终成果。38账户全部过验账且独立重算，当前简单/学习均不配置资金；所有外层已消费，不能恢复未见身份。",
-    "固定20%资本全42已完成：41新包+1旧引用，默认源门、原全账本与独立832/420标量及9门均过；正式report/decision已归档，研究建议20%卫星/80%核心，保留早期低实际股票暴露、成本/旧价/月差跨零反证。此分支不再调权重/相位或重跑，未部署。",
-    "两条undated旧资格已完成并在当前资本协议冻结：strict-old-history-scope-review/validation及old_history_scope.py；实际两缓存、唯一原行与5份原件已另核，10专测过。仅对2015全现金起步的新买入排除两条精确旧资格阻断，600238保留B级转载/未恢复record-ex-pay且无法证明全部结清的限制；不再重复调查或重抓。",
-    "root39456已exit1确认：4109合格、227cap、1ConnectionError、559未采；原unknown停止规则生效，不直接resume、不再改下载协议。完整源8781文件已独立audit与字节复制到resilient-final-terminal，inventory两SHA见checkpoint；560剩余请求集中科创/CDR，保留非随机覆盖限制。",
-    "新timing-aware输入及独立X验收均已完成，signature665dc940；根接受受限common20=51590格。最终plan SHA841f9df1、43源码/.venv/两输入证明/执行摘要/四诊断绑定已冻结，尚未新Y读取。先提交并启动五case×四年度scores；随后full60默认两stage、完整53账户、32配对汇总与最终资金判断。启动后冻结plan不再改字节。",
-    "首批16训练解释性补充现已完成：512相关及43808分层格/1184仅X暴露保存于原实验，所有负值与undefined保留。特征相异≠收益独立；规模异质性不授权事后改股票范围。下一步做既定新20同样本增量，而非围绕旧16调参。",
-    "剩余研究只完成已登记经济批，不无限耗尽73目录或另开全A轨。终态时点/版本/缺格接受必须先过新cap-timing链，之后走已备好的模型/53矩阵/32配对汇总。原值反事实净收益和完整issuer vintage仍是明确限制，不能把X可用性计数说成收益稳健；最终综合比较两工作线再结束总目标。"
+    "本批研究已完成。先读studies/factor-research/results/2026-11-19__economic20-longonly__matched16-vs20/decision.md及assessment.json；53账户、完整60因子、模型/消融/费用/延迟/容量/阶段和独立复验均已实际完成，不回到计划/工程阶段或重复下载。",
+    "本轮20学习2.84%年化/24.78%回撤/Sharpe0.266，简单5.68%/15.06%/0.477，同期三资产7.55%/10.66%/0.925；两规格均不配置资金。保留simple同样本改善和现金流信息正证据，不按外层切换消融赢家。",
+    "既有固定20%低触板+80%核心资金研究建议维持，原九门及42实际资本账户证据保留，早期低暴露/成本/旧价/月差区间反证也保留；本轮不支持增仓或部署。",
+    "73定义是库存，全A自身轨/完整issuer vintage/未知原值反事实/未注册simple额外压力均未完成且未冒称通过；任何新研究须另行登记新机制和范围，不恢复未见身份、不继续围绕本批调参。",
+    "前向观察方案仅保存于decision，尚未启动。免费与既有订阅可继续用于未来获授权任务；新增数据采购先商量。当前没有聚宽模拟盘或真实账户部署。"
   ],
   "pending_artifacts": [
     {
@@ -998,7 +1001,7 @@
       "snapshot_verification": "657文件逐SHA确认源/副本一致；inventory mapping digest b7da02279d389c3dbd85abaa025bcf972ec6de36aa425dfeca050535afe91e5b，原源未改。"
     },
     "economic_net_entry_engineering": {
-      "status": "score-and-net-account-matrix-engineering-complete;real-full-input-and40-diagnostics-pending",
+      "status": "implemented-and-actual-registered-work-complete",
       "owner": "/root",
       "plan": "studies/factor-research/economic-net-plan.json",
       "source": "studies/factor-research/generate_economic_scores.py",
@@ -1011,7 +1014,7 @@
       "actual_full_input_or_new_targets_read": false,
       "strategy_accounts_started": 0,
       "statistics_allowed": false,
-      "next": "已完成score/net53账户/剩40单因子诊断工程。扩大来源尚在下载，必须接受终态原件/新range输入及独立校验并冻结全部procedure后，才读真实full训练/outer/净账户；原prefix20不改。",
+      "next": "Actual evidence complete; follow final_assessment. Do not rerun old calibration or restore unseen-history status.",
       "independent_source_review": "9项专测由capital_review另跑通过；三方身份补链、common20、成熟过滤、41+12及接口隔离复核通过；源码仍未正式释放。",
       "source_identity_gate": "旧contract固定initial签名→本次initial summary/接受证明→economic.versions初始summary/run/接受证明三方同源；任一错配在parquet读取前拒绝。",
       "required_dependencies_note": "total_return和share_credits已加入最终必需算法绑定；真实账户/矩阵、输入验收器实际依赖还须在最终freeze补齐。",
@@ -1158,7 +1161,7 @@
       "policy": "新固定通用运营协议；旧090d8cf/4fa9f61及adapter d011冻结保留。历史源按其历史身份审，当前执行版本另绑。成功336不重发；当前父ReadTimeout已计1次；noHTTP(ReadTimeout/ConnectTimeout/SSLError)与known capacity在同一未成功请求分别累计3，交替不能清对方计数；30/60退避、完成后8秒、4897/run，timeout10/90，TLS验证/不跳转与原query/评估不变，未知HTTP/权限/额度/partial首止，无自动新run。",
       "network_performed": true,
       "new_y_read": false,
-      "next": "原协议把ConnectionError归unknown，禁止直接resume；不再修改下载协议。终态已audit_parent并按8781文件SHA冻结，4HTTP pilot完成但不接正文；真实timing-aware面板已生成，独立核验及X覆盖审计后裁定来源范围，新full Y仍关闭。",
+      "next": "终态4109合格/227cap/560失败或未采已冻结并明确接受受限范围，完整输入/统计/53交易研究已完成。ConnectionError unknown分支不恢复，不重复取成功页。",
       "commit": "b5c72b7",
       "source": "studies/factor-research/operate_economic_resilient.py",
       "adapter": "studies/factor-research/build_economic_operating_panel.py",
@@ -1237,7 +1240,7 @@
       "thin_entry_interface": "probe_economic_component_repair.py: default plan only; --check-plan offline exact≤4 terminal-bound selectors, --execute requires reviewed frozen plan and independent output. Single selector once, no pagination/split/automatic run; unknown/partial/identity/Counter contradiction stops. No panel/model/Y output.",
       "network_performed": true,
       "new_y_read": false,
-      "next": "pilot仅作选择器合同证据，未证明完整issuer vintage；本批不接child正文、不扩请求。227cap和560缺采原状态保留，继续既有timing-aware输入/X验收。",
+      "next": "四HTTP已完成，仅合同证据，child正文未用，不扩采/重发；后续输入及整批研究已完成。",
       "source": "studies/factor-research/probe_economic_component_repair.py",
       "tests": "tests/test_economic_component_repair_probe.py",
       "targeted_tests": 23,
@@ -1273,7 +1276,7 @@
       "changes_active_source": false
     },
     "economic_net_summary_engineering": {
-      "status": "engineering-complete-independent-source-reviewed;real-full-input-and53-accounts-pending",
+      "status": "implemented-and-actual-registered-work-complete",
       "owner": "/root/factor_return_diagnostics",
       "source": "studies/factor-research/summarize_economic_accounts.py",
       "plan": "studies/factor-research/economic-net-plan.json",
@@ -1289,10 +1292,11 @@
       "synthetic_tests": 31,
       "commit": "84b2fad",
       "independent_review": "root complete source review; structural independent31 synthetic tests; full53/pre-Y/fold20/full60 raw6/copy identity and safe publication verified",
-      "default_suite_passed": 1662
+      "default_suite_passed": 1662,
+      "next": "Actual evidence complete; follow final_assessment. Do not rerun old calibration or restore unseen-history status."
     },
     "economic_x_availability_engineering": {
-      "status": "implemented-and-real-immutable-bf710-X-calibration-complete;new-expanded-input-not-yet-accepted",
+      "status": "implemented-and-actual-registered-work-complete",
       "owner": "/root/factor_style_strata",
       "source": "studies/factor-research/audit_economic_x_availability.py",
       "scope": "all1403x107 X grids, factor-own/base/old16/common20 losses with mutually exclusive missing patterns; actual selected statement versions and income TTM lineage, exact1/4/5 tokens",
@@ -1328,10 +1332,11 @@
         "root_source_review": "passed",
         "kind_policy": "Legacy base proof and explicit terminal timing extension are separate; new path verifies allcurrent method/evidence/source-consistency flags before X tables.",
         "real_new_source_read": false
-      }
+      },
+      "next": "Actual evidence complete; follow final_assessment. Do not rerun old calibration or restore unseen-history status."
     },
     "economic_cap_timing_preservation": {
-      "status": "engineering-and-root-source-review-passed;new-real-terminal-source-not-yet-accepted",
+      "status": "implemented-and-actual-registered-work-complete",
       "owner": "/root/next_research_structural",
       "source": "studies/factor-research/build_economic_terminal_timing_panel.py",
       "verifier": "studies/factor-research/verify_economic_terminal_timing.py",
@@ -1353,7 +1358,7 @@
       "root_related_tests": 87,
       "default_suite_passed": 1717,
       "live_dependencies_unchanged": "18 current files exactly match execution Git revision b5c72b7; root static SHA audit passed without input or network reads",
-      "next": "Do not rerun old bf710 calibration. Confirm collector39456 terminal first; freeze source/inventory, run bounded4HTTP pilot if needed, decide unresolved coverage/child use before Y. Materialize via timing builder, run independent timing verifier, then X-audit with exact new kind/current wrapper+base+builder/evidence bindings. Only accepted input/procedure freeze releases scores→full60→53.",
+      "next": "Actual evidence complete; follow final_assessment. Do not rerun old calibration or restore unseen-history status.",
       "source_sha256": {
         "studies/factor-research/build_economic_terminal_timing_panel.py": "cbc4b427170b3569e443735ddd8af5c28204698589aaa8bcb9aad6e971673133",
         "studies/factor-research/verify_economic_terminal_timing.py": "5eb7284abf170c146098904c23bfa3ad84d1bdc332923942b9bb78dbcca7ef2f",
@@ -1361,7 +1366,7 @@
       }
     },
     "economic_account_execution_operation": {
-      "status": "existing-entry-read-only-reviewed;conditional-two-group-operation-not-executed",
+      "status": "full53-complete-and-reconciled",
       "groups": {
         "A": [
           "primary",
@@ -1380,15 +1385,25 @@
         "all_distinct_cases": 53
       },
       "invariant": "Same frozen software/plan/scores/trading/benchmark; two independent new output roots; no shared matrix-summary; no investment/model/parameter changes.",
-      "reference_policy": "When starting fresh use empty/nonexistent external reference-root to make native reference creation explicit; report actual per-call new/reused counts.",
+      "reference_policy": "empty/nonexistent no-external-reference; no external old account fallback",
       "consolidation": "After both groups actually terminal and complete, retain original A/B bundles and receipts; byte-verified copy unique53 case directories, then full matrix strict resume/full-ledger review; never hand-merge group summaries or choose cases by returns.",
       "normal_counts": "A/B first native41signals+12refs; final consolidation new0/reuse41signals,new0/reuse12refs. These are current-batch B refs, not external old references; if actual strict resume reruns anything count it.",
       "performance_tradeoff": "Extra serial audit and double prepared-input memory may offset native speedup. Choose standard single full53 invocation if resources/timing do not justify grouping; no new scheduler required.",
       "root_static_registry_check": "21/32 IDs disjoint, union exact53 verified without data/targets",
-      "real_cases_started": 0
+      "real_cases_started": 53,
+      "chosen_mode": "standard-single-process-full53",
+      "matrix_session_id": 15334,
+      "expected_new_signals": 41,
+      "expected_new_references": 12,
+      "new_signal_runs": 41,
+      "new_reference_runs": 12,
+      "valid_account_results": 53,
+      "trading_input": "data/quant-research/experiments/factor-research/economic-trading-inputs",
+      "reused_signal_accounts": 0,
+      "reused_reference_accounts": 0
     },
     "economic_terminal_input": {
-      "status": "accepted-observed-source-for-registered-matched-comparison",
+      "status": "completed-observed-version-input-and-X-scope-accepted",
       "owner": "/root",
       "session_id": 35707,
       "source": "studies/factor-research/build_economic_terminal_timing_panel.py",
@@ -1399,7 +1414,7 @@
       "legacy": "data/quant-research/experiments/factor-research/next-economic-collection",
       "child_amounts_admitted": false,
       "new_y_read": false,
-      "next": "来源、时点、公式及X已实际独立通过，根接受明确受限common20；提交完整冻结后先运行generate_economic_scores，再full60默认两stage、53矩阵和完整汇总。冻结plan开始消费Y后不再改字节，进度仅更新program。",
+      "next": "本输入仅支持已声明common20范围；统计及净交易研究已完成，见final_assessment。",
       "materialization_terminal": "35707-exit0-confirmed",
       "run_signature": "665dc940e012c2f30b459b4f04c10339f46d2c4fe092d5f77538e48dc9310827",
       "requested_symbols": 1403,
@@ -1428,10 +1443,10 @@
       "source_scope_review_sha256": "a090517b2acc0de79b6f2472647e85b1f548c16475a27444485fac6b699b65e0"
     },
     "economic_final_freeze": {
-      "status": "pre-target-freeze-complete-awaiting-score-start",
+      "status": "completed-with-negative-economic-funding-decision",
       "plan": "studies/factor-research/economic-net-plan.json",
-      "plan_sha256": "841f9df1b72093d0d3fc0f71f6d2b7bae88be0a4dbf6057e40c1e200a98a9d36",
-      "algorithm_sources": 43,
+      "plan_sha256": "9eff9153e890567a9003139aa097c075a2570a47723a3aad42a6be0e5f8f95e9",
+      "algorithm_sources": 51,
       "source_scope": "1403×107请求网格；同common20有限可见X，非全历史800/全A完整财务覆盖。",
       "software_environment": {
         "python": "3.12.9",
@@ -1444,8 +1459,205 @@
       "header_gates": "root and independent reviewer pass; description-only X audit correction rechecked before Y",
       "x_description_correction": "旧bf710句改为通用X-only不放行Y说明；原数值/来源字段及5CSV SHA逐项完全不变，没有重算或读取Y。",
       "default_suite_passed": 1731,
-      "new_targets_read": false,
-      "deployment": false
+      "new_targets_read": true,
+      "deployment": false,
+      "freeze_commit": "cb36152",
+      "scores_session_id": 29763,
+      "scores_output": "data/quant-research/experiments/factor-research/economic-matched-scores",
+      "related_tests_passed": 126,
+      "history_visibility": "从本次真实评分入口启动起保守视为已消费，不恢复未见身份；net-plan的false仅为冻结时点快照，后续进度写本program。",
+      "scores_terminal": "29763-exit0-confirmed",
+      "scores_status": "complete-matched-outer-predictions-unscored",
+      "score_cases": 5,
+      "score_folds": 20,
+      "prediction_request_rows_per_case": 64538,
+      "full_diagnostics_session_id": 47351,
+      "full_diagnostics_output": "data/quant-research/experiments/factor-research/economic-full-diagnostics",
+      "scores_independent_review": "五parquet/资格SHA、五case逐行资格状态、20fit audits/过去切点/日期等权/固定先验/消融/重拟合/版本全部通过，无外层绩效评估。",
+      "scores_summary_sha256": "b8931b47003c54c7aea5d60924f8477606b6007fb78b8fe634b988aed73694e2",
+      "full_diagnostics_terminal": "47351-exit0-confirmed",
+      "full_diagnostics_registered": 60,
+      "full_diagnostics_executed": 60,
+      "matrix_session_id": 15334,
+      "matrix_output": "data/quant-research/experiments/factor-research/economic-accounts",
+      "matrix_terminal": "15334-exit0-confirmed",
+      "valid_new_account_results": 0,
+      "first_failed_case": "baseline16-simple",
+      "failure": {
+        "reason": "EntitlementInputError",
+        "symbol": "SZ300122",
+        "ex_date": "2023-06-16",
+        "record_date": "2023-06-15",
+        "reason_code": "bonus-tax-par-value-missing"
+      },
+      "pre_correction_snapshot": "data/quant-research/experiments/factor-research/source-snapshots/economic-pre-basis-repair",
+      "pre_correction_inventory_sha256": "934bc162bfdddf41bc8e215ac09e44b9844e93167f78694339a6f75914d7743a",
+      "potential_tax_basis_repair_scope": {
+        "events": 18,
+        "securities": 14,
+        "selection": "All frozen2023+ positive-bonus actions lacking tax basis; not selected by returns."
+      },
+      "original_rule_plan_sha256": "841f9df1b72093d0d3fc0f71f6d2b7bae88be0a4dbf6057e40c1e200a98a9d36",
+      "rebind_scores_terminal": "47174-exit0-confirmed",
+      "rebind_full60_terminal": "36565-exit0-confirmed",
+      "corrected_freeze_commit": "e811058",
+      "planned_public_result": "studies/factor-research/results/2026-11-19__economic20-longonly__matched16-vs20",
+      "matrix_full_registered_complete": true,
+      "matrix_all_passed": true,
+      "new_signal_runs": 41,
+      "new_reference_runs": 12,
+      "reused_signal_accounts": 0,
+      "reused_reference_accounts": 0,
+      "summary_preflight_terminal": "99334-exit0-full53-metadata-checked",
+      "summary_session_id": 62200,
+      "summary_pid": 20412,
+      "summary_idle_guard_pid": 20413,
+      "public_result": "studies/factor-research/results/2026-11-19__economic20-longonly__matched16-vs20",
+      "summary_terminal": "62200-exit0-confirmed-valid-economic-account-summary",
+      "summary_preflight_passed": true,
+      "all53_fresh_full_audits_passed": true,
+      "all_raw_metrics_recomputed": true,
+      "paired_count": 32,
+      "annual_model_audit_count": 20,
+      "decision": "studies/factor-research/results/2026-11-19__economic20-longonly__matched16-vs20/decision.md",
+      "assessment": "studies/factor-research/results/2026-11-19__economic20-longonly__matched16-vs20/assessment.json",
+      "new_primary_adopted": false,
+      "new_simple_adopted": false
+    },
+    "economic_execution_basis_repair": {
+      "status": "completed-and-published-with-53-successful-reruns",
+      "trigger_case": "baseline16-simple",
+      "trigger_event": "SZ300122@2023-06-16",
+      "failure": "bonus-tax-par-value-missing",
+      "valid_new_account_results": 0,
+      "scope": {
+        "events": 18,
+        "securities": 14,
+        "admission": "All frozen2023+ positive-bonus events lacking tax basis; not selected by returns."
+      },
+      "public_exact_review_to_extend": "studies/factor-research/inputs/initial16-execution-action-review.json",
+      "parent_snapshot": "data/quant-research/experiments/factor-research/source-snapshots/economic-pre-basis-repair",
+      "parent_inventory_sha256": "934bc162bfdddf41bc8e215ac09e44b9844e93167f78694339a6f75914d7743a",
+      "private_evidence_directory": "data/quant-research/experiments/factor-research/entitlement-evidence",
+      "ready_entry_files": [
+        "root-entries.json",
+        "structural-entries.json",
+        "000028-entries.json",
+        "economic-entries.json",
+        "600694-entries.json"
+      ],
+      "ready_events": 18,
+      "root_recheck": "All12 parent cash/multipliers/record-pay-list dates/bonus-conversion rates and unknown tax date unchanged;19 local PDF references SHA-checked.",
+      "pending_entry_file": "economic-entries.json",
+      "pending_events": [],
+      "pending_owner": "/root/economic_coverage_plan",
+      "next": "机械修复已闭环；原18税基及旧4条款、8非权益、同模型/统计证明和53重跑全部完成，不继续改本批。",
+      "temporary_idle_assertion": {
+        "session_id": 7357,
+        "status": "exit0-confirmed",
+        "permanent_power_settings_changed": false
+      },
+      "public_exact_review_sha256": "017993df5f0a211da9c675f726833594d21bb45400dac39f7b62bc02a5ae10f1",
+      "existing4_entries_preserved": true,
+      "parent_fields_checked": 144,
+      "local_pdf_reference_hash_checks": 31,
+      "all_evidence_dates_no_later_than_record": true,
+      "building_session_id": 5070,
+      "building_pid": 15837,
+      "bound_idle_guard_pid": 19563,
+      "corrected_trading_output": "data/quant-research/experiments/factor-research/economic-trading-inputs",
+      "pre_acceptance_description_cleanup": "Done after28427 terminal:3 obsolete pending annotations corrected and1 duplicate auxiliary source removed. Economic terms unchanged; unaccepted generated directory discarded;5070 regenerates same canonical output. No investment trial added.",
+      "first_unaccepted_build_terminal": "28427-exit0;only actions/unresolved-actions changed,8 other artifacts and model signature unchanged",
+      "independent_exact_review": "Old4 unchanged;18 equals all missing positive-bonus events;144 parent fields/31 local PDF references and all evidence dates passed independently.600486 prior-publication source fixed before apply.",
+      "building_terminal": "5070-exit0-confirmed",
+      "new_trading_run_signature": "487c24c5ded624becafd29eeec87dc3336aa7f42b446f8686a2a7bd6814d8ecd",
+      "new_trading_summary_sha256": "4c0f064576ebe3d1c05f6204e908909c2e9a2dd7f7efb7e362840445cbb77410",
+      "input_delta_validation": "studies/factor-research/inputs/economic-execution-input-repair.json",
+      "input_delta_validation_sha256": "1344afda7017eb8cd0cffac9aa64fe1cd6832ac93eaad8a1752da4079254dd96",
+      "unchanged_non_action_artifacts": 8,
+      "exact_action_rows_changed": 18,
+      "unresolved_removed_only_bonus_basis_missing": 18,
+      "unresolved_other15_preserved": true,
+      "corrected_plan_sha256": "9eff9153e890567a9003139aa097c075a2570a47723a3aad42a6be0e5f8f95e9",
+      "corrected_inherited_contract_sha256": "036c2c10be78412685b6007f296bbc79b9b90f5162fbdb8ff5d4f8f721ae1a31",
+      "corrected_source_window_count": 51,
+      "original43_model_account_sources_unchanged": true,
+      "rebind_scores_terminal": "47174-exit0-confirmed",
+      "identical_prediction_parquets": 5,
+      "identical_fold_audit_objects": 20,
+      "identical_pre_y_eligibility": true,
+      "full60_rebind_session_id": 36565,
+      "full60_rebind_terminal": "36565-exit0-confirmed",
+      "full60_raw_files_exactly_unchanged": 7,
+      "model_diagnostic_rebind_validation": "studies/factor-research/inputs/economic-execution-rebind-validation.json",
+      "model_diagnostic_rebind_validation_sha256": "b3d718d36fc5156714ca34190d604cdc3790f0c03a02346f7c8ce273ef4ab33f",
+      "all_default_tests_passed": 1731,
+      "related_trading_input_tests_passed": 13,
+      "commit": "e811058",
+      "full_matrix_session_id": 15334,
+      "full_matrix_pid": 19562,
+      "last_observed_matrix_cases": 29,
+      "last_observed_matrix_status": "running",
+      "last_observed_new_signal_runs": 29,
+      "last_observed_new_reference_runs": 0,
+      "full_matrix_terminal": "15334-exit0-confirmed",
+      "valid_account_results": 53,
+      "new_signal_runs": 41,
+      "new_reference_runs": 12
+    },
+    "economic_full60_completed": {
+      "status": "complete-and-independently-reconciled-before-execution-input-repair",
+      "process_terminal": "47351-exit0-confirmed",
+      "registered_hypotheses": 60,
+      "executed_hypotheses": 60,
+      "new_stages": [
+        "full-training-development",
+        "full-outer-retrospective"
+      ],
+      "original_prefix_reused": 20,
+      "raw_tables_sha_checked": 6,
+      "finite_dates": {
+        "training": 36,
+        "outer": 45
+      },
+      "minimum_BY_q": 0.140326,
+      "no_q_below_point10": true,
+      "conditional_outer": {
+        "asset_growth_yoy": {
+          "ic": -0.00156,
+          "ci95": [
+            -0.02591,
+            0.02334
+          ],
+          "by_q": 1.0
+        },
+        "gross_profit_to_assets": {
+          "ic": -0.01818,
+          "ci95": [
+            -0.04717,
+            0.00738
+          ],
+          "by_q": 1.0
+        },
+        "cashflow_yield_ttm": {
+          "ic": 0.02306,
+          "ci95": [
+            0.00709,
+            0.04033
+          ],
+          "by_q": 0.5613
+        },
+        "accruals_to_assets": {
+          "ic": -0.02253,
+          "ci95": [
+            -0.04151,
+            -0.00271
+          ],
+          "by_q": 0.65151
+        }
+      },
+      "interpretation": "Cashflow signals deserve original net comparison; no multiplicity-adjusted strong discovery or funding decision. GPA training strength did not persist. Keep all frozen models/priors.",
+      "repair_rule": "Execution-only tax-basis correction must reproduce all original diagnostic numeric/raw contents and not count as new hypotheses."
     }
   },
   "research_history_visibility": [
@@ -1626,5 +1838,38 @@
     "extension": "A later batch needs an explicit new mechanism, incremental-information question or resolved data gap and preregistration; negative findings do not justify unlimited parameter/window searches.",
     "decision": "A reproducible adoption or rejection decision is required; a positive strategy is not guaranteed.",
     "satellite_followup": "One fixed20%-low_touch capital-allocation experiment versus two tradable alternatives; keep original phases/costs as sensitivity, no allocation/phase/version grid search. This is a capital-decision question, not permission for endless curve rescue."
+  },
+  "completed_at_utc": "2026-11-18T16:41:28.779517+00:00",
+  "pending_registered_batch_work": [],
+  "open_questions_scope": "Retained limitations and possible future-batch questions; not unfinished work in the registered batch.",
+  "final_assessment": {
+    "result": "studies/factor-research/results/2026-11-19__economic20-longonly__matched16-vs20",
+    "decision": "studies/factor-research/results/2026-11-19__economic20-longonly__matched16-vs20/decision.md",
+    "assessment": "studies/factor-research/results/2026-11-19__economic20-longonly__matched16-vs20/assessment.json",
+    "all_registered_experiments_completed": true,
+    "new_economic_primary_adopted": false,
+    "new_economic_simple_adopted": false,
+    "capital_recommendation": {
+      "existing_low_touch_budget": 0.2,
+      "core_budget": 0.8
+    },
+    "deployment": false,
+    "new_data_purchase": false,
+    "actual_accounts": 53,
+    "new_signal_accounts": 41,
+    "new_reference_accounts": 12,
+    "reused_accounts": 0,
+    "registered_factor_hypotheses": 60,
+    "annual_fit_audits": 20,
+    "numerical_manifest_sha256": "366e0f7fbf22f139b7f09badd2ecc8eeb9c3458617248c5ae43f0fe60d792e6c",
+    "scientific_limitations_preserved": [
+      "unknown original-vintage completeness",
+      "nonrandom source missingness",
+      "no imputed counterfactual returns",
+      "no additional simple cost-delay-pressure experiment"
+    ],
+    "plots_commit": "a5bf269",
+    "default_tests_passed": 1731,
+    "independent_final_text_review": "passed-no-material-errors"
   }
 }

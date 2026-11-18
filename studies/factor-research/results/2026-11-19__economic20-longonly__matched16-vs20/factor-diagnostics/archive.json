@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "lossless-gzip-supplement",
+  "source_summary": {
+    "path": "source-summary.json",
+    "sha256": "89c93a1335fb300b02504e69dd5a0f29637bdda6c62cf4387565415cef581f23"
+  },
+  "files": [
+    {
+      "original_path": "raw/full-outer-retrospective/coverage.json",
+      "path": "raw/full-outer-retrospective/coverage.json.gz",
+      "expanded_sha256": "34fe9ac1dd136fd61d754bcb42729a62c7e45c91e27b2df472ba979e513d6365",
+      "sha256": "3ff50fc4606ebd37554fac3555cf5c48436ea6a1be86ab090b81ef44360d2e5e"
+    },
+    {
+      "original_path": "raw/full-outer-retrospective/estimates.csv",
+      "path": "raw/full-outer-retrospective/estimates.csv.gz",
+      "expanded_sha256": "fd514973d6d400cc6342f6260b1fe41790cfb8f9910f28db0581d9d59893c9df",
+      "sha256": "2148cfea1e21b746bce65d7101890e3cb3ad553d9b48a488db987e5ff5135299"
+    },
+    {
+      "original_path": "raw/full-outer-retrospective/per-date.csv",
+      "path": "raw/full-outer-retrospective/per-date.csv.gz",
+      "expanded_sha256": "b35b83498d008d72b08945412c9089ca9aa98e0a8fb97106bd4a6674151ef913",
+      "sha256": "6232c2b1dca2989542f81c8df070afeb9b326def895b3843b45293ddb592d079"
+    },
+    {
+      "original_path": "raw/full-training-development/coverage.json",
+      "path": "raw/full-training-development/coverage.json.gz",
+      "expanded_sha256": "a29c23d9dc8ef92dcc7928a8288c8e287e4d570c780f7176b73c1c19247558b7",
+      "sha256": "12cfb7065fc098ed61527f4fcb1ad38b38a0af52d3b93e5b868239d6b52f792c"
+    },
+    {
+      "original_path": "raw/full-training-development/estimates.csv",
+      "path": "raw/full-training-development/estimates.csv.gz",
+      "expanded_sha256": "4797e1e5ac0189600e4f1c35363faffaa5d080fb0f72d227806bb04def50acac",
+      "sha256": "62658460a8fe59554452e692b8d89899d97fef008ce98f1c646d596bbe09c0b1"
+    },
+    {
+      "original_path": "raw/full-training-development/per-date.csv",
+      "path": "raw/full-training-development/per-date.csv.gz",
+      "expanded_sha256": "2da4505b0ba6c8e439ad98c10563fea3520dcd46c058bf5f5634933d80a61fe9",
+      "sha256": "0edfa710d3d92a71094a9899a3376f678f4728b4055a7fc3b7b3ff975526d490"
+    },
+    {
+      "original_path": "raw/trial-ledger.json",
+      "path": "raw/trial-ledger.json.gz",
+      "expanded_sha256": "9bc76433175ed3eec9e634a9013e2eb0872f4cd84483cb1560fe82439d7300c3",
+      "sha256": "7ece0d550141a3b7edcab70786f32178a7573b866d786b1b9acb0a6ebef2d3fd"
+    }
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/evaluate_economic_full_factors.py"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "status": "completed-x-availability-description",
+  "initial_run_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+  "economic_run_signature": "665dc940e012c2f30b459b4f04c10339f46d2c4fe092d5f77538e48dc9310827",
+  "source_proof_sha256": {
+    "initial_summary": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+    "initial_acceptance": "2a3c32d2ed12c008b7de17afb389c162ea7eea674ec511fcf996fec48dd5b89c",
+    "initial_verifier": "c63aee39552af5efe669c46ffb236a4a2c270b5cb4473188a951d4ce1cacd132",
+    "economic_summary": "eb4b09a749bf1cf1827da0b2afa8d8abfb53185c1b18f55aa9a78f82fb520564",
+    "economic_binding": "a4b85afcdf3e9a9f120ee2d5d7c7bca4f2533961f599d1e21e6b154380064b65",
+    "economic_proof": "e8a58dfec14a095f385dcf6b3c9a98ed3faa1b36398e5933b9cb7c967851674c",
+    "economic_verifier": "5eb7284abf170c146098904c23bfa3ad84d1bdc332923942b9bb78dbcca7ef2f",
+    "economic_base_verifier": "80d3c75eb0eaf4eff6692ab94925b7609cb5ef4da3d164deae37adb60434a308",
+    "economic_timing_builder": "cbc4b427170b3569e443735ddd8af5c28204698589aaa8bcb9aad6e971673133",
+    "cap_timing_evidence": "d015c53c4954cd198af48d767474c7497987075197f18855bcea849c59383845"
+  },
+  "checked_x_partition_files": 12627,
+  "requested_symbols": 1403,
+  "observations": 107,
+  "economic_verifier_kind": "terminal-cap-timing-extension",
+  "grid_counts": {
+    "all-requested": 150121,
+    "ordinary-base": 85566,
+    "old16": 68495,
+    "common20": 51590
+  },
+  "factor_ids": [
+    "amount_level_20",
+    "amount_cv_20",
+    "turnover_level_20",
+    "turnover_cv_20",
+    "amihud_20",
+    "return_20",
+    "return_63",
+    "return_252",
+    "momentum_252_skip20",
+    "volatility_63",
+    "earnings_yield_ttm",
+    "sales_yield_ttm",
+    "operating_profit_yield_ttm",
+    "operating_margin_ttm",
+    "gross_margin_ttm",
+    "net_margin_ttm",
+    "asset_growth_yoy",
+    "gross_profit_to_assets",
+    "cashflow_yield_ttm",
+    "accruals_to_assets"
+  ],
+  "scopes": [
+    "all-requested",
+    "ordinary-base",
+    "factor-own",
+    "old16",
+    "common20"
+  ],
+  "source_collection_completeness": "not-evaluated-by-this-audit",
+  "supplied_full_financial_history_certified": false,
+  "financial_version_certification": false,
+  "read_label_tables": false,
+  "computed_ic": false,
+  "computed_models": false,
+  "computed_strategy_returns": false,
+  "alternative_version_recoverability": "not-evaluated",
+  "counterfactual_values_or_returns": "not-evaluated",
+  "rules": {
+    "base": "Observation-date historical ordinary members; no capital or outcome admission filter.",
+    "own": "Base plus that factor finite/status/time-eligible X. old16 and common20 are complete visible-X sets, determined without Y.",
+    "versions": "Actual required annual/interim components; report_type tokens parsed exactly. Income aggregate lineage is expanded only through accepted initial income components and compatible periods.",
+    "exposure": "Among currently available factor X, counts describe use of currently selected versions. Loss of that selection is not proof that no alternative can be recovered."
+  },
+  "limitations": [
+    "Arithmetic/grid acceptance is not source completeness or issuer-original vintage certification.",
+    "recovered-income-version is an evidence-kind label, not report_type5 or original-document certification.",
+    "Unavailable aggregate income and incompatible periods retain blocking reasons without invented version dependencies.",
+    "Input statuses and version component counts can overlap; only grid-loss patterns are mutually exclusive.",
+    "No financial lineage is fabricated for nonfinancial factors; no missing amounts, fallback versions or financial values are imputed.",
+    "This X-only audit does not release target statistics or account execution; source-scope acceptance is a separate decision."
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/audit_economic_x_availability.py"
+    ]
+  },
+  "artifacts_sha256": {
+    "x-grid-coverage-per-date.csv": "fc023358f36af064f7dc95cd396ebce99aef033a4214ea240eb177a317088be2",
+    "grid-loss-per-date.csv": "9895bccc251334114f32dc77fb1c875a98ed6505027a60d101ee78b8a4c07b7b",
+    "factor-status.csv": "81f2812b72f70776087bea6afa89cb70cbd5fcd0cb738a79b254c8530fa49094",
+    "selected-vintage-exposure.csv": "e2b4473bce788baeb9398443bf51b3a6dff12f4bc7b86e9f05a3821825c89ae4",
+    "selected-vintage-cell-exposure.csv": "389dfdc4ac7b9f8624ad80112f42e87fe50dc95a7d61a89c6aa336d5be95cea4"
+  }
+}

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "scope": "specific-official-action-terms-observed-during-frozen-initial16-account-replay",
+  "scope": "specific-evidence-backed-action-terms-for-frozen-factor-account-replays",
   "changes_strategy_rules": false,
-  "selection_basis": "只处理冻结账户遇到的4个材料性送股税基缺口，不按账户收益选择；未读取策略外层绩效。",
-  "projection_scope": "完整条款仅限这4个精确键。已知现金、倍率、登记、支付及上市日均与原输入一致；补普通股面值与其来源。不得据此重写冻结因子、标签或risk历史。",
+  "selection_basis": "保留原初始16账户的四个精确实持仓补录；新增18条来自冻结2023+行动表中全部正送红股而税基缺失的事件，不按收益筛选。本轮完整Y已读取，尚无有效新增净账户结果。",
+  "projection_scope": "只对22个精确权益键投影。新增18条现金、倍率、登记、支付、上市和送转性质均与冻结父输入逐项一致，仅补面值及税基来源和必要溯源；不重写因子、标签、风险历史或交易参数。",
   "entries": [
     {
       "event_key": "SH603288@2023-06-01",
@@ -231,6 +231,1112 @@
         "formula": "((1.49-1.311)/10%-1.49)/0.3 = 1"
       },
       "remaining_uncertainty": "本公告仅恢复A股权益及明确面值税基；不将公司H股的日期、币种或代扣规则用于A股账户。自然人实际税负按持有期及出售清算，实际送股扣税日未由本公告恢复，bonus_tax_pay_date保持未知。既有固定0/20%及上市日税压力模型不变，本项不认证券商真实扣税时点或逐户CSDC碎股分配。"
+    },
+    {
+      "event_key": "SH600188@2023-07-17",
+      "document": {
+        "file": "distribution-implementation-20230710.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2023-07-10/1217254673.PDF",
+        "published_on": "2023-07-10",
+        "sha256": "15feaa25f08f36c07f07c5830cc9f10745a7203bc515eabd77028f8cc451137f",
+        "title": "兖矿能源集团股份有限公司2022年年度权益分派实施公告（临2023-044）",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "verification": "完整五页文字已提取；第1页身份/日期及现金分解、第2页面值计税明文已渲染并视觉核对。 冻结trading-inputs/actions.json中同一精确事件的现金、倍率、登记/发放/可交易日期、送股/转增组成及未知补税日逐字段一致；仅提出面值与其来源补充。"
+      },
+      "supporting_documents": [],
+      "excerpts": [
+        "A股每原股派现金4.30元，其中年度现金3.07元及特别现金1.23元；每原股送红股0.5股，无资本公积转增。",
+        "登记日2023-07-14；除权除息、新增无限售股上市、现金发放日均为2023-07-17。",
+        "第2页明确本次送红股每股按面值1元作为应纳税所得额；第3页另列0.5股红股按10%扣税0.05元。"
+      ],
+      "terms": {
+        "cash_per_share": 4.3,
+        "share_multiplier": 1.5,
+        "record_date": "2023-07-14",
+        "pay_date": "2023-07-17",
+        "share_available_date": "2023-07-17",
+        "stock_bonus_rate": 0.5,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2023-07-10/1217254673.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "remaining_uncertainty": "自然人实际税负和补缴时点依持有期及出售清算，本次未恢复真实扣款日，bonus_tax_pay_date保持未知。个户不足整股的实际登记结果未重建；本取证不改变既定账户税率和整股处理模型。本公告适用于A股；H股现金红利和送股安排不适用本公告。"
+    },
+    {
+      "event_key": "SH600483@2023-07-04",
+      "document": {
+        "file": "distribution-implementation-20230628.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2023-06-28/1217146251.PDF",
+        "published_on": "2023-06-28",
+        "sha256": "be7c7e00f8c99d7e97f52261042db61d4e9a08bc43d9ce195ecc59758bd365cf",
+        "title": "福建福能股份有限公司2022年年度权益分派实施公告（2023-031）",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "verification": "物理第1—3页文字已提取；第1页分配及日期、第3页扣税条款已渲染并视觉核对。 冻结trading-inputs/actions.json中同一精确事件的现金、倍率、登记/发放/可交易日期、送股/转增组成及未知补税日逐字段一致；仅提出面值与其来源补充。"
+      },
+      "supporting_documents": [
+        {
+          "file": "annual-report-2022-20230415.pdf",
+          "url": "https://static.cninfo.com.cn/finalpage/2023-04-15/1216414803.PDF",
+          "published_on": "2023-04-15",
+          "sha256": "05e958e7aeb6c179f608d360bc6113bdf2c4e6278fdca65a5629255d8f49f0d1",
+          "title": "福建福能股份有限公司2022年年度报告",
+          "pages": [
+            86
+          ],
+          "verification": "物理第86页公司沿革已提取、渲染并视觉核对；2016年及2020年发行普通A股每股面值人民币1.00元。"
+        }
+      ],
+      "excerpts": [
+        "每原股派现金0.40元、送红股0.30股；完整分配方案和股本变动表仅列送股，无资本公积转增。",
+        "登记日2023-07-03；除权除息、新增无限售股上市、现金发放日均为2023-07-04。",
+        "QFII每原股所送0.3股按10%扣税0.03元，支持事前年报的1元面值适用于本次送股。"
+      ],
+      "terms": {
+        "cash_per_share": 0.4,
+        "share_multiplier": 1.3,
+        "record_date": "2023-07-03",
+        "pay_date": "2023-07-04",
+        "share_available_date": "2023-07-04",
+        "stock_bonus_rate": 0.3,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2023-04-15/1216414803.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "remaining_uncertainty": "自然人实际税负和补缴时点依持有期及出售清算，本次未恢复真实扣款日，bonus_tax_pay_date保持未知。个户不足整股的实际登记结果未重建；本取证不改变既定账户税率和整股处理模型。"
+    },
+    {
+      "event_key": "SH600486@2023-07-17",
+      "document": {
+        "file": "600486-div-20230711.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2023-07-11/1217264547.PDF",
+        "published_on": "2023-07-11",
+        "sha256": "3fee8ffd9496ac68d9433565e699fe61eb161383b1a09ed51e6aa30f8a5abf8b",
+        "title": "江苏扬农化工股份有限公司2022年年度权益分派实施公告（2023-032）",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "verification": "相关完整页已提取；实施主权利/日期页与面值页已渲染并视觉核验。"
+      },
+      "supporting_documents": [
+        {
+          "file": "600486-annual2022.pdf",
+          "url": "https://static.cninfo.com.cn/finalpage/2023-03-20/1216156670.PDF",
+          "published_on": "2023-03-20",
+          "sha256": "7d7333b853951093e83af82676a2cacbb515acb7819737f736b73232f0254c62",
+          "title": "江苏扬农化工股份有限公司2022年年度报告",
+          "pages": [
+            97
+          ],
+          "verification": "物理第97页完整文字已提取、渲染并视觉核验；公司概况明确已发行人民币普通股每股面值1元。公开日早于2023-07-14登记日。"
+        }
+      ],
+      "excerpts": [
+        "实施公告p1明确每股现金1.300元、送红股0.300股；p4股本变动列送股，资本公积转增无数额。",
+        "2022年报p97公司概况：已公开及非公开发行的人民币普通股“股票每股面值1元”；事前公开于2023-03-20。"
+      ],
+      "terms": {
+        "cash_per_share": 1.3,
+        "share_multiplier": 1.3,
+        "record_date": "2023-07-14",
+        "pay_date": "2023-07-17",
+        "share_available_date": "2023-07-17",
+        "stock_bonus_rate": 0.3,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_pay_date": null,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2023-03-20/1216156670.PDF"
+      },
+      "verification": "冻结父action的现金/倍率/登记日/发放日/上市日/送股率/转增率/未知补税日逐字段一致；仅提出面值及来源补充。",
+      "remaining_uncertainty": "自然人实际扣税取决于持有期及出售清算，未恢复实际券商扣款日；既定0/20%税率压力和股数处理不变。",
+      "tax_basis_crosscheck": {
+        "role": "实施公告QFII税额只作面值旁证",
+        "declared_net_cash_per_share": 1.14,
+        "computed_net_cash_per_share": 1.14,
+        "personal_tax_model_changed": false
+      }
+    },
+    {
+      "event_key": "SH600694@2024-06-11",
+      "document": {
+        "file": "600694-div-20240604.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-06-04/1220245999.PDF",
+        "published_on": "2024-06-04",
+        "sha256": "968699eef9491e485926095f78bf1c605ca50f0919380374199847bcbb2f7524",
+        "title": "大商股份有限公司2023年年度权益分派实施公告（2024-022）",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "verification": "完整4页文字已提取；物理第1、2、3页已渲染并视觉核对。条款中现金、倍率、登记/发放/新股上市日、送股与转增组成均与冻结actions精确事件一致。"
+      },
+      "supporting_documents": [
+        {
+          "file": "600694-20240413-annual2023.pdf",
+          "url": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2024/2024-4/2024-04-13/9966002.PDF",
+          "published_on": "2024-04-13",
+          "sha256": "b07a13e8e6ce7966fbd092b1a7e9c8988294a73b06156f6e33395ef69b966fe1",
+          "title": "大商股份有限公司2023年年度报告",
+          "pages": [
+            5,
+            66,
+            70,
+            146,
+            184
+          ],
+          "verification": "发行人新浪PDF镜像共199页，正文公司代码600694。物理第5、66、70、146、184页已完整提取并从下载原件重新渲染视觉核对：同2023-12-31的人民币股本金额及明确2023年底已发行股份总数；A股类别、无优先股和回购股另列均已核。",
+          "source_host": "issuer-PDF-mirrored-by-Sina"
+        }
+      ],
+      "excerpts": [
+        "每原股派现金1.00元（含税），送红股0.1股；完整方案及股本变动表仅列送股，无资本公积转增。",
+        "登记日2024-06-07；除权除息、新增无限售股上市、现金红利发放日均为2024-06-11。",
+        "第3页QFII按10%扣税：现金1.00元扣0.10元、送红股0.1股扣0.01元、合计扣0.11元，税后现金0.89元。",
+        "本次差异化分派扣除回购专户9,125,407股，实际参与284,593,246股；0.9689元/0.0969仅为全股本摊薄除权参考参数。"
+      ],
+      "terms": {
+        "cash_per_share": 1.0,
+        "share_multiplier": 1.1,
+        "record_date": "2024-06-07",
+        "pay_date": "2024-06-11",
+        "share_available_date": "2024-06-11",
+        "stock_bonus_rate": 0.1,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2024/2024-4/2024-04-13/9966002.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "tax_basis_crosscheck": {
+        "role": "仅记录当次公告QFII扣税算术；面值证据由独立事前来源补齐，不替代个人税率或时点。",
+        "source_ref": "https://static.cninfo.com.cn/finalpage/2024-06-04/1220245999.PDF",
+        "source_page": 3,
+        "announced_cash_cny": "1.00",
+        "announced_stock_bonus_per_share": "0.1",
+        "announced_qfii_tax_rate": "0.10",
+        "announced_qfii_cash_tax_cny": "0.10",
+        "announced_qfii_bonus_tax_cny": "0.01",
+        "announced_qfii_total_tax_cny": "0.11",
+        "announced_qfii_net_cash_cny": "0.89",
+        "arithmetically_implied_par_value_cny": "1",
+        "formula": "0.01 / 10% / 0.1 = 1；1.00 - 0.10 - 0.01 = 0.89",
+        "face_value_source_status": "documented-derived-same-period-source"
+      },
+      "remaining_uncertainty": "面值来自同一2023年末人民币股本金额与明确普通股股数的推导，非面值1元逐字句；发行人PDF镜像为B级来源。当次QFII送股税额只作延续性旁证，不替代个人税率或实际扣税时点。",
+      "evidence_method": "documented-derived",
+      "derivation": {
+        "status": "documented-derived",
+        "source_grade": "B-issuer-PDF-mirror",
+        "same_document": true,
+        "report_as_of": "2023-12-31",
+        "capital_amount": {
+          "value": "293718653.00",
+          "unit": "CNY",
+          "pages": [
+            70,
+            146
+          ],
+          "locator": "第70页合并资产负债表2023年12月31日列：实收资本（或股本）293,718,653.00；第146页53股本明确单位元、币种人民币，期末同额。"
+        },
+        "issued_ordinary_shares": {
+          "value": "293718653",
+          "unit": "shares",
+          "pages": [
+            184
+          ],
+          "excerpt": "2023年底公司股本总额293,718,653股，扣减公司回购专用证券账户股份总数9,125,407股后的基数为284,593,246股。"
+        },
+        "formula": "293718653.00 CNY / 293718653 issued ordinary A-shares = 1 CNY/share",
+        "par_value_cny": 1.0,
+        "earliest_evidence_date": "2024-04-13",
+        "validity_start": "2024-04-13",
+        "share_class_check": {
+          "A_share_page": 5,
+          "A_share_listing": "上海证券交易所600694，股票种类A股",
+          "preferred_share_page": 66,
+          "preferred_share_status": "第八节优先股相关情况：不适用",
+          "other_equity_page": 146,
+          "other_equity_status": "期末发行在外的优先股、永续债等其他金融工具基本情况及变动表均不适用"
+        },
+        "treasury_treatment": {
+          "shares": "9125407",
+          "not_subtracted_from_issued_share_denominator": true,
+          "distribution_base_not_used_as_denominator": "284593246",
+          "pages": [
+            66,
+            184
+          ],
+          "explanation": "回购专户股份不参与本次分红基数，但未从2023年底已发行股本注销；本面值推导不扣该库存股。库存股账面金额也不从实收资本金额中扣减。"
+        },
+        "limitations": [
+          "面值1元为同一原件、同一2023年末的明确人民币股本金额/明确已发行普通A股总数推导，不冒充该年报逐字写明每股面值1元。",
+          "第146页股本表单位为元，不能将其股份总数行单独冒充明确股数；本推导分母仅取第184页文本明确的股单位总数。",
+          "来源是发行人PDF的新浪镜像，非已验证逐字节相同的交易所原文件，保留B级来源限制。",
+          "最早引用日保守取本份年报公开日2024-04-13，不倒记2023-12-31或董事会签署日；其后按既有无变更证据政策延续，不认证2024至2026逐期章程均未变。三次当期送股QFII扣税算术另作旁证。",
+          "本证据不恢复个人实际红股扣税日、实际持有期税率或逐户零碎股分配；不改变已冻结0/20%压力模型。"
+        ]
+      }
+    },
+    {
+      "event_key": "SH600694@2025-06-10",
+      "document": {
+        "file": "600694-div-20250530.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-05-30/1223719591.PDF",
+        "published_on": "2025-05-30",
+        "sha256": "47f0b9cd4468df17bd47a85cef32b895b25e2149e57d098bae06530003dcccc1",
+        "title": "大商股份有限公司2024年年度权益分派实施公告（2025-028）",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "verification": "完整3页文字已提取；物理第1、2页已渲染并视觉核对。条款中现金、倍率、登记/发放/新股上市日、送股与转增组成均与冻结actions精确事件一致。"
+      },
+      "supporting_documents": [
+        {
+          "file": "600694-20240413-annual2023.pdf",
+          "url": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2024/2024-4/2024-04-13/9966002.PDF",
+          "published_on": "2024-04-13",
+          "sha256": "b07a13e8e6ce7966fbd092b1a7e9c8988294a73b06156f6e33395ef69b966fe1",
+          "title": "大商股份有限公司2023年年度报告",
+          "pages": [
+            5,
+            66,
+            70,
+            146,
+            184
+          ],
+          "verification": "发行人新浪PDF镜像共199页，正文公司代码600694。物理第5、66、70、146、184页已完整提取并从下载原件重新渲染视觉核对：同2023-12-31的人民币股本金额及明确2023年底已发行股份总数；A股类别、无优先股和回购股另列均已核。",
+          "source_host": "issuer-PDF-mirrored-by-Sina"
+        }
+      ],
+      "excerpts": [
+        "每原股派现金1.00元（含税），送红股0.1股；完整方案及股本变动表仅列送股，无资本公积转增。",
+        "登记日2025-06-09；除权除息、新增无限售股上市、现金红利发放日均为2025-06-10。",
+        "第2页QFII按10%扣税：现金1.00元扣0.10元、送红股0.1股扣0.01元、合计扣0.11元，税后现金0.89元。"
+      ],
+      "terms": {
+        "cash_per_share": 1.0,
+        "share_multiplier": 1.1,
+        "record_date": "2025-06-09",
+        "pay_date": "2025-06-10",
+        "share_available_date": "2025-06-10",
+        "stock_bonus_rate": 0.1,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2024/2024-4/2024-04-13/9966002.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "tax_basis_crosscheck": {
+        "role": "仅记录当次公告QFII扣税算术；面值证据由独立事前来源补齐，不替代个人税率或时点。",
+        "source_ref": "https://static.cninfo.com.cn/finalpage/2025-05-30/1223719591.PDF",
+        "source_page": 2,
+        "announced_cash_cny": "1.00",
+        "announced_stock_bonus_per_share": "0.1",
+        "announced_qfii_tax_rate": "0.10",
+        "announced_qfii_cash_tax_cny": "0.10",
+        "announced_qfii_bonus_tax_cny": "0.01",
+        "announced_qfii_total_tax_cny": "0.11",
+        "announced_qfii_net_cash_cny": "0.89",
+        "arithmetically_implied_par_value_cny": "1",
+        "formula": "0.01 / 10% / 0.1 = 1；1.00 - 0.10 - 0.01 = 0.89",
+        "face_value_source_status": "documented-derived-same-period-source"
+      },
+      "remaining_uncertainty": "面值来自同一2023年末人民币股本金额与明确普通股股数的推导，非面值1元逐字句；发行人PDF镜像为B级来源。当次QFII送股税额只作延续性旁证，不替代个人税率或实际扣税时点。",
+      "evidence_method": "documented-derived",
+      "derivation": {
+        "status": "documented-derived",
+        "source_grade": "B-issuer-PDF-mirror",
+        "same_document": true,
+        "report_as_of": "2023-12-31",
+        "capital_amount": {
+          "value": "293718653.00",
+          "unit": "CNY",
+          "pages": [
+            70,
+            146
+          ],
+          "locator": "第70页合并资产负债表2023年12月31日列：实收资本（或股本）293,718,653.00；第146页53股本明确单位元、币种人民币，期末同额。"
+        },
+        "issued_ordinary_shares": {
+          "value": "293718653",
+          "unit": "shares",
+          "pages": [
+            184
+          ],
+          "excerpt": "2023年底公司股本总额293,718,653股，扣减公司回购专用证券账户股份总数9,125,407股后的基数为284,593,246股。"
+        },
+        "formula": "293718653.00 CNY / 293718653 issued ordinary A-shares = 1 CNY/share",
+        "par_value_cny": 1.0,
+        "earliest_evidence_date": "2024-04-13",
+        "validity_start": "2024-04-13",
+        "share_class_check": {
+          "A_share_page": 5,
+          "A_share_listing": "上海证券交易所600694，股票种类A股",
+          "preferred_share_page": 66,
+          "preferred_share_status": "第八节优先股相关情况：不适用",
+          "other_equity_page": 146,
+          "other_equity_status": "期末发行在外的优先股、永续债等其他金融工具基本情况及变动表均不适用"
+        },
+        "treasury_treatment": {
+          "shares": "9125407",
+          "not_subtracted_from_issued_share_denominator": true,
+          "distribution_base_not_used_as_denominator": "284593246",
+          "pages": [
+            66,
+            184
+          ],
+          "explanation": "回购专户股份不参与本次分红基数，但未从2023年底已发行股本注销；本面值推导不扣该库存股。库存股账面金额也不从实收资本金额中扣减。"
+        },
+        "limitations": [
+          "面值1元为同一原件、同一2023年末的明确人民币股本金额/明确已发行普通A股总数推导，不冒充该年报逐字写明每股面值1元。",
+          "第146页股本表单位为元，不能将其股份总数行单独冒充明确股数；本推导分母仅取第184页文本明确的股单位总数。",
+          "来源是发行人PDF的新浪镜像，非已验证逐字节相同的交易所原文件，保留B级来源限制。",
+          "最早引用日保守取本份年报公开日2024-04-13，不倒记2023-12-31或董事会签署日；其后按既有无变更证据政策延续，不认证2024至2026逐期章程均未变。三次当期送股QFII扣税算术另作旁证。",
+          "本证据不恢复个人实际红股扣税日、实际持有期税率或逐户零碎股分配；不改变已冻结0/20%压力模型。"
+        ]
+      }
+    },
+    {
+      "event_key": "SH600694@2026-05-29",
+      "document": {
+        "file": "600694-div-20260523.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-05-23/1225325812.PDF",
+        "published_on": "2026-05-23",
+        "sha256": "bded366578ef6815a234d3ad4bf37e1b6b65904fb6d3bc25557ff66468015791",
+        "title": "大商股份有限公司2025年年度权益分派实施公告（2026-014）",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "verification": "完整3页文字已提取；物理第1、2页已渲染并视觉核对。条款中现金、倍率、登记/发放/新股上市日、送股与转增组成均与冻结actions精确事件一致。"
+      },
+      "supporting_documents": [
+        {
+          "file": "600694-20240413-annual2023.pdf",
+          "url": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2024/2024-4/2024-04-13/9966002.PDF",
+          "published_on": "2024-04-13",
+          "sha256": "b07a13e8e6ce7966fbd092b1a7e9c8988294a73b06156f6e33395ef69b966fe1",
+          "title": "大商股份有限公司2023年年度报告",
+          "pages": [
+            5,
+            66,
+            70,
+            146,
+            184
+          ],
+          "verification": "发行人新浪PDF镜像共199页，正文公司代码600694。物理第5、66、70、146、184页已完整提取并从下载原件重新渲染视觉核对：同2023-12-31的人民币股本金额及明确2023年底已发行股份总数；A股类别、无优先股和回购股另列均已核。",
+          "source_host": "issuer-PDF-mirrored-by-Sina"
+        }
+      ],
+      "excerpts": [
+        "每原股派现金1.00元（含税），送红股0.1股；完整方案及股本变动表仅列送股，无资本公积转增。",
+        "登记日2026-05-28；除权除息、新增无限售股上市、现金红利发放日均为2026-05-29。",
+        "第2页QFII按10%扣税：现金1.00元扣0.10元、送红股0.1股扣0.01元、合计扣0.11元，税后现金0.89元。"
+      ],
+      "terms": {
+        "cash_per_share": 1.0,
+        "share_multiplier": 1.1,
+        "record_date": "2026-05-28",
+        "pay_date": "2026-05-29",
+        "share_available_date": "2026-05-29",
+        "stock_bonus_rate": 0.1,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2024/2024-4/2024-04-13/9966002.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "tax_basis_crosscheck": {
+        "role": "仅记录当次公告QFII扣税算术；面值证据由独立事前来源补齐，不替代个人税率或时点。",
+        "source_ref": "https://static.cninfo.com.cn/finalpage/2026-05-23/1225325812.PDF",
+        "source_page": 2,
+        "announced_cash_cny": "1.00",
+        "announced_stock_bonus_per_share": "0.1",
+        "announced_qfii_tax_rate": "0.10",
+        "announced_qfii_cash_tax_cny": "0.10",
+        "announced_qfii_bonus_tax_cny": "0.01",
+        "announced_qfii_total_tax_cny": "0.11",
+        "announced_qfii_net_cash_cny": "0.89",
+        "arithmetically_implied_par_value_cny": "1",
+        "formula": "0.01 / 10% / 0.1 = 1；1.00 - 0.10 - 0.01 = 0.89",
+        "face_value_source_status": "documented-derived-same-period-source"
+      },
+      "remaining_uncertainty": "面值来自同一2023年末人民币股本金额与明确普通股股数的推导，非面值1元逐字句；发行人PDF镜像为B级来源。当次QFII送股税额只作延续性旁证，不替代个人税率或实际扣税时点。",
+      "evidence_method": "documented-derived",
+      "derivation": {
+        "status": "documented-derived",
+        "source_grade": "B-issuer-PDF-mirror",
+        "same_document": true,
+        "report_as_of": "2023-12-31",
+        "capital_amount": {
+          "value": "293718653.00",
+          "unit": "CNY",
+          "pages": [
+            70,
+            146
+          ],
+          "locator": "第70页合并资产负债表2023年12月31日列：实收资本（或股本）293,718,653.00；第146页53股本明确单位元、币种人民币，期末同额。"
+        },
+        "issued_ordinary_shares": {
+          "value": "293718653",
+          "unit": "shares",
+          "pages": [
+            184
+          ],
+          "excerpt": "2023年底公司股本总额293,718,653股，扣减公司回购专用证券账户股份总数9,125,407股后的基数为284,593,246股。"
+        },
+        "formula": "293718653.00 CNY / 293718653 issued ordinary A-shares = 1 CNY/share",
+        "par_value_cny": 1.0,
+        "earliest_evidence_date": "2024-04-13",
+        "validity_start": "2024-04-13",
+        "share_class_check": {
+          "A_share_page": 5,
+          "A_share_listing": "上海证券交易所600694，股票种类A股",
+          "preferred_share_page": 66,
+          "preferred_share_status": "第八节优先股相关情况：不适用",
+          "other_equity_page": 146,
+          "other_equity_status": "期末发行在外的优先股、永续债等其他金融工具基本情况及变动表均不适用"
+        },
+        "treasury_treatment": {
+          "shares": "9125407",
+          "not_subtracted_from_issued_share_denominator": true,
+          "distribution_base_not_used_as_denominator": "284593246",
+          "pages": [
+            66,
+            184
+          ],
+          "explanation": "回购专户股份不参与本次分红基数，但未从2023年底已发行股本注销；本面值推导不扣该库存股。库存股账面金额也不从实收资本金额中扣减。"
+        },
+        "limitations": [
+          "面值1元为同一原件、同一2023年末的明确人民币股本金额/明确已发行普通A股总数推导，不冒充该年报逐字写明每股面值1元。",
+          "第146页股本表单位为元，不能将其股份总数行单独冒充明确股数；本推导分母仅取第184页文本明确的股单位总数。",
+          "来源是发行人PDF的新浪镜像，非已验证逐字节相同的交易所原文件，保留B级来源限制。",
+          "最早引用日保守取本份年报公开日2024-04-13，不倒记2023-12-31或董事会签署日；其后按既有无变更证据政策延续，不认证2024至2026逐期章程均未变。三次当期送股QFII扣税算术另作旁证。",
+          "本证据不恢复个人实际红股扣税日、实际持有期税率或逐户零碎股分配；不改变已冻结0/20%压力模型。"
+        ]
+      }
+    },
+    {
+      "event_key": "SH600763@2024-07-05",
+      "document": {
+        "file": "600763-div-20240701.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-07-01/1220505721.PDF",
+        "published_on": "2024-07-01",
+        "sha256": "d48bdde979d56fa83a370efc1e1dcd56b0003772352001e87601769b550eeff3",
+        "title": "通策医疗股份有限公司2023年年度权益分派实施公告（2024-052）",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "verification": "相关完整页已提取；实施主权利/日期页与面值页已渲染并视觉核验。"
+      },
+      "supporting_documents": [
+        {
+          "file": "600763-annual2023.pdf",
+          "url": "https://static.cninfo.com.cn/finalpage/2024-04-26/1219833162.PDF",
+          "published_on": "2024-04-26",
+          "sha256": "62f499a56d1d4d4865bec0f36fc462c6e9edaa3f3cadcbbd4bb7b88c3f79d4d7",
+          "title": "通策医疗股份有限公司2023年年度报告",
+          "pages": [
+            96
+          ],
+          "verification": "相关完整页已提取；实施主权利/日期页与面值页已渲染并视觉核验。"
+        }
+      ],
+      "excerpts": [
+        "实施公告p1为每股现金0.43565元、送红股0.400595股；不是资本公积转增。",
+        "2023年报p96公司概况明确现有普通股每股面值人民币1元。"
+      ],
+      "terms": {
+        "cash_per_share": 0.43565,
+        "share_multiplier": 1.400595,
+        "record_date": "2024-07-04",
+        "pay_date": "2024-07-05",
+        "share_available_date": "2024-07-05",
+        "stock_bonus_rate": 0.400595,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_pay_date": null,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2024-04-26/1219833162.PDF"
+      },
+      "verification": "冻结父action的现金/倍率/登记日/发放日/上市日/送股率/转增率/未知补税日逐字段一致；仅提出面值及来源补充。",
+      "remaining_uncertainty": "自然人实际扣税取决于持有期及出售清算，未恢复实际券商扣款日；既定0/20%税率压力和股数处理不变。",
+      "tax_basis_crosscheck": {
+        "role": "QFII披露税后现金只作旁证，不作为新现金权利",
+        "declared_net_cash_per_share": 0.35203,
+        "computed_net_cash_before_display_rounding": 0.3520255,
+        "rounding": "税后现金五位小数披露精度相容",
+        "personal_tax_model_changed": false
+      }
+    },
+    {
+      "event_key": "SH603025@2023-06-20",
+      "document": {
+        "file": "distribution-implementation-20230613.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2023-06-13/1217042800.PDF",
+        "published_on": "2023-06-13",
+        "sha256": "b3c0a5dff5d3c285122bdbd3b9618a0f26491bd85082a26d464df8eaff85e441",
+        "title": "北京大豪科技股份有限公司2022年年度权益分派实施公告（2023-035）",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "verification": "物理第1—3页文字已提取；第1页分配及日期、第3页扣税条款已渲染并视觉核对。 冻结trading-inputs/actions.json中同一精确事件的现金、倍率、登记/发放/可交易日期、送股/转增组成及未知补税日逐字段一致；仅提出面值与其来源补充。"
+      },
+      "supporting_documents": [
+        {
+          "file": "charter-20220520.pdf",
+          "url": "https://static.cninfo.com.cn/finalpage/2022-05-20/1213414735.PDF",
+          "published_on": "2022-05-20",
+          "sha256": "10323b277bff0dfa912016944800177abd56a8516e7e5e0a675ee79a2d44c6e7",
+          "title": "北京大豪科技股份有限公司章程",
+          "pages": [
+            5
+          ],
+          "verification": "物理第5页第二十条已提取、渲染并视觉核对，普通股每股面值人民币1元。"
+        }
+      ],
+      "excerpts": [
+        "每原股派现金0.2元、送红股0.2股；完整分配方案和股本变动表仅列送股，无资本公积转增。",
+        "登记日2023-06-19；除权除息、新增无限售股上市、现金发放日均为2023-06-20。",
+        "QFII每原股所送0.2股按10%扣税0.02元，与事前章程1元面值一致。"
+      ],
+      "terms": {
+        "cash_per_share": 0.2,
+        "share_multiplier": 1.2,
+        "record_date": "2023-06-19",
+        "pay_date": "2023-06-20",
+        "share_available_date": "2023-06-20",
+        "stock_bonus_rate": 0.2,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2022-05-20/1213414735.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "remaining_uncertainty": "自然人实际税负和补缴时点依持有期及出售清算，本次未恢复真实扣款日，bonus_tax_pay_date保持未知。个户不足整股的实际登记结果未重建；本取证不改变既定账户税率和整股处理模型。"
+    },
+    {
+      "event_key": "SH603826@2024-06-27",
+      "document": {
+        "file": "distribution-implementation-20240621.pdf",
+        "url": "https://dataclouds.cninfo.com.cn/shgonggao/2024/2024-06-21/02ae89f72ef211efbd4ffa163e26e5de.pdf",
+        "published_on": "2024-06-21",
+        "sha256": "5af44a23ebb9baa06ca9e95e9d08cd1c840a5cf18c3cdeebd4b37ece433079a2",
+        "title": "福建坤彩材料科技股份有限公司2023年年度权益分派实施公告（2024-035）",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "verification": "完整四页文字已提取；第1页身份/方案/日期、第3页送股扣税条款已渲染并视觉核对。 冻结trading-inputs/actions.json中同一精确事件的现金、倍率、登记/发放/可交易日期、送股/转增组成及未知补税日逐字段一致；仅提出面值与其来源补充。"
+      },
+      "supporting_documents": [
+        {
+          "existing_basis_review": "studies/personal-active-quant/inputs/h1-tax-basis-review.json",
+          "symbol": "SH603826",
+          "url": "https://static.cninfo.com.cn/finalpage/2017-04-13/1203291794.PDF",
+          "published_on": "2017-04-13",
+          "title": "福建坤彩材料科技股份有限公司首次公开发行A股股票上市公告书",
+          "pages": [
+            16,
+            22
+          ],
+          "verification": "复用现有公开面值证据；本轮未重新下载或扩大该来源核查范围。当次实施公告税基条款或扣税算术与既有1元面值相符。",
+          "source_locator": "物理第22页（印刷2-1-21），第四节股票发行情况第三项；物理第16页（印刷2-1-15）确认首次公开发行A股及代码603826"
+        }
+      ],
+      "excerpts": [
+        "每原股派现金0.10元、送红股0.4股；完整分配方案和股本变动表仅列送股，无资本公积转增。",
+        "登记日2024-06-26；除权除息、新增无限售股上市、现金发放日均为2024-06-27。",
+        "第3页QFII每原股所送0.4股按10%扣税0.04元，支持2017年IPO面值1元证据适用于本次送股。"
+      ],
+      "terms": {
+        "cash_per_share": 0.1,
+        "share_multiplier": 1.4,
+        "record_date": "2024-06-26",
+        "pay_date": "2024-06-27",
+        "share_available_date": "2024-06-27",
+        "stock_bonus_rate": 0.4,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2017-04-13/1203291794.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "remaining_uncertainty": "自然人实际税负和补缴时点依持有期及出售清算，本次未恢复真实扣款日，bonus_tax_pay_date保持未知。个户不足整股的实际登记结果未重建；本取证不改变既定账户税率和整股处理模型。"
+    },
+    {
+      "event_key": "SH603826@2026-07-14",
+      "document": {
+        "file": "distribution-implementation-20260708.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-07-08/1225414246.PDF",
+        "published_on": "2026-07-08",
+        "sha256": "7fc22a71f05326ff38dc340af4c433feaa1023f3874c8377d0e6094017f276e3",
+        "title": "福建坤彩材料科技股份有限公司2025年年度权益分派实施公告（2026-034）",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "verification": "完整四页文字已提取；第1页身份/日期、第3页送股扣税条款已渲染并视觉核对。 冻结trading-inputs/actions.json中同一精确事件的现金、倍率、登记/发放/可交易日期、送股/转增组成及未知补税日逐字段一致；仅提出面值与其来源补充。"
+      },
+      "supporting_documents": [
+        {
+          "existing_basis_review": "studies/personal-active-quant/inputs/h1-tax-basis-review.json",
+          "symbol": "SH603826",
+          "url": "https://static.cninfo.com.cn/finalpage/2017-04-13/1203291794.PDF",
+          "published_on": "2017-04-13",
+          "title": "福建坤彩材料科技股份有限公司首次公开发行A股股票上市公告书",
+          "pages": [
+            16,
+            22
+          ],
+          "verification": "复用现有公开面值证据；本轮未重新下载或扩大该来源核查范围。当次实施公告税基条款或扣税算术与既有1元面值相符。",
+          "source_locator": "物理第22页（印刷2-1-21），第四节股票发行情况第三项；物理第16页（印刷2-1-15）确认首次公开发行A股及代码603826"
+        }
+      ],
+      "excerpts": [
+        "每原股派现金0.15元、送红股0.3股；完整分配方案和股本变动表仅列送股，无资本公积转增。",
+        "登记日2026-07-13；除权除息、新增无限售股上市、现金发放日均为2026-07-14。",
+        "第3页QFII每原股所送0.3股按10%扣税0.03元，支持2017年IPO面值1元证据适用于本次送股。"
+      ],
+      "terms": {
+        "cash_per_share": 0.15,
+        "share_multiplier": 1.3,
+        "record_date": "2026-07-13",
+        "pay_date": "2026-07-14",
+        "share_available_date": "2026-07-14",
+        "stock_bonus_rate": 0.3,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2017-04-13/1203291794.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "remaining_uncertainty": "自然人实际税负和补缴时点依持有期及出售清算，本次未恢复真实扣款日，bonus_tax_pay_date保持未知。个户不足整股的实际登记结果未重建；本取证不改变既定账户税率和整股处理模型。"
+    },
+    {
+      "event_key": "SH603888@2025-07-25",
+      "trigger": "冻结2023+全部正送股且缺面值税基事件的有限核验；不按收益筛选。",
+      "document": {
+        "file": "603888-distribution-20250718.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-07-18/1224202430.PDF",
+        "published_on": "2025-07-18",
+        "sha256": "843f39817d2c53a77dac4d5e733f380be8303f3cc128f9de7f11d3753b780798",
+        "title": "新华网2024年年度权益分派实施公告",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "verification": "实施公告完整四页文字已读，物理第1/3页的分配、日期和QFII扣税明细经渲染视觉核对；面值明文位于另列IPO摘要第23页。"
+      },
+      "supporting_documents": [
+        {
+          "file": "603888-ipo-summary-20161017.pdf",
+          "url": "https://static.cninfo.com.cn/finalpage/2016-10-17/1202763037.PDF",
+          "published_on": "2016-10-17",
+          "sha256": "e23815c69858dca81846c13a13741b98ac8370f6b6d7287b0677a54630d0ada9",
+          "title": "新华网首次公开发行A股股票招股说明书摘要",
+          "pages": [
+            23
+          ],
+          "verification": "相关完整面值页已提取、渲染及视觉核对：人民币普通A股，每股面值1.00元。"
+        }
+      ],
+      "excerpts": [
+        "现金、送股、资本转增及登记/支付/上市日期与冻结父输入逐项相同。",
+        "普通A股面值1元取自2016年IPO摘要第23页；当次送红股QFII税额与该面值一致，资本转增单独列示。"
+      ],
+      "terms": {
+        "cash_per_share": 0.136,
+        "share_multiplier": 1.3,
+        "record_date": "2025-07-24",
+        "pay_date": "2025-07-25",
+        "share_available_date": "2025-07-25",
+        "stock_bonus_rate": 0.2,
+        "capital_conversion_rate": 0.1,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2016-10-17/1202763037.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "remaining_uncertainty": "自然人实际扣税取决于持有期及出售清算；不把公告QFII税率用于个人账户。沿冻结固定0/20%及上市日税压力模型，不恢复实际券商扣税日。",
+      "tax_basis_crosscheck": {
+        "role": "当次实施公告QFII税款仅作面值旁证，个人账户税模型不变",
+        "bonus_tax_at_ten_percent": 0.02,
+        "stock_bonus_per_old_share": 0.2,
+        "implied_par_value_cny": 1.0
+      }
+    },
+    {
+      "event_key": "SH603888@2026-07-23",
+      "trigger": "冻结2023+全部正送股且缺面值税基事件的有限核验；不按收益筛选。",
+      "document": {
+        "file": "603888-distribution-20260716.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-07-16/1225426539.PDF",
+        "published_on": "2026-07-16",
+        "sha256": "0e71f935709f1a32fbee0a7629864ddd9c2bc76c2555d994de3c8091aa430e43",
+        "title": "新华网2025年年度权益分派实施公告",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "verification": "实施公告完整四页文字已读，物理第1/3页的分配、日期和QFII扣税明细经渲染视觉核对；面值明文位于另列IPO摘要第23页。"
+      },
+      "supporting_documents": [
+        {
+          "file": "603888-ipo-summary-20161017.pdf",
+          "url": "https://static.cninfo.com.cn/finalpage/2016-10-17/1202763037.PDF",
+          "published_on": "2016-10-17",
+          "sha256": "e23815c69858dca81846c13a13741b98ac8370f6b6d7287b0677a54630d0ada9",
+          "title": "新华网首次公开发行A股股票招股说明书摘要",
+          "pages": [
+            23
+          ],
+          "verification": "相关完整面值页已提取、渲染及视觉核对：人民币普通A股，每股面值1.00元。"
+        }
+      ],
+      "excerpts": [
+        "现金、送股、资本转增及登记/支付/上市日期与冻结父输入逐项相同。",
+        "普通A股面值1元取自2016年IPO摘要第23页；当次送红股QFII税额与该面值一致，资本转增单独列示。"
+      ],
+      "terms": {
+        "cash_per_share": 0.147,
+        "share_multiplier": 1.1,
+        "record_date": "2026-07-22",
+        "pay_date": "2026-07-23",
+        "share_available_date": "2026-07-23",
+        "stock_bonus_rate": 0.1,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2016-10-17/1202763037.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "remaining_uncertainty": "自然人实际扣税取决于持有期及出售清算；不把公告QFII税率用于个人账户。沿冻结固定0/20%及上市日税压力模型，不恢复实际券商扣税日。",
+      "tax_basis_crosscheck": {
+        "role": "当次实施公告QFII税款仅作面值旁证，个人账户税模型不变",
+        "bonus_tax_at_ten_percent": 0.01,
+        "stock_bonus_per_old_share": 0.1,
+        "implied_par_value_cny": 1.0
+      }
+    },
+    {
+      "event_key": "SZ000028@2026-06-24",
+      "document": {
+        "file": "000028-20260617-implementation.pdf",
+        "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-06-17/e5e8c2eb-9ea7-42ee-9d20-9fa4e48a5fe4.PDF",
+        "published_on": "2026-06-17",
+        "sha256": "3786ad818bb65ca8bf1e13299a37b5cca00a375b6fb019bf22141d9500f60ea8",
+        "title": "国药集团一致药业股份有限公司2025年年度权益分派实施公告",
+        "pages": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "verification": "官方深交所5页完整公告文本已复读；物理第1页分派比例及A股税后段、第2页A/B登记日及税款说明、第3页A股到账/现金/上市安排、第5页签署日已渲染视觉核对。公开日按深交所官方目录2026-06-17，不以签署2026-06-16提前。"
+      },
+      "supporting_documents": [
+        {
+          "file": "000028-20260402-annual2025.pdf",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-02/1225073245.PDF",
+          "published_on": "2026-04-02",
+          "sha256": "a0e5be26358921dfdc997ce4ce960367dd0920aa278a8864932fc0dd4bcf7c1e",
+          "title": "国药集团一致药业股份有限公司2025年年度报告",
+          "pages": [
+            98
+          ],
+          "verification": "巨潮官方原件共249页；物理第98页（印刷第97页）财务报表附注一公司基本情况已完整读取、渲染视觉核对，明列人民币注册资本、每股面值1元及A/B股构成。公开日按巨潮官方目录2026-04-02，早于本次登记日。"
+        }
+      ],
+      "excerpts": [
+        "实施公告第1页：向全体股东每10股派发现金股利人民币6.16元（含税），每10股送红股1股（含税），不进行资本公积金转增股本。",
+        "实施公告第2页：A股股权登记日2026年6月23日，除权除息日2026年6月24日。",
+        "实施公告第3页：A股红股2026年6月24日记入证券账户，现金红利同日划入资金账户，A股无限售流通红股起始交易日同为6月24日。",
+        "2025年报物理第98页：公司注册资本人民币55,656.5077万元，股份总数556,565,077股（每股面值1元）；紧接着分别列示有限售及无限售A/B股数量。",
+        "实施公告第1页A股QFII等每10股税后现金5.444000元，与(6.16+1股×面值1元)×10%=0.716元的扣税算术一致；这里只作面值旁证。",
+        "B股另为6月26日登记/到账/现金发放、6月29日起流通，港币折算条款针对B股现金；均不移用于000028的A股权益。"
+      ],
+      "terms": {
+        "cash_per_share": 0.616,
+        "share_multiplier": 1.1,
+        "record_date": "2026-06-23",
+        "pay_date": "2026-06-24",
+        "share_available_date": "2026-06-24",
+        "stock_bonus_rate": 0.1,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2026-04-02/1225073245.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "remaining_uncertainty": "本项仅补A股普通股面值及税基原件。冻结actions的现金、送股率、转增率、登记、支付和可卖日期均已逐字段核对一致。公告对流通A股个人采用差别化税率并在减持后补缴，未由此恢复唯一送股实际扣税日，bonus_tax_pay_date保留null；固定0/20%预留及上市日扣税压力仍属原账户模型，不把QFII税率当个人税率。个户不足整股按公告尾数排序/随机分配，未认证券商实际碎股结果；B股币种与日期不适用于A股。"
+    },
+    {
+      "event_key": "SZ002063@2023-07-03",
+      "document": {
+        "file": "distribution-implementation-20230621.pdf",
+        "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2023-06-21/1801207b-0b87-4d41-bc2c-5ea7930f1024.PDF",
+        "published_on": "2023-06-26",
+        "sha256": "0152e67e401b34d8e0db03773cfa7b85c26063512abbaf0415d99bbbfd9cc161",
+        "title": "远光软件股份有限公司2022年年度权益分派实施公告（2023-029）",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "verification": "完整四页文字已提取；第1页身份/方案、第2页日期和税款已渲染并视觉核对。巨潮https://static.cninfo.com.cn/finalpage/2023-06-22/1217118192.PDF下载副本同SHA；published_on保守取正文落款2023-06-26。 冻结trading-inputs/actions.json中同一精确事件的现金、倍率、登记/发放/可交易日期、送股/转增组成及未知补税日逐字段一致；仅提出面值与其来源补充。"
+      },
+      "supporting_documents": [
+        {
+          "existing_basis_review": "studies/personal-active-quant/inputs/h1-tax-basis-review.json",
+          "symbol": "SZ002063",
+          "url": "https://static.cninfo.com.cn/finalpage/2018-01-18/1204338457.PDF",
+          "published_on": "2018-01-18",
+          "title": "远光软件股份有限公司非公开发行股票之发行情况报告暨上市公告书",
+          "pages": [
+            7
+          ],
+          "verification": "复用现有公开面值证据；本轮未重新下载或扩大该来源核查范围。当次实施公告税基条款或扣税算术与既有1元面值相符。",
+          "source_locator": "物理第7页（印刷第6页），三、本次发行基本情况第2项"
+        }
+      ],
+      "excerpts": [
+        "每10股派现金0.5元、送红股2股，明确不以资本公积转增。",
+        "登记日2023-06-30；除权除息、现金发放、新增无限售股上市和送股入账日均为2023-07-03。",
+        "短持每10股补税0.5元，与(0.5+2×1)×20%一致，支持2018年普通A股1元面值证据适用于本次送股。"
+      ],
+      "terms": {
+        "cash_per_share": 0.05,
+        "share_multiplier": 1.2,
+        "record_date": "2023-06-30",
+        "pay_date": "2023-07-03",
+        "share_available_date": "2023-07-03",
+        "stock_bonus_rate": 0.2,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2018-01-18/1204338457.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "remaining_uncertainty": "自然人实际税负和补缴时点依持有期及出售清算，本次未恢复真实扣款日，bonus_tax_pay_date保持未知。个户不足整股的实际登记结果未重建；本取证不改变既定账户税率和整股处理模型。公开日期存在差异：深交所URL目录2023-06-21、巨潮索引2023-06-22、正文落款2023-06-26；两站原件SHA一致。本清单保守以2023-06-26为可引用时点，仍早于登记日。"
+    },
+    {
+      "event_key": "SZ002594@2025-07-29",
+      "trigger": "冻结2023+全部正送股且缺面值税基事件的有限核验；不按收益筛选。",
+      "document": {
+        "file": "002594-distribution-20250722.pdf",
+        "url": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESZ_STOCK/2025/2025-7/2025-07-22/11252115.PDF",
+        "published_on": "2025-07-22",
+        "sha256": "1546d4f3cd37864b713d2acbf3f27d0d0592e02627bed2d63cb05a1110126503",
+        "title": "比亚迪2024年度利润分配及资本公积金转增股本实施公告",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "verification": "五页完整文字已读；物理第2页面值及税基明文已渲染视觉核对，第1/3页身份、分配、A股日期已完整提取核对。",
+        "source_host": "issuer-PDF-mirrored-by-Sina",
+        "publication_date_evidence": "新浪公告页面id11252115标注2025-07-22；正文签署2025-07-21，未据签署日提前。"
+      },
+      "supporting_documents": [],
+      "excerpts": [
+        "现金、送股、资本转增及登记/支付/上市日期与冻结父输入逐项相同。",
+        "送红股按每股面值人民币1元计税；资本公积转增单独列示。"
+      ],
+      "terms": {
+        "cash_per_share": 3.974,
+        "share_multiplier": 3.0,
+        "record_date": "2025-07-28",
+        "pay_date": "2025-07-29",
+        "share_available_date": "2025-07-29",
+        "stock_bonus_rate": 0.8,
+        "capital_conversion_rate": 1.2,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESZ_STOCK/2025/2025-7/2025-07-22/11252115.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "remaining_uncertainty": "自然人实际扣税取决于持有期及出售清算；不把公告QFII税率用于个人账户。沿冻结固定0/20%及上市日税压力模型，不恢复实际券商扣税日。"
+    },
+    {
+      "event_key": "SZ002865@2023-04-17",
+      "document": {
+        "file": "distribution-implementation-20230411.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2023-04-11/1216370647.PDF",
+        "published_on": "2023-04-11",
+        "sha256": "032a92a6180b8b3886d2c2675fc57c3e3b40db17ab3d0e046cb5d32258637d34",
+        "title": "海南钧达新能源科技股份有限公司2022年年度权益分派实施公告（2023-060）",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "verification": "物理第1—3页文字已提取；第1页调整后的实际比例、第2页日期与税款已渲染并视觉核对。 冻结trading-inputs/actions.json中同一精确事件的现金、倍率、登记/发放/可交易日期、送股/转增组成及未知补税日逐字段一致；仅提出面值与其来源补充。"
+      },
+      "supporting_documents": [
+        {
+          "file": "annual-report-2022-20230317.pdf",
+          "url": "https://static.cninfo.com.cn/finalpage/2023-03-17/1216139218.PDF",
+          "published_on": "2023-03-17",
+          "sha256": "2f2e216716728c00ad9c48e75923b8d4fc3721c8534709121330035cc4e29ff1",
+          "title": "海南钧达新能源科技股份有限公司2022年年度报告",
+          "pages": [
+            111
+          ],
+          "verification": "物理第111页公司基本情况已提取、渲染并视觉核对，当前普通A股每股面值人民币1元。"
+        }
+      ],
+      "excerpts": [
+        "股本因期权行权增加后，实际每10股送红股3.980785股、派现金5.971178元，不进行资本公积转增。",
+        "登记日2023-04-14；除权除息、现金发放及所送股份记入账户日为2023-04-17。",
+        "短持每10股补税1.990393元，与(5.971178+3.980785×1)×20%按公告精度一致。"
+      ],
+      "terms": {
+        "cash_per_share": 0.5971178,
+        "share_multiplier": 1.3980785,
+        "record_date": "2023-04-14",
+        "pay_date": "2023-04-17",
+        "share_available_date": "2023-04-17",
+        "stock_bonus_rate": 0.3980785,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2023-03-17/1216139218.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "remaining_uncertainty": "自然人实际税负和补缴时点依持有期及出售清算，本次未恢复真实扣款日，bonus_tax_pay_date保持未知。个户不足整股的实际登记结果未重建；本取证不改变既定账户税率和整股处理模型。公告说明按比例取舍导致实际总送股数与预案目标存在13股差额；采用公告明确的每股实际比例，不由总额反推个户获配。"
+    },
+    {
+      "event_key": "SZ300122@2023-06-16",
+      "document": {
+        "file": "distribution-implementation-20230609.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2023-06-09/1217028943.PDF",
+        "published_on": "2023-06-09",
+        "sha256": "06dc20f09df3eb3e0ace7b56af2a883b879e7885c07b7d7edad3c34ea5a28d94",
+        "title": "重庆智飞生物制品股份有限公司2022年年度权益分派实施公告（2023-26）",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "verification": "物理第1—3页文字已提取；第1页分派性质、第2页日期与税款已渲染并视觉核对。 冻结trading-inputs/actions.json中同一精确事件的现金、倍率、登记/发放/可交易日期、送股/转增组成及未知补税日逐字段一致；仅提出面值与其来源补充。"
+      },
+      "supporting_documents": [
+        {
+          "file": "ipo-prospectus-notice-20100903.pdf",
+          "url": "https://disc.static.szse.cn/disc/disk01/finalpage/2010-09-03/ab9ce400-c9b1-478f-98cd-1d0db7e48ecf.PDF",
+          "published_on": "2010-09-03",
+          "sha256": "01b791bc6ce485848fda1412e5bf35cc2f9cd915e4a66ec23613866220046c55",
+          "title": "重庆智飞生物制品股份有限公司首次公开发行股票并在创业板上市提示公告",
+          "pages": [
+            1
+          ],
+          "verification": "全文单页已提取、渲染并视觉核对，明列普通A股每股面值人民币1.00元。"
+        }
+      ],
+      "excerpts": [
+        "每10股派现金5元、送红股4股、资本公积转增1股；送红股和转增分别计量。",
+        "登记日2023-06-15，除权除息、现金发放及所送转股份到账/无限售股起始交易日为2023-06-16。",
+        "短持每10股补税1.8元，与(5+4×1)×20%一致，资本转增1股不进入该税基。"
+      ],
+      "terms": {
+        "cash_per_share": 0.5,
+        "share_multiplier": 1.5,
+        "record_date": "2023-06-15",
+        "pay_date": "2023-06-16",
+        "share_available_date": "2023-06-16",
+        "stock_bonus_rate": 0.4,
+        "capital_conversion_rate": 0.1,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://disc.static.szse.cn/disc/disk01/finalpage/2010-09-03/ab9ce400-c9b1-478f-98cd-1d0db7e48ecf.PDF",
+        "bonus_tax_pay_date": null
+      },
+      "remaining_uncertainty": "自然人实际税负和补缴时点依持有期及出售清算，本次未恢复真实扣款日，bonus_tax_pay_date保持未知。个户不足整股的实际登记结果未重建；本取证不改变既定账户税率和整股处理模型。"
+    },
+    {
+      "event_key": "SZ300861@2025-07-08",
+      "document": {
+        "file": "300861-div-20250701.pdf",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-07-01/1224039669.PDF",
+        "published_on": "2025-07-01",
+        "sha256": "694fdc20040fa2ae037df250064293f9b632f3bf54ae3d32b54337b45fb01d52",
+        "title": "杨凌美畅新材料股份有限公司2024年度权益分派实施公告（2025-051）",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "verification": "相关完整页已提取；实施主权利/日期页与面值页已渲染并视觉核验。"
+      },
+      "supporting_documents": [
+        {
+          "file": "300861-annual2024.pdf",
+          "url": "https://static.cninfo.com.cn/finalpage/2025-04-25/1223400927.pdf",
+          "published_on": "2025-04-25",
+          "sha256": "8f17f5641473cb8c0a74f68e919f86887093975566164b31282c29b898ee7e39",
+          "title": "杨凌美畅新材料股份有限公司2024年年度报告全文",
+          "pages": [
+            29
+          ],
+          "verification": "相关完整页已提取；实施主权利/日期页与面值页已渲染并视觉核验。"
+        }
+      ],
+      "excerpts": [
+        "实施公告p1—2明确普通参与股每10股派5元、送4股，不进行资本公积转增。",
+        "2024年报p29明确首次公开发行的人民币普通A股每股面值人民币1.00元。",
+        "0.4995407现金与0.3996325股份变动比例仅用于回购股除权价格折算，不改变0.5/0.4实际持仓权利。"
+      ],
+      "terms": {
+        "cash_per_share": 0.5,
+        "share_multiplier": 1.4,
+        "record_date": "2025-07-07",
+        "pay_date": "2025-07-08",
+        "share_available_date": "2025-07-08",
+        "stock_bonus_rate": 0.4,
+        "capital_conversion_rate": 0.0,
+        "bonus_tax_pay_date": null,
+        "bonus_tax_par_value_per_share": 1.0,
+        "bonus_tax_basis_source_ref": "https://static.cninfo.com.cn/finalpage/2025-04-25/1223400927.pdf"
+      },
+      "verification": "冻结父action的现金/倍率/登记日/发放日/上市日/送股率/转增率/未知补税日逐字段一致；仅提出面值及来源补充。",
+      "remaining_uncertainty": "自然人实际扣税取决于持有期及出售清算，未恢复实际券商扣款日；既定0/20%税率压力和股数处理不变。",
+      "tax_basis_crosscheck": {
+        "role": "当次自然人短持税算术旁证",
+        "declared_short_hold_tax_per_ten_shares": 1.8,
+        "computed_short_hold_tax_per_ten_shares": 1.8,
+        "personal_tax_model_changed": false
+      }
     }
-  ]
+  ],
+  "post_freeze_input_repair": {
+    "original_net_plan_sha256": "841f9df1b72093d0d3fc0f71f6d2b7bae88be0a4dbf6057e40c1e200a98a9d36",
+    "parent_actions_sha256": "ba9de446688229f43b1a1d008dff68744c727237ee2a52476b15aa493bf4a381",
+    "previous_review_sha256": "42283f800e753c1a21e0e35f6699c4444c030746c929ba0836e79979174b7968",
+    "existing_entries_preserved": 4,
+    "added_exact_events": 18,
+    "after_full_targets_read": true,
+    "valid_new_account_results_before_repair": 0,
+    "investment_parameters_changed": false,
+    "statistical_trials_added": 0
+  }
 }

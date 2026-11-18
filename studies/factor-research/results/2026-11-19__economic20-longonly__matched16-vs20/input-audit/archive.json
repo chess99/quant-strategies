@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "lossless-gzip-supplement",
+  "source_summary": {
+    "path": "source-summary.json",
+    "sha256": "1816f72c5cd485aa72c543aa15c41e5f67c085dceea545e1891a64cf2096a604"
+  },
+  "files": [
+    {
+      "original_path": "factor-status.csv",
+      "path": "factor-status.csv.gz",
+      "expanded_sha256": "81f2812b72f70776087bea6afa89cb70cbd5fcd0cb738a79b254c8530fa49094",
+      "sha256": "d6c906d7d545fb264d48a89613501daffbe56f0f01a6299abc1e5dd9c11c1fd7"
+    },
+    {
+      "original_path": "grid-loss-per-date.csv",
+      "path": "grid-loss-per-date.csv.gz",
+      "expanded_sha256": "9895bccc251334114f32dc77fb1c875a98ed6505027a60d101ee78b8a4c07b7b",
+      "sha256": "69da5c1a77c9bf04e962c5eb675538ad1b302d12cba50ffa755dd51d0414988b"
+    },
+    {
+      "original_path": "selected-vintage-cell-exposure.csv",
+      "path": "selected-vintage-cell-exposure.csv.gz",
+      "expanded_sha256": "389dfdc4ac7b9f8624ad80112f42e87fe50dc95a7d61a89c6aa336d5be95cea4",
+      "sha256": "e13aa8448e954bfea6985fb6e525c9a1bcf3f0f9a872a4f6f6283c9584f6bce6"
+    },
+    {
+      "original_path": "selected-vintage-exposure.csv",
+      "path": "selected-vintage-exposure.csv.gz",
+      "expanded_sha256": "e2b4473bce788baeb9398443bf51b3a6dff12f4bc7b86e9f05a3821825c89ae4",
+      "sha256": "ace8b140d8a8a1921e80e68cac0aefd41727ac3c5a19b0c6c06d7bcccca3569b"
+    },
+    {
+      "original_path": "x-grid-coverage-per-date.csv",
+      "path": "x-grid-coverage-per-date.csv.gz",
+      "expanded_sha256": "fc023358f36af064f7dc95cd396ebce99aef033a4214ea240eb177a317088be2",
+      "sha256": "8c1f51e640a6235ff128d0d68ded955d571fd3b1ba5db50e8f1f8efa98dd4030"
+    }
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/audit_economic_x_availability.py"
+    ]
+  }
+}

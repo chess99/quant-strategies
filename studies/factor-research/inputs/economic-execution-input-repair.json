@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "correction_id": "economic-execution-bonus-tax-basis",
+  "status": "execution-input-delta-verified-pending-account-rerun",
+  "original_rule_freeze_commit": "cb36152",
+  "original_net_plan_sha256": "841f9df1b72093d0d3fc0f71f6d2b7bae88be0a4dbf6057e40c1e200a98a9d36",
+  "after_full_targets_read": true,
+  "valid_new_account_results_before_repair": 0,
+  "same_investment_experiment": true,
+  "investment_parameters_changed": false,
+  "statistical_trials_added": 0,
+  "trigger": {
+    "case": "baseline16-simple",
+    "event_key": "SZ300122@2023-06-16",
+    "reason": "bonus-tax-par-value-missing"
+  },
+  "exact_review": {
+    "path": "studies/factor-research/inputs/initial16-execution-action-review.json",
+    "sha256": "017993df5f0a211da9c675f726833594d21bb45400dac39f7b62bc02a5ae10f1",
+    "added_events": 18,
+    "securities": 14,
+    "preserved_original_entries": 4
+  },
+  "trading_inputs": {
+    "old_run_signature": "a126dc5e629d9815a3d85cbd621f0e6f370b335fe8906066267c2ad6838b4ec5",
+    "new_run_signature": "487c24c5ded624becafd29eeec87dc3336aa7f42b446f8686a2a7bd6814d8ecd",
+    "old_summary_sha256": "10922b4c1b51aa9fcd85be2b8e19ce79370ecaa9ec59687f441199f642907014",
+    "new_summary_sha256": "4c0f064576ebe3d1c05f6204e908909c2e9a2dd7f7efb7e362840445cbb77410",
+    "model_input_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+    "model_input_signature_unchanged": true,
+    "gross_risk_summary_unchanged": true
+  },
+  "unchanged_non_action_artifacts": {
+    "native_bars": "0201501e04fc99372a0fa1af89be036fb1b9a6e4e6e3e50322fe5f914848c835",
+    "risk_returns": "73852d190ea3219b77485e0d0506a6e34256355d03e202a7536ca2ea197eb070",
+    "context": "65086f2f4401a0b107d9eaa3fbba546de10c42cc9a2d860fd1f7bee9eb96592e",
+    "lifecycle": "440c6ac627f9499b7971ec25cec19599786e6bcbc52156f194ef7ce04ebc033b",
+    "documented_exchanges": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "source_audits": "ed12d67195198a6c3159052d6772d58024144f179504ba5f6b38ddfaaf66eb8f",
+    "risk_audits": "58f8896da4b7b64c3a32aa9ece16f51051303fbd23de0d22b710879e4fad0da6",
+    "execution_input_gaps": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "action_delta": {
+    "rows_before": 5376,
+    "rows_after": 5376,
+    "exact_changed_rows": 18,
+    "changed_fields": {
+      "bonus_tax_par_value_per_share": 18,
+      "source_ref": 18,
+      "original_resolution_id": 18,
+      "bonus_tax_basis_source_ref": 18,
+      "action_audit_status": 18,
+      "quality_grade": 1
+    },
+    "quality_grade_normalization": {
+      "event_key": "SH600188@2023-07-17",
+      "old": "A-original-document",
+      "new": "B",
+      "meaning": "Existing canonical projection provenance normalization; no cash, share or date change."
+    }
+  },
+  "unresolved_delta": {
+    "old_rows": 33,
+    "new_rows": 15,
+    "removed_only_exact_bonus_tax_basis_missing": 18,
+    "other15_preserved": true,
+    "new_unresolved_rows": 0
+  },
+  "evidence_checks": {
+    "parent_economic_fields": 144,
+    "local_pdf_references": 31,
+    "all_evidence_reference_dates_no_later_than_record": true,
+    "only_unknown_individual_tax_date_preserved": true
+  },
+  "revalidation_required": [
+    "Rebind only execution input provenance; preserve original841 rules and seen-history status.",
+    "Regenerate identical5 predictor parquets/pre-Y eligibility and full60 statistical raw files.",
+    "Rerun complete original53 scenarios with native and independent full-ledger audits before any funding decision."
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/build_trading_inputs.py",
+      "studies/factor-research/inputs/initial16-execution-action-review.json",
+      "studies/factor-research/run_economic_accounts.py"
+    ]
+  },
+  "input_generation_source_difference": {
+    "path": "studies/amihud-liquidity-premium/run_strict_cases.py",
+    "old_sha256": "d07b507272788f95f693e2d4199dddb57cbe68a71569ef59f3c6cf16471879e0",
+    "new_sha256": "1016087d1639c802ed397556622b838dd44358dc23f184f32f59e9f93d23bae5",
+    "old_git_revision": "fc7f5083350ba8b050b5f06e4d6ceb03ada02feb",
+    "called_projection_functions_byte_identical": [
+      "registration_constraints",
+      "canonical_projection",
+      "restore_registration_dates"
+    ],
+    "scope": "Existing repository helper revision is recorded; actual eight non-action tables and exact eighteen-row tax-only economic delta were independently verified. No current model/account rule change."
+  },
+  "independent_validation": {
+    "artifact_files_checked": 20,
+    "non_action_artifacts_identical": 8,
+    "action_rows": 5376,
+    "exact_changed_rows": 18,
+    "parent_fields_unchanged": 144,
+    "unresolved_other15_objects_and_order_unchanged": true,
+    "input_generation_sources": 10,
+    "original43_model_account_sources_preserved": true
+  }
+}

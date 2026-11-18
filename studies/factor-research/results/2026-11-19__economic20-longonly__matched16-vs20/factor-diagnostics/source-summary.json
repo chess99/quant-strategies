@@ -1,0 +1,179 @@
+{
+  "registered_hypotheses": 60,
+  "executed_hypotheses": 60,
+  "defined_hypotheses": 60,
+  "undefined_hypotheses": 0,
+  "not_run_hypotheses": 0,
+  "by_m": 60,
+  "by_harmonic": 4.679870412951738,
+  "pending_p_values_imputed": false,
+  "multiplicity_status": "complete-sixty-ledger-BY-fixed60",
+  "experiment_id": "economic-four-fixed-prefix-development",
+  "platform": "local-research",
+  "stages_executed_this_run": [
+    "full-training-development",
+    "full-outer-retrospective"
+  ],
+  "full_population_claim": false,
+  "plan_sha256": "9eff9153e890567a9003139aa097c075a2570a47723a3aad42a6be0e5f8f95e9",
+  "accepted_model_input": {
+    "initial": {
+      "run_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
+      "summary_sha256": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+      "acceptance_path": "studies/factor-research/inputs/initial-panel-acceptance.json",
+      "acceptance_sha256": "2a3c32d2ed12c008b7de17afb389c162ea7eea674ec511fcf996fec48dd5b89c"
+    },
+    "economic": {
+      "run_signature": "665dc940e012c2f30b459b4f04c10339f46d2c4fe092d5f77538e48dc9310827",
+      "summary_sha256": "eb4b09a749bf1cf1827da0b2afa8d8abfb53185c1b18f55aa9a78f82fb520564",
+      "acceptance_path": "studies/factor-research/inputs/economic-terminal-input-acceptance.json",
+      "acceptance_sha256": "e8a58dfec14a095f385dcf6b3c9a98ed3faa1b36398e5933b9cb7c967851674c"
+    }
+  },
+  "execution_source_window_sha256": {
+    "src/quant_research/backtest.py": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007",
+    "src/quant_research/data/research_panel.py": "8f762a7e448c36690b2f7ac8cebb8d054272e48aa1c73ad3b7a7fa81b72f783e",
+    "src/quant_research/data/store.py": "d57881030e6283ed4588a7680d0c3f7edd435ad075ef7d7bb11dd4d4e98f3e2e",
+    "src/quant_research/factors/combinations.py": "e52768d3a23cb89d5a85d66aacf0f7e175983dedffa0d0fa17d446e3d97e7a5c",
+    "src/quant_research/factors/diagnostics.py": "1f1e887b79894020b93a20548a7422d2590cf33c8a2e2965f636dc171049b30e",
+    "src/quant_research/factors/economic.py": "452084f7786a36502b432170e91d57c5f53a5c7d62f6e8826e5e1375c1479356",
+    "src/quant_research/factors/economic_combinations.py": "3fdf3a32d991289eeadeac54f925f80aaee0b946d4ea4a0b0edf1851eca58d8e",
+    "src/quant_research/factors/economic_diagnostics.py": "9ee0b144e6429640855506f43ee278749ed926e3233eb3958d0aed89f742d30f",
+    "src/quant_research/factors/execution.py": "d18432be73c954a99317c2d97257e1f8a7a869396bdbeec872f74b33b30c1a1f",
+    "src/quant_research/factors/features.py": "e070fe23b2cf6b0a996375c6cb1f7043eddc2e7400b4f7eba5fd29cfd45e6ada",
+    "src/quant_research/factors/financial.py": "a6891990f74d034d97f0701daa7b9bcf33808e3f9ef4ff6ffed8d8472cf67ba7",
+    "src/quant_research/factors/market.py": "d75349f362bd993c1889d78e8b0cc228d278bb3f60b88f028c600dcf9494dfd2",
+    "src/quant_research/factors/portfolio.py": "ee5797f5b273b8a7b92bb3d25d05bba5e2d41f646bcded842fbc84ea73f54919",
+    "src/quant_research/factors/rolling.py": "9032f1a9069e756171e79884aa146e5be3207f363343dac2b05b6776ec8ba378",
+    "src/quant_research/factors/total_return.py": "39d6fddc8e19a58b1be9d5db482b429ce3fb1ea93b973e23cc779ededc2f994f",
+    "src/quant_research/paths.py": "e51e52dac39816f25f8c80de2917703a1ee6248b16aa1f646ea7c6b58f446d72",
+    "src/quant_research/result_export.py": "a05119f5f6cc28820c0e283cd493431db049442c6ed5079a0900eaeaadbd5770",
+    "src/quant_research/share_credits.py": "906e86cfcf7536b26d8491cba4a248ea2b34a16ca186bda0799c603c6cbd312d",
+    "studies/amihud-liquidity-premium/run_strict_cases.py": "1016087d1639c802ed397556622b838dd44358dc23f184f32f59e9f93d23bae5",
+    "studies/factor-research/audit_amihud_actions.py": "0a2b2bbfcb4baba0a13dd748906fec5f6d4d1d78c3acaf7504d7eae76cbc71df",
+    "studies/factor-research/audit_economic_x_availability.py": "76b30611b83936ae261d9e918b0d739ed5c8d1b1e91fe3da874355325c405c99",
+    "studies/factor-research/build_economic_full_panel.py": "e25374363cc78aae728f58e6438a5c0fa669d3935aa6df0f961879b546742d40",
+    "studies/factor-research/build_economic_operating_panel.py": "30375c41277531c6efd7ca6699bd6c00289a0272f4f3bfbea3978f2069227523",
+    "studies/factor-research/build_economic_panel.py": "88dbab75bd042923f8221615e454f10260272030a2bc085041dae202fad11e08",
+    "studies/factor-research/build_economic_range_panel.py": "d011f0ac3a201b295a23d42932ea25050c071dc1692dbdae4ebc6772f9269f0f",
+    "studies/factor-research/build_economic_terminal_timing_panel.py": "cbc4b427170b3569e443735ddd8af5c28204698589aaa8bcb9aad6e971673133",
+    "studies/factor-research/build_trading_inputs.py": "e336c9af3628b9b00e61e168732751e5cee2268d5286ac2f7a013c02ad7af45d",
+    "studies/factor-research/collect_economic_complement.py": "beaf70fbb687b6ca24a51c680a7c86f13d267d5981f7614c2962d11b2f12ab7a",
+    "studies/factor-research/collect_economic_inputs.py": "7ac2bf3b9c01cd00b4bd3abebbba7a250995ee8c1786c038e24461a49b6ac18a",
+    "studies/factor-research/collect_economic_research_range.py": "7fe95c6beaa29bb3916964010a05e78b95db9cc0c64f73696ba3bfbc1682f4d3",
+    "studies/factor-research/economic-capacity-operator-plan.json": "8b84e4c7ec36df48cc1a1c38c0ea6119414b8a1883da14aa5213121f9dc47b5b",
+    "studies/factor-research/economic-research-range-plan.json": "db5ddbfb0cbdc8a68ffaa459dffdb274368ccb570ea4d960fbeb199273188665",
+    "studies/factor-research/evaluate_economic_factors.py": "4c3fecc319fb880071f380570c2f7c1d685d64f5b41164c4188d8aa80c096236",
+    "studies/factor-research/evaluate_economic_full_factors.py": "b74ea4b4dc34033a61c073b5cdbc7738cfd792d3fbb6b6e38545475ae7bab36b",
+    "studies/factor-research/generate_economic_scores.py": "e61535d69e9a9f10b2bfa2240238db7b154e61f8a183589b1abe7de0691147dd",
+    "studies/factor-research/operate_economic_research_range.py": "d0f6208450469a5192673f8d73cc3948cce7562e5c1b24f43e568ccf2f86b324",
+    "studies/factor-research/operate_economic_resilient.py": "dbeeeff3197471cb80122a7e5782108c6e8d7e2c935dbf0ea6372c30c724bff4",
+    "studies/factor-research/probe_economic_annual_contract.py": "3e327fa7a2ea7b68ee349dae1cd4bb5e2faf316e4829f2c8abd9520c7d347d2a",
+    "studies/factor-research/probe_economic_default_pages.py": "eb387bd4ae50ac406f992e480675d5fd9392e815aa7608f5d8f456f6231e662f",
+    "studies/factor-research/resume_economic_transport.py": "37872376e4f5f7cf71bb36dd23a67695f05c4ee2e4d30d1b5364b06e0a62e230",
+    "studies/factor-research/run_economic_accounts.py": "6e66e7b051fd732530560f7bb9a473d2c6cfe752830d222660294893bada9ba6",
+    "studies/factor-research/run_economic_matrix.py": "f32efaf19e6acefeb4772a61139367ba0e04ff2e6cb8bd8dd09e506d1c3ed083",
+    "studies/factor-research/run_strategy_accounts.py": "3fbb30c546dfe636ded6656323512faaeb4cc1a3277a050599259fd8e74afbc1",
+    "studies/factor-research/summarize_economic_accounts.py": "cbc5110b64edde8060e7b715ae4f9a72b2a918efdde60a5c3f02248b091df911",
+    "studies/factor-research/verify_economic_inputs.py": "80d3c75eb0eaf4eff6692ab94925b7609cb5ef4da3d164deae37adb60434a308",
+    "studies/factor-research/verify_economic_terminal_timing.py": "5eb7284abf170c146098904c23bfa3ad84d1bdc332923942b9bb78dbcca7ef2f",
+    "studies/personal-active-quant/account.py": "2cbdb2e344adaf5d0c65fa951e66b129af97737838baa1909af0bc1db28a3a75",
+    "studies/personal-active-quant/h1_market.py": "6e95cfe728a720f24a9558c35044c5b860827043a4a12b54c467985e0bb09c7c",
+    "studies/personal-active-quant/h1_sina_actions.py": "6576bb98e87d7bece4d45c1fdba97939bff49ac7a6f3e04777c29324cd9c5f12",
+    "studies/personal-active-quant/h1_tushare.py": "9b44a36f4d983fd82501a8bdec0959a939dc3de72e9fe619333dee7066833b8a",
+    "studies/personal-active-quant/h1_validate.py": "629c903da8ac2af3db7cc71608ef818ed2753f97176fc15a5445793a839a36db"
+  },
+  "pre_y_eligibility_sha256": "c561f4039255ae8f1a07c8d8f43ca22942dbe2efde75c4b4f810c1009116cab9",
+  "fixed_prefix_provenance": {
+    "development_plan": {
+      "path": "studies/factor-research/economic-development-plan.json",
+      "sha256": "c9545300ec7fd97d0c44e8d526b9c31324468de36d285495170cb8f0354e1684"
+    },
+    "prefix_manifest": {
+      "path": "studies/factor-research/results/2026-11-16__economic-four-prefix__training-development/manifest.json",
+      "sha256": "79c8dc99823e3320d8d9e5a509e99a32ee424f03658c44f1d408d69a3fe6283c"
+    },
+    "prefix_ledger": {
+      "path": "studies/factor-research/results/2026-11-16__economic-four-prefix__training-development/raw/trial-ledger.json",
+      "sha256": "61f565f6f5fc2f882c4823d13a0a9ce3ffb33cd4421462dae34a9d78cf4c44fb"
+    },
+    "evaluation_contract": {
+      "path": "studies/factor-research/evaluation-contract.json",
+      "sha256": "b2bc9c91d22377b184c987b950a95a12647312ce29eda73cceacf2439fac3712"
+    }
+  },
+  "computed_models": false,
+  "computed_strategy_returns": false,
+  "capital_decision": false,
+  "statistics_are_retrospective": true,
+  "by_q_artifact": "raw/trial-ledger.json",
+  "primary_block_observations": 3,
+  "sensitivity_block_observations": 6,
+  "software": {
+    "pandas": "2.2.3",
+    "numpy": "1.26.4"
+  },
+  "stage_coverage": {
+    "full-training-development": {
+      "requested_predictor_cells": 51911,
+      "common20_cells": 15549,
+      "historical_ordinary_cells": 29600
+    },
+    "full-outer-retrospective": {
+      "requested_predictor_cells": 64538,
+      "common20_cells": 23886,
+      "historical_ordinary_cells": 36772
+    }
+  },
+  "stage_timing": {
+    "full-training-development": {
+      "forecast_start": "2018-01-02",
+      "forecast_end": "2020-12-31",
+      "horizon_sessions": 20,
+      "observation_stride_sessions": 20,
+      "observation_anchor": "2014-01-02",
+      "label_end_strictly_before": "2021-01-01T00:00:00+08:00",
+      "decision_at": "next00:00 Asia/Shanghai",
+      "timezone": "Asia/Shanghai"
+    },
+    "full-outer-retrospective": {
+      "forecast_start": "2023-01-01",
+      "forecast_end": "2026-10-23",
+      "horizon_sessions": 20,
+      "observation_stride_sessions": 20,
+      "observation_anchor": "2014-01-02",
+      "label_end_strictly_before": "2026-10-23T23:59:59.999999+08:00",
+      "decision_at": "next00:00 Asia/Shanghai",
+      "timezone": "Asia/Shanghai"
+    }
+  },
+  "limitations": [
+    "保留原prefix20及两阶段完整状态；BY仅对本登记60格，不是全部历史搜索的全局校正。",
+    "未执行或未定义p不补值；终态齐备后有限p的BY使用固定m=60、H60，未定义q仍为空。",
+    "这是给定可见来源的毛标签诊断，不认证完整财务vintage或可投资收益。"
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/generate_economic_scores.py",
+      "studies/factor-research/run_economic_accounts.py",
+      "studies/factor-research/run_economic_matrix.py",
+      "src/quant_research/factors/economic_combinations.py",
+      "src/quant_research/factors/combinations.py",
+      "src/quant_research/factors/rolling.py",
+      "src/quant_research/factors/portfolio.py",
+      "src/quant_research/factors/execution.py",
+      "src/quant_research/factors/total_return.py",
+      "src/quant_research/share_credits.py",
+      "studies/personal-active-quant/account.py",
+      "studies/personal-active-quant/h1_validate.py",
+      "studies/personal-active-quant/h1_market.py",
+      "src/quant_research/backtest.py",
+      "studies/factor-research/evaluate_economic_factors.py",
+      "src/quant_research/factors/economic_diagnostics.py",
+      "src/quant_research/factors/diagnostics.py",
+      "src/quant_research/result_export.py",
+      "studies/factor-research/evaluate_economic_full_factors.py"
+    ]
+  }
+}

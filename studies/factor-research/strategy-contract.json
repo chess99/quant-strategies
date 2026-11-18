@@ -164,11 +164,11 @@
       "studies/factor-research/run_strategy_accounts.py": "3fbb30c546dfe636ded6656323512faaeb4cc1a3277a050599259fd8e74afbc1"
     },
     "initial_panel_signature": "ed166ffe4a8b7801b7894e68205854d29cead8fda26b4d505af5c1635379a33d",
-    "trading_summary_sha256": "10922b4c1b51aa9fcd85be2b8e19ce79370ecaa9ec59687f441199f642907014",
+    "trading_summary_sha256": "4c0f064576ebe3d1c05f6204e908909c2e9a2dd7f7efb7e362840445cbb77410",
     "benchmark_summary_sha256": "51041ad922b24cfb72851635c90533351bfc21e0ea1ea39c8fcc7d69626835ec",
     "verification": "1158 repository tests plus final targeted tests; independent input reviews and full native/independent synthetic stock+ETF chains passed.",
     "reporting_correction": "Before any outer account/performance: suppress recomputed metrics in failed independent-ledger audit output. Partial unscored prediction generation stopped and regenerated against this source binding; model/selection/portfolio/execution/cost parameters unchanged.",
-    "binding_updated_at_utc": "2026-11-16T05:54:58.644951+00:00",
+    "binding_updated_at_utc": "2026-11-18T14:50:07.866752+00:00",
     "original_rule_freeze_commit": "e9206b1",
     "outer_consumed_at_original_rule_freeze": false,
     "post_freeze_corrections": [
@@ -185,6 +185,27 @@
         "new_trading_run_signature": "a126dc5e629d9815a3d85cbd621f0e6f370b335fe8906066267c2ad6838b4ec5",
         "treatment": "Same investment experiment. Rebind source/input versions, regenerate identical model predictions and independently replay all registered accounts; no score inversion, parameter selection or new unseen-history claim.",
         "reviewed_exact_event_count": 4
+      },
+      {
+        "kind": "actual-held-execution-input-repair",
+        "experiment_id": "economic-matched16-vs20-net",
+        "after_outer_performance_read": true,
+        "after_new_full_targets_read": true,
+        "valid_new_account_results_before_repair": 0,
+        "old_contract_sha256": "e1f1c93ce7af6e96185b580cbdc8ff9219ac0c2685a3aea963f344d13ed3fc34",
+        "original_net_plan_sha256": "841f9df1b72093d0d3fc0f71f6d2b7bae88be0a4dbf6057e40c1e200a98a9d36",
+        "reason": "Exact18 positive-bonus events lacked sourced tax par values; all original cash/share/date terms retained. Triggered by actual-held300122 input failure, then complete frozen action-domain census.",
+        "review": "studies/factor-research/inputs/initial16-execution-action-review.json",
+        "input_delta_validation": "studies/factor-research/inputs/economic-execution-input-repair.json",
+        "input_delta_validation_sha256": "1344afda7017eb8cd0cffac9aa64fe1cd6832ac93eaad8a1752da4079254dd96",
+        "same_model_input_signature": true,
+        "same_native_bars_risk_returns_and_observation_context_sha256": true,
+        "investment_parameters_changed": false,
+        "statistical_trials_added": 0,
+        "old_trading_run_signature": "a126dc5e629d9815a3d85cbd621f0e6f370b335fe8906066267c2ad6838b4ec5",
+        "new_trading_run_signature": "487c24c5ded624becafd29eeec87dc3336aa7f42b446f8686a2a7bd6814d8ecd",
+        "reviewed_exact_event_count": 18,
+        "treatment": "Same investment experiment; preserve original841 rules and consumed-history status. Rebind execution input provenance, regenerate identical model predictions/diagnostic statistics, rerun complete original53 accounts."
       }
     ]
   }

@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "assessment_date": "2026-11-19",
+  "study_id": "factor-research",
+  "registered_batch_status": "completed-with-negative-current-economic-allocation-decision",
+  "numerical_summary": {
+    "path": "manifest.json",
+    "sha256": "366e0f7fbf22f139b7f09badd2ecc8eeb9c3458617248c5ae43f0fe60d792e6c"
+  },
+  "decision": {
+    "path": "decision.md",
+    "sha256": "b2b0fdb635a1d7d4eb9f32434e43b1843a180a2de978d1a3a8b1108d45c26e94"
+  },
+  "primary_candidate": "augmented20-selected",
+  "primary_adopted": false,
+  "simple_adopted": false,
+  "no_outer_winner_switch": true,
+  "capital_recommendation": {
+    "new_economic_selected_budget": 0.0,
+    "new_economic_simple_budget": 0.0,
+    "existing_low_touch_satellite_budget": 0.2,
+    "existing_stock_bond_gold_core_budget": 0.8,
+    "deployment": false
+  },
+  "primary_metrics": {
+    "baseline16-simple": {
+      "annualized_return": 0.0321680884576063,
+      "maximum_drawdown": 0.1753913432297314,
+      "sharpe": 0.3058205443534711,
+      "annualized_turnover": 4.452463430390807,
+      "longest_underwater_trading_days": 382.0,
+      "annualized_volatility": 0.1320983787238664
+    },
+    "baseline16-selected": {
+      "annualized_return": 0.0222543765099099,
+      "maximum_drawdown": 0.2229494901174007,
+      "sharpe": 0.2232349641120029,
+      "annualized_turnover": 7.730453658526083,
+      "longest_underwater_trading_days": 386.0,
+      "annualized_volatility": 0.1467204487586138
+    },
+    "augmented20-simple": {
+      "annualized_return": 0.0568471470601612,
+      "maximum_drawdown": 0.1506301859271654,
+      "sharpe": 0.4772214130006972,
+      "annualized_turnover": 4.002584703583547,
+      "longest_underwater_trading_days": 210.0,
+      "annualized_volatility": 0.1349685568165894
+    },
+    "augmented20-selected": {
+      "annualized_return": 0.028405859134355,
+      "maximum_drawdown": 0.2478191242394246,
+      "sharpe": 0.2661961521394754,
+      "annualized_turnover": 7.513360357650726,
+      "longest_underwater_trading_days": 579.0,
+      "annualized_volatility": 0.1441222725199741
+    },
+    "market-etf__capital-1000000": {
+      "annualized_return": 0.031108603743394,
+      "maximum_drawdown": 0.2351644383243457,
+      "sharpe": 0.2769648674062393,
+      "annualized_turnover": 1.233141653265862,
+      "longest_underwater_trading_days": 352.0,
+      "annualized_volatility": 0.1522097171950581
+    },
+    "three-asset-monthly-reference__capital-1000000": {
+      "annualized_return": 0.0754822115347657,
+      "maximum_drawdown": 0.106556784128533,
+      "sharpe": 0.9254029860710902,
+      "annualized_turnover": 0.5343652629666373,
+      "longest_underwater_trading_days": 174.0,
+      "annualized_volatility": 0.0823064695476112
+    }
+  },
+  "completed_evidence": {
+    "actual_accounts": 53,
+    "new_signal_accounts": 41,
+    "new_reference_accounts": 12,
+    "external_reference_reuse": 0,
+    "score_cases": 5,
+    "annual_fit_audits": 20,
+    "factor_hypotheses": 60,
+    "matched_common20_cells": 51590,
+    "independent_input_partition_files": 9821,
+    "x_partition_files": 12627
+  },
+  "independent_post_export_review": {
+    "equity_paths": 53,
+    "full_transaction_ledgers": 6,
+    "year_records": 212,
+    "stage_records": 106,
+    "paired_definitions": 32,
+    "independently_resampled_interval_endpoints": 32,
+    "basic_archive_artifact_hashes": 228
+  },
+  "supplements": {
+    "factor-diagnostics/archive.json": "2051eb41c5b891b442b2ad0977aa30e9bc528586a9f05327c65a7ab5ad5c3207",
+    "input-audit/archive.json": "984a3b4680fb1a0f0fa7484b9a9f6cb6f0cfb05d18746bfd89f15f9ae576aa30"
+  },
+  "retained_positive_findings": [
+    "Same-sample simple CAGR improves2.4679 percentage points with lower drawdown/turnover.",
+    "Selected improves matched16 CAGR in all paired stress/capital cases but absolute risk-return is weak.",
+    "Cashflow information has conditional and ablation increment evidence."
+  ],
+  "limitations": {
+    "complete_issuer_original_vintages_certified": false,
+    "alternative_value_recoverability_evaluated": false,
+    "counterfactual_net_returns_evaluated": false,
+    "additional_simple_slippage_delay_participation_pressure_evaluated": false,
+    "source_scope": "Observed provider versions in preregistered historical1403 grid; common20 subset and nonrandom STAR/CDR missingness retained.",
+    "inference": "Time-isolated retrospective result; no new unseen-history claim after input repair."
+  },
+  "forward_observation_started": false,
+  "overall_registered_batch_work_complete": true,
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/factor-research/economic-net-plan.json",
+      "studies/factor-research/summarize_economic_accounts.py",
+      "studies/factor-research/evaluate_economic_full_factors.py",
+      "studies/factor-research/audit_economic_x_availability.py"
+    ]
+  },
+  "visualizations": {
+    "artifacts_sha256": {
+      "assets/economic-equity-drawdown.png": "08fe84e0bfe3b2c63c4077a6369a4555e7fc36773a99ddc8a280d776d674e311",
+      "assets/economic-capacity.png": "efd8a3172d80feea9f766642577707345f9aa37d079302c00042ce201609882f"
+    },
+    "source": {
+      "path": "studies/factor-research/plot_economic_accounts.py",
+      "sha256": "17982a607c9b9ef6ecf05c9494e6aa136627533a96afe43cae721f1df3ce4431"
+    },
+    "validated_real_equity_sessions_per_curve": 920,
+    "capacity_points": 24,
+    "initial_cash_and_first_session_costs_preserved": true,
+    "visual_review_passed": true,
+    "commit": "a5bf269"
+  }
+}

@@ -11,14 +11,14 @@
 - `index_members`：按供应商历史区间查询成分。Qlib 记录的沪深300更换日在两次抽查中比实际首个交易日分别晚13个和11个交易日，恰落在月末。交易依赖调样日时，应使用当期官方名单与生效日。月频股票池也应检查调样月的影响。[原公告对照与敏感性检查](../../studies/personal-active-quant/discovery/queue.md)
 - `market_snapshot`：停牌、ST、涨跌停和原始收盘价。
 - `valuation`：观察日之前最近且未过期的日估值。
-- `fundamentals`：按公告日可见的最新财务记录；第六轮接入数据。
+- `fundamentals`：按公告日可见的最新财务记录。
 - `value_metrics`：合并点时估值与公告日财务，并显式派生 EV、FCF 和 EV/EBIT。
-- `industry`：历史行业有效区间；第六轮接入数据。
+- `industry`：历史行业有效区间。
 
 Qlib 日线适配器把成交量从“手”统一为“股”。`raw` 返回不复权价格；`pre` 以请求区间
 最后一个交易日为锚点计算前复权价。当前不接受分钟频率和后复权语义。
 
-`CompositeDailyBarSource` 按证券主表路由：股票和指数走 Qlib，ETF 走迭代 2 的
+`CompositeDailyBarSource` 按证券主表路由：股票和指数走 Qlib，ETF 使用
 `etf_daily` 分区。所有分区查询只读取 manifest 中列出的目标证券文件，不会误读失败
 代码遗留的陈旧分区，也不会一次装入全市场历史。
 

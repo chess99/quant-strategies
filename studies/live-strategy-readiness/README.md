@@ -405,7 +405,7 @@ studies/live-strategy-readiness/results/{candidate}/
 本地有完整运行环境的 Agent 应按以下顺序开始：
 
 1. 阅读根目录 `AGENTS.md`、本文件、`protocol.json`、`joinquant_archive/README.md`、
-   `docs/local-research/roadmap.md` 和 `docs/platforms/joinquant/pitfalls.md`；
+   `docs/local-research/local-data.md` 和 `docs/platforms/joinquant/pitfalls.md`；
 2. 完成阶段 0 的全量盘点、策略谱系去重和天然 OOS 排名；
 3. 先输出全库 shortlist，再开始单策略深挖，避免先入为主只研究当前熟悉的几个策略；
 4. P0 候选首先冻结原帖版本跑发布后样本，不能先调参；

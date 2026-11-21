@@ -35,3 +35,29 @@ h18 在 2010—2021 累计 436.79%、年化 15.62%、最大回撤 51.99%、Sharp
 研究边界和已知数据质量见 [`data-audit.md`](data-audit.md)，资料审计见
 [`source-audit.md`](source-audit.md)，实验预算见
 [`experiment-registry.jsonl`](experiment-registry.jsonl)。
+
+## 复核与复算
+
+`results/` 保留报告、结果清单、历史运行源码及净值、订单、成交、比较统计等复核证据。
+v3 [选股表](results/2026-07-27__selection-alpha__quality-acceleration-v3/raw/selections.csv)
+和 v4 [选股表](results/2026-07-27__selection-alpha__quality-backward-confirmation-v4/raw/selections.csv)
+是入场、持仓、市场、压力验收及行业采集脚本的冻结输入。
+[入场事件表](results/2026-07-27__entry-event-study__h18-v2/raw/events.csv)
+供压力验收使用，[行业匹配明细](results/2026-07-27__acceptance-stress__h18-v1/raw/selections-with-industry.csv)
+记录了当时使用的点时行业归属。
+
+从仓库根目录运行本目录下的 `run_*.py`。默认输出到
+`data/quant-research/experiments/`，也可用 `--result-dir` 指向其他本地目录。
+本地输出保留逐日持仓以及选股中间表。将输出显式写入仓库的 `studies/` 时，
+现行脚本省略可从本地复算生成的逐日持仓和重复选股表，重跑 v3 或 v4 归档时会更新其下游选股表。
+复核历史选股模型时，以对应结果清单中的模型、期间和成本为准。
+全 A 财务缓存由 [财务下载器](../../tools/download_oneil_financials.py) 生成。
+若缺少原始财务缓存，可运行以下命令重建对应字段。
+
+```sh
+python tools/download_oneil_financials.py --universe all-a --skip-industry \
+  --start-date 2010-01-01 --end-date 2025-12-31 --output-dir data/oneil-all-a
+```
+
+压力验收的本地行业历史由 [巨潮行业下载器](download_cninfo_industry.py) 生成。
+重新下载的数据可能包含后来修订，逐行复现历史 CSV 需要当时的数据快照。

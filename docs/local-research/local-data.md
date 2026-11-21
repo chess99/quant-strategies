@@ -22,7 +22,16 @@ python tools/prepare_local_research.py --offline --verify-hashes
 普通检查核对文件、大小、关键日期和覆盖率门槛；完整检查进一步核对全部标准化 Parquet
 文件的 SHA-256 与总行数。Qlib 压缩包在安装时核对发布者清单、大小和 SHA-256。
 缺文件、空数据集、落后的日频派生表或覆盖率不足均返回失败。整体“就绪”适用于下表中的
-研究范围；具体策略仍需审计所用字段、历史区间和成交模型。
+研究范围；具体策略仍需审计所用字段、历史区间和成交模型。日频接口与撮合的边界见
+[数据接口](data-portal.md)和[日线撮合器](daily-backtester.md)。分钟、Tick、集合竞价、期货、
+期权和资金流、股东、北向数据不在该范围内。
+
+校验原始来源工件时，从数据目录选择数据集清单或原始来源清单，单独检查其文件大小与 SHA-256：
+
+```bash
+python tools/verify_local_source_artifacts.py \
+  data/quant-research/manifests/financial-statements-raw-inventory.json
+```
 
 本机 Amihud 账户实验入口：
 

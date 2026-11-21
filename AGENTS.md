@@ -1,6 +1,6 @@
 # 量化策略研究
 
-跨策略挖掘从 `studies/personal-active-quant/discovery/README.md` 和同目录的 `queue.md` 接续。队列记录当前候选、淘汰原因和下一项实验。单个批次结束后继续下一个可验证的假设。
+个人量化挖掘已暂停。既有结果和候选见 `studies/personal-active-quant/discovery/queue.md`。
 
 ## 策略与实验
 

@@ -223,7 +223,7 @@ git show 0c9b8b3d7^:src/trading_os/scan/canslim_scanner.py
 - `pivot × 0.92` 的止损若在 `pivot × 1.05` 成交，实际损失可达 12.38%。
 - `backtest run canslim_breakout` 只初始化日志和风险对象，没有加载数据或生成交易。
 
-可复用的是 append-only 研究证据链、T-1 信号边界和通用事件框架；CAN SLIM 因子和
+可复用的是 可复查的实验记录、T-1 信号边界和通用事件框架；CAN SLIM 因子和
 形态逻辑应重写，而不是在旧 7/9/10 粗分上继续打补丁。
 
 ## A 股迁移边界

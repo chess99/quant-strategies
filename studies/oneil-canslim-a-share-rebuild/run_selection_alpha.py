@@ -653,6 +653,7 @@ def run_models(args, schedule, master, selections, market_feature, calendar, rea
 
 def archive(args, outputs, selections, schedule, data_files) -> Path:
     result_dir = prepare_result_directory(args.result_dir, experiment="oneil-canslim-a-share-rebuild-run-selection-alpha", repo_root=REPOSITORY_ROOT)
+    retain_intermediates = not result_dir.is_relative_to(REPOSITORY_ROOT / "studies")
     raw_dir = result_dir / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     comparison = []
@@ -660,14 +661,19 @@ def archive(args, outputs, selections, schedule, data_files) -> Path:
         output["equity"].to_csv(raw_dir / f"{model}__equity.csv", index=False)
         output["orders"].to_csv(raw_dir / f"{model}__orders.csv", index=False)
         output["trades"].to_csv(raw_dir / f"{model}__trades.csv", index=False)
-        output["holdings"].to_csv(raw_dir / f"{model}__holdings.csv", index=False)
+        if retain_intermediates:
+            output["holdings"].to_csv(raw_dir / f"{model}__holdings.csv", index=False)
         output["yearly"].to_csv(raw_dir / f"{model}__yearly.csv", index=False)
         comparison.append({"model": model, **output["metrics"]})
-    selections.to_csv(raw_dir / "selections.csv", index=False)
+    published_results = Path(__file__).resolve().parent / "results"
+    downstream_results = {
+        published_results / "2026-07-27__selection-alpha__quality-acceleration-v3",
+        published_results / "2026-07-27__selection-alpha__quality-backward-confirmation-v4",
+    }
+    if retain_intermediates or result_dir in downstream_results:
+        selections.to_csv(raw_dir / "selections.csv", index=False)
     schedule.to_csv(raw_dir / "schedule.csv", index=False)
     pd.DataFrame(comparison).to_csv(raw_dir / "comparison.csv", index=False)
-    source = Path(__file__).resolve()
-    source_hash = None
     manifest = {'schema_version': 1, 'study': 'oneil-canslim-a-share-rebuild', 'stage': 'selection-alpha', 'models': list(args.models), 'period': {'start': args.start_date, 'end': args.end_date}, 'benchmark': args.benchmark, 'execution': 'previous-session signal, next monthly open', 'costs': {'commission': 0.0003, 'minimum_commission': 5.0, 'stamp_tax': '0.1% before 2023-08-28, 0.05% thereafter', 'slippage_rate': args.slippage_rate, 'maximum_volume_ratio': args.maximum_volume_ratio}, 'metrics': {model: output['metrics'] for model, output in outputs.items()}, 'limitations': ['historical ST is unavailable and treated as unknown', 'price limits are derived under non-ST board rules', 'financial revisions may be backfilled despite notice-date control', 'earnings previews, quick reports, consensus and historical industry are unavailable', '2024-2025 is excluded from model selection']}
     write_local_result_manifest(result_dir, manifest, source_paths=[Path(__file__)], repo_root=REPOSITORY_ROOT)
     lines = [

@@ -121,3 +121,24 @@ def test_event_export_reuses_directory_and_keeps_private_inputs_out(tmp_path):
     assert metadata['source']['kind'] == 'local-reference'
     assert str(tmp_path) not in json.dumps(metadata)
     assert not (output / 'source.py').exists()
+
+
+def test_public_event_export_omits_repeated_selection_table(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    study = tmp_path / "studies" / "canslim"
+    study.mkdir(parents=True)
+    source = study / "run_entry_event_study.py"
+    source.touch()
+    monkeypatch.setattr(MODULE, "REPOSITORY_ROOT", tmp_path)
+    monkeypatch.setattr(MODULE, "__file__", str(source))
+    incoming = tmp_path / "selection.csv"
+    incoming.write_text("symbol\nSH600001\n")
+    output = study / "results" / "published"
+    args = SimpleNamespace(result_dir=output, selections=[incoming])
+    summary = pd.DataFrame(columns=["period", "horizon"])
+
+    MODULE.archive(args, pd.DataFrame({"symbol": ["SH600001"]}), pd.DataFrame(), summary)
+
+    assert (output / "raw/events.csv").is_file()
+    assert not (output / "raw/frozen-selections.csv").exists()

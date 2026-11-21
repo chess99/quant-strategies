@@ -133,7 +133,8 @@ def archive(args, selections, outputs, segments):
     result_dir = prepare_result_directory(args.result_dir, experiment="oneil-canslim-a-share-rebuild-run-parameter-robustness", repo_root=REPOSITORY_ROOT)
     raw_dir = result_dir / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
-    selections.to_csv(raw_dir / "selections.csv", index=False)
+    if not result_dir.is_relative_to(REPOSITORY_ROOT / "studies"):
+        selections.to_csv(raw_dir / "selections.csv", index=False)
     segments.to_csv(raw_dir / "segments.csv", index=False)
     comparison = []
     for name, output in outputs.items():

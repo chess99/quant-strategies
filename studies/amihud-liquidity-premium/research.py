@@ -404,7 +404,6 @@ def main():
             (args.output / name).write_text(
                 json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
             )
-    (args.output / "tests.txt").write_text(check.stdout + check.stderr)
     s5 = reference["metrics"]["s5"]
     v3 = reference["metrics"]["v3"]
     report = f"""# Amihud 策略族首次离线验收

@@ -324,16 +324,19 @@ def run_model(
 
 def archive(args, selections, outputs):
     result_dir = prepare_result_directory(args.result_dir, experiment="oneil-canslim-a-share-rebuild-run-holding-ablation", repo_root=REPOSITORY_ROOT)
+    retain_intermediates = not result_dir.is_relative_to(REPOSITORY_ROOT / "studies")
     raw_dir = result_dir / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
-    selections.to_csv(raw_dir / "frozen-selections.csv", index=False)
+    if retain_intermediates:
+        selections.to_csv(raw_dir / "frozen-selections.csv", index=False)
     comparison = []
     segments = []
     for model, output in outputs.items():
         output["equity"].to_csv(raw_dir / f"{model}__equity.csv", index=False)
         output["orders"].to_csv(raw_dir / f"{model}__orders.csv", index=False)
         output["trades"].to_csv(raw_dir / f"{model}__trades.csv", index=False)
-        output["holdings"].to_csv(raw_dir / f"{model}__holdings.csv", index=False)
+        if retain_intermediates:
+            output["holdings"].to_csv(raw_dir / f"{model}__holdings.csv", index=False)
         comparison.append({"model": model, **output["metrics"]})
         segments.append(output["segments"])
     comparison_frame = pd.DataFrame(comparison)

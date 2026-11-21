@@ -286,3 +286,35 @@ def test_market_exposure_uses_only_observation_day_values():
     assert MODULE.market_exposure(100.0, 99.0, risk_on=0.95, risk_off=0.5) == 0.95
     assert MODULE.market_exposure(98.0, 99.0, risk_on=0.95, risk_off=0.5) == 0.5
     assert MODULE.market_exposure(np.nan, 99.0, risk_on=0.95, risk_off=0.5) == 0.5
+
+
+@pytest.mark.parametrize(
+    "name, writes_selections",
+    [
+        ("2026-07-27__selection-alpha__quality-acceleration-v3", True),
+        ("2026-07-27__selection-alpha__quality-backward-confirmation-v4", True),
+        ("another-result", False),
+    ],
+)
+def test_public_archive_refreshes_frozen_inputs_only(tmp_path, monkeypatch, name, writes_selections):
+    from types import SimpleNamespace
+
+    study = tmp_path / "studies" / "oneil-canslim-a-share-rebuild"
+    study.mkdir(parents=True)
+    source = study / "run_selection_alpha.py"
+    source.touch()
+    monkeypatch.setattr(MODULE, "REPOSITORY_ROOT", tmp_path)
+    monkeypatch.setattr(MODULE, "__file__", str(source))
+    output = study / "results" / name
+    args = SimpleNamespace(
+        result_dir=output, models=[], start_date="2010-01-01", end_date="2021-12-31",
+        benchmark="SH000905", slippage_rate=0.001, maximum_volume_ratio=0.1,
+    )
+
+    for symbol in ["SH600001", "SH600002"]:
+        selections = pd.DataFrame({"symbol": [symbol]})
+        MODULE.archive(args, {}, selections, pd.DataFrame(), [])
+        path = output / "raw" / "selections.csv"
+        assert path.exists() == writes_selections
+        if writes_selections:
+            assert pd.read_csv(path).symbol.tolist() == [symbol]

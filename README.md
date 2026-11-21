@@ -42,7 +42,7 @@ quant-strategies/
 
 跨策略研究：
 
-- [个人量化机会发现](studies/personal-active-quant/discovery/README.md)：当前研究目标、候选、淘汰记录与下一项实验。既有[盈利披露与跨资产趋势](studies/personal-active-quant/README.md)和[20因子组合](studies/factor-research/README.md)保留各自的实验结论。
+- [个人量化机会发现](studies/personal-active-quant/discovery/README.md)：已暂停。保留候选、筛选结果与数据限制。既有[盈利披露与跨资产趋势](studies/personal-active-quant/README.md)和[20因子组合](studies/factor-research/README.md)保留各自的实验结论。
 - [Amihud 独立研究](studies/amihud-liquidity-premium/README.md)：统一实验协议、匹配对照、输入时间契约与参考证据复算。
 
 - `studies/joinquant-index-timing-replication/`：用本地 Qlib 日线数据独立复现聚宽
@@ -57,8 +57,7 @@ quant-strategies/
 - 安装与跨平台配置见 [本地研究环境](docs/local-research/environment.md)。
 - 本机已预载 A 股日线、公告日财务、历史行业与交易状态；使用、更新和备份见
   [本机研究数据](docs/local-research/local-data.md)。Amihud 已完成94组本机真实行情账户实验。
-- 建设范围与质量要求见
-  [`docs/local-research/roadmap.md`](docs/local-research/roadmap.md)。
+- 字段、点时可见性与质量等级见[数据契约](docs/local-research/data-contract.md)。
 
 平台研究执行后端：
 

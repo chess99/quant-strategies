@@ -113,13 +113,13 @@ Deflated Sharpe 概率只有 **59.34%**，低于预注册的 95%。这说明当�
 
 这些缺口共同导致“全部数据点时可得、没有证据显示严重过拟合”的最终条件无法成立。
 
-## 交付物与下一步
+## 复核资料与研究边界
 
 - 聚宽自包含源码：
   [`quality_growth_momentum.py`](../../strategies/joinquant/oneil-canslim-factor-a-share/variants/quality_growth_momentum.py)
 - 本地选股回测：[`run_selection_alpha.py`](run_selection_alpha.py)
-- 入场、持仓、市场与压力脚本均在本目录，所有结果在 `results/` 下不可变归档；每个归档
-  保存 `source.py` 和 SHA-256。
+- 入场、持仓、市场与压力脚本均在本目录。研究结果目录保存报告、结果清单和复核所需的明细，
+  复算入口和保留的下游输入见 [README](README.md#复核与复算)。
 - 全部实验状态见 [`experiment-registry.jsonl`](experiment-registry.jsonl)。
 
 在实验预算耗尽后不再调参。若未来要重新开启资格审查，必须先取得严格 vintage 财务、

@@ -325,7 +325,8 @@ def archive(args, selections, events, summary) -> Path:
     result_dir = prepare_result_directory(args.result_dir, experiment="oneil-canslim-a-share-rebuild-run-entry-event-study", repo_root=REPOSITORY_ROOT)
     raw_dir = result_dir / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
-    selections.to_csv(raw_dir / "frozen-selections.csv", index=False)
+    if not result_dir.is_relative_to(REPOSITORY_ROOT / "studies"):
+        selections.to_csv(raw_dir / "frozen-selections.csv", index=False)
     events.to_csv(raw_dir / "events.csv", index=False)
     summary.to_csv(raw_dir / "summary.csv", index=False)
     source = Path(__file__).resolve()

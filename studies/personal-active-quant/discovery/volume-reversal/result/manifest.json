@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "experiment_id": "csi300-volume-reversal-etf-development-v1",
+  "platform": "local",
+  "period": {
+    "start": "2018-01-01",
+    "end": "2022-12-31"
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/personal-active-quant/discovery/volume-reversal/run.py",
+      "studies/personal-active-quant/discovery/volume-reversal/protocol.md"
+    ]
+  },
+  "inputs": [
+    {
+      "dataset": "qlib-sh000300-close-amount",
+      "provider": "chenditc/investment_data",
+      "version": "2026-10-23",
+      "date_range": {
+        "start": "2017-10-09",
+        "end": "2022-12-30"
+      },
+      "session_count": 1275,
+      "symbol_count": 1,
+      "source_url": "https://github.com/chenditc/investment_data/releases/tag/2026-10-23"
+    },
+    {
+      "dataset": "h2-sh510300-unadjusted-bars",
+      "provider": "Sina",
+      "version": "a44e399159c7f4151772dcc01ebab226370762091672b82156fb24406b2f8499",
+      "date_range": {
+        "start": "2018-01-02",
+        "end": "2022-12-30"
+      },
+      "row_count": 1215,
+      "symbol_count": 1
+    },
+    {
+      "dataset": "h2-sh510300-reviewed-cash-actions",
+      "provider": "Eastmoney",
+      "version": "4b675426ef0f09f86b0bf2fa9429804fbee7a75d56affe41988c0dfb23f7e69e",
+      "date_range": {
+        "start": "2018-01-01",
+        "end": "2022-12-31"
+      },
+      "row_count": 5,
+      "symbol_count": 1
+    }
+  ],
+  "reference": "https://doi.org/10.1016/j.econmod.2026.107783",
+  "transaction_cost_bp": 10.0,
+  "metrics": {
+    "pairs": 48,
+    "unique_controls": 35,
+    "extra_control_uses": 13,
+    "max_control_uses": 4,
+    "match_gap_bp": {
+      "mean": 26.22598163137805,
+      "median": 3.9062882605361837,
+      "max": 358.154342888487
+    },
+    "signal_mean_bp": {
+      "intraday": 12.873076971452155,
+      "overnight": 1.531501569092634,
+      "gross": 14.701350044534188,
+      "gross_less_10bp": 4.701350044534188
+    },
+    "control_mean_bp": {
+      "intraday": 13.773865650504383,
+      "overnight": 24.563997551093735,
+      "gross": 38.20025236432344,
+      "gross_less_10bp": 28.20025236432344
+    },
+    "increment_mean_bp": -23.498902319789245,
+    "classified_signals": 48,
+    "control_candidates": 167,
+    "unmatched_signals": 0,
+    "incomplete_etf_pairs": 0,
+    "dividend_pairs": 1,
+    "best_increment_year": 2022,
+    "increment_without_best_year_bp": -61.87894468297703,
+    "positive_increment_years": 3,
+    "annual": {
+      "2018": {
+        "signals": 9,
+        "control_candidates": 46,
+        "pairs": 9,
+        "unique_controls": 6,
+        "extra_control_uses": 3,
+        "max_control_uses": 4,
+        "match_gap_bp": {
+          "mean": 54.92060523151012,
+          "median": 21.520426551638884,
+          "max": 175.0631449742135
+        },
+        "signal_mean_bp": {
+          "intraday": -33.18025121773371,
+          "overnight": -46.13439344460827,
+          "gross": -78.94720335053402,
+          "gross_less_10bp": -88.94720335053402
+        },
+        "control_mean_bp": {
+          "intraday": 115.44941044087395,
+          "overnight": 47.594279798488756,
+          "gross": 163.93887962737085,
+          "gross_less_10bp": 153.93887962737085
+        },
+        "increment_mean_bp": -242.88608297790486
+      },
+      "2019": {
+        "signals": 6,
+        "control_candidates": 25,
+        "pairs": 6,
+        "unique_controls": 6,
+        "extra_control_uses": 0,
+        "max_control_uses": 1,
+        "match_gap_bp": {
+          "mean": 26.928950682710834,
+          "median": 4.418242262445027,
+          "max": 142.87787358221448
+        },
+        "signal_mean_bp": {
+          "intraday": 20.670525941540543,
+          "overnight": 26.41117573466652,
+          "gross": 47.23105102678722,
+          "gross_less_10bp": 37.23105102678722
+        },
+        "control_mean_bp": {
+          "intraday": 45.593127742395616,
+          "overnight": -11.431135420282105,
+          "gross": 33.82840471418032,
+          "gross_less_10bp": 23.828404714180323
+        },
+        "increment_mean_bp": 13.402646312606903
+      },
+      "2020": {
+        "signals": 13,
+        "control_candidates": 26,
+        "pairs": 13,
+        "unique_controls": 8,
+        "extra_control_uses": 5,
+        "max_control_uses": 3,
+        "match_gap_bp": {
+          "mean": 37.71896019748025,
+          "median": 8.299849631865364,
+          "max": 358.154342888487
+        },
+        "signal_mean_bp": {
+          "intraday": 53.591095395479734,
+          "overnight": 5.417099835475225,
+          "gross": 59.28917809675475,
+          "gross_less_10bp": 49.28917809675475
+        },
+        "control_mean_bp": {
+          "intraday": -3.51015606382655,
+          "overnight": 37.86207648373768,
+          "gross": 34.3618475224314,
+          "gross_less_10bp": 24.361847522431397
+        },
+        "increment_mean_bp": 24.927330574323356
+      },
+      "2021": {
+        "signals": 12,
+        "control_candidates": 33,
+        "pairs": 12,
+        "unique_controls": 9,
+        "extra_control_uses": 3,
+        "max_control_uses": 3,
+        "match_gap_bp": {
+          "mean": 3.5039511088899578,
+          "median": 1.9019577198886584,
+          "max": 11.13183658249306
+        },
+        "signal_mean_bp": {
+          "intraday": -38.589707107066495,
+          "overnight": 0.00815406251714057,
+          "gross": -38.49614450366708,
+          "gross_less_10bp": -48.49614450366708
+        },
+        "control_mean_bp": {
+          "intraday": 4.886452927007346,
+          "overnight": 14.482153341851268,
+          "gross": 19.308373484648126,
+          "gross_less_10bp": 9.308373484648126
+        },
+        "increment_mean_bp": -57.804517988315204
+      },
+      "2022": {
+        "signals": 8,
+        "control_candidates": 37,
+        "pairs": 8,
+        "unique_controls": 6,
+        "extra_control_uses": 2,
+        "max_control_uses": 2,
+        "match_gap_bp": {
+          "mean": 8.824258906545978,
+          "median": 3.9062882605361837,
+          "max": 36.8220784354234
+        },
+        "signal_mean_bp": {
+          "intraday": 69.86238063545314,
+          "overnight": 32.466801912317266,
+          "gross": 102.99971811473962,
+          "gross_less_10bp": 92.99971811473962
+        },
+        "control_mean_bp": {
+          "intraday": -83.05791443654648,
+          "overnight": 19.1646677996235,
+          "gross": -65.40159138141003,
+          "gross_less_10bp": -75.40159138141003
+        },
+        "increment_mean_bp": 168.40130949614965
+      }
+    },
+    "extremes": {
+      "signal_gross": [
+        {
+          "signal_date": "2020-07-15",
+          "control_date": "2020-03-19",
+          "value_bp": -459.29018789144015
+        },
+        {
+          "signal_date": "2022-03-15",
+          "control_date": "2022-04-25",
+          "value_bp": 465.9231722428747
+        }
+      ],
+      "control_gross": [
+        {
+          "signal_date": "2022-06-13",
+          "control_date": "2022-03-04",
+          "value_bp": -251.1773940345352
+        },
+        {
+          "signal_date": "2018-02-07",
+          "control_date": "2018-10-18",
+          "value_bp": 517.7993527508096
+        }
+      ],
+      "increment": [
+        {
+          "signal_date": "2018-02-07",
+          "control_date": "2018-10-18",
+          "value_bp": -851.957768592394
+        },
+        {
+          "signal_date": "2022-03-15",
+          "control_date": "2022-04-25",
+          "value_bp": 583.8477005447618
+        }
+      ]
+    },
+    "gates": {
+      "at_least_30_complete_signals": true,
+      "at_least_3_positive_increment_years": true,
+      "increment_positive_excluding_best_year": false,
+      "gross_signal_above_10bp": true,
+      "gross_signal_above_control": false
+    },
+    "advance_to_account_review": false,
+    "etf_missing_open_or_close_sessions": 0,
+    "index_missing_close_or_amount_sessions": 0
+  },
+  "artifacts_sha256": {
+    "raw/matched-events.csv": "03cde79b4ac2018e475f80e940757f0cd2b7258ee23c3098ff42fd140106ad12"
+  }
+}

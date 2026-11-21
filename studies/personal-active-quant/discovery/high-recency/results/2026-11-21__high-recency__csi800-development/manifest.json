@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "experiment_id": "high-recency__csi800-development",
+  "platform": "local",
+  "period": {
+    "start": "2018-01-02",
+    "end": "2022-12-31",
+    "exit_cutoff_timezone": "Asia/Shanghai"
+  },
+  "comparison": "five equal-weight nearness groups; all top-quintile near-high stocks",
+  "costs": "gross economic forward labels; no transaction or account costs",
+  "references": [
+    "https://doi.org/10.1016/j.jbankfin.2013.05.025",
+    "https://www.szse.cn/aboutus/research/secuities/documents/P020180328493450018869.pdf"
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/personal-active-quant/discovery/high-recency/run.py",
+      "studies/personal-active-quant/discovery/high-recency/protocol.md",
+      "studies/personal-active-quant/discovery/gradual-winners/run.py"
+    ]
+  },
+  "protocol_sha256": "de293f15485556015abf3d9f8337c0873c2007f7b77b8118882daef0ac619b18",
+  "inputs": [
+    {
+      "dataset": "qlib-cn-date-aligned-adjusted-prices",
+      "provider": "chenditc/investment_data",
+      "version": "2026-10-23",
+      "date_range": {
+        "start": "2016-12-27",
+        "end": "2022-11-17"
+      },
+      "symbol_count": 1152,
+      "source_url": "https://github.com/chenditc/investment_data/releases/tag/2026-10-23"
+    },
+    {
+      "dataset": "accepted-initial-panel-csi800-ordinary-a-context",
+      "version": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+      "date_range": {
+        "start": "2018-01-05",
+        "end": "2022-11-17"
+      },
+      "row_count": 47995,
+      "session_count": 60,
+      "symbol_count": 1152
+    },
+    {
+      "dataset": "accepted-initial-panel-h20-gross-economic-labels",
+      "version": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+      "date_range": {
+        "start": "2018-01-08",
+        "end": "2022-12-16"
+      },
+      "row_count": 8277,
+      "session_count": 60
+    }
+  ],
+  "metrics": {
+    "periods": 60,
+    "scheduled_periods": 60,
+    "coverage": {
+      "selected": 0.9988564894225271,
+      "baseline": 0.997462848858282
+    },
+    "mean_spread": 0.0012402912794586816,
+    "positive_years": 2,
+    "best_year": 2019,
+    "without_best_year_mean": -0.0006197429626539771,
+    "by_year": [
+      {
+        "year": 2018,
+        "periods": 12,
+        "mean_spread": -0.0011340230275567657
+      },
+      {
+        "year": 2019,
+        "periods": 13,
+        "mean_spread": 0.007965030462481367
+      },
+      {
+        "year": 2020,
+        "periods": 12,
+        "mean_spread": -0.003736789162020613
+      },
+      {
+        "year": 2021,
+        "periods": 12,
+        "mean_spread": 0.007290736613562543
+      },
+      {
+        "year": 2022,
+        "periods": 11,
+        "mean_spread": -0.0052879102120508064
+      }
+    ],
+    "sensitivity": {
+      "complete_label_periods": 45,
+      "complete_label_mean": 0.0004578629960942994,
+      "fixed_bounds_periods": 60,
+      "fixed_lower_mean": 0.0004508700957263884,
+      "fixed_upper_mean": 0.0019422081395520708,
+      "excluding_june_december_periods": 51,
+      "excluding_june_december_mean": 0.001997582416108045
+    },
+    "gates": {
+      "at_least_36_periods": true,
+      "both_arms_95_pct_paired": true,
+      "mean_at_least_30_bps": false,
+      "at_least_three_positive_years_and_positive_without_best": false
+    },
+    "passed": false,
+    "matched_formation_means": {
+      "selected_nearness": 0.9248636579952361,
+      "baseline_nearness": 0.9213859833721572,
+      "selected_age": 13.478555555555554,
+      "baseline_age": 71.50843345293053
+    },
+    "formation_counts": {
+      "candidates": 47995,
+      "eligible": 41258,
+      "missing_qlib": 6737,
+      "no_trade_qlib": 0
+    },
+    "selected_n": 1749,
+    "selected_pairs": 1747,
+    "baseline_n": 8277,
+    "baseline_pairs": 8256
+  },
+  "artifacts_sha256": {
+    "raw/formation-coverage.csv": "08df9e9b30fcce701851559c1fe1d05250a390e77f5e41694d3086a3a6a22ca3",
+    "raw/missing-labels.csv": "a4f29e12c18ede7104acc779f49ef9bc2817559cc3250f7282dcdb795bb0cb42",
+    "raw/per-period.csv": "7c6497f650a2cde6ee8569f9e756b5ea1b0d8edba6299ed08586e8f72af52314"
+  }
+}

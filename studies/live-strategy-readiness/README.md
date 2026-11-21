@@ -367,7 +367,7 @@ studies/live-strategy-readiness/results/{candidate}/
 ```
 
 如果晋级为正式策略族，则在 `strategies/joinquant/{strategy-family}/` 建立事实源，并遵守仓库现有
-不可变回测归档规则。跨策略 study 只保存比较和筛选证据，不能代替策略族自己的 `backtests/`。
+回测结果记录规则。跨策略 study 只保存比较和筛选证据，不能代替策略族自己的 `backtests/`。
 
 ## 统一结果表
 
@@ -443,4 +443,4 @@ walk-forward 折、牛熊震荡覆盖、极端市场日和 24 个随机调仓日
 阶段 8 保留前 R2 与 13 只 ETF 简单等权核心的同期历史诊断，但当前 R2/R3 合格集合为空，不提出
 2—4 个冻结组合，也不以 R1 候选制造分散化。最终机器结果见 `unified-results.csv`，平台与生产差距
 见 `platform-golden-audit.csv` 和候选目录内的 `platform-production-audit.json`，历史组合诊断见
-`portfolio-analysis.csv`，执行完成性见 `completion-audit.csv`，最终判定见 `final-assessment.md`。
+`portfolio-analysis.csv`。研究判断与后续修正见 [final-assessment.md](final-assessment.md)。

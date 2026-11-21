@@ -3,7 +3,7 @@
 ## 研究范围
 
 策略事实源位于 `strategies/joinquant/amihud-liquidity-premium/`。这里保存统一实验协议、
-外部参考证据、信号层分析入口和不可变实验结果。所有版本沿用同一数据、资金与执行假设
+外部参考证据、信号层分析入口和各实验的结果。所有版本沿用同一数据、资金与执行假设
 做逐层比较，失败结果同样保留。
 
 初始协议为 `protocol.json`。2021 年至 2026 年 9 月已经参与外部研究与本次阅读，
@@ -61,7 +61,7 @@ python studies/amihud-liquidity-premium/local_backtest.py \
 `--scenario primary` 仅运行主比较。政策与实验矩阵由 `protocol-local-market-v1.json`
 约束，复用本策略族源码和自有账户撮合器；回放工作进程禁止IP网络连接。
 结果包含完整净值、交易费用、现金、公司行动与事件诊断，五个主版本额外保存订单、成交和
-每日持仓。`archive_local_results.py` 可在核对冻结输入后新增不可变归档，禁止复用既有结果目录。
+每日持仓。94 个情景的指标在研究报告同目录的 `metrics.csv`，原执行版本见 `5a24671`。
 
 全部区间属于回溯研究。本地采用申万历史行业，日线开盘成交仅为执行代理；平台校准、
 真实到账日和冻结后前瞻样本继续单独验证。
@@ -70,7 +70,7 @@ python studies/amihud-liquidity-premium/local_backtest.py \
 
 ## 复现离线验收
 
-在仓库根目录、已激活研究环境时运行，每次指定新的结果目录：
+历史离线复验脚本同时用于旧账户的源码校验，运行时使用空的本地输出目录：
 
 ```bash
 python studies/amihud-liquidity-premium/research.py \

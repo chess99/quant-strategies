@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import shutil
 import sys
+import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 import pandas as pd
@@ -21,14 +21,32 @@ from quant_research.backtest import BacktestConfig, DailyBacktester, performance
 from quant_research.data.store import ResearchDataStore  # noqa: E402
 from quant_research.portal import LocalDataPortal, QlibDailyBarSource  # noqa: E402
 from quant_research.paths import data_path  # noqa: E402
+from quant_research.result_export import (  # noqa: E402
+    input_summary, prepare_result_directory, write_local_result_manifest,
+)
 
 
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+@contextmanager
+def staged_result(target, run_id):
+    """先生成本次所有表；发布失败时保留上次结果。"""
+    with tempfile.TemporaryDirectory(dir=target.parent, prefix=".value-quality-") as temporary:
+        stage = Path(temporary) / "new"
+        stage.mkdir()
+        yield stage
+        if any(target.iterdir()):
+            previous = json.loads((target / "manifest.json").read_text())
+            if previous.get("study") != "local-value-quality-validation" or previous.get("run_id") != run_id:
+                raise ValueError("结果目录属于另一项实验")
+            for entry in target.rglob("*"):
+                if not (stage / entry.relative_to(target)).exists():
+                    raise ValueError(f"结果目录含额外文件，请保留 {entry.name} 并选择其他输出目录")
+        backup = Path(temporary) / "previous"
+        target.rename(backup)
+        try:
+            stage.rename(target)
+        except OSError:
+            backup.rename(target)
+            raise
 
 
 def monthly_first_dates(calendar: pd.DatetimeIndex) -> set[pd.Timestamp]:
@@ -268,73 +286,61 @@ def run(args) -> Path:
     )
     benchmark["equity"] = args.initial_cash * benchmark["close"] / benchmark["close"].iloc[0]
     benchmark_return = float(benchmark["equity"].iloc[-1] / args.initial_cash - 1.0)
-    result_dir = Path(__file__).resolve().parent / "results" / args.run_id
-    if result_dir.exists():
-        raise FileExistsError(f"immutable result directory already exists: {result_dir}")
-    raw_dir = result_dir / "raw"
-    raw_dir.mkdir(parents=True)
-    engine.equity.to_csv(raw_dir / "equity.csv", index=False)
-    engine.orders.to_csv(raw_dir / "orders.csv", index=False)
-    engine.trades.to_csv(raw_dir / "trades.csv", index=False)
-    engine.holdings.to_csv(raw_dir / "holdings.csv", index=False)
-    pd.DataFrame(signals).to_csv(raw_dir / "signals.csv", index=False)
-    benchmark.to_csv(raw_dir / "benchmark.csv", index=False)
-    source_copy = result_dir / "source.py"
-    engine_copy = result_dir / "engine.py"
-    shutil.copy2(Path(__file__), source_copy)
-    shutil.copy2(ROOT / "src" / "quant_research" / "backtest.py", engine_copy)
-    manifest = {
-        "schema_version": 1,
-        "platform": "local-qlib-eastmoney",
-        "study": "local-value-quality-validation",
-        "variant": "pit-value-quality-v1",
-        "run_id": args.run_id,
-        "period": {"start": str(calendar[0].date()), "end": str(calendar[-1].date())},
-        "initial_cash": args.initial_cash,
-        "benchmark": "SH000300",
-        "quality": {
-            "bars": "B",
-            "index_membership": "B",
-            "valuation": "B",
-            "fundamentals": "B",
-            "market_state": "C",
-            "industry": "not-used-current-proxy-is-C",
-        },
-        "metrics": metrics,
-        "benchmark_total_return": benchmark_return,
-        "turnover": turnover,
-        "rejected_orders": rejected,
-        "point_in_time_audits": audits,
-        "source_sha256": sha256_file(source_copy),
-        "engine_sha256": sha256_file(engine_copy),
-        "data_manifests": {
-            name: store.read_manifest(name)
-            for name in (
-                "fundamentals_pit",
-                "daily_valuation",
-                "daily_market_state",
-                "index_membership",
-                "industry_membership",
-            )
-        },
-        "limitations": [
-            "财务和估值可能包含数据商后来修订，质量 B。",
-            "历史 ST 缺失，交易状态质量 C。",
-            "使用前复权虚拟价格撮合以保持收益连续，成交股数和费用为近似。",
-            "当前行业代理不回填历史，本策略未使用行业约束。",
-        ],
-    }
-    (result_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    (result_dir / "report.md").write_text(
-        build_report(metrics, benchmark_return, turnover, rejected, audits), encoding="utf-8"
-    )
+    result_dir = prepare_result_directory(args.output, experiment=args.run_id, repo_root=ROOT)
+    with staged_result(result_dir, args.run_id) as stage:
+        raw_dir = stage / "raw"
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        engine.equity.to_csv(raw_dir / "equity.csv", index=False)
+        engine.orders.to_csv(raw_dir / "orders.csv", index=False)
+        engine.trades.to_csv(raw_dir / "trades.csv", index=False)
+        engine.holdings.to_csv(raw_dir / "holdings.csv", index=False)
+        pd.DataFrame(signals).to_csv(raw_dir / "signals.csv", index=False)
+        benchmark.to_csv(raw_dir / "benchmark.csv", index=False)
+        manifest = {
+            "schema_version": 1,
+            "platform": "local-qlib-eastmoney",
+            "study": "local-value-quality-validation",
+            "variant": "pit-value-quality-v1",
+            "run_id": args.run_id,
+            "period": {"start": str(calendar[0].date()), "end": str(calendar[-1].date())},
+            "initial_cash": args.initial_cash,
+            "benchmark": "SH000300",
+            "quality": {
+                "bars": "B",
+                "index_membership": "B",
+                "valuation": "B",
+                "fundamentals": "B",
+                "market_state": "C",
+                "industry": "not-used-current-proxy-is-C",
+            },
+            "metrics": metrics,
+            "benchmark_total_return": benchmark_return,
+            "turnover": turnover,
+            "rejected_orders": rejected,
+            "point_in_time_audits": audits,
+            "inputs": [
+                input_summary(name, store.read_manifest(name))
+                for name in ("fundamentals_pit", "daily_valuation", "daily_market_state",
+                             "index_membership", "industry_membership")
+            ],
+            "limitations": [
+                "财务和估值可能包含数据商后来修订，质量 B。",
+                "历史 ST 缺失，交易状态质量 C。",
+                "使用前复权虚拟价格撮合以保持收益连续，成交股数和费用为近似。",
+                "当前行业代理不回填历史，本策略未使用行业约束。",
+            ],
+        }
+        write_local_result_manifest(stage, manifest, repo_root=ROOT,
+                                    source_paths=[Path(__file__), ROOT / "src/quant_research/backtest.py"])
+        (stage / "report.md").write_text(
+            build_report(metrics, benchmark_return, turnover, rejected, audits), encoding="utf-8"
+        )
     return result_dir
 
 
 def parse_args():
     parser = argparse.ArgumentParser(description="运行本地价值质量策略验收")
+    parser.add_argument("--output", type=Path, help="结果目录；默认写入本地实验目录")
     parser.add_argument("--data-root", type=Path, default=None)
     parser.add_argument(
         "--qlib-dir",

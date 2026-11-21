@@ -33,7 +33,7 @@ python studies/amihud-liquidity-premium/local_backtest.py \
 ```
 
 `--scenario all` 执行94组冻结实验，包括匹配对照、费用、资金规模和调仓相位。
-回放进程禁止 IP 网络连接；每次使用新的输出目录。完整结果见
+回放进程离线运行。输入和参数相同时可从本地输出目录续跑。完整结果见
 [首轮本机研究报告](../../studies/amihud-liquidity-premium/results/2026-10-24__local-market-v1/report.md)。
 
 ## 数据范围

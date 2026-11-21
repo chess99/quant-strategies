@@ -13,5 +13,17 @@
   "own_market_backtest_executed": false,
   "input_panel_sha256": null,
   "calendar_sha256": null,
-  "reference_provenance_sha256": "25e459a611c51b32574afe0307f634603fef96bdee58fb34ef34108b207ac0f1"
+  "reference_provenance_sha256": "25e459a611c51b32574afe0307f634603fef96bdee58fb34ef34108b207ac0f1",
+  "source": {
+    "kind": "local-reference",
+    "commit": "ea40580f9427bae95bc03f43f2cbd3e9a2807141",
+    "files": [
+      "studies/amihud-liquidity-premium/research.py",
+      "strategies/joinquant/amihud-liquidity-premium/baseline.py",
+      "strategies/joinquant/amihud-liquidity-premium/variants/industry_cap.py",
+      "strategies/joinquant/amihud-liquidity-premium/variants/liquidity_tilt.py",
+      "strategies/joinquant/amihud-liquidity-premium/variants/low_touch.py",
+      "strategies/joinquant/amihud-liquidity-premium/variants/momentum_filter.py"
+    ]
+  }
 }

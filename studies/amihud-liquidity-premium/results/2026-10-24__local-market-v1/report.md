@@ -60,4 +60,4 @@ python tools/prepare_local_research.py --offline
 python studies/amihud-liquidity-premium/local_backtest.py --scenario all --workers 2 --output data/quant-research/experiments/amihud/replay-new-run
 ```
 
-每次结果使用新目录。run-plan.json、冻结协议、源码和脱敏数据清单共同约束复现版本。
+实验的输入版本与参数记录在 `run-plan.json`。原脚本及撮合器见 Git 提交 `5a24671`。

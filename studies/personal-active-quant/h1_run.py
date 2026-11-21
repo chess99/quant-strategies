@@ -567,6 +567,17 @@ def _save_account(stage, fingerprint, account, *, full=False):
                 target.unlink()
 
 
+def compress_ledger_tables(stage):
+    """较大的输出表按原始 CSV 字节压缩；独立验账器可直接读取。"""
+    for table in (stage / "raw").glob("*/*.csv"):
+        if table.stat().st_size < 64 * 1024:
+            continue
+        with table.open("rb") as source, table.with_suffix(".csv.gz").open("wb") as output:
+            with gzip.GzipFile(filename="", fileobj=output, mode="wb", mtime=0, compresslevel=6) as archive:
+                shutil.copyfileobj(source, archive)
+        table.unlink()
+
+
 def _checkpoint_parts(data, review_paths=()):
     """签全部有效输入与可执行来源；历史索引的派生查询memo不属于输入。"""
     sources = [HERE / name for name in ("h1_run.py", "h1_checkpoint.py", "h1_signal.py", "h1_market.py",
@@ -842,11 +853,9 @@ def run_study(financial_cache, review, output=None, *, market=None, signal_calen
                     folder = stage / "schedules" / f"d{key[0]}-age{key[1]}"
                     folder.mkdir(parents=True)
                     _json(folder / "audit.json", bundle.audit)
-                    bundle.selections.to_csv(folder / "selections.csv.gz", index=False, compression="gzip")
                     bundle.event_catalog.to_csv(folder / "event-catalog.csv.gz", index=False, compression="gzip")
                     schedules[key] = dict(primary=bundle.primary, controls=bundle.controls)
                     _json(folder / "primary.json", bundle.primary.to_dict("records"))
-                    _json(folder / "controls.json", {seed: frame.to_dict("records") for seed, frame in bundle.controls.items()})
                     del bundle
                 schedule = schedules[key]["primary"] if case["role"] == "primary" else schedules[key]["controls"][case["seed"]]
                 fingerprint = account_fingerprint(schedule, case)
@@ -926,13 +935,14 @@ def run_study(financial_cache, review, output=None, *, market=None, signal_calen
                 exposures={key: value["exposure"] for key, value in accounts.items()}))
             _json(stage / "input-audit.json", dict(financial=data["financial_audit"], market=public_market_audit(market.audit), review=data["review"]))
             (stage / "report.md").write_text("# H1 首次定量盈利披露回溯研究\n\n主账户与20个控制使用相同账户和成本规格；完整控制分布及固定诊断见 analysis.json。\n供应商B级历史与日频开盘代理不构成独立样本外证据或部署批准。\n")
+            compress_ledger_tables(stage)
             artifacts = [{"path": p.relative_to(stage).as_posix()} for p in stage.rglob("*") if p.is_file()]
             metadata = dict(schema_version=1, study_id="personal-active-quant-h1", platform="local",
                 period=PROTOCOL["period"], status="completed-retrospective", case_labels=len(registry),
                 unique_accounts=len(accounts), comparisons=comparisons, artifacts=artifacts,
                 full_account_ids=list(dict.fromkeys(next(case["account_id"] for case in registry if case["case_id"] == name)
                     for name in ("base__primary", "base__control__20261114"))),
-                archive_policy="all labels: equity/trades/summary; base primary and fixed first control: full ledger; all schedules/candidates retained",
+                archive_policy="all labels: equity/trades/summary; base primary and fixed first control: full ledger; primary targets, event catalog and schedule audits retained",
                 protocol_sha256=hashlib.sha256((HERE / "h1-protocol.json").read_bytes()).hexdigest(),
                 inputs=[input_summary("h1-minimal-versioned-financial-cache", dict(provider="Tushare-compatible local cache",
                     start=PROTOCOL["financial_warmup_start"], end=PROTOCOL["period"]["end"],

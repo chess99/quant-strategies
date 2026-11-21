@@ -13,4 +13,4 @@ python \
   studies/local-value-quality-validation/run_backtest.py
 ```
 
-结果目录不可覆盖；修订实验使用新的 `--run-id`。
+结果默认写入 `data/quant-research/experiments/`，可用 `--output` 指定目录。相同规格修错后重跑原实验，改变假设或参数时再指定新的 `--run-id`。

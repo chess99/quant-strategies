@@ -159,6 +159,19 @@ def patch_pipeline(runner, monkeypatch):
     return calls
 
 
+def test_large_ledger_export_preserves_csv_bytes(runner, tmp_path):
+    import gzip
+
+    directory = tmp_path / "raw" / "account"
+    directory.mkdir(parents=True)
+    original = b"date,cash\n" + b"2018-01-02,1000000\n" * 5000
+    table = directory / "equity.csv"
+    table.write_bytes(original)
+    runner.compress_ledger_tables(tmp_path)
+    assert not table.exists()
+    assert gzip.decompress(table.with_suffix(".csv.gz").read_bytes()) == original
+
+
 def test_runner_reuses_identical_accounts_and_publishes_all_labels(runner, tmp_path, monkeypatch):
     calls = patch_pipeline(runner, monkeypatch)
     result = runner.run_study(tmp_path / "unused", review(), output=tmp_path / "result")

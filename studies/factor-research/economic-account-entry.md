@@ -78,3 +78,14 @@ X可用性审计显式区分两条证明路径：旧证明仅接受原基础验�
 两组均须明确终态、`all_passed=true`且21/32个预定ID齐备，才封存组级摘要与原始封包。保留A/B原目录，将唯一53个case逐文件按SHA核对复制到最终账户根，不移动或销毁父证据，不手拼两份组级摘要。随后完整调用一次`run_economic_matrix.py`，不带`--group`，由严格续接及完整账本重审生成唯一53项摘要。
 
 正常合并调用将记录0个新信号、41个信号续接、0个新参考、12个参考复用。这里的12个参考是本轮B组新运行后在合并阶段重审，不是外部旧参考。最终报告须同时引用首次A/B计数和合并计数；若合并调用有新跑，说明某封包未满足续接要求并被重跑，不能隐藏。原始投资实验仍是固定53项，不把程序恢复计作新的独立证据。
+
+## 查找历史源码
+
+清单中的 Git 号记录当时实际运行的版本。历史整理后的对应提交可用 `git log -1 --format=%H --fixed-strings --grep="Original-Commit: 旧提交号"` 找到。运行旧财报采集验收器时，它会用完整旧号读取源码并逐文件核对 SHA-256。仅在单分支克隆缺少该对象时，可为这次复验设置 Git 别名：
+
+```sh
+revision=b5c72b790a08516899ae2395e46cd12e7c0aefcf
+source_revision=$(git log -1 --format=%H --fixed-strings --grep="Original-Commit: $revision")
+git update-ref "refs/research-replay/$revision" "$source_revision"
+export GIT_REPLACE_REF_BASE=refs/research-replay/
+```

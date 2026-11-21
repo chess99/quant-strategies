@@ -59,14 +59,15 @@ def test_committed_portfolio_analysis_reports_no_eligible_candidates():
     assert not bool(portfolio["proposed_frozen_portfolio"])
 
 
-def test_completion_audit_records_supplemental_failure_without_repair():
-    audit = MODULE.completion_audit()
-    robustness = audit[audit["stage"].eq(4)].iloc[0]
-    portfolio = audit[audit["stage"].eq(8)].iloc[0]
-
-    assert robustness["status"] == "complete-failed-gate-retained"
-    assert "4" in robustness["evidence"]
-    assert portfolio["status"] == "complete-no-r2-r3-candidates"
+def test_refresh_writes_computed_tables_and_preserves_assessment(tmp_path, monkeypatch):
+    monkeypatch.setattr(MODULE, "STUDY_DIR", tmp_path)
+    assessment = tmp_path / "final-assessment.md"
+    assessment.write_text("历史报告已按后续复核修订。")
+    assert MODULE.main() == 0
+    assert assessment.read_text() == "历史报告已按后续复核修订。"
+    assert {p.name for p in tmp_path.glob("*.csv")} == {
+        "unified-results.csv", "platform-golden-audit.csv", "portfolio-analysis.csv",
+    }
 
 
 def test_unified_results_accept_public_code_references_without_changing_financial_or_status_fields(monkeypatch):

@@ -740,62 +740,6 @@ def platform_audit() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def completion_audit() -> pd.DataFrame:
-    supplement = read_json(
-        RESULTS / "multi-asset-etf-momentum-epo-safe/supplemental-robustness-scorecard.json"
-    )
-    regime = supplement["regime_attribution"]
-    return pd.DataFrame(
-        [
-            {
-                "stage": 0,
-                "status": "complete",
-                "evidence": "593 sources, 445 lineages, 50-family shortlist",
-            },
-            {
-                "stage": 1,
-                "status": "complete-with-version-downgrades",
-                "evidence": "P0 plus later B/C first-read replays; no C evidence called strict OOS",
-            },
-            {
-                "stage": 2,
-                "status": "complete",
-                "evidence": "formal families mapped; safe EPO was promoted before a later mandatory-diagnostic downgrade",
-            },
-            {
-                "stage": 3,
-                "status": "complete-for-runnable-candidates",
-                "evidence": "causal/source, factor and concentration decomposition retained",
-            },
-            {
-                "stage": 4,
-                "status": "complete-failed-gate-retained",
-                "evidence": f"walk-forward, three primary regimes and 24 placebos passed; liquidity contraction had {regime['liquidity_contraction_observations']} observations versus 5 required, so R2 was downgraded without repair",
-            },
-            {
-                "stage": 5,
-                "status": "complete-for-former-R2",
-                "evidence": "20m/100m/200m/10m capacity curve and delay/cost stress were completed before the downgrade",
-            },
-            {
-                "stage": 6,
-                "status": "complete-no-current-R2",
-                "evidence": "28/28 local source targets exact; candidate is now R1 and real JoinQuant export/QDII feeds remain absent",
-            },
-            {
-                "stage": 7,
-                "status": "not-entered-by-rule",
-                "evidence": "no R3 candidate; frozen paper trading must not start",
-            },
-            {
-                "stage": 8,
-                "status": "complete-no-r2-r3-candidates",
-                "evidence": "the former R2 diagnostic remains archived, but no candidate is eligible for portfolio selection",
-            },
-        ]
-    )
-
-
 def return_metrics(returns: pd.Series) -> dict[str, float]:
     clean = pd.to_numeric(returns, errors="coerce").fillna(0.0)
     curve = (1.0 + clean).cumprod()
@@ -880,102 +824,12 @@ def build_portfolio_analysis(unified: pd.DataFrame) -> pd.DataFrame:
 def main() -> int:
     unified = build_unified_results()
     platform = platform_audit()
-    completion = completion_audit()
     eligible = unified[unified["status"].isin(["R2", "R3"])]
     portfolio = build_portfolio_analysis(unified)
     unified.to_csv(STUDY_DIR / "unified-results.csv", index=False, encoding="utf-8-sig")
     platform.to_csv(STUDY_DIR / "platform-golden-audit.csv", index=False, encoding="utf-8-sig")
     portfolio.to_csv(STUDY_DIR / "portfolio-analysis.csv", index=False, encoding="utf-8-sig")
-    completion.to_csv(STUDY_DIR / "completion-audit.csv", index=False, encoding="utf-8-sig")
-    safe = unified[unified["candidate_id"].eq("multi-asset-etf-momentum-epo-safe")].iloc[0]
-    supplement = read_json(
-        RESULTS / "multi-asset-etf-momentum-epo-safe/supplemental-robustness-scorecard.json"
-    )
-    supplement_protocol = read_json(
-        RESULTS / "multi-asset-etf-momentum-epo-safe/supplemental-robustness-protocol.json"
-    )
-    portfolio_row = portfolio.iloc[0]
     status_counts = unified["status"].value_counts().to_dict()
-    final = f"""# 可实盘策略研究：本轮最终判定
-
-## 结论
-
-本轮按预注册执行顺序完成了 593 份来源筛选、P0 与后续候选首次回放、因果重建、稳健性、成本、
-容量、平台源码预检、生产数据合同和组合资格检查。统一纳入 15 个候选：**R0 {status_counts.get("R0", 0)}
-个、R1 {status_counts.get("R1", 0)} 个、R2 {status_counts.get("R2", 0)} 个、R3—R5 0 个**。
-
-最终没有候选达到 R2。`multi-asset-etf-momentum-epo-safe` 曾按当时已完成的证据晋级 R2；完成性复核
-发现 walk-forward、市场状态和 placebo 三类强制诊断尚无独立机器结果后，先预注册补充协议再运行。
-它未满足流动性收缩观察数门槛，按事先规则降回 R1。当前不提出 2—4 个冻结组合，不启动模拟盘或
-实盘。
-
-## 最接近候选：为什么降级
-
-- 4 个 expanding walk-forward 折全部完成；训练期冠军下一年收益和 Sharpe 为正的比例均为
-  {supplement["walk_forward"]["selected_test_positive_return_rate"]:.0%}，冻结基线下一年收益为正比例
-  {supplement["walk_forward"]["frozen_baseline_positive_return_rate"]:.0%}。
-- 牛市、熊市、震荡均有覆盖，单类最少
-  {supplement["regime_attribution"]["minimum_primary_regime_observations"]} 个交易日；极端市场日有
-  {supplement["regime_attribution"]["extreme_market_day_observations"]} 个观察。
-- 24 个随机月内调仓日试验全部完成，年化为正及 Sharpe 不低于 0.5 的比例均为
-  {supplement["placebo"]["sharpe_ge_0_5_rate"]:.0%}，最低 Sharpe
-  {supplement["placebo"]["minimum_sharpe"]:.2f}。
-- 唯一失败项是流动性收缩状态：实际
-  {supplement["regime_attribution"]["liquidity_contraction_observations"]} 个交易日，预注册要求至少
-  {supplement_protocol["regime_attribution"]["gates"]["minimum_liquidity_contraction_observations"]} 个。
-  决策规则要求全部门槛通过，因此状态从 R2 降为 R1；没有改历史参数，也没有事后修补定义。
-
-## 已有历史证据的边界
-
-- 34 日跨资产趋势先选前三名，再由 EPO 动态分配；因子暴露包含黄金、商品、海外科技和 A 股成长，
-  权重会阶段性高度集中。
-- B 级发布后窗口年化 {safe["oos_cagr"]:.2%}、最大回撤 {safe["oos_max_drawdown"]:.2%}、Sharpe
-  {safe["oos_sharpe"]:.2f}；缺少发布前源码哈希，因此不称严格天然 OOS。
-- 27/27 参数邻域完成、全部正收益且 Sharpe 不低于 0.5；回退占比 1.02%，PBO
-  {safe["pbo"]:.2%}，Deflated Sharpe 概率 {safe["deflated_sharpe_probability"]:.2%}。
-- 0—5 日延迟最低 Sharpe 0.84；20—200 万元最低平均风险暴露
-  {safe["primary_capacity_min_exposure"]:.2%}。1000 万元、0.5% ADV 下平均暴露
-  {safe["capacity_10m_0_5pct_exposure"]:.2%}。这些结果仍是有价值的历史诊断，但不足以越过失败的
-  R2 门槛。
-
-## 平台和生产边界
-
-- 正式聚宽源码已经在先前 R2 阶段建立；同一份本地行情输入下，28/28 个冻结目标完全一致，平均/
-  最大目标权重 L1 差异为 0。这是已保留的源码预检，不是真实聚宽黄金对照，也不恢复当前 R2 资格。
-- 候选自己的聚宽目标、订单、拒单、成交、费用和净值导出仍不存在，不能用 ETF core 控制组替代。
-- 13/13 只 ETF 有历史 OHLCV 和成交额，但 `513100.XSHG`、`159740.XSHE` 缺 IOPV/NAV、
-  折溢价、申赎状态与额度、境外市场会话和汇率生产数据，必须失败关闭。
-- 当前连 R2 都没有，阶段 7 按规则不启动；冻结模拟盘证据为零。
-
-## 组合分析
-
-当前 R2/R3 合格集合为空，不存在可供选择的 2—4 策略组合。前 R2 与 13 只 ETF 简单等权核心的
-历史日收益相关性为
-{portfolio_row["simple_core_return_correlation"]:.3f}，共同水下日占比
-{portfolio_row["shared_underwater_day_ratio"]:.1%}。50/50 诊断组合的 Sharpe 为
-{portfolio_row["candidate_plus_core_sharpe"]:.2f}，相比简单核心边际变化
-{portfolio_row["marginal_sharpe_vs_core"]:+.2f}；该结果只作为降级前已经完成的历史诊断保留，不再
-构成组合入选证据，更不能把一个 R1 候选和一个基准包装成“2—4 个策略组合”。
-
-## 资金规划压力
-
-- 历史年化只实现 50%：全期参考年化从 {safe["full_cagr"]:.2%} 折为
-  {safe["full_cagr"] * 0.5:.2%}；这不是收益预测。
-- 最大回撤放大 1.5 倍：发布后参考回撤从 {safe["oos_max_drawdown"]:.2%} 放大到
-  {safe["oos_max_drawdown"] * 1.5:.2%}。
-- 双倍摩擦：全期年化 {safe["double_cost_cagr"]:.2%}、最大回撤
-  {safe["double_cost_max_drawdown"]:.2%}、Sharpe {safe["double_cost_sharpe"]:.2f}。
-- 全期最长水下 {int(safe["full_longest_underwater_days"])} 个交易日；发布后最长水下
-  {int(safe["oos_longest_underwater_days"])} 个交易日。
-
-## 后续触发条件
-
-本轮执行顺序到此完成，结论是“没有达到 R2 的可实盘候选”。前安全 EPO 候选只能等待真正新增、
-未参与本轮判断的流动性收缩证据，或以新的经济假设和事前协议另立候选；不能通过放宽 5 日门槛、
-改状态定义或继续搜索已观察历史来恢复 R2。真实聚宽导出和 QDII 数据仍是后续平台门槛，但仅补这
-两项也不能绕过当前稳健性失败。任何资产池、信号或权重规则变化都必须重新预注册。
-"""
-    (STUDY_DIR / "final-assessment.md").write_text(final, encoding="utf-8")
     print(
         json.dumps(
             {

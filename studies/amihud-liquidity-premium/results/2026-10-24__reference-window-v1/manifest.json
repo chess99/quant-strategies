@@ -44,9 +44,6 @@
     "momentum_filter__matched-window-70000/orders.parquet": "e8efac31938bd52a105e2b6506a67b81ce00a7e53039e5ec6a466e2941516cb3",
     "momentum_filter__matched-window-70000/signals.parquet": "0fe6c3e8f24406db2e9e28a90b38ac60ece9f4c1f41d2daa3ca639f9db9ff0b6",
     "momentum_filter__matched-window-70000/holdings.parquet": "8736369e1e09417b0c87b3e292642d5e0469fbc601684ecd0fd4471a1466beaf",
-    "source/matching_engine.py": "47a84eebd00bafd6c25aba4695ecb3d291199aa42585b42d53d1262a2c7d1007",
-    "source/driver.py": "9af8a2b69c8aa9063b481318887d374294c6013746915ae35dad786ad4ed5a6c",
-    "source/local_backtest.py": "01433d9afff93c363401e3eb0394a84ed58c1a315bf6a8994c149f654d1eec93",
     "low_touch__matched-window-70000/cash.parquet": "f0eaaee73cc276e6d421eb5f5abfa426ffd13d1aa12ac7c03d5e8460fe648033",
     "low_touch__matched-window-70000/corporate_actions.parquet": "29e1650c349d9920f59608777986e052a73c353a61de7392e4bbd6516d72530f",
     "low_touch__matched-window-70000/result.json": "51a21a1d15e0000bd09d58774e1cf010c318f6d4eb3569224cc120dd67ade0f8",
@@ -54,10 +51,60 @@
     "low_touch__matched-window-70000/trades.parquet": "988b10f2bf27a2957a4bf8862c63a8b6ba77354190222f7cee32a782a7b815f3",
     "low_touch__matched-window-70000/orders.parquet": "488384a13893ad89496fdc52d22daad7b49b010e6a84560e33678e3517b9c4d0",
     "low_touch__matched-window-70000/signals.parquet": "03101faead7d8f3f657cf1ed5f78f89f28183728808cbd7de71c0c101f9f09a0",
-    "low_touch__matched-window-70000/holdings.parquet": "7110a7bc512f28a4e0150e60cdb45b3b9a1f100425da0a2945dbba019b6c0368",
-    "input-manifests/security_master.json": "9ed273f0c09efc5cc428021a50de1ca70cd8071a0e36423d99af9afa68912a84",
-    "input-manifests/benchmark_total_return.json": "7855abb9fba45aa6e42870faf21717576c1672cc25095f4cf3f882e6d308013a",
-    "input-manifests/price_liquidity_panel.json": "c115e8ca2601df5f0ee051e7d37f5ec0b902f2c7c4215ac63fc5ed67738ffa3f",
-    "input-manifests/corporate_actions.json": "277e0635532f291b7c9cfd0658cd39dd0fe81125cf5bef02e4ab356436baac35"
-  }
+    "low_touch__matched-window-70000/holdings.parquet": "7110a7bc512f28a4e0150e60cdb45b3b9a1f100425da0a2945dbba019b6c0368"
+  },
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/amihud-liquidity-premium/local_backtest.py",
+      "src/quant_research/backtest.py"
+    ],
+    "commit": "5a24671fd3c405a100e3e20f9f48929ab4ae628b"
+  },
+  "original_driver": {
+    "commit": "4c1f068d8864d87253def60f2ee455b49db5eb2c",
+    "path": "studies/amihud-liquidity-premium/results/2026-10-24__reference-window-v1/source/driver.py"
+  },
+  "inputs": [
+    {
+      "dataset": "benchmark_total_return",
+      "provider": "csindex/CSI500-total-return",
+      "date_range": {
+        "start": "2014-01-02",
+        "end": "2026-10-23"
+      },
+      "row_count": 3112,
+      "quality_grade": "B"
+    },
+    {
+      "dataset": "corporate_actions",
+      "provider": "eastmoney/sharebonus",
+      "date_range": {
+        "start": "2015-01-09",
+        "end": "2026-11-02"
+      },
+      "row_count": 45506,
+      "quality_grade": "B"
+    },
+    {
+      "dataset": "price_liquidity_panel",
+      "provider": "local-public-source-assembly",
+      "date_range": {
+        "start": "2014-01-02",
+        "end": "2026-10-23"
+      },
+      "row_count": 8838604,
+      "quality_grade": "C"
+    },
+    {
+      "dataset": "security_master",
+      "provider": "qlib-community-cn",
+      "date_range": {
+        "start": "2000-01-04",
+        "end": "2026-10-23"
+      },
+      "row_count": 6172,
+      "quality_grade": "B"
+    }
+  ]
 }

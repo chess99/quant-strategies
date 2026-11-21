@@ -8,7 +8,7 @@
 - `calendar`：交易日历。
 - `instruments`：观察日仍有效的证券。
 - `bars`：原始价或前复权日线。
-- `index_members`：观察日历史指数成分。
+- `index_members`：按供应商历史区间查询成分。Qlib 记录的沪深300更换日在两次抽查中比实际首个交易日分别晚13个和11个交易日，恰落在月末。交易依赖调样日时，应使用当期官方名单与生效日。月频股票池也应检查调样月的影响。[原公告对照与敏感性检查](../../studies/personal-active-quant/discovery/queue.md)
 - `market_snapshot`：停牌、ST、涨跌停和原始收盘价。
 - `valuation`：观察日之前最近且未过期的日估值。
 - `fundamentals`：按公告日可见的最新财务记录；第六轮接入数据。

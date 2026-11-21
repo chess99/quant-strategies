@@ -42,7 +42,7 @@ quant-strategies/
 
 跨策略研究：
 
-- [个人主动量化研究](studies/personal-active-quant/README.md)：限定盈利信息披露与跨资产趋势两条主假设，先验收输入，再比较扣费后主动增量。
+- [个人量化机会发现](studies/personal-active-quant/discovery/README.md)：当前研究目标、候选、淘汰记录与下一项实验。既有[盈利披露与跨资产趋势](studies/personal-active-quant/README.md)和[20因子组合](studies/factor-research/README.md)保留各自的实验结论。
 - [Amihud 独立研究](studies/amihud-liquidity-premium/README.md)：统一实验协议、匹配对照、输入时间契约与参考证据复算。
 
 - `studies/joinquant-index-timing-replication/`：用本地 Qlib 日线数据独立复现聚宽

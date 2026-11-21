@@ -1,0 +1,159 @@
+{
+  "experiment": "2024-shanghai-cash-tender-entry-pilot",
+  "cases": [
+    {
+      "name": "科林电气",
+      "symbol": "SH603050",
+      "abstract": "2024-05-14",
+      "terms_public": "2024-06-08",
+      "deadline": "2024-06-26",
+      "offer": "27.17",
+      "decision": "触发",
+      "quantity": 300,
+      "decision_day": "2024-06-24",
+      "opening": "25.68",
+      "price_ceiling": "25.8115",
+      "order_limit": "25.81",
+      "open_upper_limit": "28.27",
+      "paused": false,
+      "model_buy_price": "25.718520",
+      "raw_discount": "0.0548398969451601030548398969",
+      "effective_discount": "0.0534221567905778432094221568",
+      "cash_legs": {
+        "status": "按公开税费和要约佣金0/5元建模，非账户实结",
+        "purchase": "7720.556000",
+        "clearing_as_of": "2024-07-02",
+        "clearing_disclosed": "2024-07-03",
+        "residual_exit": "2024-07-04",
+        "residual_open": "22.69",
+        "residual_sale_price": "22.655965",
+        "cases": [
+          {
+            "accepted": 262,
+            "residual": 38,
+            "tender_gross": "7118.54",
+            "residual_sale_gross": "860.926670",
+            "cash_before_unverified_fees": "7974.466670",
+            "pnl_before_unverified_fees": "253.910670",
+            "model_tax_and_transfer": "4.14668356170",
+            "pnl_after_model_fees_tender_commission_0": "249.76398643830",
+            "pnl_after_model_fees_tender_commission_5": "244.76398643830"
+          },
+          {
+            "accepted": 263,
+            "residual": 37,
+            "tender_gross": "7145.71",
+            "residual_sale_gross": "838.270705",
+            "cash_before_unverified_fees": "7978.980705",
+            "pnl_before_unverified_fees": "258.424705",
+            "model_tax_and_transfer": "4.14898571955",
+            "pnl_after_model_fees_tender_commission_0": "254.27571928045",
+            "pnl_after_model_fees_tender_commission_5": "249.27571928045"
+          }
+        ]
+      }
+    },
+    {
+      "name": "万里股份",
+      "symbol": "SH600847",
+      "abstract": "2024-07-03",
+      "terms_public": "2024-08-02",
+      "deadline": "2024-09-04",
+      "offer": "7.00",
+      "decision": "滑点后未达折让",
+      "quantity": 0,
+      "decision_day": "2024-09-02",
+      "opening": "7.0",
+      "price_ceiling": "6.6500",
+      "order_limit": "6.65",
+      "open_upper_limit": "7.69",
+      "paused": false,
+      "model_buy_price": "7.01050",
+      "raw_discount": "0",
+      "effective_discount": "-0.0015"
+    },
+    {
+      "name": "恒通股份",
+      "symbol": "SH603223",
+      "abstract": "2024-07-31",
+      "terms_public": "2024-09-07",
+      "deadline": "2024-09-19",
+      "offer": "8.72",
+      "decision": "滑点后未达折让",
+      "quantity": 0,
+      "decision_day": "2024-09-13",
+      "opening": "8.7",
+      "price_ceiling": "8.2840",
+      "order_limit": "8.28",
+      "open_upper_limit": "9.58",
+      "paused": false,
+      "model_buy_price": "8.71305",
+      "raw_discount": "0.0022935779816513761467889908",
+      "effective_discount": "0.0007970183486238532110091743"
+    },
+    {
+      "name": "ST新潮",
+      "symbol": "SH600777",
+      "abstract": "2024-08-24",
+      "terms_public": null,
+      "deadline": null,
+      "offer": "3.10",
+      "decision": "正式报告前终止",
+      "quantity": 0
+    },
+    {
+      "name": "浩欧博",
+      "symbol": "SH688656",
+      "abstract": "2024-10-31",
+      "terms_public": "2024-12-20",
+      "deadline": "2025-01-22",
+      "offer": "33.74",
+      "decision": "滑点后未达折让",
+      "quantity": 0,
+      "decision_day": "2025-01-20",
+      "opening": "90.0",
+      "price_ceiling": "32.0530",
+      "order_limit": "32.05",
+      "open_upper_limit": "106.86",
+      "paused": false,
+      "model_buy_price": "90.13500",
+      "raw_discount": "-1.667457024303497332542975697",
+      "effective_discount": "-1.671458209839952578541790160"
+    },
+    {
+      "name": "交大昂立",
+      "symbol": "SH600530",
+      "abstract": "2024-12-27",
+      "terms_public": "2025-01-13",
+      "deadline": "2025-02-13",
+      "offer": "4.50",
+      "decision": "滑点后未达折让",
+      "quantity": 0,
+      "decision_day": "2025-02-11",
+      "opening": "4.78",
+      "price_ceiling": "4.2750",
+      "order_limit": "4.27",
+      "open_upper_limit": "5.3",
+      "paused": false,
+      "model_buy_price": "4.787170",
+      "raw_discount": "-0.062222222222222222222222222",
+      "effective_discount": "-0.063815555555555555555555556"
+    }
+  ],
+  "inputs": [
+    {
+      "dataset": "Qlib daily bars and normalized trading state",
+      "date_range": {
+        "start": "2024-06-24",
+        "end": "2025-02-11"
+      }
+    }
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/personal-active-quant/discovery/cash-tenders/pilot/run.py",
+      "studies/personal-active-quant/h1_market.py"
+    ]
+  }
+}

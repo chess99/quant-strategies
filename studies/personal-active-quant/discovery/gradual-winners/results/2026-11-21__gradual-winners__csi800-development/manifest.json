@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "experiment_id": "gradual-winners__csi800-development",
+  "platform": "local",
+  "period": {
+    "start": "2018-01-02",
+    "end": "2022-12-31",
+    "exit_cutoff_timezone": "Asia/Shanghai"
+  },
+  "comparison": "five-group equal-weight all positive top-quintile formation winners",
+  "costs": "gross economic forward labels; no transaction or account costs",
+  "reference": "https://academicweb.nd.edu/~zda/Frog.pdf",
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/personal-active-quant/discovery/gradual-winners/run.py",
+      "studies/personal-active-quant/discovery/gradual-winners/protocol.md"
+    ]
+  },
+  "protocol_sha256": "de2fdba1e6aa05301eb85d11010a4564fc45a9d78747c7505ce2b6b519ff26f8",
+  "inputs": [
+    {
+      "dataset": "qlib-cn-date-aligned-adjusted-prices",
+      "provider": "chenditc/investment_data",
+      "version": "2026-10-23",
+      "date_range": {
+        "start": "2016-12-26",
+        "end": "2022-10-20"
+      },
+      "symbol_count": 1152,
+      "source_url": "https://github.com/chenditc/investment_data/releases/tag/2026-10-23"
+    },
+    {
+      "dataset": "daily_official_status",
+      "provider": "dolthub/chenditc-investment-data",
+      "version": "9073b1278076e5918f7ded035200c3de3ebbb24341c76cf8d5415bd6adfc213b",
+      "date_range": {
+        "start": "2016-12-26",
+        "end": "2022-10-20"
+      },
+      "symbol_count": 1138,
+      "quality_grade": "B"
+    },
+    {
+      "dataset": "accepted-initial-panel-csi800-ordinary-a-context",
+      "version": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+      "date_range": {
+        "start": "2018-01-05",
+        "end": "2022-11-17"
+      },
+      "row_count": 47995,
+      "session_count": 60,
+      "symbol_count": 1152
+    },
+    {
+      "dataset": "accepted-initial-panel-h20-gross-economic-labels",
+      "version": "91e2f6d63439d0e69b6d4b75a1a06648ffb648b2f930b13d1843ba948c7d4582",
+      "date_range": {
+        "start": "2018-01-08",
+        "end": "2022-12-16"
+      },
+      "row_count": 8042,
+      "session_count": 60
+    }
+  ],
+  "metrics": {
+    "periods": 60,
+    "scheduled_periods": 60,
+    "coverage": {
+      "selected": 0.9964768056371109,
+      "baseline": 0.9947774185525988
+    },
+    "mean_spread": -0.0003788423468126983,
+    "positive_years": 3,
+    "best_year": 2020,
+    "without_best_year_mean": -0.002411858472814637,
+    "by_year": [
+      {
+        "year": 2018,
+        "periods": 12,
+        "mean_spread": 0.0003657680134223856
+      },
+      {
+        "year": 2019,
+        "periods": 13,
+        "mean_spread": -0.005865996447162528
+      },
+      {
+        "year": 2020,
+        "periods": 12,
+        "mean_spread": 0.007753222157195056
+      },
+      {
+        "year": 2021,
+        "periods": 12,
+        "mean_spread": -0.009575719180744124
+      },
+      {
+        "year": 2022,
+        "periods": 11,
+        "mean_spread": 0.0064552873750791965
+      }
+    ],
+    "sensitivity": {
+      "complete_label_periods": 35,
+      "complete_label_mean": -0.003061859957247076,
+      "fixed_bounds_periods": 60,
+      "fixed_lower_mean": -0.0018436446587972424,
+      "fixed_upper_mean": 0.0011574795052198663
+    },
+    "gates": {
+      "at_least_36_periods": true,
+      "both_arms_95_pct_paired": true,
+      "mean_at_least_30_bps": false,
+      "at_least_three_positive_years_and_positive_without_best": false
+    },
+    "passed": false,
+    "formation_counts": {
+      "candidates": 47995,
+      "eligible": 41479,
+      "reported_pause": 6050,
+      "missing_qlib": 466,
+      "no_trade_qlib": 0
+    },
+    "selected_n": 1703,
+    "baseline_n": 8042,
+    "selected_pairs": 1697,
+    "baseline_pairs": 8000
+  },
+  "artifacts_sha256": {
+    "raw/formation-coverage.csv": "91c402abe26e9f37aa3419dc10b79eed8072074ca7e90239f0cbe57db8c97e52",
+    "raw/missing-labels.csv": "55d71d427e67dc68c291907d9fe92dede182b7cf31d3f2be02fc4a3d514cb9de",
+    "raw/per-period.csv": "f7420e56f611a0e214b4b4c8f6c30755d579022032b2c86b84d6a2292082e7bc"
+  }
+}

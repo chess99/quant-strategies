@@ -1,0 +1,362 @@
+{
+  "experiment": "csi300-index-deletion-membership-audit",
+  "status": "blocked-membership-timing",
+  "input_sha256": {
+    "day.txt": "245bb32a907fe942c1a4c3671e35c0c5f7ecbb73b5aae90bbbc4ff7e7e83ae46",
+    "csi300.txt": "f4d05dcb2a65ca9fc8b6a6c7bf2263030f52976d793d9ab820ab6ecdae300bc3",
+    "csi500.txt": "606ba36c1ad8ef7771a90e812f506254eea170e380b48af582433c9024e8b7ae",
+    "csi1000.txt": "e49bfbf6466d2fec012f039d5517ee4cdc86a13cc6f3ec99a1d9d1040449eb94"
+  },
+  "announcements": [
+    {
+      "official_effective": "2020-12-14",
+      "observed_date": "2020-12-14",
+      "official_changes": 26,
+      "added": 0,
+      "removed": 0,
+      "official_example_additions_found": [],
+      "official_example_removals_found": [],
+      "url": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/market/sseindex/diclosure/c/c_20201127_5268298.shtml"
+    },
+    {
+      "official_effective": "2020-12-14",
+      "observed_date": "2020-12-31",
+      "official_changes": 26,
+      "added": 26,
+      "removed": 26,
+      "official_example_additions_found": [
+        "SH600150",
+        "SH688036"
+      ],
+      "official_example_removals_found": [
+        "SH601018",
+        "SZ002466"
+      ],
+      "url": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/market/sseindex/diclosure/c/c_20201127_5268298.shtml"
+    },
+    {
+      "official_effective": "2021-06-15",
+      "observed_date": "2021-06-15",
+      "official_changes": 25,
+      "added": 0,
+      "removed": 0,
+      "official_example_additions_found": [],
+      "official_example_removals_found": [],
+      "url": "https://www.sse.com.cn/market/sseindex/diclosure/c/c_20210528_5476672.shtml"
+    },
+    {
+      "official_effective": "2021-06-15",
+      "observed_date": "2021-06-30",
+      "official_changes": 25,
+      "added": 25,
+      "removed": 25,
+      "official_example_additions_found": [
+        "SH688111",
+        "SH688363"
+      ],
+      "official_example_removals_found": [
+        "SH601577",
+        "SH603156"
+      ],
+      "url": "https://www.sse.com.cn/market/sseindex/diclosure/c/c_20210528_5476672.shtml"
+    }
+  ],
+  "vendor_month_end_batches": [
+    {
+      "date": "2018-06-29",
+      "added": 27,
+      "removed": 27,
+      "additions500": 19,
+      "additions1000": 2,
+      "both": 0,
+      "neither": 6,
+      "missing_membership": 0,
+      "existing_target_without_migration": 0,
+      "coverage": {
+        "300": [
+          300,
+          300
+        ],
+        "500": [
+          500,
+          500
+        ],
+        "1000": [
+          1000,
+          1000
+        ]
+      },
+      "entry": "2018-07-02",
+      "exit": "2018-07-30",
+      "mature_in_development": true
+    },
+    {
+      "date": "2018-12-28",
+      "added": 24,
+      "removed": 24,
+      "additions500": 18,
+      "additions1000": 0,
+      "both": 0,
+      "neither": 6,
+      "missing_membership": 0,
+      "existing_target_without_migration": 0,
+      "coverage": {
+        "300": [
+          300,
+          300
+        ],
+        "500": [
+          500,
+          500
+        ],
+        "1000": [
+          1000,
+          1000
+        ]
+      },
+      "entry": "2019-01-02",
+      "exit": "2019-01-30",
+      "mature_in_development": true
+    },
+    {
+      "date": "2019-06-28",
+      "added": 19,
+      "removed": 19,
+      "additions500": 11,
+      "additions1000": 0,
+      "both": 0,
+      "neither": 8,
+      "missing_membership": 0,
+      "existing_target_without_migration": 0,
+      "coverage": {
+        "300": [
+          300,
+          300
+        ],
+        "500": [
+          500,
+          500
+        ],
+        "1000": [
+          1000,
+          1000
+        ]
+      },
+      "entry": "2019-07-01",
+      "exit": "2019-07-29",
+      "mature_in_development": true
+    },
+    {
+      "date": "2019-12-31",
+      "added": 16,
+      "removed": 16,
+      "additions500": 13,
+      "additions1000": 0,
+      "both": 0,
+      "neither": 3,
+      "missing_membership": 0,
+      "existing_target_without_migration": 0,
+      "coverage": {
+        "300": [
+          300,
+          300
+        ],
+        "500": [
+          500,
+          500
+        ],
+        "1000": [
+          1000,
+          1000
+        ]
+      },
+      "entry": "2020-01-02",
+      "exit": "2020-02-07",
+      "mature_in_development": true
+    },
+    {
+      "date": "2020-06-30",
+      "added": 21,
+      "removed": 21,
+      "additions500": 14,
+      "additions1000": 0,
+      "both": 0,
+      "neither": 7,
+      "missing_membership": 0,
+      "existing_target_without_migration": 0,
+      "coverage": {
+        "300": [
+          300,
+          300
+        ],
+        "500": [
+          500,
+          500
+        ],
+        "1000": [
+          1000,
+          1000
+        ]
+      },
+      "entry": "2020-07-01",
+      "exit": "2020-07-29",
+      "mature_in_development": true
+    },
+    {
+      "date": "2020-12-31",
+      "added": 26,
+      "removed": 26,
+      "additions500": 18,
+      "additions1000": 0,
+      "both": 0,
+      "neither": 8,
+      "missing_membership": 0,
+      "existing_target_without_migration": 0,
+      "coverage": {
+        "300": [
+          300,
+          300
+        ],
+        "500": [
+          500,
+          500
+        ],
+        "1000": [
+          1000,
+          1000
+        ]
+      },
+      "entry": "2021-01-04",
+      "exit": "2021-02-01",
+      "mature_in_development": true
+    },
+    {
+      "date": "2021-06-30",
+      "added": 25,
+      "removed": 25,
+      "additions500": 22,
+      "additions1000": 2,
+      "both": 0,
+      "neither": 1,
+      "missing_membership": 0,
+      "existing_target_without_migration": 0,
+      "coverage": {
+        "300": [
+          300,
+          300
+        ],
+        "500": [
+          500,
+          500
+        ],
+        "1000": [
+          1000,
+          1000
+        ]
+      },
+      "entry": "2021-07-01",
+      "exit": "2021-07-29",
+      "mature_in_development": true
+    },
+    {
+      "date": "2021-12-31",
+      "added": 28,
+      "removed": 28,
+      "additions500": 20,
+      "additions1000": 5,
+      "both": 0,
+      "neither": 3,
+      "missing_membership": 0,
+      "existing_target_without_migration": 0,
+      "coverage": {
+        "300": [
+          300,
+          300
+        ],
+        "500": [
+          500,
+          500
+        ],
+        "1000": [
+          1000,
+          1000
+        ]
+      },
+      "entry": "2022-01-04",
+      "exit": "2022-02-08",
+      "mature_in_development": true
+    },
+    {
+      "date": "2022-06-30",
+      "added": 28,
+      "removed": 28,
+      "additions500": 21,
+      "additions1000": 4,
+      "both": 0,
+      "neither": 3,
+      "missing_membership": 0,
+      "existing_target_without_migration": 0,
+      "coverage": {
+        "300": [
+          300,
+          300
+        ],
+        "500": [
+          500,
+          500
+        ],
+        "1000": [
+          1000,
+          1000
+        ]
+      },
+      "entry": "2022-07-01",
+      "exit": "2022-07-29",
+      "mature_in_development": true
+    },
+    {
+      "date": "2022-12-30",
+      "added": 15,
+      "removed": 15,
+      "additions500": 9,
+      "additions1000": 0,
+      "both": 0,
+      "neither": 6,
+      "missing_membership": 0,
+      "existing_target_without_migration": 0,
+      "coverage": {
+        "300": [
+          300,
+          300
+        ],
+        "500": [
+          500,
+          500
+        ],
+        "1000": [
+          1000,
+          1001
+        ]
+      },
+      "entry": "2023-01-03",
+      "exit": "2023-02-07",
+      "mature_in_development": false
+    }
+  ],
+  "price_data_read": false,
+  "inputs": [
+    {
+      "dataset": "Qlib community CN membership and exchange calendar",
+      "date_range": {
+        "start": "2018-01-01",
+        "end": "2022-12-31"
+      }
+    }
+  ],
+  "source": {
+    "kind": "local-reference",
+    "files": [
+      "studies/personal-active-quant/discovery/index-deletions/audit_membership.py"
+    ]
+  }
+}

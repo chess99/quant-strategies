@@ -2,6 +2,8 @@
 
 本仓库用于保存可直接运行的量化策略、同一逻辑的小变体、自动化测试和可复验的研究结果。
 
+处理跨策略的个人量化机会挖掘时，先读 `studies/personal-active-quant/discovery/README.md` 和同目录的 `queue.md`。从队列中第一个可推进的动作接续。批次的通过、淘汰及数据阻塞只更新对应候选；总研究的状态在该队列维护。
+
 ## 事实源与边界
 
 - `strategies/{platform}/{strategy-family}/` 是单个策略族的事实源。
